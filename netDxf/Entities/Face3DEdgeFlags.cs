@@ -25,37 +25,36 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the Face3D hidden edges.
+/// </summary>
+[Flags]
+public enum Face3DEdgeFlags
 {
     /// <summary>
-    /// Defines the Face3D hidden edges.
+    /// No flags equivalent to all edges are visible.
     /// </summary>
-    [Flags]
-    public enum Face3DEdgeFlags
-    {
-        /// <summary>
-        /// No flags equivalent to all edges are visible.
-        /// </summary>
-        None = 0,
+    None = 0,
 
-        /// <summary>
-        /// First edge is invisible.
-        /// </summary>
-        First = 1,
+    /// <summary>
+    /// First edge is invisible.
+    /// </summary>
+    First = 1,
 
-        /// <summary>
-        /// Second edge is invisible.
-        /// </summary>
-        Second = 2,
+    /// <summary>
+    /// Second edge is invisible.
+    /// </summary>
+    Second = 2,
 
-        /// <summary>
-        /// Third edge is invisible.
-        /// </summary>
-        Third = 4,
+    /// <summary>
+    /// Third edge is invisible.
+    /// </summary>
+    Third = 4,
 
-        /// <summary>
-        /// Fourth edge is invisible.
-        /// </summary>
-        Fourth = 8
-    }
+    /// <summary>
+    /// Fourth edge is invisible.
+    /// </summary>
+    Fourth = 8
 }

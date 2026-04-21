@@ -23,51 +23,50 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Dimension type.
+/// </summary>
+public enum DimensionType
 {
     /// <summary>
-    /// Dimension type.
+    /// Rotated, horizontal, or vertical.
     /// </summary>
-    public enum DimensionType
-    {
-        /// <summary>
-        /// Rotated, horizontal, or vertical.
-        /// </summary>
-        Linear = 0,
+    Linear = 0,
 
-        /// <summary>
-        /// Aligned.
-        /// </summary>
-        Aligned = 1,
+    /// <summary>
+    /// Aligned.
+    /// </summary>
+    Aligned = 1,
 
-        /// <summary>
-        /// Angular 2 lines.
-        /// </summary>
-        Angular = 2,
+    /// <summary>
+    /// Angular 2 lines.
+    /// </summary>
+    Angular = 2,
 
-        /// <summary>
-        /// Diameter.
-        /// </summary>
-        Diameter = 3,
+    /// <summary>
+    /// Diameter.
+    /// </summary>
+    Diameter = 3,
 
-        /// <summary>
-        /// Radius.
-        /// </summary>
-        Radius = 4,
+    /// <summary>
+    /// Radius.
+    /// </summary>
+    Radius = 4,
 
-        /// <summary>
-        /// Angular 3 points.
-        /// </summary>
-        Angular3Point = 5,
+    /// <summary>
+    /// Angular 3 points.
+    /// </summary>
+    Angular3Point = 5,
 
-        /// <summary>
-        /// Ordinate.
-        /// </summary>
-        Ordinate = 6,
+    /// <summary>
+    /// Ordinate.
+    /// </summary>
+    Ordinate = 6,
 
-        /// <summary>
-        /// Arc Length.
-        /// </summary>
-        ArcLength = 7
-    }
+    /// <summary>
+    /// Arc Length.
+    /// </summary>
+    ArcLength = 7
 }

@@ -23,34 +23,33 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the smooth type of the polyline.
+/// </summary>
+public enum PolylineSmoothType
 {
     /// <summary>
-    /// Defines the smooth type of the polyline.
+    /// No smooth curve.
     /// </summary>
-    public enum PolylineSmoothType
-    {
-        /// <summary>
-        /// No smooth curve.
-        /// </summary>
-        NoSmooth = 0,
+    NoSmooth = 0,
 
-        /// <summary>
-        /// Quadratic B-spline curve.
-        /// </summary>
-        Quadratic = 5,
+    /// <summary>
+    /// Quadratic B-spline curve.
+    /// </summary>
+    Quadratic = 5,
 
-        /// <summary>
-        /// Cubic B-spline curve.
-        /// </summary>
-        Cubic = 6,
+    /// <summary>
+    /// Cubic B-spline curve.
+    /// </summary>
+    Cubic = 6,
 
-        ///// <summary>
-        ///// Bezier surface.
-        ///// </summary>
-        ///// <remarks>
-        ///// Not implemented.
-        ///// </remarks>
-        ////BezierSurface = 8
-    }
+    ///// <summary>
+    ///// Bezier surface.
+    ///// </summary>
+    ///// <remarks>
+    ///// Not implemented.
+    ///// </remarks>
+    ////BezierSurface = 8
 }

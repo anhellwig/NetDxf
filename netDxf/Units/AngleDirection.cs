@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf.Units
+namespace netDxf.Units;
+
+/// <summary>
+/// Specifies the direction of an angle.
+/// </summary>
+public enum AngleDirection
 {
     /// <summary>
-    /// Specifies the direction of an angle.
+    /// Counterclockwise (right handedness).
     /// </summary>
-    public enum AngleDirection
-    {
-        /// <summary>
-        /// Counterclockwise (right handedness).
-        /// </summary>
-        CCW = 0,
+    CCW = 0,
 
-        /// <summary>
-        /// Clockwise (left handedness).
-        /// </summary>
-        CW = 1,
-    }
+    /// <summary>
+    /// Clockwise (left handedness).
+    /// </summary>
+    CW = 1,
 }

@@ -25,40 +25,39 @@
 
 using System;
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+public class MLineStyleElementChangeEventArgs :
+    EventArgs
 {
-    public class MLineStyleElementChangeEventArgs :
-        EventArgs
+    #region private fields
+
+    private readonly MLineStyleElement item;
+
+    #endregion
+
+    #region constructor
+
+    /// <summary>
+    /// Initializes a new instance of <c>MLineStyleElementChangeEventArgs</c>.
+    /// </summary>
+    /// <param name="item">The item that is being added or removed from the MLineStyle elements list.</param>
+    public MLineStyleElementChangeEventArgs(MLineStyleElement item)
     {
-        #region private fields
-
-        private readonly MLineStyleElement item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>MLineStyleElementChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The item that is being added or removed from the MLineStyle elements list.</param>
-        public MLineStyleElementChangeEventArgs(MLineStyleElement item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the item that is being added or removed from the MLineStyle elements list.
-        /// </summary>
-        public MLineStyleElement Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the item that is being added or removed from the MLineStyle elements list.
+    /// </summary>
+    public MLineStyleElement Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }

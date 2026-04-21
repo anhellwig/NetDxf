@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Units
+namespace netDxf.Units;
+
+/// <summary>
+/// Defines the image resolution units.
+/// </summary>
+public enum ImageResolutionUnits
 {
     /// <summary>
-    /// Defines the image resolution units.
+    /// No units.
     /// </summary>
-    public enum ImageResolutionUnits
-    {
-        /// <summary>
-        /// No units.
-        /// </summary>
-        Unitless = 0,
+    Unitless = 0,
 
-        /// <summary>
-        /// Centimeters.
-        /// </summary>
-        Centimeters = 2,
+    /// <summary>
+    /// Centimeters.
+    /// </summary>
+    Centimeters = 2,
 
-        /// <summary>
-        /// Inches.
-        /// </summary>
-        Inches = 5
-    }
+    /// <summary>
+    /// Inches.
+    /// </summary>
+    Inches = 5
 }

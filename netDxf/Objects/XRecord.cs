@@ -25,63 +25,62 @@
 
 using System.Collections.Generic;
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+internal sealed class XRecord
 {
-    internal sealed class XRecord
+    #region private fields
+
+    private DictionaryCloningFlags flags;
+    private string handle;
+    private string ownerHandle;
+    private readonly string codename;
+    private readonly List<XRecordEntry> entries;
+
+    #endregion
+
+    #region constructor
+
+    public XRecord()
     {
-        #region private fields
-
-        private DictionaryCloningFlags flags;
-        private string handle;
-        private string ownerHandle;
-        private readonly string codename;
-        private readonly List<XRecordEntry> entries;
-
-        #endregion
-
-        #region constructor
-
-        public XRecord()
-        {
-            this.codename = DxfObjectCode.XRecord;
-            this.handle = string.Empty;
-            this.ownerHandle = string.Empty;
-            this.flags = DictionaryCloningFlags.KeepExisting;
-            this.entries = new List<XRecordEntry>();
-        }
-
-        #endregion
-
-        #region public properties
-
-        public string Handle
-        {
-            get { return this.handle; }
-            set { this.handle = value; }
-        }
-
-        public string OwnerHandle
-        {
-            get { return this.ownerHandle; }
-            set { this.ownerHandle = value; }
-        }
-
-        public string Codename
-        {
-            get { return this.codename; }
-        }
-
-        public DictionaryCloningFlags Flags
-        {
-            get { return this.flags; }
-            set { this.flags = value; }
-        }
-
-        public List<XRecordEntry> Entries
-        {
-            get { return this.entries; }
-        }
-
-        #endregion
+        this.codename = DxfObjectCode.XRecord;
+        this.handle = string.Empty;
+        this.ownerHandle = string.Empty;
+        this.flags = DictionaryCloningFlags.KeepExisting;
+        this.entries = new List<XRecordEntry>();
     }
+
+    #endregion
+
+    #region public properties
+
+    public string Handle
+    {
+        get { return this.handle; }
+        set { this.handle = value; }
+    }
+
+    public string OwnerHandle
+    {
+        get { return this.ownerHandle; }
+        set { this.ownerHandle = value; }
+    }
+
+    public string Codename
+    {
+        get { return this.codename; }
+    }
+
+    public DictionaryCloningFlags Flags
+    {
+        get { return this.flags; }
+        set { this.flags = value; }
+    }
+
+    public List<XRecordEntry> Entries
+    {
+        get { return this.entries; }
+    }
+
+    #endregion
 }

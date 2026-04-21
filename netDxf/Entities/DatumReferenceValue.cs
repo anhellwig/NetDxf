@@ -25,82 +25,81 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Represents datum reference, a theoretically exact point, axis, or plane from which you make measurements and verify dimensions. 
+/// </summary>
+public class DatumReferenceValue :
+    ICloneable
 {
+    #region private fields
+
+    private string datum;
+    private ToleranceMaterialCondition materialCondition;
+
+    #endregion
+
+    #region constructors
+
     /// <summary>
-    /// Represents datum reference, a theoretically exact point, axis, or plane from which you make measurements and verify dimensions. 
+    /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
     /// </summary>
-    public class DatumReferenceValue :
-        ICloneable
+    public DatumReferenceValue()
     {
-        #region private fields
-
-        private string datum;
-        private ToleranceMaterialCondition materialCondition;
-
-        #endregion
-
-        #region constructors
-
-        /// <summary>
-        /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
-        /// </summary>
-        public DatumReferenceValue()
-        {
-            this.datum = string.Empty;
-            this.materialCondition = ToleranceMaterialCondition.None;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
-        /// </summary>
-        /// <param name="value">Datum reference value.</param>
-        /// <param name="materialCondition">Datum material condition.</param>
-        public DatumReferenceValue(string value, ToleranceMaterialCondition materialCondition)
-        {
-            this.datum = value;
-            this.materialCondition = materialCondition;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets or sets the datum value.
-        /// </summary>
-        public string Value
-        {
-            get { return this.datum; }
-            set { this.datum = value; }
-        }
-
-        /// <summary>
-        /// Gets or sets the datum material condition. 
-        /// </summary>
-        public ToleranceMaterialCondition MaterialCondition
-        {
-            get { return this.materialCondition; }
-            set { this.materialCondition = value; }
-        }
-
-        #endregion
-
-        #region ICloneable
-
-        /// <summary>
-        /// Creates a new DatumReferenceValue that is a copy of the current instance.
-        /// </summary>
-        /// <returns>A new DatumReferenceValue that is a copy of this instance.</returns>
-        public object Clone()
-        {
-            return new DatumReferenceValue
-            {
-                Value = this.datum,
-                MaterialCondition = this.materialCondition
-            };
-        }
-
-        #endregion
+        this.datum = string.Empty;
+        this.materialCondition = ToleranceMaterialCondition.None;
     }
+
+    /// <summary>
+    /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
+    /// </summary>
+    /// <param name="value">Datum reference value.</param>
+    /// <param name="materialCondition">Datum material condition.</param>
+    public DatumReferenceValue(string value, ToleranceMaterialCondition materialCondition)
+    {
+        this.datum = value;
+        this.materialCondition = materialCondition;
+    }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets or sets the datum value.
+    /// </summary>
+    public string Value
+    {
+        get { return this.datum; }
+        set { this.datum = value; }
+    }
+
+    /// <summary>
+    /// Gets or sets the datum material condition. 
+    /// </summary>
+    public ToleranceMaterialCondition MaterialCondition
+    {
+        get { return this.materialCondition; }
+        set { this.materialCondition = value; }
+    }
+
+    #endregion
+
+    #region ICloneable
+
+    /// <summary>
+    /// Creates a new DatumReferenceValue that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new DatumReferenceValue that is a copy of this instance.</returns>
+    public object Clone()
+    {
+        return new DatumReferenceValue
+        {
+            Value = this.datum,
+            MaterialCondition = this.materialCondition
+        };
+    }
+
+    #endregion
 }

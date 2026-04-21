@@ -25,41 +25,40 @@
 
 using System;
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+[Flags]
+public enum ViewModeFlags
 {
-    [Flags]
-    public enum ViewModeFlags
-    {
-        /// <summary>
-        /// Turned off.
-        /// </summary>
-        Off = 0,
+    /// <summary>
+    /// Turned off.
+    /// </summary>
+    Off = 0,
 
-        /// <summary>
-        /// Perspective view active.
-        /// </summary>
-        Perspective = 1,
+    /// <summary>
+    /// Perspective view active.
+    /// </summary>
+    Perspective = 1,
 
-        /// <summary>
-        /// Front clipping on.
-        /// </summary>
-        FrontClippingPlane = 2,
+    /// <summary>
+    /// Front clipping on.
+    /// </summary>
+    FrontClippingPlane = 2,
 
-        /// <summary>
-        /// Back clipping on.
-        /// </summary>
-        BackClippingPlane = 4,
+    /// <summary>
+    /// Back clipping on.
+    /// </summary>
+    BackClippingPlane = 4,
 
-        /// <summary>
-        /// UCS Follow mode on.
-        /// </summary>
-        UCSFollow = 8,
+    /// <summary>
+    /// UCS Follow mode on.
+    /// </summary>
+    UCSFollow = 8,
 
-        /// <summary>
-        /// Front clip not at eye. If on, the front clip distance (FRONTZ) determines the front clipping plane.
-        /// If off, FRONTZ is ignored, and the front clipping plane is set to pass through the camera point (vectors behind the camera are not displayed).
-        /// This flag is ignored if the front-clipping bit (2) is off.
-        /// </summary>
-        FrontClipNotAtEye = 16
-    }
+    /// <summary>
+    /// Front clip not at eye. If on, the front clip distance (FRONTZ) determines the front clipping plane.
+    /// If off, FRONTZ is ignored, and the front clipping plane is set to pass through the camera point (vectors behind the camera are not displayed).
+    /// This flag is ignored if the front-clipping bit (2) is off.
+    /// </summary>
+    FrontClipNotAtEye = 16
 }

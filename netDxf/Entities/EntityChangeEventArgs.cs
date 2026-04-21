@@ -25,43 +25,42 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Represents the arguments thrown when the reference of an entity is added ore removed from another entity.
+/// </summary>
+public class EntityChangeEventArgs :
+    EventArgs
 {
+    #region private fields
+
+    private readonly EntityObject item;
+
+    #endregion
+
+    #region constructor
+
     /// <summary>
-    /// Represents the arguments thrown when the reference of an entity is added ore removed from another entity.
+    /// Initializes a new instance of <c>EntityChangeEventArgs</c>.
     /// </summary>
-    public class EntityChangeEventArgs :
-        EventArgs
+    /// <param name="item">The entity that is being added or removed from another entity.</param>
+    public EntityChangeEventArgs(EntityObject item)
     {
-        #region private fields
-
-        private readonly EntityObject item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>EntityChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The entity that is being added or removed from another entity.</param>
-        public EntityChangeEventArgs(EntityObject item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the entity that is being added or removed.
-        /// </summary>
-        public EntityObject Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the entity that is being added or removed.
+    /// </summary>
+    public EntityObject Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }

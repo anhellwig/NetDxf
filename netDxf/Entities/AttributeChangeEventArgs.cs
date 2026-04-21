@@ -25,40 +25,39 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+public class AttributeChangeEventArgs :
+    EventArgs
 {
-    public class AttributeChangeEventArgs :
-        EventArgs
+    #region private fields
+
+    private readonly Attribute item;
+
+    #endregion
+
+    #region constructor
+
+    /// <summary>
+    /// Initializes a new instance of <c>AttributeChangeEventArgs</c>.
+    /// </summary>
+    /// <param name="item">The attribute that is being added or removed from the insert.</param>
+    public AttributeChangeEventArgs(Attribute item)
     {
-        #region private fields
-
-        private readonly Attribute item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>AttributeChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The attribute that is being added or removed from the insert.</param>
-        public AttributeChangeEventArgs(Attribute item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the attribute that is being added or removed.
-        /// </summary>
-        public Attribute Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the attribute that is being added or removed.
+    /// </summary>
+    public Attribute Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }

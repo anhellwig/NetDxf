@@ -23,31 +23,30 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Tolerance Material Condition.
+/// </summary>
+public enum ToleranceMaterialCondition
 {
     /// <summary>
-    /// Tolerance Material Condition.
+    /// No material condition.
     /// </summary>
-    public enum ToleranceMaterialCondition
-    {
-        /// <summary>
-        /// No material condition.
-        /// </summary>
-        None,
+    None,
 
-        /// <summary>
-        /// Maximum Material Condition (MMC). A feature contains the maximum amount of material stated in the limits. 
-        /// </summary>
-        Maximum,
+    /// <summary>
+    /// Maximum Material Condition (MMC). A feature contains the maximum amount of material stated in the limits. 
+    /// </summary>
+    Maximum,
 
-        /// <summary>
-        /// Least Material Condition (LMC). A feature contains the minimum amount of material stated in the limits. 
-        /// </summary>
-        Least,
+    /// <summary>
+    /// Least Material Condition (LMC). A feature contains the minimum amount of material stated in the limits. 
+    /// </summary>
+    Least,
 
-        /// <summary>
-        /// Regardless of feature size. A feature can be any size within the stated limits. 
-        /// </summary>
-        Regardless
-    }
+    /// <summary>
+    /// Regardless of feature size. A feature can be any size within the stated limits. 
+    /// </summary>
+    Regardless
 }

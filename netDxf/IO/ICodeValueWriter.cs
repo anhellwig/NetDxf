@@ -23,34 +23,33 @@
 // 
 #endregion
 
-namespace netDxf.IO
+namespace netDxf.IO;
+
+internal interface ICodeValueWriter
 {
-    internal interface ICodeValueWriter
-    {
-        /// <summary>
-        /// Gets the DXF code.
-        /// </summary>
-        short Code { get; }
+    /// <summary>
+    /// Gets the DXF code.
+    /// </summary>
+    short Code { get; }
 
-        /// <summary>
-        /// Gets the value.
-        /// </summary>
-        object Value { get; }
+    /// <summary>
+    /// Gets the value.
+    /// </summary>
+    object Value { get; }
 
-        /// <summary>
-        /// Gets the line that has been written.
-        /// </summary>
-        long CurrentPosition { get; }
+    /// <summary>
+    /// Gets the line that has been written.
+    /// </summary>
+    long CurrentPosition { get; }
 
-        void Write(short code, object value);
-        void WriteByte(byte value);
-        void WriteBytes(byte[] value);
-        void WriteShort(short value);
-        void WriteInt(int value);
-        void WriteLong(long value);
-        void WriteBool(bool value);
-        void WriteDouble(double value);
-        void WriteString(string value);
-        void Flush();
-    }
+    void Write(short code, object value);
+    void WriteByte(byte value);
+    void WriteBytes(byte[] value);
+    void WriteShort(short value);
+    void WriteInt(int value);
+    void WriteLong(long value);
+    void WriteBool(bool value);
+    void WriteDouble(double value);
+    void WriteString(string value);
+    void Flush();
 }

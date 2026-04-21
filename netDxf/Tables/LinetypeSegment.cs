@@ -25,70 +25,69 @@
 
 using System;
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+/// <summary>
+/// Base class for the three kinds of linetype segments simple, text, and shape.
+/// </summary>
+public abstract class LinetypeSegment :
+    ICloneable
 {
+    #region private fields
+
+    private readonly LinetypeSegmentType type;
+    private double length ;
+
+    #endregion
+
+    #region constructors
+
     /// <summary>
-    /// Base class for the three kinds of linetype segments simple, text, and shape.
+    /// Initializes a new instance of the <c>LinetypeSegment</c> class.
     /// </summary>
-    public abstract class LinetypeSegment :
-        ICloneable
+    /// <param name="type">Type of the linetype segment.</param>
+    /// <param name="length">Dash or space length of the segment.</param>
+    protected LinetypeSegment(LinetypeSegmentType type, double length)
     {
-        #region private fields
-
-        private readonly LinetypeSegmentType type;
-        private double length ;
-
-        #endregion
-
-        #region constructors
-
-        /// <summary>
-        /// Initializes a new instance of the <c>LinetypeSegment</c> class.
-        /// </summary>
-        /// <param name="type">Type of the linetype segment.</param>
-        /// <param name="length">Dash or space length of the segment.</param>
-        protected LinetypeSegment(LinetypeSegmentType type, double length)
-        {
-            this.type = type;
-            this.length = length;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the linetype segment simple, text, or shape.
-        /// </summary>
-        public LinetypeSegmentType Type
-        {
-            get { return this.type; }
-        }
-
-        /// <summary>
-        /// Gets or sets the dash, dot or space length.
-        /// </summary>
-        /// <remarks>
-        /// A positive decimal number denotes a pen-down (dash) segment of that length. 
-        /// A negative decimal number denotes a pen-up (space) segment of that length. 
-        /// A dash length of 0 draws a dot. 
-        /// </remarks>
-        public double Length
-        {
-            get { return this.length; }
-            set { this.length = value; }
-        }
-
-        #endregion
-
-        #region implements ICloneable
-
-        /// <summary>
-        /// Creates a new <c>LinetypeSegment</c> that is a copy of the current instance.
-        /// </summary>
-        /// <returns>A new <c>LinetypeSegment</c> that is a copy of this instance.</returns>
-        public abstract object Clone();
-
-        #endregion      
+        this.type = type;
+        this.length = length;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the linetype segment simple, text, or shape.
+    /// </summary>
+    public LinetypeSegmentType Type
+    {
+        get { return this.type; }
+    }
+
+    /// <summary>
+    /// Gets or sets the dash, dot or space length.
+    /// </summary>
+    /// <remarks>
+    /// A positive decimal number denotes a pen-down (dash) segment of that length. 
+    /// A negative decimal number denotes a pen-up (space) segment of that length. 
+    /// A dash length of 0 draws a dot. 
+    /// </remarks>
+    public double Length
+    {
+        get { return this.length; }
+        set { this.length = value; }
+    }
+
+    #endregion
+
+    #region implements ICloneable
+
+    /// <summary>
+    /// Creates a new <c>LinetypeSegment</c> that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new <c>LinetypeSegment</c> that is a copy of this instance.</returns>
+    public abstract object Clone();
+
+    #endregion      
 }

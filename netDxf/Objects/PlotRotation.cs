@@ -23,31 +23,30 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Plot rotation
+/// </summary>
+public enum PlotRotation
 {
     /// <summary>
-    /// Plot rotation
+    /// No rotation.
     /// </summary>
-    public enum PlotRotation
-    {
-        /// <summary>
-        /// No rotation.
-        /// </summary>
-        NoRotation = 0,
+    NoRotation = 0,
 
-        /// <summary>
-        /// 90 degrees counterclockwise.
-        /// </summary>
-        Degrees90 = 1,
+    /// <summary>
+    /// 90 degrees counterclockwise.
+    /// </summary>
+    Degrees90 = 1,
 
-        /// <summary>
-        /// Upside-down.
-        /// </summary>
-        Degrees180 = 2,
+    /// <summary>
+    /// Upside-down.
+    /// </summary>
+    Degrees180 = 2,
 
-        /// <summary>
-        /// 90 degrees clockwise.
-        /// </summary>
-        Degrees270 = 3
-    }
+    /// <summary>
+    /// 90 degrees clockwise.
+    /// </summary>
+    Degrees270 = 3
 }

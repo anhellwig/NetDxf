@@ -23,41 +23,40 @@
 // 
 #endregion
 
-namespace netDxf.Entities
-{
+namespace netDxf.Entities;
+
+/// <summary>
+/// Paragraph text horizontal alignment.
+/// </summary>
+public enum MTextParagraphAlignment
+{ 
     /// <summary>
-    /// Paragraph text horizontal alignment.
+    /// Default
     /// </summary>
-    public enum MTextParagraphAlignment
-    { 
-        /// <summary>
-        /// Default
-        /// </summary>
-        Default = 0,
+    Default = 0,
 
-        /// <summary>
-        /// Left.
-        /// </summary>
-        Left = 1,
+    /// <summary>
+    /// Left.
+    /// </summary>
+    Left = 1,
 
-        /// <summary>
-        /// Center.
-        /// </summary>
-        Center = 2,
+    /// <summary>
+    /// Center.
+    /// </summary>
+    Center = 2,
 
-        /// <summary>
-        /// Right.
-        /// </summary>
-        Right = 3,
+    /// <summary>
+    /// Right.
+    /// </summary>
+    Right = 3,
 
-        /// <summary>
-        /// Justified.
-        /// </summary>
-        Justified = 4,
+    /// <summary>
+    /// Justified.
+    /// </summary>
+    Justified = 4,
 
-        /// <summary>
-        /// Distribute.
-        /// </summary>
-        Distribute = 5
-    }
+    /// <summary>
+    /// Distribute.
+    /// </summary>
+    Distribute = 5
 }

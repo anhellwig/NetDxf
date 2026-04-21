@@ -25,32 +25,31 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Image display options.
+/// </summary>
+[Flags]
+public enum ImageDisplayFlags
 {
     /// <summary>
-    /// Image display options.
+    /// Show image.
     /// </summary>
-    [Flags]
-    public enum ImageDisplayFlags
-    {
-        /// <summary>
-        /// Show image.
-        /// </summary>
-        ShowImage = 1,
+    ShowImage = 1,
 
-        /// <summary>
-        /// Show image when not aligned with screen.
-        /// </summary>
-        ShowImageWhenNotAlignedWithScreen = 2,
+    /// <summary>
+    /// Show image when not aligned with screen.
+    /// </summary>
+    ShowImageWhenNotAlignedWithScreen = 2,
 
-        /// <summary>
-        /// Use clipping boundary.
-        /// </summary>
-        UseClippingBoundary = 4,
+    /// <summary>
+    /// Use clipping boundary.
+    /// </summary>
+    UseClippingBoundary = 4,
 
-        /// <summary>
-        /// Transparency on.
-        /// </summary>
-        TransparencyOn = 8
-    }
+    /// <summary>
+    /// Transparency on.
+    /// </summary>
+    TransparencyOn = 8
 }

@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Drawing direction.
+/// </summary>
+public enum MTextDrawingDirection
 {
     /// <summary>
-    /// Drawing direction.
+    /// Left to right.
     /// </summary>
-    public enum MTextDrawingDirection
-    {
-        /// <summary>
-        /// Left to right.
-        /// </summary>
-        LeftToRight = 1,
+    LeftToRight = 1,
 
-        /// <summary>
-        /// Top to bottom.
-        /// </summary>
-        TopToBottom = 3,
+    /// <summary>
+    /// Top to bottom.
+    /// </summary>
+    TopToBottom = 3,
 
-        /// <summary>
-        /// By style (the flow direction is inherited from the associated text style).
-        /// </summary>
-        ByStyle = 5
-    }
+    /// <summary>
+    /// By style (the flow direction is inherited from the associated text style).
+    /// </summary>
+    ByStyle = 5
 }

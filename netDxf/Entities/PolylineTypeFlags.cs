@@ -25,58 +25,57 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the polyline type.
+/// </summary>
+/// <remarks>Bit flag.</remarks>
+[Flags]
+internal enum PolylineTypeFlags
 {
     /// <summary>
-    /// Defines the polyline type.
+    /// Default (open polyline).
     /// </summary>
-    /// <remarks>Bit flag.</remarks>
-    [Flags]
-    internal enum PolylineTypeFlags
-    {
-        /// <summary>
-        /// Default (open polyline).
-        /// </summary>
-        OpenPolyline = 0,
+    OpenPolyline = 0,
 
-        /// <summary>
-        /// This is a closed polyline (or a polygon mesh closed in the M direction).
-        /// </summary>
-        ClosedPolylineOrClosedPolygonMeshInM = 1,
+    /// <summary>
+    /// This is a closed polyline (or a polygon mesh closed in the M direction).
+    /// </summary>
+    ClosedPolylineOrClosedPolygonMeshInM = 1,
 
-        /// <summary>
-        /// Curve-fit vertexes have been added.
-        /// </summary>
-        CurveFit = 2,
+    /// <summary>
+    /// Curve-fit vertexes have been added.
+    /// </summary>
+    CurveFit = 2,
 
-        /// <summary>
-        /// Spline-fit vertexes have been added.
-        /// </summary>
-        SplineFit = 4,
+    /// <summary>
+    /// Spline-fit vertexes have been added.
+    /// </summary>
+    SplineFit = 4,
 
-        /// <summary>
-        /// This is a 3D polyline.
-        /// </summary>
-        Polyline3D = 8,
+    /// <summary>
+    /// This is a 3D polyline.
+    /// </summary>
+    Polyline3D = 8,
 
-        /// <summary>
-        /// This is a 3D polygon mesh.
-        /// </summary>
-        PolygonMesh = 16,
+    /// <summary>
+    /// This is a 3D polygon mesh.
+    /// </summary>
+    PolygonMesh = 16,
 
-        /// <summary>
-        /// The polygon mesh is closed in the N direction.
-        /// </summary>
-        ClosedPolygonMeshInN = 32,
+    /// <summary>
+    /// The polygon mesh is closed in the N direction.
+    /// </summary>
+    ClosedPolygonMeshInN = 32,
 
-        /// <summary>
-        /// The polyline is a polyface mesh.
-        /// </summary>
-        PolyfaceMesh = 64,
+    /// <summary>
+    /// The polyline is a polyface mesh.
+    /// </summary>
+    PolyfaceMesh = 64,
 
-        /// <summary>
-        /// The line type pattern is generated continuously around the vertexes of this polyline.
-        /// </summary>
-        ContinuousLinetypePattern = 128
-    }
+    /// <summary>
+    /// The line type pattern is generated continuously around the vertexes of this polyline.
+    /// </summary>
+    ContinuousLinetypePattern = 128
 }

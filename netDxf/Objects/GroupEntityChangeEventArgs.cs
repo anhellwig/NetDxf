@@ -26,40 +26,39 @@
 using System;
 using netDxf.Entities;
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+public class GroupEntityChangeEventArgs :
+    EventArgs
 {
-    public class GroupEntityChangeEventArgs :
-        EventArgs
+    #region private fields
+
+    private readonly EntityObject item;
+
+    #endregion
+
+    #region constructor
+
+    /// <summary>
+    /// Initializes a new instance of <c>BlockEntityChangeEventArgs</c>.
+    /// </summary>
+    /// <param name="item">The entity that is being added or removed from the block.</param>
+    public GroupEntityChangeEventArgs(EntityObject item)
     {
-        #region private fields
-
-        private readonly EntityObject item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>BlockEntityChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The entity that is being added or removed from the block.</param>
-        public GroupEntityChangeEventArgs(EntityObject item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the entity that is being added or removed.
-        /// </summary>
-        public EntityObject Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the entity that is being added or removed.
+    /// </summary>
+    public EntityObject Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }

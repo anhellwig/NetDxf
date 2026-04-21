@@ -23,86 +23,85 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the geometric characteristic symbols for location, orientation, form, profile, and runout.
+/// </summary>
+public enum ToleranceGeometricSymbol
 {
     /// <summary>
-    /// Defines the geometric characteristic symbols for location, orientation, form, profile, and runout.
+    /// No geometric symbol.
     /// </summary>
-    public enum ToleranceGeometricSymbol
-    {
-        /// <summary>
-        /// No geometric symbol.
-        /// </summary>
-        None,
+    None,
 
-        /// <summary>
-        /// Position, type location.
-        /// </summary>
-        Position,
+    /// <summary>
+    /// Position, type location.
+    /// </summary>
+    Position,
 
-        /// <summary>
-        /// Concentricity or coaxiality, type location.
-        /// </summary>
-        Concentricity,
+    /// <summary>
+    /// Concentricity or coaxiality, type location.
+    /// </summary>
+    Concentricity,
 
-        /// <summary>
-        /// Symmetry, type location.
-        /// </summary>
-        Symmetry,
+    /// <summary>
+    /// Symmetry, type location.
+    /// </summary>
+    Symmetry,
 
-        /// <summary>
-        /// Parallelism, type orientation.
-        /// </summary>
-        Parallelism,
+    /// <summary>
+    /// Parallelism, type orientation.
+    /// </summary>
+    Parallelism,
 
-        /// <summary>
-        /// Perpendicularity, type orientation.
-        /// </summary>
-        Perpendicularity,
+    /// <summary>
+    /// Perpendicularity, type orientation.
+    /// </summary>
+    Perpendicularity,
 
-        /// <summary>
-        /// Angularity, type orientation.
-        /// </summary>
-        Angularity,
+    /// <summary>
+    /// Angularity, type orientation.
+    /// </summary>
+    Angularity,
 
-        /// <summary>
-        /// Cylindricity, type form.
-        /// </summary>
-        Cylindricity,
+    /// <summary>
+    /// Cylindricity, type form.
+    /// </summary>
+    Cylindricity,
 
-        /// <summary>
-        /// Flatness, type form.
-        /// </summary>
-        Flatness,
+    /// <summary>
+    /// Flatness, type form.
+    /// </summary>
+    Flatness,
 
-        /// <summary>
-        /// Circularity or roundness, type form.
-        /// </summary>
-        Roundness,
+    /// <summary>
+    /// Circularity or roundness, type form.
+    /// </summary>
+    Roundness,
 
-        /// <summary>
-        /// Straightness, type form.
-        /// </summary>
-        Straightness,
+    /// <summary>
+    /// Straightness, type form.
+    /// </summary>
+    Straightness,
 
-        /// <summary>
-        /// Profile of a surface, type profile.
-        /// </summary>
-        ProfileSurface,
+    /// <summary>
+    /// Profile of a surface, type profile.
+    /// </summary>
+    ProfileSurface,
 
-        /// <summary>
-        /// Profile of a line, type profile.
-        /// </summary>
-        ProfileLine,
+    /// <summary>
+    /// Profile of a line, type profile.
+    /// </summary>
+    ProfileLine,
 
-        /// <summary>
-        /// Circular runout, type runout.
-        /// </summary>
-        CircularRunout,
+    /// <summary>
+    /// Circular runout, type runout.
+    /// </summary>
+    CircularRunout,
 
-        /// <summary>
-        /// Total runout, type runout.
-        /// </summary>
-        TotalRunOut
-    }
+    /// <summary>
+    /// Total runout, type runout.
+    /// </summary>
+    TotalRunOut
 }

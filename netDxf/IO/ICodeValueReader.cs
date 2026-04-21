@@ -23,34 +23,33 @@
 // 
 #endregion
 
-namespace netDxf.IO
+namespace netDxf.IO;
+
+internal interface ICodeValueReader
 {
-    internal interface ICodeValueReader
-    {
-        /// <summary>
-        /// Gets the DXF code.
-        /// </summary>
-        short Code { get; }
+    /// <summary>
+    /// Gets the DXF code.
+    /// </summary>
+    short Code { get; }
 
-        /// <summary>
-        /// Gets the value.
-        /// </summary>
-        object Value { get; }
+    /// <summary>
+    /// Gets the value.
+    /// </summary>
+    object Value { get; }
 
-        /// <summary>
-        /// Gets the line that has been read.
-        /// </summary>
-        long CurrentPosition { get; }
+    /// <summary>
+    /// Gets the line that has been read.
+    /// </summary>
+    long CurrentPosition { get; }
 
-        void Next();
-        byte ReadByte();
-        byte[] ReadBytes();
-        short ReadShort();
-        int ReadInt();
-        long ReadLong();
-        bool ReadBool();
-        double ReadDouble();
-        string ReadString();
-        string ReadHex();
-    }
+    void Next();
+    byte ReadByte();
+    byte[] ReadBytes();
+    short ReadShort();
+    int ReadInt();
+    long ReadLong();
+    bool ReadBool();
+    double ReadDouble();
+    string ReadString();
+    string ReadHex();
 }

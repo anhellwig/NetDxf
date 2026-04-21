@@ -23,10 +23,9 @@
 // 
 #endregion
 
-namespace netDxf.GTE
+namespace netDxf.GTE;
+
+public struct GTE
 {
-    public struct GTE
-    {
-        public static bool UseRowMajor = true;
-    }
+    public static bool UseRowMajor = true;
 }

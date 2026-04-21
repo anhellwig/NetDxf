@@ -23,31 +23,30 @@
 // 
 #endregion
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+/// <summary>
+/// Controls dimension text and arrow placement when space is not sufficient to place both within the extension lines.
+/// </summary>
+public enum DimensionStyleFitOptions
 {
     /// <summary>
-    /// Controls dimension text and arrow placement when space is not sufficient to place both within the extension lines.
+    /// Places both text and arrows outside extension lines.
     /// </summary>
-    public enum DimensionStyleFitOptions
-    {
-        /// <summary>
-        /// Places both text and arrows outside extension lines.
-        /// </summary>
-        TextAndArrows = 0,
+    TextAndArrows = 0,
 
-        /// <summary>
-        /// Moves arrows first, then text.
-        /// </summary>
-        Arrows = 1,
+    /// <summary>
+    /// Moves arrows first, then text.
+    /// </summary>
+    Arrows = 1,
 
-        /// <summary>
-        /// Moves text first, then arrows.
-        /// </summary>
-        Text = 2,
+    /// <summary>
+    /// Moves text first, then arrows.
+    /// </summary>
+    Text = 2,
 
-        /// <summary>
-        /// Moves either text or arrows, whichever fits best.
-        /// </summary>
-        BestFit = 3
-    }
+    /// <summary>
+    /// Moves either text or arrows, whichever fits best.
+    /// </summary>
+    BestFit = 3
 }

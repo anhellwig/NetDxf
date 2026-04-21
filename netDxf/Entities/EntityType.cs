@@ -23,156 +23,155 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the entity type.
+/// </summary>
+public enum EntityType
 {
     /// <summary>
-    /// Defines the entity type.
+    /// Arc entity.
     /// </summary>
-    public enum EntityType
-    {
-        /// <summary>
-        /// Arc entity.
-        /// </summary>
-        Arc,
+    Arc,
 
-        /// <summary>
-        /// Circle entity.
-        /// </summary>
-        Circle,
+    /// <summary>
+    /// Circle entity.
+    /// </summary>
+    Circle,
 
-        /// <summary>
-        /// Dimension entity.
-        /// </summary>
-        Dimension,
+    /// <summary>
+    /// Dimension entity.
+    /// </summary>
+    Dimension,
 
-        /// <summary>
-        /// Ellipse entity.
-        /// </summary>
-        Ellipse,
+    /// <summary>
+    /// Ellipse entity.
+    /// </summary>
+    Ellipse,
 
-        /// <summary>
-        /// 3d face entity.
-        /// </summary>
-        Face3D,
+    /// <summary>
+    /// 3d face entity.
+    /// </summary>
+    Face3D,
 
-        /// <summary>
-        /// Hatch entity.
-        /// </summary>
-        Hatch,
+    /// <summary>
+    /// Hatch entity.
+    /// </summary>
+    Hatch,
 
-        /// <summary>
-        /// A raster image entity.
-        /// </summary>
-        Image,
+    /// <summary>
+    /// A raster image entity.
+    /// </summary>
+    Image,
 
-        /// <summary>
-        /// Block insertion entity.
-        /// </summary>
-        Insert,
+    /// <summary>
+    /// Block insertion entity.
+    /// </summary>
+    Insert,
 
-        /// <summary>
-        /// Leader entity.
-        /// </summary>
-        Leader,
+    /// <summary>
+    /// Leader entity.
+    /// </summary>
+    Leader,
 
-        /// <summary>
-        /// Line entity.
-        /// </summary>
-        Line,
+    /// <summary>
+    /// Line entity.
+    /// </summary>
+    Line,
 
-        /// <summary>
-        /// Mesh entity.
-        /// </summary>
-        Mesh,
+    /// <summary>
+    /// Mesh entity.
+    /// </summary>
+    Mesh,
 
-        /// <summary>
-        /// Multiline entity.
-        /// </summary>
-        MLine,
+    /// <summary>
+    /// Multiline entity.
+    /// </summary>
+    MLine,
 
-        /// <summary>
-        /// Multiline text string entity.
-        /// </summary>
-        MText,
+    /// <summary>
+    /// Multiline text string entity.
+    /// </summary>
+    MText,
 
-        /// <summary>
-        /// Point entity.
-        /// </summary>
-        Point,
+    /// <summary>
+    /// Point entity.
+    /// </summary>
+    Point,
 
-        /// <summary>
-        /// Polyface mesh entity.
-        /// </summary>
-        PolyfaceMesh,
+    /// <summary>
+    /// Polyface mesh entity.
+    /// </summary>
+    PolyfaceMesh,
 
-        /// <summary>
-        /// Polygon mesh entity.
-        /// </summary>
-        PolygonMesh,
+    /// <summary>
+    /// Polygon mesh entity.
+    /// </summary>
+    PolygonMesh,
 
-        /// <summary>
-        /// Polyline2D entity.
-        /// </summary>
-        Polyline2D,
+    /// <summary>
+    /// Polyline2D entity.
+    /// </summary>
+    Polyline2D,
 
-        /// <summary>
-        /// Polyline3D entity.
-        /// </summary>
-        Polyline3D,
+    /// <summary>
+    /// Polyline3D entity.
+    /// </summary>
+    Polyline3D,
 
-        /// <summary>
-        /// Ray entity.
-        /// </summary>
-        Ray,
+    /// <summary>
+    /// Ray entity.
+    /// </summary>
+    Ray,
 
-        /// <summary>
-        /// Shape entity.
-        /// </summary>
-        Shape,
+    /// <summary>
+    /// Shape entity.
+    /// </summary>
+    Shape,
 
-        /// <summary>
-        /// Solid entity.
-        /// </summary>
-        Solid,
+    /// <summary>
+    /// Solid entity.
+    /// </summary>
+    Solid,
 
-        /// <summary>
-        /// Spline (nonuniform rational B-splines NURBS).
-        /// </summary>
-        Spline,
+    /// <summary>
+    /// Spline (nonuniform rational B-splines NURBS).
+    /// </summary>
+    Spline,
 
-        /// <summary>
-        /// Text string entity.
-        /// </summary>
-        Text,
+    /// <summary>
+    /// Text string entity.
+    /// </summary>
+    Text,
 
-        /// <summary>
-        /// Tolerance entity.
-        /// </summary>
-        Tolerance,
+    /// <summary>
+    /// Tolerance entity.
+    /// </summary>
+    Tolerance,
 
-        /// <summary>
-        /// Trace entity.
-        /// </summary>
-        Trace,
+    /// <summary>
+    /// Trace entity.
+    /// </summary>
+    Trace,
 
-        /// <summary>
-        /// Underlay entity.
-        /// </summary>
-        Underlay,
+    /// <summary>
+    /// Underlay entity.
+    /// </summary>
+    Underlay,
 
-        /// <summary>
-        /// Viewport entity.
-        /// </summary>
-        Viewport,
+    /// <summary>
+    /// Viewport entity.
+    /// </summary>
+    Viewport,
 
-        /// <summary>
-        /// Wipeout entity.
-        /// </summary>
-        Wipeout,
+    /// <summary>
+    /// Wipeout entity.
+    /// </summary>
+    Wipeout,
 
-        /// <summary>
-        /// XLine entity.
-        /// </summary>
-        XLine
-    }
+    /// <summary>
+    /// XLine entity.
+    /// </summary>
+    XLine
 }

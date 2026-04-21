@@ -23,34 +23,33 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+internal class ImageDefinitionReactor :
+    DxfObject
 {
-    internal class ImageDefinitionReactor :
-        DxfObject
+    #region private fields
+
+    private readonly string imageHandle;
+
+    #endregion
+
+    #region constructors
+
+    public ImageDefinitionReactor(string imageHandle)
+        : base(DxfObjectCode.ImageDefReactor)
     {
-        #region private fields
-
-        private readonly string imageHandle;
-
-        #endregion
-
-        #region constructors
-
-        public ImageDefinitionReactor(string imageHandle)
-            : base(DxfObjectCode.ImageDefReactor)
-        {
-            this.imageHandle = imageHandle;
-        }
-
-        #endregion
-
-        #region public properties
-
-        public string ImageHandle
-        {
-            get { return this.imageHandle; }
-        }
-
-        #endregion
+        this.imageHandle = imageHandle;
     }
+
+    #endregion
+
+    #region public properties
+
+    public string ImageHandle
+    {
+        get { return this.imageHandle; }
+    }
+
+    #endregion
 }

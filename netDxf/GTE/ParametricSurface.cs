@@ -32,95 +32,94 @@
 // https://www.geometrictools.com/License/Boost/LICENSE_1_0.txt
 // Version: 6.0.2022.01.06
 
-namespace netDxf.GTE
+namespace netDxf.GTE;
+
+public abstract class ParametricSurface
 {
-    public abstract class ParametricSurface
+    protected double uMin, uMax, vMin, vMax;
+    protected bool isRectangular;
+    protected bool isConstructed;
+
+    // Abstract base class for a parameterized surface X(u,v).  The
+    // parametric domain is either rectangular or triangular.  Valid
+    // (u,v) values for a rectangular domain satisfy
+    //   umin <= u <= umax,  vmin <= v <= vmax
+    // and valid (u,v) values for a triangular domain satisfy
+    //   umin <= u <= umax,  vmin <= v <= vmax,
+    //   (vmax-vmin)*(u-umin)+(umax-umin)*(v-vmax) <= 0
+    protected ParametricSurface(double umin, double umax, double vmin, double vmax, bool isRectangular)
     {
-        protected double uMin, uMax, vMin, vMax;
-        protected bool isRectangular;
-        protected bool isConstructed;
+        this.uMin = umin;
+        this.uMax = umax;
+        this.vMin = vmin;
+        this.vMax = vmax;
+        this.isRectangular = isRectangular;
+        this.isConstructed = false;
+    }
 
-        // Abstract base class for a parameterized surface X(u,v).  The
-        // parametric domain is either rectangular or triangular.  Valid
-        // (u,v) values for a rectangular domain satisfy
-        //   umin <= u <= umax,  vmin <= v <= vmax
-        // and valid (u,v) values for a triangular domain satisfy
-        //   umin <= u <= umax,  vmin <= v <= vmax,
-        //   (vmax-vmin)*(u-umin)+(umax-umin)*(v-vmax) <= 0
-        protected ParametricSurface(double umin, double umax, double vmin, double vmax, bool isRectangular)
-        {
-            this.uMin = umin;
-            this.uMax = umax;
-            this.vMin = vmin;
-            this.vMax = vmax;
-            this.isRectangular = isRectangular;
-            this.isConstructed = false;
-        }
+    // Member access.
 
-        // Member access.
+    // To validate construction, create an object as shown:
+    //     DerivedClassSurface<Real> surface(parameters);
+    //     if (!surface) { <constructor failed, handle accordingly>; }
+    public bool IsConstructed
+    {
+        get { return this.isConstructed; }
+    }
 
-        // To validate construction, create an object as shown:
-        //     DerivedClassSurface<Real> surface(parameters);
-        //     if (!surface) { <constructor failed, handle accordingly>; }
-        public bool IsConstructed
-        {
-            get { return this.isConstructed; }
-        }
+    public double UMin
+    {
+        get { return this.uMin; }
+    }
 
-        public double UMin
-        {
-            get { return this.uMin; }
-        }
+    public double UMax
+    {
+        get { return this.uMax; }
+    }
 
-        public double UMax
-        {
-            get { return this.uMax; }
-        }
+    public double VMin
+    {
+        get { return this.vMin; }
+    }
 
-        public double VMin
-        {
-            get { return this.vMin; }
-        }
+    public double VMax
+    {
+        get { return this.vMax; }
+    }
 
-        public double VMax
-        {
-            get { return this.vMax; }
-        }
+    public bool IsIsRectangular
+    {
+        get { return this.isRectangular; }
+    }
 
-        public bool IsIsRectangular
-        {
-            get { return this.isRectangular; }
-        }
+    // Evaluation of the surface.  The function supports derivative
+    // calculation through order 2; that is, order <= 2 is required.  If
+    // you want only the position, pass in order of 0.  If you want the
+    // position and first-order derivatives, pass in order of 1, and so
+    // on.  The output array 'jet' must have enough storage to support the
+    // maximum order.  The values are ordered as: position X; first-order
+    // derivatives dX/du, dX/dv; second-order derivatives d2X/du2,
+    // d2X/dudv, d2X/dv2.
+    public const int SUP_ORDER = 6;
 
-        // Evaluation of the surface.  The function supports derivative
-        // calculation through order 2; that is, order <= 2 is required.  If
-        // you want only the position, pass in order of 0.  If you want the
-        // position and first-order derivatives, pass in order of 1, and so
-        // on.  The output array 'jet' must have enough storage to support the
-        // maximum order.  The values are ordered as: position X; first-order
-        // derivatives dX/du, dX/dv; second-order derivatives d2X/du2,
-        // d2X/dudv, d2X/dv2.
-        public const int SUP_ORDER = 6;
+    public abstract void Evaluate(double u, double v, int order, out Vector3[] jet);
 
-        public abstract void Evaluate(double u, double v, int order, out Vector3[] jet);
+    // Differential geometric quantities.
+    public Vector3 GetPosition(double u, double v)
+    {
+        this.Evaluate(u, v, 0, out Vector3[] jet);
+        return jet[0];
+    }
 
-        // Differential geometric quantities.
-        public Vector3 GetPosition(double u, double v)
-        {
-            this.Evaluate(u, v, 0, out Vector3[] jet);
-            return jet[0];
-        }
+    public Vector3 GetUTangent(double u, double v)
+    {
+        this.Evaluate(u, v, 1, out Vector3[] jet);
+        return Vector3.Normalize(jet[1]);
+    }
 
-        public Vector3 GetUTangent(double u, double v)
-        {
-            this.Evaluate(u, v, 1, out Vector3[] jet);
-            return Vector3.Normalize(jet[1]);
-        }
-
-        public Vector3 GetVTangent(double u, double v)
-        {
-            this.Evaluate(u, v, 1, out Vector3[] jet);
-            return Vector3.Normalize(jet[2]);
-        }
+    public Vector3 GetVTangent(double u, double v)
+    {
+        this.Evaluate(u, v, 1, out Vector3[] jet);
+        return Vector3.Normalize(jet[2]);
     }
 }

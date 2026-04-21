@@ -26,43 +26,42 @@
 using System;
 using netDxf.Entities;
 
-namespace netDxf.Blocks
+namespace netDxf.Blocks;
+
+/// <summary>
+/// Represents the arguments thrown when an attribute definition is added ore removed from a <see cref="Block">Block</see>.
+/// </summary>
+public class BlockAttributeDefinitionChangeEventArgs :
+    EventArgs
 {
+    #region private fields
+
+    private readonly AttributeDefinition item;
+
+    #endregion
+
+    #region constructor
+
     /// <summary>
-    /// Represents the arguments thrown when an attribute definition is added ore removed from a <see cref="Block">Block</see>.
+    /// Initializes a new instance of <c>BlockAttributeDefinitionChangeEventArgs</c>.
     /// </summary>
-    public class BlockAttributeDefinitionChangeEventArgs :
-        EventArgs
+    /// <param name="item">The attribute definition that is being added or removed from the block.</param>
+    public BlockAttributeDefinitionChangeEventArgs(AttributeDefinition item)
     {
-        #region private fields
-
-        private readonly AttributeDefinition item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>BlockAttributeDefinitionChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The attribute definition that is being added or removed from the block.</param>
-        public BlockAttributeDefinitionChangeEventArgs(AttributeDefinition item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the attribute definition that is being added or removed.
-        /// </summary>
-        public AttributeDefinition Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the attribute definition that is being added or removed.
+    /// </summary>
+    public AttributeDefinition Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }

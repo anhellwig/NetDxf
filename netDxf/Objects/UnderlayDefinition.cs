@@ -27,140 +27,139 @@ using System;
 using System.IO;
 using netDxf.Tables;
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Represents an underlay definition.
+/// </summary>
+public abstract class UnderlayDefinition :
+    TableObject
 {
+    #region private fields
+
+    private readonly UnderlayType type;
+    private string file;
+
+    #endregion
+
+    #region constructor
+
     /// <summary>
-    /// Represents an underlay definition.
+    /// Initializes a new instance of the <c>UnderlayDefinition</c> class.
     /// </summary>
-    public abstract class UnderlayDefinition :
-        TableObject
+    /// <param name="name">Underlay name.</param>
+    /// <param name="file">Underlay file name with full or relative path.</param>
+    /// <param name="type">Underlay type.</param>
+    /// <remarks>
+    /// The file extension must match the underlay type.
+    /// </remarks>
+    protected UnderlayDefinition(string name, string file, UnderlayType type)
+        : base(name, DxfObjectCode.UnderlayDefinition, false)
     {
-        #region private fields
-
-        private readonly UnderlayType type;
-        private string file;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of the <c>UnderlayDefinition</c> class.
-        /// </summary>
-        /// <param name="name">Underlay name.</param>
-        /// <param name="file">Underlay file name with full or relative path.</param>
-        /// <param name="type">Underlay type.</param>
-        /// <remarks>
-        /// The file extension must match the underlay type.
-        /// </remarks>
-        protected UnderlayDefinition(string name, string file, UnderlayType type)
-            : base(name, DxfObjectCode.UnderlayDefinition, false)
+        if (string.IsNullOrEmpty(file))
         {
-            if (string.IsNullOrEmpty(file))
+            throw new ArgumentNullException(nameof(file));
+        }
+
+        if (file.IndexOfAny(Path.GetInvalidPathChars()) == 0)
+        {
+            throw new ArgumentException("File path contains invalid characters.", nameof(file));
+        }
+
+        string ext = Path.GetExtension(file);
+
+        switch (type)
+        {
+            case UnderlayType.DGN:
+                if (!ext.Equals(".DGN", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new ArgumentException("The underlay type and the file extension do not match.", nameof(file));
+                }
+                this.CodeName = DxfObjectCode.UnderlayDgnDefinition;
+                break;
+            case UnderlayType.DWF:
+                if (!ext.Equals(".DWF", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new ArgumentException("The underlay type and the file extension do not match.", nameof(file));
+                }
+                this.CodeName = DxfObjectCode.UnderlayDwfDefinition;
+                break;
+            case UnderlayType.PDF:
+                if (!ext.Equals(".PDF", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new ArgumentException("The underlay type and the file extension do not match.", nameof(file));
+                }
+                this.CodeName = DxfObjectCode.UnderlayPdfDefinition;
+                break;
+        }
+
+        this.file = file;
+        this.type = type;
+    }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Get the underlay type.
+    /// </summary>
+    public UnderlayType Type
+    {
+        get { return this.type; }
+    }
+
+    /// <summary>
+    /// Gets or sets the underlay file.
+    /// </summary>
+    /// <remarks>
+    /// The file extension must match the underlay type.
+    /// </remarks>
+    public string File
+    {
+        get { return this.file; }
+        set
+        {
+            if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(file));
+                throw new ArgumentNullException(nameof(value));
             }
 
-            if (file.IndexOfAny(Path.GetInvalidPathChars()) == 0)
+            if (value.IndexOfAny(Path.GetInvalidPathChars()) == 0)
             {
-                throw new ArgumentException("File path contains invalid characters.", nameof(file));
+                throw new ArgumentException("File path contains invalid characters.", nameof(value));
             }
 
-            string ext = Path.GetExtension(file);
+            string ext = Path.GetExtension(value);
 
-            switch (type)
+            switch (this.type)
             {
                 case UnderlayType.DGN:
                     if (!ext.Equals(".DGN", StringComparison.OrdinalIgnoreCase))
                     {
-                        throw new ArgumentException("The underlay type and the file extension do not match.", nameof(file));
+                        throw new ArgumentException("The underlay type and the file extension do not match.", nameof(value));
                     }
                     this.CodeName = DxfObjectCode.UnderlayDgnDefinition;
                     break;
                 case UnderlayType.DWF:
                     if (!ext.Equals(".DWF", StringComparison.OrdinalIgnoreCase))
                     {
-                        throw new ArgumentException("The underlay type and the file extension do not match.", nameof(file));
+                        throw new ArgumentException("The underlay type and the file extension do not match.", nameof(value));
                     }
                     this.CodeName = DxfObjectCode.UnderlayDwfDefinition;
                     break;
                 case UnderlayType.PDF:
                     if (!ext.Equals(".PDF", StringComparison.OrdinalIgnoreCase))
                     {
-                        throw new ArgumentException("The underlay type and the file extension do not match.", nameof(file));
+                        throw new ArgumentException("The underlay type and the file extension do not match.", nameof(value));
                     }
                     this.CodeName = DxfObjectCode.UnderlayPdfDefinition;
                     break;
             }
 
-            this.file = file;
-            this.type = type;
+            this.file = value;
         }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Get the underlay type.
-        /// </summary>
-        public UnderlayType Type
-        {
-            get { return this.type; }
-        }
-
-        /// <summary>
-        /// Gets or sets the underlay file.
-        /// </summary>
-        /// <remarks>
-        /// The file extension must match the underlay type.
-        /// </remarks>
-        public string File
-        {
-            get { return this.file; }
-            set
-            {
-                if (string.IsNullOrEmpty(value))
-                {
-                    throw new ArgumentNullException(nameof(value));
-                }
-
-                if (value.IndexOfAny(Path.GetInvalidPathChars()) == 0)
-                {
-                    throw new ArgumentException("File path contains invalid characters.", nameof(value));
-                }
-
-                string ext = Path.GetExtension(value);
-
-                switch (this.type)
-                {
-                    case UnderlayType.DGN:
-                        if (!ext.Equals(".DGN", StringComparison.OrdinalIgnoreCase))
-                        {
-                            throw new ArgumentException("The underlay type and the file extension do not match.", nameof(value));
-                        }
-                        this.CodeName = DxfObjectCode.UnderlayDgnDefinition;
-                        break;
-                    case UnderlayType.DWF:
-                        if (!ext.Equals(".DWF", StringComparison.OrdinalIgnoreCase))
-                        {
-                            throw new ArgumentException("The underlay type and the file extension do not match.", nameof(value));
-                        }
-                        this.CodeName = DxfObjectCode.UnderlayDwfDefinition;
-                        break;
-                    case UnderlayType.PDF:
-                        if (!ext.Equals(".PDF", StringComparison.OrdinalIgnoreCase))
-                        {
-                            throw new ArgumentException("The underlay type and the file extension do not match.", nameof(value));
-                        }
-                        this.CodeName = DxfObjectCode.UnderlayPdfDefinition;
-                        break;
-                }
-
-                this.file = value;
-            }
-        }
-
-        #endregion
     }
+
+    #endregion
 }

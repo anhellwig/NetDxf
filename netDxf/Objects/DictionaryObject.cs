@@ -25,60 +25,59 @@
 
 using System.Collections.Generic;
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+internal class DictionaryObject :
+    DxfObject
 {
-    internal class DictionaryObject :
-        DxfObject
+    #region private fields
+
+    private readonly Dictionary<string, string> entries;
+    private bool isHardOwner;
+    private DictionaryCloningFlags cloning;
+
+    #endregion
+
+    #region private fields
+
+    public DictionaryObject(DxfObject owner)
+        : base(DxfObjectCode.Dictionary)
     {
-        #region private fields
-
-        private readonly Dictionary<string, string> entries;
-        private bool isHardOwner;
-        private DictionaryCloningFlags cloning;
-
-        #endregion
-
-        #region private fields
-
-        public DictionaryObject(DxfObject owner)
-            : base(DxfObjectCode.Dictionary)
-        {
-            this.isHardOwner = true;
-            this.cloning = DictionaryCloningFlags.KeepExisting;
-            this.entries = new Dictionary<string, string>();
-            this.Owner = owner;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the entries dictionary (key: owner entry handle, value: name)
-        /// </summary>
-        public Dictionary<string, string> Entries
-        {
-            get { return this.entries; }
-        }
-
-        /// <summary>
-        /// Gets or sets if the dictionary object is hard owner.
-        /// </summary>
-        public bool IsHardOwner
-        {
-            get { return this.isHardOwner; }
-            set { this.isHardOwner = value; }
-        }
-
-        /// <summary>
-        /// Gets or sets the dictionary object cloning flags.
-        /// </summary>
-        public DictionaryCloningFlags Cloning
-        {
-            get { return this.cloning; }
-            set { this.cloning = value; }
-        }
-
-        #endregion
+        this.isHardOwner = true;
+        this.cloning = DictionaryCloningFlags.KeepExisting;
+        this.entries = new Dictionary<string, string>();
+        this.Owner = owner;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the entries dictionary (key: owner entry handle, value: name)
+    /// </summary>
+    public Dictionary<string, string> Entries
+    {
+        get { return this.entries; }
+    }
+
+    /// <summary>
+    /// Gets or sets if the dictionary object is hard owner.
+    /// </summary>
+    public bool IsHardOwner
+    {
+        get { return this.isHardOwner; }
+        set { this.isHardOwner = value; }
+    }
+
+    /// <summary>
+    /// Gets or sets the dictionary object cloning flags.
+    /// </summary>
+    public DictionaryCloningFlags Cloning
+    {
+        get { return this.cloning; }
+        set { this.cloning = value; }
+    }
+
+    #endregion
 }

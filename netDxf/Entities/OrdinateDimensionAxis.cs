@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the axis that measures the ordinate dimension.
+/// </summary>
+public enum OrdinateDimensionAxis
 {
     /// <summary>
-    /// Defines the axis that measures the ordinate dimension.
+    /// The ordinate dimension measure the X distance and the dimension line is aligned to the Y axis.
     /// </summary>
-    public enum OrdinateDimensionAxis
-    {
-        /// <summary>
-        /// The ordinate dimension measure the X distance and the dimension line is aligned to the Y axis.
-        /// </summary>
-        X,
+    X,
 
-        /// <summary>
-        /// The ordinate dimension measure the Y distance and the dimension line is aligned to the X axis.
-        /// </summary>
-        Y
-    }
+    /// <summary>
+    /// The ordinate dimension measure the Y distance and the dimension line is aligned to the X axis.
+    /// </summary>
+    Y
 }

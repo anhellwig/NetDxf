@@ -25,35 +25,34 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+///<summary>Attribute flags.</summary>
+[Flags]
+public enum AttributeFlags
 {
-    ///<summary>Attribute flags.</summary>
-    [Flags]
-    public enum AttributeFlags
-    {
-        /// <summary>
-        /// No flags equivalent to Visible/Not constant/Not verify/Not Predefined.
-        /// </summary>
-        None = 0,
+    /// <summary>
+    /// No flags equivalent to Visible/Not constant/Not verify/Not Predefined.
+    /// </summary>
+    None = 0,
 
-        /// <summary>
-        /// Attribute is invisible (does not appear).
-        /// </summary>
-        Hidden = 1,
+    /// <summary>
+    /// Attribute is invisible (does not appear).
+    /// </summary>
+    Hidden = 1,
 
-        /// <summary>
-        /// This is a constant attribute.
-        /// </summary>
-        Constant = 2,
+    /// <summary>
+    /// This is a constant attribute.
+    /// </summary>
+    Constant = 2,
 
-        /// <summary>
-        /// Verification is required on input of this attribute.
-        /// </summary>
-        Verify = 4,
+    /// <summary>
+    /// Verification is required on input of this attribute.
+    /// </summary>
+    Verify = 4,
 
-        /// <summary>
-        /// Attribute is preset (no prompt during insertion).
-        /// </summary>
-        Predefined = 8
-    }
+    /// <summary>
+    /// Attribute is preset (no prompt during insertion).
+    /// </summary>
+    Predefined = 8
 }

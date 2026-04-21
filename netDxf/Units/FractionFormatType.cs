@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Units
+namespace netDxf.Units;
+
+/// <summary>
+/// Defines the fraction format when DIMLUNIT is set to 4 (Architectural) or 5 (Fractional).
+/// </summary>
+public enum FractionFormatType
 {
     /// <summary>
-    /// Defines the fraction format when DIMLUNIT is set to 4 (Architectural) or 5 (Fractional).
+    /// Horizontal stacking.
     /// </summary>
-    public enum FractionFormatType
-    {
-        /// <summary>
-        /// Horizontal stacking.
-        /// </summary>
-        Horizontal = 0,
+    Horizontal = 0,
 
-        /// <summary>
-        /// Diagonal stacking.
-        /// </summary>
-        Diagonal = 1,
+    /// <summary>
+    /// Diagonal stacking.
+    /// </summary>
+    Diagonal = 1,
 
-        /// <summary>
-        /// Not stacked (for example, 1/2).
-        /// </summary>
-        NotStacked = 2
-    }
+    /// <summary>
+    /// Not stacked (for example, 1/2).
+    /// </summary>
+    NotStacked = 2
 }

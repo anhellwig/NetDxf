@@ -23,31 +23,30 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Defines the shade plot mode
+/// </summary>
+public enum ShadePlotMode
 {
     /// <summary>
-    /// Defines the shade plot mode
+    /// As displayed.
     /// </summary>
-    public enum ShadePlotMode
-    {
-        /// <summary>
-        /// As displayed.
-        /// </summary>
-        AsDisplayed = 0,
+    AsDisplayed = 0,
 
-        /// <summary>
-        /// Wireframe.
-        /// </summary>
-        Wireframe = 1,
+    /// <summary>
+    /// Wireframe.
+    /// </summary>
+    Wireframe = 1,
 
-        /// <summary>
-        /// Hidden.
-        /// </summary>
-        Hidden = 2,
+    /// <summary>
+    /// Hidden.
+    /// </summary>
+    Hidden = 2,
 
-        /// <summary>
-        /// Rendered.
-        /// </summary>
-        Rendered = 3
-    }
+    /// <summary>
+    /// Rendered.
+    /// </summary>
+    Rendered = 3
 }

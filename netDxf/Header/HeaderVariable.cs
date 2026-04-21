@@ -25,95 +25,94 @@
 
 using System;
 
-namespace netDxf.Header
+namespace netDxf.Header;
+
+/// <summary>
+/// Defines a header variable.
+/// </summary>
+public class HeaderVariable
 {
+    #region private fields
+
+    private readonly string name;
+    private readonly short groupCode;
+    private object variable;
+
+    #endregion
+
+    #region constructors
+
     /// <summary>
-    /// Defines a header variable.
+    /// Initializes a new instance of the <c>HeaderVariable</c> class.
     /// </summary>
-    public class HeaderVariable
+    /// <param name="name">Header variable name.</param>
+    /// <param name="groupCode">Header variable group code.</param>
+    /// <param name="value">Header variable value.</param>
+    /// <remarks>
+    /// It is very important to match the group code with its corresponding value type,
+    /// check the DXF documentation for details about what group code correspond to its associated type.
+    /// For example, typical groups codes are 70, 40, and 2 that correspond to short, double, and string value types, respectively.<br />
+    /// If the header value is a Vector3 use the group code 30, if it is a Vector2 use group code 20,
+    /// when the variable is written to the DXF the codes 10, 20, and 30 will be added as necessary.
+    /// </remarks>
+    public HeaderVariable(string name, short groupCode, object value)
     {
-        #region private fields
-
-        private readonly string name;
-        private readonly short groupCode;
-        private object variable;
-
-        #endregion
-
-        #region constructors
-
-        /// <summary>
-        /// Initializes a new instance of the <c>HeaderVariable</c> class.
-        /// </summary>
-        /// <param name="name">Header variable name.</param>
-        /// <param name="groupCode">Header variable group code.</param>
-        /// <param name="value">Header variable value.</param>
-        /// <remarks>
-        /// It is very important to match the group code with its corresponding value type,
-        /// check the DXF documentation for details about what group code correspond to its associated type.
-        /// For example, typical groups codes are 70, 40, and 2 that correspond to short, double, and string value types, respectively.<br />
-        /// If the header value is a Vector3 use the group code 30, if it is a Vector2 use group code 20,
-        /// when the variable is written to the DXF the codes 10, 20, and 30 will be added as necessary.
-        /// </remarks>
-        public HeaderVariable(string name, short groupCode, object value)
-        {
-            if(!name.StartsWith("$", StringComparison.InvariantCultureIgnoreCase))
-                throw new ArgumentException("Header variable names always starts with '$'", nameof(name));
-            this.name = name;
-            this.groupCode = groupCode;
-            this.variable = value;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the header variable name.
-        /// </summary>
-        /// <remarks>The header variable name is case insensitive.</remarks>
-        public string Name
-        {
-            get { return this.name; }
-        }
-
-        /// <summary>
-        /// Gets the header variable group code.
-        /// </summary>
-        public short GroupCode
-        {
-            get { return this.groupCode; }
-        }
-
-        /// <summary>
-        /// Gets the header variable stored value.
-        /// </summary>
-        /// <remarks>
-        /// It is very important to match the group code with its corresponding value type,
-        /// check the DXF documentation for details about what group code correspond to its associated type.
-        /// For example, typical groups codes are 70, 40, and 2 that correspond to short, double, and string value types, respectively.<br />
-        /// If the header value is a Vector3 use the group code 30, if it is a Vector2 use group code 20,
-        /// when the variable is written to the DXF the codes 10, 20, and 30 will be added as necessary.
-        /// </remarks>
-        public object Value
-        {
-            get { return this.variable; }
-            set { this.variable = value; }
-        }
-
-        #endregion
-
-        #region overrides
-
-        /// <summary>
-        /// Obtains a string that represents the header variable.
-        /// </summary>
-        /// <returns>A string text.</returns>
-        public override string ToString()
-        {
-            return string.Format("{0}:{1}", this.name, this.variable);
-        }
-
-        #endregion
+        if(!name.StartsWith("$", StringComparison.InvariantCultureIgnoreCase))
+            throw new ArgumentException("Header variable names always starts with '$'", nameof(name));
+        this.name = name;
+        this.groupCode = groupCode;
+        this.variable = value;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the header variable name.
+    /// </summary>
+    /// <remarks>The header variable name is case insensitive.</remarks>
+    public string Name
+    {
+        get { return this.name; }
+    }
+
+    /// <summary>
+    /// Gets the header variable group code.
+    /// </summary>
+    public short GroupCode
+    {
+        get { return this.groupCode; }
+    }
+
+    /// <summary>
+    /// Gets the header variable stored value.
+    /// </summary>
+    /// <remarks>
+    /// It is very important to match the group code with its corresponding value type,
+    /// check the DXF documentation for details about what group code correspond to its associated type.
+    /// For example, typical groups codes are 70, 40, and 2 that correspond to short, double, and string value types, respectively.<br />
+    /// If the header value is a Vector3 use the group code 30, if it is a Vector2 use group code 20,
+    /// when the variable is written to the DXF the codes 10, 20, and 30 will be added as necessary.
+    /// </remarks>
+    public object Value
+    {
+        get { return this.variable; }
+        set { this.variable = value; }
+    }
+
+    #endregion
+
+    #region overrides
+
+    /// <summary>
+    /// Obtains a string that represents the header variable.
+    /// </summary>
+    /// <returns>A string text.</returns>
+    public override string ToString()
+    {
+        return string.Format("{0}:{1}", this.name, this.variable);
+    }
+
+    #endregion
 }

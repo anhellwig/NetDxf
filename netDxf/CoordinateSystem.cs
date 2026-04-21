@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf
+namespace netDxf;
+
+/// <summary>
+/// Defines the coordinate system reference.
+/// </summary>
+public enum CoordinateSystem
 {
     /// <summary>
-    /// Defines the coordinate system reference.
+    /// World coordinates.
     /// </summary>
-    public enum CoordinateSystem
-    {
-        /// <summary>
-        /// World coordinates.
-        /// </summary>
-        World,
+    World,
 
-        /// <summary>
-        /// Object/Local coordinates.
-        /// </summary>
-        Object
-    }
+    /// <summary>
+    /// Object/Local coordinates.
+    /// </summary>
+    Object
 }

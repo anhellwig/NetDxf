@@ -23,27 +23,26 @@
 // 
 #endregion
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+/// <summary>
+/// Define the type of rotation specified by the rotation value of the text or shape linetype segment.
+/// </summary>
+public enum LinetypeSegmentRotationType
 {
     /// <summary>
-    /// Define the type of rotation specified by the rotation value of the text or shape linetype segment.
+    /// Specifies upright or easy-to-read text.
     /// </summary>
-    public enum LinetypeSegmentRotationType
-    {
-        /// <summary>
-        /// Specifies upright or easy-to-read text.
-        /// </summary>
-        /// <remarks>The dxf seems to store the rotation value only as relative or absolute, therefore upright and relative will be considered equivalent.</remarks>
-        Upright,
+    /// <remarks>The dxf seems to store the rotation value only as relative or absolute, therefore upright and relative will be considered equivalent.</remarks>
+    Upright,
 
-        /// <summary>
-        /// Specifies relative or tangential rotation with respect to the line.
-        /// </summary>
-        Relative,
+    /// <summary>
+    /// Specifies relative or tangential rotation with respect to the line.
+    /// </summary>
+    Relative,
 
-        /// <summary>
-        /// Specifies absolute rotation of the text with respect to the origin; that is, all text has the same rotation regardless of its position relative to the line.
-        /// </summary>
-        Absolute
-    }
+    /// <summary>
+    /// Specifies absolute rotation of the text with respect to the origin; that is, all text has the same rotation regardless of its position relative to the line.
+    /// </summary>
+    Absolute
 }

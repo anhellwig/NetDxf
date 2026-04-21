@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf.Blocks
+namespace netDxf.Blocks;
+
+/// <summary>
+/// Represents the termination element of the block definition.
+/// </summary>
+internal class EndBlock :
+    DxfObject
 {
     /// <summary>
-    /// Represents the termination element of the block definition.
+    /// Initializes a new instance of the <c>BlockEnd</c> class.
     /// </summary>
-    internal class EndBlock :
-        DxfObject
+    public EndBlock(DxfObject owner)
+        : base(DxfObjectCode.BlockEnd)
     {
-        /// <summary>
-        /// Initializes a new instance of the <c>BlockEnd</c> class.
-        /// </summary>
-        public EndBlock(DxfObject owner)
-            : base(DxfObjectCode.BlockEnd)
-        {
-            this.Owner = owner;
-        }
+        this.Owner = owner;
     }
 }

@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Hatch pattern fill type.
+/// </summary>
+public enum HatchFillType
 {
     /// <summary>
-    /// Hatch pattern fill type.
+    /// Pattern fill.
     /// </summary>
-    public enum HatchFillType
-    {
-        /// <summary>
-        /// Pattern fill.
-        /// </summary>
-        PatternFill = 0,
+    PatternFill = 0,
 
-        /// <summary>
-        /// Solid fill.
-        /// </summary>
-        SolidFill = 1
-    }
+    /// <summary>
+    /// Solid fill.
+    /// </summary>
+    SolidFill = 1
 }

@@ -23,41 +23,40 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Duplicate record cloning flag (determines how to merge duplicate entries).
+/// </summary>
+public enum DictionaryCloningFlags
 {
     /// <summary>
-    /// Duplicate record cloning flag (determines how to merge duplicate entries).
+    /// Not applicable.
     /// </summary>
-    public enum DictionaryCloningFlags
-    {
-        /// <summary>
-        /// Not applicable.
-        /// </summary>
-        NotApplicable = 0,
+    NotApplicable = 0,
 
-        /// <summary>
-        /// Keep existing.
-        /// </summary>
-        KeepExisting = 1,
+    /// <summary>
+    /// Keep existing.
+    /// </summary>
+    KeepExisting = 1,
 
-        /// <summary>
-        /// Use clone.
-        /// </summary>
-        UseClone = 2,
+    /// <summary>
+    /// Use clone.
+    /// </summary>
+    UseClone = 2,
 
-        /// <summary>
-        /// External reference name.
-        /// </summary>
-        XrefName = 3,
+    /// <summary>
+    /// External reference name.
+    /// </summary>
+    XrefName = 3,
 
-        /// <summary>
-        /// Name.
-        /// </summary>
-        Name = 4,
+    /// <summary>
+    /// Name.
+    /// </summary>
+    Name = 4,
 
-        /// <summary>
-        /// Unmangle name.
-        /// </summary>
-        UnmangleName = 5
-    }
+    /// <summary>
+    /// Unmangle name.
+    /// </summary>
+    UnmangleName = 5
 }

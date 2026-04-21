@@ -27,88 +27,87 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace netDxf
+namespace netDxf;
+
+/// <summary>
+/// Represent a bezier curve.
+/// </summary>
+public abstract class BezierCurve
 {
+    #region private fields
+
+    protected readonly Vector3[] controlPoints;
+    protected readonly int degree;
+
+    #endregion
+
+    #region constructors
+
     /// <summary>
-    /// Represent a bezier curve.
+    /// Initializes a new instance of the <c>BezierCurve</c> class.
     /// </summary>
-    public abstract class BezierCurve
+    /// <param name="controlPoints">A list of control points.</param>
+    /// <param name="degree">Bezier curve degree.</param>
+    /// <remarks>
+    /// The curve degree must be equal to the number of control points minus one.
+    /// </remarks>
+    protected BezierCurve(IEnumerable<Vector3> controlPoints, int degree)
     {
-        #region private fields
-
-        protected readonly Vector3[] controlPoints;
-        protected readonly int degree;
-
-        #endregion
-
-        #region constructors
-
-        /// <summary>
-        /// Initializes a new instance of the <c>BezierCurve</c> class.
-        /// </summary>
-        /// <param name="controlPoints">A list of control points.</param>
-        /// <param name="degree">Bezier curve degree.</param>
-        /// <remarks>
-        /// The curve degree must be equal to the number of control points minus one.
-        /// </remarks>
-        protected BezierCurve(IEnumerable<Vector3> controlPoints, int degree)
+        if (controlPoints == null)
         {
-            if (controlPoints == null)
-            {
-                throw new ArgumentNullException(nameof(controlPoints));
-            }
-            if (degree < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(degree), degree, "The bezier curve degree must be at least one.");
-            }
-
-            this.controlPoints = controlPoints.ToArray();
-            this.degree = degree;
-            
-            if (this.degree != this.controlPoints.Length - 1)
-            {
-                throw new ArgumentException("The bezier curve degree must be equal to the number of control points minus one.");
-            }
+            throw new ArgumentNullException(nameof(controlPoints));
+        }
+        if (degree < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(degree), degree, "The bezier curve degree must be at least one.");
         }
 
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the control points.
-        /// </summary>
-        public Vector3[] ControlPoints
+        this.controlPoints = controlPoints.ToArray();
+        this.degree = degree;
+        
+        if (this.degree != this.controlPoints.Length - 1)
         {
-            get { return this.controlPoints; }
+            throw new ArgumentException("The bezier curve degree must be equal to the number of control points minus one.");
         }
-
-        /// <summary>
-        /// Gets the bezier curve degree.
-        /// </summary>
-        public int Degree
-        {
-            get { return this.degree; }
-        }
-
-        #endregion
-
-        #region public methods
-
-        /// <summary>
-        /// Obtains a point along the curve at parameter t.
-        /// </summary>
-        /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
-        /// <returns>A point along the curve.</returns>
-        public abstract Vector3 CalculatePoint(double t);
-
-        /// <summary>
-        /// Calculates the tangent vector at parameter t.
-        /// </summary>
-        /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
-        /// <returns>A normalized tangent vector.</returns>
-        public abstract Vector3 CalculateTangent(double t);
-
-        #endregion
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the control points.
+    /// </summary>
+    public Vector3[] ControlPoints
+    {
+        get { return this.controlPoints; }
+    }
+
+    /// <summary>
+    /// Gets the bezier curve degree.
+    /// </summary>
+    public int Degree
+    {
+        get { return this.degree; }
+    }
+
+    #endregion
+
+    #region public methods
+
+    /// <summary>
+    /// Obtains a point along the curve at parameter t.
+    /// </summary>
+    /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
+    /// <returns>A point along the curve.</returns>
+    public abstract Vector3 CalculatePoint(double t);
+
+    /// <summary>
+    /// Calculates the tangent vector at parameter t.
+    /// </summary>
+    /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
+    /// <returns>A normalized tangent vector.</returns>
+    public abstract Vector3 CalculateTangent(double t);
+
+    #endregion
 }

@@ -25,40 +25,39 @@
 
 using System;
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+public class LinetypeSegmentChangeEventArgs :
+    EventArgs
 {
-    public class LinetypeSegmentChangeEventArgs :
-        EventArgs
+    #region private fields
+
+    private readonly LinetypeSegment item;
+
+    #endregion
+
+    #region constructor
+
+    /// <summary>
+    /// Initializes a new instance of <c>LinetypeSegmentChangeEventArgs</c>.
+    /// </summary>
+    /// <param name="item">The item that is being added or removed from the line type segment list.</param>
+    public LinetypeSegmentChangeEventArgs(LinetypeSegment item)
     {
-        #region private fields
-
-        private readonly LinetypeSegment item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>LinetypeSegmentChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The item that is being added or removed from the line type segment list.</param>
-        public LinetypeSegmentChangeEventArgs(LinetypeSegment item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the item that is being added or removed from the line type segment list.
-        /// </summary>
-        public LinetypeSegment Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the item that is being added or removed from the line type segment list.
+    /// </summary>
+    public LinetypeSegment Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }

@@ -25,58 +25,57 @@
 
 using System;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines the vertex type.
+/// </summary>
+[Flags]
+internal enum VertexTypeFlags
 {
     /// <summary>
-    /// Defines the vertex type.
+    /// Default (2D polyline vertex).
     /// </summary>
-    [Flags]
-    internal enum VertexTypeFlags
-    {
-        /// <summary>
-        /// Default (2D polyline vertex).
-        /// </summary>
-        Polyline2DVertex = 0,
+    Polyline2DVertex = 0,
 
-        /// <summary>
-        /// Extra vertex created by curve-fitting.
-        /// </summary>
-        CurveFittingExtraVertex = 1,
+    /// <summary>
+    /// Extra vertex created by curve-fitting.
+    /// </summary>
+    CurveFittingExtraVertex = 1,
 
-        /// <summary>
-        /// Curve-fit tangent defined for this vertex.
-        /// A curve-fit tangent direction of 0 may be omitted from DXF output but is significant if this bit is set.
-        /// </summary>
-        CurveFitTangent = 2,
+    /// <summary>
+    /// Curve-fit tangent defined for this vertex.
+    /// A curve-fit tangent direction of 0 may be omitted from DXF output but is significant if this bit is set.
+    /// </summary>
+    CurveFitTangent = 2,
 
-        /// <summary>
-        /// Not used.
-        /// </summary>
-        NotUsed = 4,
+    /// <summary>
+    /// Not used.
+    /// </summary>
+    NotUsed = 4,
 
-        /// <summary>
-        /// Spline vertex created by spline-fitting.
-        /// </summary>
-        SplineVertexFromSplineFitting = 8,
+    /// <summary>
+    /// Spline vertex created by spline-fitting.
+    /// </summary>
+    SplineVertexFromSplineFitting = 8,
 
-        /// <summary>
-        /// Spline frame control point.
-        /// </summary>
-        SplineFrameControlPoint = 16,
+    /// <summary>
+    /// Spline frame control point.
+    /// </summary>
+    SplineFrameControlPoint = 16,
 
-        /// <summary>
-        /// 3D polyline vertex.
-        /// </summary>
-        Polyline3DVertex = 32,
+    /// <summary>
+    /// 3D polyline vertex.
+    /// </summary>
+    Polyline3DVertex = 32,
 
-        /// <summary>
-        /// 3D polygon mesh vertex.
-        /// </summary>
-        Polygon3DMeshVertex = 64,
+    /// <summary>
+    /// 3D polygon mesh vertex.
+    /// </summary>
+    Polygon3DMeshVertex = 64,
 
-        /// <summary>
-        /// Polyface mesh vertex.
-        /// </summary>
-        PolyfaceMeshVertex = 128
-    }
+    /// <summary>
+    /// Polyface mesh vertex.
+    /// </summary>
+    PolyfaceMeshVertex = 128
 }

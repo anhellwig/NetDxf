@@ -25,56 +25,55 @@
 
 using System;
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+/// <summary>
+/// Event data for changes or substitutions of table objects in entities or other tables.
+/// </summary>
+/// <typeparam name="T">A table object</typeparam>
+public class TableObjectChangedEventArgs<T> :
+    EventArgs
 {
+    #region private fields
+
+    private readonly T oldValue;
+    private T newValue;
+
+    #endregion
+
+    #region constructor
+
     /// <summary>
-    /// Event data for changes or substitutions of table objects in entities or other tables.
+    /// Initializes a new instance of <c>TableObjectModifiedEventArgs</c>.
     /// </summary>
-    /// <typeparam name="T">A table object</typeparam>
-    public class TableObjectChangedEventArgs<T> :
-        EventArgs
+    /// <param name="oldTable">The previous table object.</param>
+    /// <param name="newTable">The new table object.</param>
+    public TableObjectChangedEventArgs(T oldTable, T newTable)
     {
-        #region private fields
-
-        private readonly T oldValue;
-        private T newValue;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>TableObjectModifiedEventArgs</c>.
-        /// </summary>
-        /// <param name="oldTable">The previous table object.</param>
-        /// <param name="newTable">The new table object.</param>
-        public TableObjectChangedEventArgs(T oldTable, T newTable)
-        {
-            this.oldValue = oldTable;
-            this.newValue = newTable;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the previous property value.
-        /// </summary>
-        public T OldValue
-        {
-            get { return this.oldValue; }
-        }
-
-        /// <summary>
-        /// Gets or sets the new property value.
-        /// </summary>
-        public T NewValue
-        {
-            get { return this.newValue; }
-            set { this.newValue = value; }
-        }
-
-        #endregion
+        this.oldValue = oldTable;
+        this.newValue = newTable;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the previous property value.
+    /// </summary>
+    public T OldValue
+    {
+        get { return this.oldValue; }
+    }
+
+    /// <summary>
+    /// Gets or sets the new property value.
+    /// </summary>
+    public T NewValue
+    {
+        get { return this.newValue; }
+        set { this.newValue = value; }
+    }
+
+    #endregion
 }

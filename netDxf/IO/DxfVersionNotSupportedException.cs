@@ -26,56 +26,55 @@
 using netDxf.Header;
 using System;
 
-namespace netDxf.IO
+namespace netDxf.IO;
+
+/// <summary>
+/// Represents an error that occur when trying to load a DXF file which <see cref="DxfVersion">version</see> is not supported.
+/// </summary>
+/// <remarks>netDxf only supports DXF file versions AutoCad2000 and higher.</remarks>
+public class DxfVersionNotSupportedException :
+    Exception
 {
+    #region private fields
+
+    private readonly DxfVersion version;
+
+    #endregion
+
+    #region constructors
+
     /// <summary>
-    /// Represents an error that occur when trying to load a DXF file which <see cref="DxfVersion">version</see> is not supported.
+    /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
     /// </summary>
-    /// <remarks>netDxf only supports DXF file versions AutoCad2000 and higher.</remarks>
-    public class DxfVersionNotSupportedException :
-        Exception
+    /// <param name="version">DXF file version.</param>
+    public DxfVersionNotSupportedException(DxfVersion version)
     {
-        #region private fields
-
-        private readonly DxfVersion version;
-
-        #endregion
-
-        #region constructors
-
-        /// <summary>
-        /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
-        /// </summary>
-        /// <param name="version">DXF file version.</param>
-        public DxfVersionNotSupportedException(DxfVersion version)
-        {
-            this.version = version;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
-        /// </summary>
-        /// <param name="message">Exception message.</param>
-        /// <param name="version">DXF file version.</param>
-        public DxfVersionNotSupportedException(string message, DxfVersion version)
-            :base(message)
-        {
-            this.version = version;
-        }
-
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the DXF file version that generated the exception.
-        /// </summary>
-        public DxfVersion Version
-        {
-            get { return this.version; }
-        }
-
-        #endregion
+        this.version = version;
     }
+
+    /// <summary>
+    /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
+    /// </summary>
+    /// <param name="message">Exception message.</param>
+    /// <param name="version">DXF file version.</param>
+    public DxfVersionNotSupportedException(string message, DxfVersion version)
+        :base(message)
+    {
+        this.version = version;
+    }
+
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the DXF file version that generated the exception.
+    /// </summary>
+    public DxfVersion Version
+    {
+        get { return this.version; }
+    }
+
+    #endregion
 }

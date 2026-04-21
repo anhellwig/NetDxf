@@ -23,41 +23,40 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Defines the shade plot resolution mode.
+/// </summary>
+public enum ShadePlotResolutionMode
 {
     /// <summary>
-    /// Defines the shade plot resolution mode.
+    /// Draft.
     /// </summary>
-    public enum ShadePlotResolutionMode
-    {
-        /// <summary>
-        /// Draft.
-        /// </summary>
-        Draft = 0,
+    Draft = 0,
 
-        /// <summary>
-        /// Preview.
-        /// </summary>
-        Preview = 1,
+    /// <summary>
+    /// Preview.
+    /// </summary>
+    Preview = 1,
 
-        /// <summary>
-        /// Normal.
-        /// </summary>
-        Normal = 2,
+    /// <summary>
+    /// Normal.
+    /// </summary>
+    Normal = 2,
 
-        /// <summary>
-        /// Presentation.
-        /// </summary>
-        Presentation = 3,
+    /// <summary>
+    /// Presentation.
+    /// </summary>
+    Presentation = 3,
 
-        /// <summary>
-        /// Maximum
-        /// </summary>
-        Maximum = 4,
+    /// <summary>
+    /// Maximum
+    /// </summary>
+    Maximum = 4,
 
-        /// <summary>
-        /// Custom as specified by the shade plot DPI.
-        /// </summary>
-        Custom = 5
-    }
+    /// <summary>
+    /// Custom as specified by the shade plot DPI.
+    /// </summary>
+    Custom = 5
 }

@@ -25,75 +25,74 @@
 
 using System.Collections.Generic;
 
-namespace netDxf.Collections
+namespace netDxf.Collections;
+
+internal class DxfObjectReferences
 {
-    internal class DxfObjectReferences
+    private readonly Dictionary<DxfObject, int> references;
+
+    public DxfObjectReferences()
     {
-        private readonly Dictionary<DxfObject, int> references;
+        this.references = new Dictionary<DxfObject, int>();
+    }
 
-        public DxfObjectReferences()
+    public bool IsEmpty()
+    {
+        return this.references.Count == 0;
+    }
+
+    public void Add(DxfObject item)
+    {
+        if (this.references.ContainsKey(item))
         {
-            this.references = new Dictionary<DxfObject, int>();
+            this.references[item] += 1;
         }
-
-        public bool IsEmpty()
+        else
         {
-            return this.references.Count == 0;
+            this.references.Add(item, 1);
         }
+    }
 
-        public void Add(DxfObject item)
+    public void Add(IEnumerable<DxfObjectReference> refs)
+    {
+        foreach (DxfObjectReference newReference in refs)
         {
-            if (this.references.ContainsKey(item))
+            if (this.references.ContainsKey(newReference.Reference))
             {
-                this.references[item] += 1;
+                this.references[newReference.Reference] += newReference.Uses;
             }
             else
             {
-                this.references.Add(item, 1);
+                this.references.Add(newReference.Reference, newReference.Uses);
             }
         }
+    }
 
-        public void Add(IEnumerable<DxfObjectReference> refs)
+    public bool Remove(DxfObject item)
+    {
+        if (this.references.ContainsKey(item))
         {
-            foreach (DxfObjectReference newReference in refs)
+            this.references[item] -= 1;
+
+            if (this.references[item] == 0)
             {
-                if (this.references.ContainsKey(newReference.Reference))
-                {
-                    this.references[newReference.Reference] += newReference.Uses;
-                }
-                else
-                {
-                    this.references.Add(newReference.Reference, newReference.Uses);
-                }
+                this.references.Remove(item);
             }
+
+            return true;
         }
 
-        public bool Remove(DxfObject item)
+        return false;
+    }
+
+    public List<DxfObjectReference> ToList()
+    {
+        List<DxfObjectReference> refs = new List<DxfObjectReference>();
+        foreach (KeyValuePair<DxfObject, int> pair in this.references)
         {
-            if (this.references.ContainsKey(item))
-            {
-                this.references[item] -= 1;
-
-                if (this.references[item] == 0)
-                {
-                    this.references.Remove(item);
-                }
-
-                return true;
-            }
-
-            return false;
+            refs.Add(new DxfObjectReference(pair.Key, pair.Value));
         }
 
-        public List<DxfObjectReference> ToList()
-        {
-            List<DxfObjectReference> refs = new List<DxfObjectReference>();
-            foreach (KeyValuePair<DxfObject, int> pair in this.references)
-            {
-                refs.Add(new DxfObjectReference(pair.Key, pair.Value));
-            }
-
-            return refs;
-        }
+        return refs;
     }
 }

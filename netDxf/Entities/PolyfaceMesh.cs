@@ -28,237 +28,172 @@ using System.Collections.Generic;
 using System.Linq;
 using netDxf.Tables;
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Represents a polyface mesh <see cref="EntityObject">entity</see>.
+/// </summary>
+public class PolyfaceMesh :
+    EntityObject
 {
-    /// <summary>
-    /// Represents a polyface mesh <see cref="EntityObject">entity</see>.
-    /// </summary>
-    public class PolyfaceMesh :
-        EntityObject
+    #region delegates and events
+
+    public delegate void PolyfaceMeshFaceLayerChangedEventHandler(PolyfaceMesh sender, TableObjectChangedEventArgs<Layer> e);
+    public event PolyfaceMeshFaceLayerChangedEventHandler PolyfaceMeshFaceLayerChanged;
+    protected virtual Layer OnPolyfaceMeshFaceLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        #region delegates and events
-
-        public delegate void PolyfaceMeshFaceLayerChangedEventHandler(PolyfaceMesh sender, TableObjectChangedEventArgs<Layer> e);
-        public event PolyfaceMeshFaceLayerChangedEventHandler PolyfaceMeshFaceLayerChanged;
-        protected virtual Layer OnPolyfaceMeshFaceLayerChangedEvent(Layer oldLayer, Layer newLayer)
+        PolyfaceMeshFaceLayerChangedEventHandler ae = this.PolyfaceMeshFaceLayerChanged;
+        if (ae != null)
         {
-            PolyfaceMeshFaceLayerChangedEventHandler ae = this.PolyfaceMeshFaceLayerChanged;
-            if (ae != null)
-            {
-                TableObjectChangedEventArgs<Layer> eventArgs = new TableObjectChangedEventArgs<Layer>(oldLayer, newLayer);
-                ae(this, eventArgs);
-                return eventArgs.NewValue;
-            }
-            return newLayer;
+            TableObjectChangedEventArgs<Layer> eventArgs = new TableObjectChangedEventArgs<Layer>(oldLayer, newLayer);
+            ae(this, eventArgs);
+            return eventArgs.NewValue;
+        }
+        return newLayer;
+    }
+
+    #endregion
+
+    #region private fields
+
+    private readonly PolyfaceMeshFace[] faces;
+    private readonly Vector3[] vertexes;
+    private PolylineTypeFlags flags;
+
+    #endregion
+
+    #region constructors
+
+    /// <summary>
+    /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
+    /// </summary>
+    /// <param name="vertexes">Polyface mesh <see cref="Vector3">vertex</see> list.</param>
+    /// <param name="faces">Polyface mesh faces list, a maximum of 4 indexes per face.</param>
+    public PolyfaceMesh(IEnumerable<Vector3> vertexes, IEnumerable<short[]> faces)
+        : base(EntityType.PolyfaceMesh, DxfObjectCode.Polyline)
+    {
+        this.flags = PolylineTypeFlags.PolyfaceMesh;
+        if (vertexes == null)
+        {
+            throw new ArgumentNullException(nameof(vertexes));
+        }
+        this.vertexes = vertexes.ToArray();
+        if (this.vertexes.Length < 3)
+        {
+            throw new ArgumentOutOfRangeException(nameof(vertexes), this.vertexes.Length, "The polyface mesh faces list requires at least three points.");
         }
 
-        #endregion
-
-        #region private fields
-
-        private readonly PolyfaceMeshFace[] faces;
-        private readonly Vector3[] vertexes;
-        private PolylineTypeFlags flags;
-
-        #endregion
-
-        #region constructors
-
-        /// <summary>
-        /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
-        /// </summary>
-        /// <param name="vertexes">Polyface mesh <see cref="Vector3">vertex</see> list.</param>
-        /// <param name="faces">Polyface mesh faces list, a maximum of 4 indexes per face.</param>
-        public PolyfaceMesh(IEnumerable<Vector3> vertexes, IEnumerable<short[]> faces)
-            : base(EntityType.PolyfaceMesh, DxfObjectCode.Polyline)
+        if (faces == null)
         {
-            this.flags = PolylineTypeFlags.PolyfaceMesh;
-            if (vertexes == null)
-            {
-                throw new ArgumentNullException(nameof(vertexes));
-            }
-            this.vertexes = vertexes.ToArray();
-            if (this.vertexes.Length < 3)
-            {
-                throw new ArgumentOutOfRangeException(nameof(vertexes), this.vertexes.Length, "The polyface mesh faces list requires at least three points.");
-            }
-
-            if (faces == null)
-            {
-                throw new ArgumentNullException(nameof(faces));
-            }
-
-            int numFaces = faces.Count();
-            this.faces = new PolyfaceMeshFace[numFaces];
-            for (int i = 0; i < numFaces; i++)
-            {
-                this.faces[i] = new PolyfaceMeshFace(faces.ElementAt(i));
-            }
-            if (this.faces.Length < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(vertexes), this.faces.Length, "The polyface mesh faces list requires at least one face.");
-            }
-            foreach (PolyfaceMeshFace face in this.faces)
-            {
-                face.LayerChanged += this.PolyfaceMeshFace_LayerChanged;
-            }
+            throw new ArgumentNullException(nameof(faces));
         }
 
-        /// <summary>
-        /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
-        /// </summary>
-        /// <param name="vertexes">Polyface mesh <see cref="Vector3">vertex</see> list.</param>
-        /// <param name="faces">Polyface mesh faces list, a maximum of 4 indexes per face.</param>
-        public PolyfaceMesh(IEnumerable<Vector3> vertexes, IEnumerable<PolyfaceMeshFace> faces)
-            : base(EntityType.PolyfaceMesh, DxfObjectCode.Polyline)
+        int numFaces = faces.Count();
+        this.faces = new PolyfaceMeshFace[numFaces];
+        for (int i = 0; i < numFaces; i++)
         {
-            this.flags = PolylineTypeFlags.PolyfaceMesh;
-            if (vertexes == null)
-            {
-                throw new ArgumentNullException(nameof(vertexes));
-            }
-            this.vertexes = vertexes.ToArray();
-            if (this.vertexes.Length < 3)
-            {
-                throw new ArgumentOutOfRangeException(nameof(vertexes), this.vertexes.Length, "The polyface mesh faces list requires at least three points.");
-            }
+            this.faces[i] = new PolyfaceMeshFace(faces.ElementAt(i));
+        }
+        if (this.faces.Length < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(vertexes), this.faces.Length, "The polyface mesh faces list requires at least one face.");
+        }
+        foreach (PolyfaceMeshFace face in this.faces)
+        {
+            face.LayerChanged += this.PolyfaceMeshFace_LayerChanged;
+        }
+    }
 
-            if (faces == null)
-            {
-                throw new ArgumentNullException(nameof(faces));
-            }
-
-            this.faces = faces.ToArray();
-            if (this.faces.Length < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(vertexes), this.faces.Length, "The polyface mesh faces list requires at least one face.");
-            }
-
-            foreach (PolyfaceMeshFace face in this.faces)
-            {
-                face.LayerChanged += this.PolyfaceMeshFace_LayerChanged;
-            }
+    /// <summary>
+    /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
+    /// </summary>
+    /// <param name="vertexes">Polyface mesh <see cref="Vector3">vertex</see> list.</param>
+    /// <param name="faces">Polyface mesh faces list, a maximum of 4 indexes per face.</param>
+    public PolyfaceMesh(IEnumerable<Vector3> vertexes, IEnumerable<PolyfaceMeshFace> faces)
+        : base(EntityType.PolyfaceMesh, DxfObjectCode.Polyline)
+    {
+        this.flags = PolylineTypeFlags.PolyfaceMesh;
+        if (vertexes == null)
+        {
+            throw new ArgumentNullException(nameof(vertexes));
+        }
+        this.vertexes = vertexes.ToArray();
+        if (this.vertexes.Length < 3)
+        {
+            throw new ArgumentOutOfRangeException(nameof(vertexes), this.vertexes.Length, "The polyface mesh faces list requires at least three points.");
         }
 
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets or sets the polyface mesh <see cref="Vector3">vertexes</see>.
-        /// </summary>
-        public Vector3[] Vertexes
+        if (faces == null)
         {
-            get { return this.vertexes; }
+            throw new ArgumentNullException(nameof(faces));
         }
 
-        /// <summary>
-        /// Gets or sets the polyface mesh <see cref="PolyfaceMeshFace">faces</see>.
-        /// </summary>
-        public IReadOnlyList<PolyfaceMeshFace> Faces
+        this.faces = faces.ToArray();
+        if (this.faces.Length < 1)
         {
-            get { return this.faces; }
+            throw new ArgumentOutOfRangeException(nameof(vertexes), this.faces.Length, "The polyface mesh faces list requires at least one face.");
         }
 
-        #endregion
-
-        #region internal properties
-
-        /// <summary>
-        /// Gets the polyface mesh flags.
-        /// </summary>
-        internal PolylineTypeFlags Flags
+        foreach (PolyfaceMeshFace face in this.faces)
         {
-            get { return this.flags; }
-            set { this.flags = value; }
+            face.LayerChanged += this.PolyfaceMeshFace_LayerChanged;
         }
+    }
 
-        #endregion
+    #endregion
 
-        #region public methods
+    #region public properties
 
-        /// <summary>
-        /// Decompose the actual polyface mesh faces in <see cref="Point">points</see> (one vertex polyface mesh face),
-        /// <see cref="Line">lines</see> (two vertexes polyface mesh face) and <see cref="Face3D">3d faces</see> (three or four vertexes polyface mesh face).
-        /// </summary>
-        /// <returns>A list of <see cref="Face3D">3d faces</see> that made up the polyface mesh.</returns>
-        public List<EntityObject> Explode()
+    /// <summary>
+    /// Gets or sets the polyface mesh <see cref="Vector3">vertexes</see>.
+    /// </summary>
+    public Vector3[] Vertexes
+    {
+        get { return this.vertexes; }
+    }
+
+    /// <summary>
+    /// Gets or sets the polyface mesh <see cref="PolyfaceMeshFace">faces</see>.
+    /// </summary>
+    public IReadOnlyList<PolyfaceMeshFace> Faces
+    {
+        get { return this.faces; }
+    }
+
+    #endregion
+
+    #region internal properties
+
+    /// <summary>
+    /// Gets the polyface mesh flags.
+    /// </summary>
+    internal PolylineTypeFlags Flags
+    {
+        get { return this.flags; }
+        set { this.flags = value; }
+    }
+
+    #endregion
+
+    #region public methods
+
+    /// <summary>
+    /// Decompose the actual polyface mesh faces in <see cref="Point">points</see> (one vertex polyface mesh face),
+    /// <see cref="Line">lines</see> (two vertexes polyface mesh face) and <see cref="Face3D">3d faces</see> (three or four vertexes polyface mesh face).
+    /// </summary>
+    /// <returns>A list of <see cref="Face3D">3d faces</see> that made up the polyface mesh.</returns>
+    public List<EntityObject> Explode()
+    {
+        List<EntityObject> entities = new List<EntityObject>();
+
+        foreach (PolyfaceMeshFace face in this.faces)
         {
-            List<EntityObject> entities = new List<EntityObject>();
+            AciColor faceColor = face.Color == null ? this.Color : face.Color;
+            Layer faceLayer = face.Layer == null ? this.Layer : face.Layer;
 
-            foreach (PolyfaceMeshFace face in this.faces)
+            if (face.VertexIndexes.Length == 1)
             {
-                AciColor faceColor = face.Color == null ? this.Color : face.Color;
-                Layer faceLayer = face.Layer == null ? this.Layer : face.Layer;
-
-                if (face.VertexIndexes.Length == 1)
-                {
-                    Point point = new Point
-                    {
-                        Layer = (Layer) faceLayer.Clone(),
-                        Linetype = (Linetype) this.Linetype.Clone(),
-                        Color = (AciColor) faceColor.Clone(),
-                        Lineweight = this.Lineweight,
-                        Transparency = (Transparency) this.Transparency.Clone(),
-                        LinetypeScale = this.LinetypeScale,
-                        Normal = this.Normal,
-                        Position = this.Vertexes[Math.Abs(face.VertexIndexes[0]) - 1],
-                    };
-                    entities.Add(point);
-                    continue;
-                }
-                if (face.VertexIndexes.Length == 2)
-                {
-                    Line line = new Line
-                    {
-                        Layer = (Layer) faceLayer.Clone(),
-                        Linetype = (Linetype) this.Linetype.Clone(),
-                        Color = (AciColor) faceColor.Clone(),
-                        Lineweight = this.Lineweight,
-                        Transparency = (Transparency) this.Transparency.Clone(),
-                        LinetypeScale = this.LinetypeScale,
-                        Normal = this.Normal,
-                        StartPoint = this.Vertexes[Math.Abs(face.VertexIndexes[0]) - 1],
-                        EndPoint = this.Vertexes[Math.Abs(face.VertexIndexes[1]) - 1],
-                    };
-                    entities.Add(line);
-                    continue;
-                }
-
-                Face3DEdgeFlags edgeVisibility = Face3DEdgeFlags.None;
-
-                short indexV1 = face.VertexIndexes[0];
-                short indexV2 = face.VertexIndexes[1];
-                short indexV3 = face.VertexIndexes[2];
-                // Polyface mesh faces are made of 3 or 4 vertexes, we will repeat the third vertex if the number of face vertexes is three
-                int indexV4 = face.VertexIndexes.Length == 3 ? face.VertexIndexes[2] : face.VertexIndexes[3];
-
-                if (indexV1 < 0)
-                {
-                    edgeVisibility |= Face3DEdgeFlags.First;
-                }
-
-                if (indexV2 < 0)
-                {
-                    edgeVisibility |= Face3DEdgeFlags.Second;
-                }
-
-                if (indexV3 < 0)
-                {
-                    edgeVisibility |= Face3DEdgeFlags.Third;
-                }
-
-                if (indexV4 < 0)
-                {
-                    edgeVisibility |= Face3DEdgeFlags.Fourth;
-                }
-
-                Vector3 v1 = this.Vertexes[Math.Abs(indexV1) - 1];
-                Vector3 v2 = this.Vertexes[Math.Abs(indexV2) - 1];
-                Vector3 v3 = this.Vertexes[Math.Abs(indexV3) - 1];
-                Vector3 v4 = this.Vertexes[Math.Abs(indexV4) - 1];
-
-                Face3D face3D = new Face3D
+                Point point = new Point
                 {
                     Layer = (Layer) faceLayer.Clone(),
                     Linetype = (Linetype) this.Linetype.Clone(),
@@ -267,83 +202,147 @@ namespace netDxf.Entities
                     Transparency = (Transparency) this.Transparency.Clone(),
                     LinetypeScale = this.LinetypeScale,
                     Normal = this.Normal,
-                    FirstVertex = v1,
-                    SecondVertex = v2,
-                    ThirdVertex = v3,
-                    FourthVertex = v4,
-                    EdgeFlags = edgeVisibility,
+                    Position = this.Vertexes[Math.Abs(face.VertexIndexes[0]) - 1],
                 };
-
-                entities.Add(face3D);
+                entities.Add(point);
+                continue;
+            }
+            if (face.VertexIndexes.Length == 2)
+            {
+                Line line = new Line
+                {
+                    Layer = (Layer) faceLayer.Clone(),
+                    Linetype = (Linetype) this.Linetype.Clone(),
+                    Color = (AciColor) faceColor.Clone(),
+                    Lineweight = this.Lineweight,
+                    Transparency = (Transparency) this.Transparency.Clone(),
+                    LinetypeScale = this.LinetypeScale,
+                    Normal = this.Normal,
+                    StartPoint = this.Vertexes[Math.Abs(face.VertexIndexes[0]) - 1],
+                    EndPoint = this.Vertexes[Math.Abs(face.VertexIndexes[1]) - 1],
+                };
+                entities.Add(line);
+                continue;
             }
 
-            return entities;
-        }
+            Face3DEdgeFlags edgeVisibility = Face3DEdgeFlags.None;
 
-        #endregion
+            short indexV1 = face.VertexIndexes[0];
+            short indexV2 = face.VertexIndexes[1];
+            short indexV3 = face.VertexIndexes[2];
+            // Polyface mesh faces are made of 3 or 4 vertexes, we will repeat the third vertex if the number of face vertexes is three
+            int indexV4 = face.VertexIndexes.Length == 3 ? face.VertexIndexes[2] : face.VertexIndexes[3];
 
-        #region overrides
-
-        /// <summary>
-        /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
-        /// </summary>
-        /// <param name="transformation">Transformation matrix.</param>
-        /// <param name="translation">Translation vector.</param>
-        /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
-        public override void TransformBy(Matrix3 transformation, Vector3 translation)
-        {
-            for (int i = 0; i < this.vertexes.Length; i++)
+            if (indexV1 < 0)
             {
-                this.vertexes[i] = transformation * this.vertexes[i] + translation;
+                edgeVisibility |= Face3DEdgeFlags.First;
             }
 
-            Vector3 newNormal = transformation * this.Normal;
-            if (Vector3.Equals(Vector3.Zero, newNormal))
+            if (indexV2 < 0)
             {
-                newNormal = this.Normal;
+                edgeVisibility |= Face3DEdgeFlags.Second;
             }
-            this.Normal = newNormal;
-        }
 
-        /// <summary>
-        /// Creates a new PolyfaceMesh that is a copy of the current instance.
-        /// </summary>
-        /// <returns>A new PolyfaceMesh that is a copy of this instance.</returns>
-        public override object Clone()
-        {
-            PolyfaceMesh entity = new PolyfaceMesh(this.vertexes, this.faces)
+            if (indexV3 < 0)
             {
-                //EntityObject properties
-                Layer = (Layer) this.Layer.Clone(),
+                edgeVisibility |= Face3DEdgeFlags.Third;
+            }
+
+            if (indexV4 < 0)
+            {
+                edgeVisibility |= Face3DEdgeFlags.Fourth;
+            }
+
+            Vector3 v1 = this.Vertexes[Math.Abs(indexV1) - 1];
+            Vector3 v2 = this.Vertexes[Math.Abs(indexV2) - 1];
+            Vector3 v3 = this.Vertexes[Math.Abs(indexV3) - 1];
+            Vector3 v4 = this.Vertexes[Math.Abs(indexV4) - 1];
+
+            Face3D face3D = new Face3D
+            {
+                Layer = (Layer) faceLayer.Clone(),
                 Linetype = (Linetype) this.Linetype.Clone(),
-                Color = (AciColor) this.Color.Clone(),
+                Color = (AciColor) faceColor.Clone(),
                 Lineweight = this.Lineweight,
                 Transparency = (Transparency) this.Transparency.Clone(),
                 LinetypeScale = this.LinetypeScale,
                 Normal = this.Normal,
-                IsVisible = this.IsVisible,
-                //PolyfaceMesh properties
-                Flags = this.flags
-
+                FirstVertex = v1,
+                SecondVertex = v2,
+                ThirdVertex = v3,
+                FourthVertex = v4,
+                EdgeFlags = edgeVisibility,
             };
 
-            foreach (XData data in this.XData.Values)
-            {
-                entity.XData.Add((XData) data.Clone());
-            }
-
-            return entity;
+            entities.Add(face3D);
         }
 
-        #endregion
-
-        #region PolyfaceMeshFace events
-
-        private void PolyfaceMeshFace_LayerChanged(PolyfaceMeshFace sender, TableObjectChangedEventArgs<Layer> e)
-        {
-            e.NewValue = this.OnPolyfaceMeshFaceLayerChangedEvent(e.OldValue, e.NewValue);
-        }
-
-        #endregion
+        return entities;
     }
+
+    #endregion
+
+    #region overrides
+
+    /// <summary>
+    /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
+    /// </summary>
+    /// <param name="transformation">Transformation matrix.</param>
+    /// <param name="translation">Translation vector.</param>
+    /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    public override void TransformBy(Matrix3 transformation, Vector3 translation)
+    {
+        for (int i = 0; i < this.vertexes.Length; i++)
+        {
+            this.vertexes[i] = transformation * this.vertexes[i] + translation;
+        }
+
+        Vector3 newNormal = transformation * this.Normal;
+        if (Vector3.Equals(Vector3.Zero, newNormal))
+        {
+            newNormal = this.Normal;
+        }
+        this.Normal = newNormal;
+    }
+
+    /// <summary>
+    /// Creates a new PolyfaceMesh that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new PolyfaceMesh that is a copy of this instance.</returns>
+    public override object Clone()
+    {
+        PolyfaceMesh entity = new PolyfaceMesh(this.vertexes, this.faces)
+        {
+            //EntityObject properties
+            Layer = (Layer) this.Layer.Clone(),
+            Linetype = (Linetype) this.Linetype.Clone(),
+            Color = (AciColor) this.Color.Clone(),
+            Lineweight = this.Lineweight,
+            Transparency = (Transparency) this.Transparency.Clone(),
+            LinetypeScale = this.LinetypeScale,
+            Normal = this.Normal,
+            IsVisible = this.IsVisible,
+            //PolyfaceMesh properties
+            Flags = this.flags
+
+        };
+
+        foreach (XData data in this.XData.Values)
+        {
+            entity.XData.Add((XData) data.Clone());
+        }
+
+        return entity;
+    }
+
+    #endregion
+
+    #region PolyfaceMeshFace events
+
+    private void PolyfaceMeshFace_LayerChanged(PolyfaceMeshFace sender, TableObjectChangedEventArgs<Layer> e)
+    {
+        e.NewValue = this.OnPolyfaceMeshFaceLayerChangedEvent(e.OldValue, e.NewValue);
+    }
+
+    #endregion
 }

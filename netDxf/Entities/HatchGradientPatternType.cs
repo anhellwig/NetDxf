@@ -23,65 +23,64 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Gradient pattern types.
+/// </summary>
+public enum HatchGradientPatternType
 {
     /// <summary>
-    /// Gradient pattern types.
+    /// Linear.
     /// </summary>
-    public enum HatchGradientPatternType
-    {
-        /// <summary>
-        /// Linear.
-        /// </summary>
-        [StringValue("LINEAR")]
-        Linear = 0,
+    [StringValue("LINEAR")]
+    Linear = 0,
 
-        /// <summary>
-        /// Cylinder.
-        /// </summary>
-        [StringValue("CYLINDER")]
-        Cylinder = 1,
+    /// <summary>
+    /// Cylinder.
+    /// </summary>
+    [StringValue("CYLINDER")]
+    Cylinder = 1,
 
-        /// <summary>
-        /// Inverse cylinder.
-        /// </summary>
-        [StringValue("INVCYLINDER")]
-        InvCylinder = 2,
+    /// <summary>
+    /// Inverse cylinder.
+    /// </summary>
+    [StringValue("INVCYLINDER")]
+    InvCylinder = 2,
 
-        /// <summary>
-        /// Spherical.
-        /// </summary>
-        [StringValue("SPHERICAL")]
-        Spherical = 3,
+    /// <summary>
+    /// Spherical.
+    /// </summary>
+    [StringValue("SPHERICAL")]
+    Spherical = 3,
 
-        /// <summary>
-        /// Inverse spherical.
-        /// </summary>
-        [StringValue("INVSPHERICAL")]
-        InvSpherical = 4,
+    /// <summary>
+    /// Inverse spherical.
+    /// </summary>
+    [StringValue("INVSPHERICAL")]
+    InvSpherical = 4,
 
-        /// <summary>
-        /// Hemispherical.
-        /// </summary>
-        [StringValue("HEMISPHERICAL")]
-        Hemispherical = 5,
+    /// <summary>
+    /// Hemispherical.
+    /// </summary>
+    [StringValue("HEMISPHERICAL")]
+    Hemispherical = 5,
 
-        /// <summary>
-        /// Inverse hemispherical.
-        /// </summary>
-        [StringValue("INVHEMISPHERICAL")]
-        InvHemispherical = 6,
+    /// <summary>
+    /// Inverse hemispherical.
+    /// </summary>
+    [StringValue("INVHEMISPHERICAL")]
+    InvHemispherical = 6,
 
-        /// <summary>
-        /// Curved.
-        /// </summary>
-        [StringValue("CURVED")]
-        Curved = 7,
+    /// <summary>
+    /// Curved.
+    /// </summary>
+    [StringValue("CURVED")]
+    Curved = 7,
 
-        /// <summary>
-        /// Inverse curved.
-        /// </summary>
-        [StringValue("INVCURVED")]
-        InvCurved = 8
-    }
+    /// <summary>
+    /// Inverse curved.
+    /// </summary>
+    [StringValue("INVCURVED")]
+    InvCurved = 8
 }

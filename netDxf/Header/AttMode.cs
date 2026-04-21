@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Header
+namespace netDxf.Header;
+
+/// <summary>
+/// Defines the attribute visibility.
+/// </summary>
+public enum AttMode
 {
     /// <summary>
-    /// Defines the attribute visibility.
+    /// None.
     /// </summary>
-    public enum AttMode
-    {
-        /// <summary>
-        /// None.
-        /// </summary>
-        None = 0,
+    None = 0,
 
-        /// <summary>
-        /// Normal.
-        /// </summary>
-        Normal = 1,
+    /// <summary>
+    /// Normal.
+    /// </summary>
+    Normal = 1,
 
-        /// <summary>
-        /// All.
-        /// </summary>
-        All = 2
-    }
+    /// <summary>
+    /// All.
+    /// </summary>
+    All = 2
 }

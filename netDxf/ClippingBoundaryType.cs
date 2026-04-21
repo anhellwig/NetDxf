@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf
+namespace netDxf;
+
+/// <summary>
+/// Image clipping boundary type.
+/// </summary>
+public enum ClippingBoundaryType
 {
     /// <summary>
-    /// Image clipping boundary type.
+    /// Rectangular.
     /// </summary>
-    public enum ClippingBoundaryType
-    {
-        /// <summary>
-        /// Rectangular.
-        /// </summary>
-        Rectangular = 1,
+    Rectangular = 1,
 
-        /// <summary>
-        /// Polygonal.
-        /// </summary>
-        Polygonal = 2
-    }
+    /// <summary>
+    /// Polygonal.
+    /// </summary>
+    Polygonal = 2
 }

@@ -23,41 +23,40 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Defines the portion of paper space to output to the media.
+/// </summary>
+public enum PlotType
 {
     /// <summary>
-    /// Defines the portion of paper space to output to the media.
+    /// Last screen display
     /// </summary>
-    public enum PlotType
-    {
-        /// <summary>
-        /// Last screen display
-        /// </summary>
-        LastScreenDisplay = 0,
+    LastScreenDisplay = 0,
 
-        /// <summary>
-        /// Drawing extents.
-        /// </summary>
-        DrawingExtents = 1,
+    /// <summary>
+    /// Drawing extents.
+    /// </summary>
+    DrawingExtents = 1,
 
-        /// <summary>
-        /// Drawing limits.
-        /// </summary>
-        DrawingLimits = 2,
+    /// <summary>
+    /// Drawing limits.
+    /// </summary>
+    DrawingLimits = 2,
 
-        /// <summary>
-        /// View specified by the plot view name.
-        /// </summary>
-        View = 3,
+    /// <summary>
+    /// View specified by the plot view name.
+    /// </summary>
+    View = 3,
 
-        /// <summary>
-        /// Window specified by the upper-right and bottom-left window corners.
-        /// </summary>
-        Window = 4,
+    /// <summary>
+    /// Window specified by the upper-right and bottom-left window corners.
+    /// </summary>
+    Window = 4,
 
-        /// <summary>
-        /// Layout information.
-        /// </summary>
-        LayoutInformation = 5
-    }
+    /// <summary>
+    /// Layout information.
+    /// </summary>
+    LayoutInformation = 5
 }

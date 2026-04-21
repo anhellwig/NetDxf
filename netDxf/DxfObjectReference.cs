@@ -23,41 +23,40 @@
 // 
 #endregion
 
-namespace netDxf
+namespace netDxf;
+
+/// <summary>
+/// Represent a reference to a TableObject.
+/// </summary>
+public class DxfObjectReference
 {
+    private readonly DxfObject reference;
+    private readonly int uses;
+
     /// <summary>
-    /// Represent a reference to a TableObject.
+    /// Initializes a new instance of the <c>DxfObjectReference</c> class.
     /// </summary>
-    public class DxfObjectReference
+    /// <param name="reference">DxfObject reference.</param>
+    /// <param name="uses">Number of times the specified reference uses the table object.</param>
+    public DxfObjectReference(DxfObject reference, int uses)
     {
-        private readonly DxfObject reference;
-        private readonly int uses;
+        this.reference = reference;
+        this.uses = uses;
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the <c>DxfObjectReference</c> class.
-        /// </summary>
-        /// <param name="reference">DxfObject reference.</param>
-        /// <param name="uses">Number of times the specified reference uses the table object.</param>
-        public DxfObjectReference(DxfObject reference, int uses)
-        {
-            this.reference = reference;
-            this.uses = uses;
-        }
+    /// <summary>
+    /// Gets the DxfObject that references the table object.
+    /// </summary>
+    public DxfObject Reference
+    {
+        get { return this.reference; }
+    }
 
-        /// <summary>
-        /// Gets the DxfObject that references the table object.
-        /// </summary>
-        public DxfObject Reference
-        {
-            get { return this.reference; }
-        }
-
-        /// <summary>
-        /// Gets the number of times this reference uses the table object.
-        /// </summary>
-        public int Uses
-        {
-            get { return this.uses; }
-        }
+    /// <summary>
+    /// Gets the number of times this reference uses the table object.
+    /// </summary>
+    public int Uses
+    {
+        get { return this.uses; }
     }
 }

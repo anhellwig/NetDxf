@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Justification.
+/// </summary>
+public enum MLineJustification
 {
     /// <summary>
-    /// Justification.
+    /// Top.
     /// </summary>
-    public enum MLineJustification
-    {
-        /// <summary>
-        /// Top.
-        /// </summary>
-        Top = 0,
+    Top = 0,
 
-        /// <summary>
-        /// Zero.
-        /// </summary>
-        Zero = 1,
+    /// <summary>
+    /// Zero.
+    /// </summary>
+    Zero = 1,
 
-        /// <summary>
-        /// Bottom.
-        /// </summary>
-        Bottom = 2
-    }
+    /// <summary>
+    /// Bottom.
+    /// </summary>
+    Bottom = 2
 }

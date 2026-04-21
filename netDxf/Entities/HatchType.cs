@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Hatch pattern type.
+/// </summary>
+public enum HatchType
 {
     /// <summary>
-    /// Hatch pattern type.
+    /// User defined.
     /// </summary>
-    public enum HatchType
-    {
-        /// <summary>
-        /// User defined.
-        /// </summary>
-        UserDefined = 0,
+    UserDefined = 0,
 
-        /// <summary>
-        /// Predefined.
-        /// </summary>
-        Predefined = 1,
+    /// <summary>
+    /// Predefined.
+    /// </summary>
+    Predefined = 1,
 
-        /// <summary>
-        /// Custom.
-        /// </summary>
-        Custom = 2
-    }
+    /// <summary>
+    /// Custom.
+    /// </summary>
+    Custom = 2
 }

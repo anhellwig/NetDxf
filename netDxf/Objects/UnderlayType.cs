@@ -23,26 +23,25 @@
 // 
 #endregion
 
-namespace netDxf.Objects
+namespace netDxf.Objects;
+
+/// <summary>
+/// Defines the different underlay documents available.
+/// </summary>
+public enum UnderlayType
 {
     /// <summary>
-    /// Defines the different underlay documents available.
+    /// DGN
     /// </summary>
-    public enum UnderlayType
-    {
-        /// <summary>
-        /// DGN
-        /// </summary>
-        DGN,
+    DGN,
 
-        /// <summary>
-        /// DWF
-        /// </summary>
-        DWF,
+    /// <summary>
+    /// DWF
+    /// </summary>
+    DWF,
 
-        /// <summary>
-        /// PDF
-        /// </summary>
-        PDF
-    }
+    /// <summary>
+    /// PDF
+    /// </summary>
+    PDF
 }

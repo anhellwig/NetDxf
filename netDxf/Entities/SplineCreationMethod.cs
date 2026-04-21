@@ -23,21 +23,20 @@
 // 
 #endregion
 
-namespace netDxf.Entities
+namespace netDxf.Entities;
+
+/// <summary>
+/// Defines how the spline entity was created.
+/// </summary>
+public enum SplineCreationMethod
 {
     /// <summary>
-    /// Defines how the spline entity was created.
+    /// Creates a degree 3 (cubic) B-spline by specifying fit points that the spline must pass through.
     /// </summary>
-    public enum SplineCreationMethod
-    {
-        /// <summary>
-        /// Creates a degree 3 (cubic) B-spline by specifying fit points that the spline must pass through.
-        /// </summary>
-        FitPoints,
+    FitPoints,
 
-        /// <summary>
-        /// Creates a spline by specifying control points.
-        /// </summary>
-        ControlPoints
-    }
+    /// <summary>
+    /// Creates a spline by specifying control points.
+    /// </summary>
+    ControlPoints
 }

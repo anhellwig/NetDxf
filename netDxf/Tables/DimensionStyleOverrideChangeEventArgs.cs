@@ -25,40 +25,39 @@
 
 using System;
 
-namespace netDxf.Tables
+namespace netDxf.Tables;
+
+public class DimensionStyleOverrideChangeEventArgs :
+    EventArgs
 {
-    public class DimensionStyleOverrideChangeEventArgs :
-        EventArgs
+    #region private fields
+
+    private readonly DimensionStyleOverride item;
+
+    #endregion
+
+    #region constructor
+
+    /// <summary>
+    /// Initializes a new instance of <c>DimensionStyleOverrideChangeEventArgs</c>.
+    /// </summary>
+    /// <param name="item">The DimensionStyleOverride that is being added or removed from the insert.</param>
+    public DimensionStyleOverrideChangeEventArgs(DimensionStyleOverride item)
     {
-        #region private fields
-
-        private readonly DimensionStyleOverride item;
-
-        #endregion
-
-        #region constructor
-
-        /// <summary>
-        /// Initializes a new instance of <c>DimensionStyleOverrideChangeEventArgs</c>.
-        /// </summary>
-        /// <param name="item">The DimensionStyleOverride that is being added or removed from the insert.</param>
-        public DimensionStyleOverrideChangeEventArgs(DimensionStyleOverride item)
-        {
-            this.item = item;
-        }
-
-        #endregion
-
-        #region public properties
-
-        /// <summary>
-        /// Gets the DimensionStyleOverride that is being added or removed.
-        /// </summary>
-        public DimensionStyleOverride Item
-        {
-            get { return this.item; }
-        }
-
-        #endregion
+        this.item = item;
     }
+
+    #endregion
+
+    #region public properties
+
+    /// <summary>
+    /// Gets the DimensionStyleOverride that is being added or removed.
+    /// </summary>
+    public DimensionStyleOverride Item
+    {
+        get { return this.item; }
+    }
+
+    #endregion
 }
