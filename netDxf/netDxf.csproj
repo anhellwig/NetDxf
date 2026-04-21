@@ -4,25 +4,23 @@
     <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
     <Version>3.0.1</Version>
     <Authors>Daniel Carvajal</Authors>
-    <Owners>haplokuon</Owners>
-    <Company>netDxf</Company>
-    <Product />
     <Copyright>Daniel Carvajal © 2023</Copyright>
-    <Description>.net Dxf Reader-Writer</Description>
+    <Description>.NET DXF File Reader and Writer</Description>
     <SignAssembly>true</SignAssembly>
     <DelaySign>false</DelaySign>
     <AssemblyOriginatorKeyFile>netDxf.snk</AssemblyOriginatorKeyFile>
-    <PackageProjectUrl>https://github.com/haplokuon/netDxf</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/haplokuon/netDxf</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/anhellwig/NetDxf</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/anhellwig/NetDxf.git</RepositoryUrl>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <PackageLicenseFile></PackageLicenseFile>
-    <PackageReleaseNotes>netDxf is a .net library programmed in C# to read and write AutoCAD DXF files. It supports AutoCad2000, AutoCad2004, AutoCad2007, AutoCad2010, AutoCad2013, and AutoCad2018 DXF database versions, in both text and binary format.</PackageReleaseNotes>
-    <PackageTags>netDxf, Dxf, Dxf reader, Dxf writer, AutoCad</PackageTags>
+    <PackageReleaseNotes>NetDxf is a .net library programmed in C# to read and write AutoCAD DXF files. It supports AutoCad2000, AutoCad2004, AutoCad2007, AutoCad2010, AutoCad2013, and AutoCad2018 DXF database versions, in both text and binary format.</PackageReleaseNotes>
+    <PackageTags>NetDxf, DXF, DXF reader, DXF writer, AutoCad</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Title>netDxf</Title>
+    <Title>AHe.NetDxf</Title>
     <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <AssemblyName>AHe.NetDxf</AssemblyName>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
