@@ -367,7 +367,7 @@ namespace netDxf.Tables
 
         #region public methods
 
-#if NET4X
+#if NETFRAMEWORK
 
         /// <summary>
         /// Find the font family name of an specified TTF font file. Only available for Net Framework 4.5 builds.

@@ -146,7 +146,7 @@ namespace netDxf.Objects
 
         }
 
-#if NET4X
+#if NETFRAMEWORK
 
         ///  <summary>
         ///  Initializes a new instance of the <c>ImageDefinition</c> class. Only available for Net Framework 4.5 builds.

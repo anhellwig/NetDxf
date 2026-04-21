@@ -37,8 +37,4 @@
     <DefineConstants>TRACE</DefineConstants>
   </PropertyGroup>
 
-  <PropertyGroup Condition=" '$(TargetFramework)' == 'net48'">
-    <DefineConstants>NET4X</DefineConstants>
-  </PropertyGroup>
-  
 </Project>
