@@ -41,10 +41,9 @@ public class AttributeDefinition :
     DxfObject,
     ICloneable
 {
-    #region delegates and events
-
     public delegate void LayerChangedEventHandler(AttributeDefinition sender, TableObjectChangedEventArgs<Layer> e);
     public event LayerChangedEventHandler LayerChanged;
+
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = this.LayerChanged;
@@ -59,6 +58,7 @@ public class AttributeDefinition :
 
     public delegate void LinetypeChangedEventHandler(AttributeDefinition sender, TableObjectChangedEventArgs<Linetype> e);
     public event LinetypeChangedEventHandler LinetypeChanged;
+
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = this.LinetypeChanged;
@@ -85,10 +85,6 @@ public class AttributeDefinition :
         return newTextStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private AciColor color;
     private Layer layer;
     private Linetype linetype;
@@ -112,10 +108,6 @@ public class AttributeDefinition :
     private TextAlignment alignment;
     private bool isBackward;
     private bool isUpsideDown;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>AttributeDefinition</c> class.
@@ -178,10 +170,6 @@ public class AttributeDefinition :
         this.normal = Vector3.UnitZ;
 
     }
-
-    #endregion
-
-    #region public property
 
     /// <summary>
     /// Gets or sets the entity <see cref="AciColor">color</see>.
@@ -476,10 +464,6 @@ public class AttributeDefinition :
         internal set { base.Owner = value; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Moves, scales, and/or rotates the current attribute definition given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -539,7 +523,7 @@ public class AttributeDefinition :
             else
             {
                 newObliqueAngle = 90 + (newRotation - newObliqueAngle);
-            }              
+            }
         }
         else
         {
@@ -664,10 +648,6 @@ public class AttributeDefinition :
         this.TransformBy(m, v);
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Creates a new AttributeDefinition that is a copy of the current instance.
     /// </summary>
@@ -677,11 +657,11 @@ public class AttributeDefinition :
         AttributeDefinition entity = new AttributeDefinition(this.tag)
         {
             //Attribute definition properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -691,7 +671,7 @@ public class AttributeDefinition :
             Width = this.width,
             WidthFactor = this.widthFactor,
             ObliqueAngle = this.obliqueAngle,
-            Style = (TextStyle) this.style.Clone(),
+            Style = (TextStyle)this.style.Clone(),
             Position = this.position,
             Flags = this.flags,
             Rotation = this.rotation,
@@ -702,11 +682,9 @@ public class AttributeDefinition :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

@@ -34,8 +34,6 @@ namespace netDxf.Objects;
 public class LayerStateProperties :
     ICloneable
 {
-    #region private fields
-
     private readonly string name;
     private LayerPropertiesFlags flags;
     private string linetype;
@@ -43,10 +41,6 @@ public class LayerStateProperties :
     private Lineweight lineweight;
     private Transparency transparency;
     //private string plotStyle;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>LayerStateProperties</c> class.
@@ -79,15 +73,11 @@ public class LayerStateProperties :
         if (layer.IsLocked) this.flags |= LayerPropertiesFlags.Locked;
         if (layer.Plot) this.flags |= LayerPropertiesFlags.Plot;
         this.linetype = layer.Linetype.Name;
-        this.color = (AciColor) layer.Color.Clone();
+        this.color = (AciColor)layer.Color.Clone();
         this.lineweight = layer.Lineweight;
-        this.transparency = (Transparency) layer.Transparency.Clone();
+        this.transparency = (Transparency)layer.Transparency.Clone();
         //this.plotStyle = "Color_" + layer.Color.Index;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the layer properties name.
@@ -158,10 +148,6 @@ public class LayerStateProperties :
     //    set { this.plotStyle = value; }
     //}
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Copy the layer to the current layer state properties.
     /// </summary>
@@ -198,7 +184,7 @@ public class LayerStateProperties :
         }
         if (options.HasFlag(LayerPropertiesRestoreFlags.Color))
         {
-            this.color = (AciColor) layer.Color.Clone();
+            this.color = (AciColor)layer.Color.Clone();
         }
         if (options.HasFlag(LayerPropertiesRestoreFlags.Lineweight))
         {
@@ -206,7 +192,7 @@ public class LayerStateProperties :
         }
         if (options.HasFlag(LayerPropertiesRestoreFlags.Transparency))
         {
-            this.transparency = (Transparency) layer.Transparency.Clone();
+            this.transparency = (Transparency)layer.Transparency.Clone();
         }
     }
 
@@ -222,7 +208,7 @@ public class LayerStateProperties :
             throw new ArgumentException("Only a layer with the same name can be copied.", nameof(layer));
         }
 
-        if(options.HasFlag(LayerPropertiesRestoreFlags.Hidden))
+        if (options.HasFlag(LayerPropertiesRestoreFlags.Hidden))
         {
             layer.IsVisible = !this.flags.HasFlag(LayerPropertiesFlags.Hidden);
         }
@@ -247,11 +233,11 @@ public class LayerStateProperties :
                 line = doc.Linetypes[this.LinetypeName];
             }
             layer.Linetype = line ?? new Linetype(this.LinetypeName);
-            
+
         }
         if (options.HasFlag(LayerPropertiesRestoreFlags.Color))
         {
-            layer.Color = (AciColor) this.Color.Clone();
+            layer.Color = (AciColor)this.Color.Clone();
         }
         if (options.HasFlag(LayerPropertiesRestoreFlags.Lineweight))
         {
@@ -259,7 +245,7 @@ public class LayerStateProperties :
         }
         if (options.HasFlag(LayerPropertiesRestoreFlags.Transparency))
         {
-            layer.Transparency = (Transparency) this.Transparency.Clone();
+            layer.Transparency = (Transparency)this.Transparency.Clone();
         }
     }
 
@@ -318,23 +304,16 @@ public class LayerStateProperties :
         return true;
     }
 
-    #endregion
-
-    #region ICloneable
-
     public object Clone()
     {
         return new LayerStateProperties(this.name)
         {
             Flags = this.flags,
             LinetypeName = this.linetype,
-            Color = (AciColor) this.color.Clone(),
+            Color = (AciColor)this.color.Clone(),
             Lineweight = this.lineweight,
-            Transparency = (Transparency) this.transparency.Clone(),
+            Transparency = (Transparency)this.transparency.Clone(),
             //PlotStyleName = this.plotStyle
         };
     }
-
-    #endregion
-
 }

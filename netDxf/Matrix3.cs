@@ -35,8 +35,6 @@ namespace netDxf;
 public struct Matrix3 :
     IEquatable<Matrix3>
 {
-    #region private fields
-
     private double m11;
     private double m12;
     private double m13;
@@ -46,13 +44,8 @@ public struct Matrix3 :
     private double m31;
     private double m32;
     private double m33;
-
     private bool dirty;
     private bool isIdentity;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of Matrix3.
@@ -86,10 +79,6 @@ public struct Matrix3 :
         this.isIdentity = false;
     }
 
-    #endregion
-
-    #region constants
-
     /// <summary>
     /// Gets the zero matrix.
     /// </summary>
@@ -99,7 +88,8 @@ public struct Matrix3 :
         {
             return new Matrix3(0.0, 0.0, 0.0,
                                0.0, 0.0, 0.0,
-                               0.0, 0.0, 0.0) {dirty = false, isIdentity = false};
+                               0.0, 0.0, 0.0)
+            { dirty = false, isIdentity = false };
         }
     }
 
@@ -112,13 +102,10 @@ public struct Matrix3 :
         {
             return new Matrix3(1.0, 0.0, 0.0,
                                0.0, 1.0, 0.0,
-                               0.0, 0.0, 1.0) {dirty = false, isIdentity = true};
+                               0.0, 0.0, 1.0)
+            { dirty = false, isIdentity = true };
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the matrix element [0,0].
@@ -441,10 +428,6 @@ public struct Matrix3 :
         }
     }
 
-    #endregion
-
-    #region overloaded operators
-
     /// <summary>
     /// Matrix addition.
     /// </summary>
@@ -515,9 +498,9 @@ public struct Matrix3 :
             return a;
         }
 
-        return new Matrix3(a.M11*b.M11 + a.M12*b.M21 + a.M13*b.M31, a.M11*b.M12 + a.M12*b.M22 + a.M13*b.M32, a.M11*b.M13 + a.M12*b.M23 + a.M13*b.M33,
-                           a.M21*b.M11 + a.M22*b.M21 + a.M23*b.M31, a.M21*b.M12 + a.M22*b.M22 + a.M23*b.M32, a.M21*b.M13 + a.M22*b.M23 + a.M23*b.M33,
-                           a.M31*b.M11 + a.M32*b.M21 + a.M33*b.M31, a.M31*b.M12 + a.M32*b.M22 + a.M33*b.M32, a.M31*b.M13 + a.M32*b.M23 + a.M33*b.M33);
+        return new Matrix3(a.M11 * b.M11 + a.M12 * b.M21 + a.M13 * b.M31, a.M11 * b.M12 + a.M12 * b.M22 + a.M13 * b.M32, a.M11 * b.M13 + a.M12 * b.M23 + a.M13 * b.M33,
+                           a.M21 * b.M11 + a.M22 * b.M21 + a.M23 * b.M31, a.M21 * b.M12 + a.M22 * b.M22 + a.M23 * b.M32, a.M21 * b.M13 + a.M22 * b.M23 + a.M23 * b.M33,
+                           a.M31 * b.M11 + a.M32 * b.M21 + a.M33 * b.M31, a.M31 * b.M12 + a.M32 * b.M22 + a.M33 * b.M32, a.M31 * b.M13 + a.M32 * b.M23 + a.M33 * b.M33);
     }
 
     /// <summary>
@@ -566,8 +549,8 @@ public struct Matrix3 :
     /// <remarks>Matrix3 adopts the convention of using column vectors.</remarks>
     public static Vector3 Multiply(Matrix3 a, Vector3 u)
     {
-        return a.IsIdentity ? u : new Vector3(a.M11 * u.X + a.M12 * u.Y + a.M13 * u.Z, 
-                                              a.M21 * u.X + a.M22 * u.Y + a.M23 * u.Z, 
+        return a.IsIdentity ? u : new Vector3(a.M11 * u.X + a.M12 * u.Y + a.M13 * u.Z,
+                                              a.M21 * u.X + a.M22 * u.Y + a.M23 * u.Z,
                                               a.M31 * u.X + a.M32 * u.Y + a.M33 * u.Z);
     }
 
@@ -618,10 +601,6 @@ public struct Matrix3 :
     {
         return !Equals(u, v);
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Calculate the determinant of the actual matrix.
@@ -683,11 +662,6 @@ public struct Matrix3 :
                                                         this.m12, this.m22, this.m32,
                                                         this.m13, this.m23, this.m33);
     }
-
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     /// Builds a rotation matrix for a rotation around the x-axis.
@@ -785,10 +759,6 @@ public struct Matrix3 :
                            -2.0 * a * c, -2.0 * b * c, 1.0 - 2.0 * c * c);
     }
 
-    #endregion
-
-    #region comparison methods
-
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
@@ -868,10 +838,6 @@ public struct Matrix3 :
             this.M31.GetHashCode() ^ this.M32.GetHashCode() ^ this.M33.GetHashCode();
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
@@ -900,6 +866,4 @@ public struct Matrix3 :
         s.Append(string.Format("|{0}{3} {1}{3} {2}|", this.m31.ToString(provider), this.m32.ToString(provider), this.m33.ToString(provider), separator));
         return s.ToString();
     }
-
-    #endregion
 }

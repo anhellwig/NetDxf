@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class ApplicationRegistries :
     TableObjects<ApplicationRegistry>
 {
-    #region constructor
-
     internal ApplicationRegistries(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class ApplicationRegistries :
         : base(document, DxfObjectCode.ApplicationIdTable, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds an application registry to the list.
@@ -142,10 +136,6 @@ public sealed class ApplicationRegistries :
         return true;
     }
 
-    #endregion
-
-    #region TableObject events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -154,13 +144,11 @@ public sealed class ApplicationRegistries :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (ApplicationRegistry) sender);
+        this.List.Add(e.NewValue, (ApplicationRegistry)sender);
 
         List<DxfObjectReference> refs = this.References[sender.Name].ToList();
         this.References.Remove(sender.Name);
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

@@ -36,13 +36,7 @@ namespace netDxf.Collections;
 public sealed class AttributeCollection :
     IReadOnlyList<Attribute>
 {
-    #region private fields
-
     private readonly List<Attribute> innerArray;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>AttributeCollection</c> with the specified collection of attributes.
@@ -64,10 +58,6 @@ public sealed class AttributeCollection :
         }
         this.innerArray = new List<Attribute>(attributes);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the number of object contained in the collection.
@@ -94,10 +84,6 @@ public sealed class AttributeCollection :
     {
         get { return this.innerArray[index]; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Determines whether an attribute is in the collection.
@@ -163,14 +149,8 @@ public sealed class AttributeCollection :
         return this.innerArray.GetEnumerator();
     }
 
-    #endregion
-
-    #region private methods
-
     IEnumerator IEnumerable.GetEnumerator()
     {
         return this.GetEnumerator();
     }
-
-    #endregion
 }

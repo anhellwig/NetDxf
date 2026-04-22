@@ -34,14 +34,8 @@ namespace netDxf.Tables;
 public class TableObjectChangedEventArgs<T> :
     EventArgs
 {
-    #region private fields
-
     private readonly T oldValue;
     private T newValue;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>TableObjectModifiedEventArgs</c>.
@@ -53,10 +47,6 @@ public class TableObjectChangedEventArgs<T> :
         this.oldValue = oldTable;
         this.newValue = newTable;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the previous property value.
@@ -74,6 +64,4 @@ public class TableObjectChangedEventArgs<T> :
         get { return this.newValue; }
         set { this.newValue = value; }
     }
-
-    #endregion
 }

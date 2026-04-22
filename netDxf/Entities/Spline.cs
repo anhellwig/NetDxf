@@ -36,8 +36,6 @@ namespace netDxf.Entities;
 public class Spline :
     EntityObject
 {
-    #region private fields
-
     public const short MaxDegree = 10;
 
     private readonly Vector3[] fitPoints;
@@ -54,10 +52,6 @@ public class Spline :
     private double knotTolerance = 0.0000001;
     private double ctrlPointTolerance = 0.0000001;
     private double fitTolerance = 0.0000000001;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Spline</c> class.
@@ -149,8 +143,6 @@ public class Spline :
         : this(controlPoints, weights, 3, closedPeriodic)
     {
     }
-
-
     /// <summary>
     /// Initializes a new instance of the <c>Spline</c> class.
     /// </summary>
@@ -243,7 +235,7 @@ public class Spline :
         }
 
         this.degree = degree;
-        
+
         // control points
         if (controlPoints == null)
         {
@@ -326,10 +318,6 @@ public class Spline :
         this.creationMethod = method;
         this.isClosedPeriodic = closedPeriodic;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the spline <see cref="Vector3">fit points</see> list.
@@ -498,10 +486,6 @@ public class Spline :
         get { return this.knots; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Switch the spline direction.
     /// </summary>
@@ -546,13 +530,13 @@ public class Spline :
     {
         IEnumerable<Vector3> vertexes = this.PolygonalVertexes(precision);
         bool closed = this.IsClosed || this.IsClosedPeriodic;
-        Polyline3D poly = new Polyline3D (vertexes)
+        Polyline3D poly = new Polyline3D(vertexes)
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsClosed = closed
@@ -576,11 +560,11 @@ public class Spline :
         bool closed = this.IsClosed || this.IsClosedPeriodic;
         Polyline2D polyline2D = new Polyline2D(vertexes2D)
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsClosed = closed
@@ -720,10 +704,6 @@ public class Spline :
         return vertexes;
     }
 
-    #endregion
-
-    #region private methods
-
     private static double[] CreateKnotVector(int numControlPoints, int degree, bool isPeriodic)
     {
         // create knot vector
@@ -773,7 +753,7 @@ public class Spline :
         double[] knots = new double[numKnots];
 
         int np = degree + 1;
-        int nc =  numKnots / np;
+        int nc = numKnots / np;
         double fact = 1.0 / nc;
         int index = 1;
 
@@ -854,10 +834,6 @@ public class Spline :
         return leftCoefficient * N(knots, i, p - 1, u) + rightCoefficient * N(knots, i + 1, p - 1, u);
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -896,11 +872,11 @@ public class Spline :
             entity = new Spline(new List<Vector3>(this.fitPoints))
             {
                 //EntityObject properties
-                Layer = (Layer) this.Layer.Clone(),
-                Linetype = (Linetype) this.Linetype.Clone(),
-                Color = (AciColor) this.Color.Clone(),
+                Layer = (Layer)this.Layer.Clone(),
+                Linetype = (Linetype)this.Linetype.Clone(),
+                Color = (AciColor)this.Color.Clone(),
                 Lineweight = this.Lineweight,
-                Transparency = (Transparency) this.Transparency.Clone(),
+                Transparency = (Transparency)this.Transparency.Clone(),
                 LinetypeScale = this.LinetypeScale,
                 Normal = this.Normal,
                 IsVisible = this.IsVisible,
@@ -915,11 +891,11 @@ public class Spline :
             entity = new Spline(this.controlPoints, this.weights, this.knots, this.degree, this.fitPoints, this.creationMethod, this.isClosedPeriodic)
             {
                 //EntityObject properties
-                Layer = (Layer) this.Layer.Clone(),
-                Linetype = (Linetype) this.Linetype.Clone(),
-                Color = (AciColor) this.Color.Clone(),
+                Layer = (Layer)this.Layer.Clone(),
+                Linetype = (Linetype)this.Linetype.Clone(),
+                Color = (AciColor)this.Color.Clone(),
                 Lineweight = this.Lineweight,
-                Transparency = (Transparency) this.Transparency.Clone(),
+                Transparency = (Transparency)this.Transparency.Clone(),
                 LinetypeScale = this.LinetypeScale,
                 Normal = this.Normal,
                 //Spline properties
@@ -931,11 +907,9 @@ public class Spline :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

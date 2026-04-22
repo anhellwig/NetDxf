@@ -30,13 +30,7 @@ namespace netDxf.Objects;
 public class MLineStyleElementChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly MLineStyleElement item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>MLineStyleElementChangeEventArgs</c>.
@@ -47,10 +41,6 @@ public class MLineStyleElementChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the item that is being added or removed from the MLineStyle elements list.
     /// </summary>
@@ -58,6 +48,4 @@ public class MLineStyleElementChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

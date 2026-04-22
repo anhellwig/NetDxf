@@ -40,10 +40,9 @@ namespace netDxf.Blocks;
 public class Block :
     TableObject
 {
-    #region delegates and events
-
     public delegate void LayerChangedEventHandler(Block sender, TableObjectChangedEventArgs<Layer> e);
     public event LayerChangedEventHandler LayerChanged;
+
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = this.LayerChanged;
@@ -58,6 +57,7 @@ public class Block :
 
     public delegate void EntityAddedEventHandler(Block sender, BlockEntityChangeEventArgs e);
     public event EntityAddedEventHandler EntityAdded;
+
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
         EntityAddedEventHandler ae = this.EntityAdded;
@@ -69,6 +69,7 @@ public class Block :
 
     public delegate void EntityRemovedEventHandler(Block sender, BlockEntityChangeEventArgs e);
     public event EntityRemovedEventHandler EntityRemoved;
+
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
         EntityRemovedEventHandler ae = this.EntityRemoved;
@@ -80,6 +81,7 @@ public class Block :
 
     public delegate void AttributeDefinitionAddedEventHandler(Block sender, BlockAttributeDefinitionChangeEventArgs e);
     public event AttributeDefinitionAddedEventHandler AttributeDefinitionAdded;
+
     protected virtual void OnAttributeDefinitionAddedEvent(AttributeDefinition item)
     {
         AttributeDefinitionAddedEventHandler ae = this.AttributeDefinitionAdded;
@@ -91,6 +93,7 @@ public class Block :
 
     public delegate void AttributeDefinitionRemovedEventHandler(Block sender, BlockAttributeDefinitionChangeEventArgs e);
     public event AttributeDefinitionRemovedEventHandler AttributeDefinitionRemoved;
+
     protected virtual void OnAttributeDefinitionRemovedEvent(AttributeDefinition item)
     {
         AttributeDefinitionRemovedEventHandler ae = this.AttributeDefinitionRemoved;
@@ -99,10 +102,6 @@ public class Block :
             ae(this, new BlockAttributeDefinitionChangeEventArgs(item));
         }
     }
-
-    #endregion
-
-    #region private fields
 
     private readonly EntityCollection entities;
     private readonly AttributeDefinitionDictionary attributes;
@@ -113,10 +112,6 @@ public class Block :
     private Vector3 origin;
     private readonly string xrefFile;
     private bool forInternalUse;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Default ModelSpace block name.
@@ -143,10 +138,6 @@ public class Block :
     {
         get { return new Block(DefaultPaperSpaceName, null, null, false); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Block</c> class as an external reference drawing. 
@@ -256,10 +247,6 @@ public class Block :
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the name of the table object.
     /// </summary>
@@ -363,7 +350,7 @@ public class Block :
     /// </summary>
     public new BlockRecord Owner
     {
-        get { return (BlockRecord) base.Owner; }
+        get { return (BlockRecord)base.Owner; }
         internal set { base.Owner = value; }
     }
 
@@ -412,10 +399,6 @@ public class Block :
         get { return this.forInternalUse; }
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// Gets or sets the block end object.
     /// </summary>
@@ -423,10 +406,6 @@ public class Block :
     {
         get { return this.end; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Creates a block from the content of a <see cref="DxfDocument">document</see>.
@@ -460,13 +439,13 @@ public class Block :
         // only entities in the ModelSpace will be part of a block
         foreach (EntityObject entity in doc.Layouts[Layout.ModelSpaceName].AssociatedBlock.Entities)
         {
-            block.Entities.Add((EntityObject) entity.Clone());
+            block.Entities.Add((EntityObject)entity.Clone());
         }
 
         // copy the attribute definitions to the new block
         foreach (AttributeDefinition attdef in doc.Layouts[Layout.ModelSpaceName].AssociatedBlock.AttributeDefinitions.Values)
         {
-            block.AttributeDefinitions.Add((AttributeDefinition) attdef.Clone());
+            block.AttributeDefinitions.Add((AttributeDefinition)attdef.Clone());
         }
 
         return block;
@@ -569,21 +548,17 @@ public class Block :
         {
             if (!dwg.Layouts[Layout.ModelSpaceName].AssociatedBlock.AttributeDefinitions.ContainsTag(attdef.Tag))
             {
-                dwg.Layouts[Layout.ModelSpaceName].AssociatedBlock.AttributeDefinitions.Add((AttributeDefinition) attdef.Clone());
+                dwg.Layouts[Layout.ModelSpaceName].AssociatedBlock.AttributeDefinitions.Add((AttributeDefinition)attdef.Clone());
             }
         }
 
         foreach (EntityObject entity in this.entities)
         {
-            dwg.Layouts[Layout.ModelSpaceName].AssociatedBlock.Entities.Add((EntityObject) entity.Clone());
+            dwg.Layouts[Layout.ModelSpaceName].AssociatedBlock.Entities.Add((EntityObject)entity.Clone());
         }
 
         return dwg.Save(file, isBinary);
     }
-
-    #endregion
-
-    #region internal methods
 
     internal new void SetName(string newName, bool checkName)
     {
@@ -593,10 +568,6 @@ public class Block :
         this.Record.Name = newName;
         this.forInternalUse = newName.StartsWith("*");
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -644,7 +615,7 @@ public class Block :
         {
             Description = block.description,
             Flags = block.flags,
-            Layer = (Layer) block.Layer.Clone(),
+            Layer = (Layer)block.Layer.Clone(),
             Origin = block.origin
         };
 
@@ -684,7 +655,7 @@ public class Block :
     /// <returns>A new Block that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        return Clone(this, newName, true) ;
+        return Clone(this, newName, true);
     }
 
     /// <summary>
@@ -717,10 +688,6 @@ public class Block :
         return base.AssignHandle(entityNumber);
     }
 
-    #endregion
-
-    #region Entities collection events
-
     private void Entities_BeforeAddItem(EntityCollection sender, EntityCollectionEventArgs e)
     {
         // null items, entities already owned by another Block, attribute definitions and attributes are not allowed in the entities list.
@@ -746,7 +713,7 @@ public class Block :
     {
         if (e.Item.Type == EntityType.Leader)
         {
-            Leader leader = (Leader) e.Item;
+            Leader leader = (Leader)e.Item;
             if (leader.Annotation != null)
             {
                 this.entities.Add(leader.Annotation);
@@ -754,7 +721,7 @@ public class Block :
         }
         else if (e.Item.Type == EntityType.Hatch)
         {
-            Hatch hatch = (Hatch) e.Item;
+            Hatch hatch = (Hatch)e.Item;
             foreach (HatchBoundaryPath path in hatch.BoundaryPaths)
             {
                 foreach (EntityObject entity in path.Entities)
@@ -765,7 +732,7 @@ public class Block :
         }
         else if (e.Item.Type == EntityType.Viewport)
         {
-            Viewport viewport = (Viewport) e.Item;
+            Viewport viewport = (Viewport)e.Item;
             if (viewport.ClippingBoundary != null)
             {
                 this.entities.Add(viewport.ClippingBoundary);
@@ -793,10 +760,6 @@ public class Block :
         this.OnEntityRemovedEvent(e.Item);
         e.Item.Owner = null;
     }
-
-    #endregion
-
-    #region Attributes dictionary events
 
     private void AttributeDefinitions_BeforeAddItem(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e)
     {
@@ -834,7 +797,7 @@ public class Block :
     private void AttributeDefinitions_BeforeRemoveItem(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e)
     {
         // only attribute definitions owned by the actual block can be removed
-        e.Cancel = !ReferenceEquals(e.Item.Owner, this) ;
+        e.Cancel = !ReferenceEquals(e.Item.Owner, this);
     }
 
     private void AttributeDefinitions_RemoveItem(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e)
@@ -846,6 +809,4 @@ public class Block :
             this.flags &= ~BlockTypeFlags.NonConstantAttributeDefinitions;
         }
     }
-
-    #endregion
 }

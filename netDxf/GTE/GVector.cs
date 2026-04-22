@@ -487,12 +487,12 @@ public class GVector :
                 }
             }
 
-            int size  = v[0].Size;
+            int size = v[0].Size;
             vmin = v[0];
             vmax = vmin;
             for (int j = 1; j < numVectors; ++j)
             {
-                GVector  vec = v[j];
+                GVector vec = v[j];
                 for (int i = 0; i < size; ++i)
                 {
                     if (vec[i] < vmin[i])
@@ -523,7 +523,7 @@ public class GVector :
             return null;
         }
 
-        int size  = v.Size;
+        int size = v.Size;
         GVector result = new GVector(size + 1);
         for (int i = 0; i < size; i++)
         {
@@ -563,7 +563,7 @@ public class GVector :
     // is a (n-inject)-tuple [nonexistent when inject=n].
     public GVector Lift(GVector v, int inject, double value)
     {
-        int size  = v.Size;
+        int size = v.Size;
         GVector result = new GVector(size + 1);
         int i;
         for (i = 0; i < inject; ++i)
@@ -586,7 +586,7 @@ public class GVector :
     // is a (n-1-reject)-tuple [nonexistent when reject=n-1].
     public GVector Project(GVector v, int reject)
     {
-        int size  = v.Size;
+        int size = v.Size;
         if (size > 1)
         {
             GVector result = new GVector(size - 1);
@@ -637,7 +637,7 @@ public class GVector :
             return false;
         }
 
-        return obj.GetType() == this.GetType() && this.Equals((GVector) obj);
+        return obj.GetType() == this.GetType() && this.Equals((GVector)obj);
     }
 
     public override int GetHashCode()

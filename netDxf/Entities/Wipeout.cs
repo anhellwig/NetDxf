@@ -39,14 +39,8 @@ namespace netDxf.Entities;
 public class Wipeout :
     EntityObject
 {
-    #region private fields
-
     private ClippingBoundary clippingBoundary;
     private double elevation;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Wipeout</c> class as a rectangular wipeout.
@@ -90,10 +84,6 @@ public class Wipeout :
         this.elevation = 0.0;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the wipeout clipping boundary.
     /// </summary>
@@ -115,10 +105,6 @@ public class Wipeout :
         get { return this.elevation; }
         set { this.elevation = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -165,14 +151,14 @@ public class Wipeout :
     /// <returns>A new Wipeout that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Wipeout entity = new Wipeout((ClippingBoundary) this.ClippingBoundary.Clone())
+        Wipeout entity = new Wipeout((ClippingBoundary)this.ClippingBoundary.Clone())
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -182,11 +168,9 @@ public class Wipeout :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

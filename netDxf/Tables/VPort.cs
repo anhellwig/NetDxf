@@ -35,8 +35,6 @@ namespace netDxf.Tables;
 public class VPort :
     TableObject
 {
-    #region private fields
-
     private Vector2 center;
     private Vector2 snapBasePoint;
     private Vector2 snapSpacing;
@@ -47,10 +45,6 @@ public class VPort :
     private double aspectRatio;
     private bool showGrid;
     private bool snapMode;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Default VPort name.
@@ -64,10 +58,6 @@ public class VPort :
     {
         get { return new VPort(DefaultName, false); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>VPort</c> class.
@@ -97,10 +87,6 @@ public class VPort :
         this.showGrid = true;
         this.snapMode = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the view center point in DCS (Display Coordinate System)
@@ -146,7 +132,7 @@ public class VPort :
         get { return this.direction; }
         set
         {
-            this.direction =  Vector3.Normalize(value);
+            this.direction = Vector3.Normalize(value);
             if (Vector3.IsZero(this.direction))
             {
                 throw new ArgumentException("The direction can not be the zero vector.", nameof(value));
@@ -211,13 +197,9 @@ public class VPort :
     /// </summary>
     public new VPorts Owner
     {
-        get { return (VPorts) base.Owner; }
+        get { return (VPorts)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -285,6 +267,4 @@ public class VPort :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

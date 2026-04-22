@@ -57,8 +57,6 @@ namespace netDxf.Entities;
 /// </remarks>
 public static class DimensionArrowhead
 {
-    #region predefined dimensions arrowheads
-
     /// <summary>
     /// Dot arrowhead.
     /// </summary>
@@ -696,6 +694,4 @@ public static class DimensionArrowhead
             return arrowhead;
         }
     }
-
-    #endregion
 }

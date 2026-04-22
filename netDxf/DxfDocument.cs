@@ -47,8 +47,6 @@ namespace netDxf;
 public sealed class DxfDocument :
     DxfObject
 {
-    #region private fields
-
     private string name;
     private readonly SupportFolders supportFolders;
     private bool buildDimensionBlocks;
@@ -61,14 +59,8 @@ public sealed class DxfDocument :
     // keeps track of the group names generated (this groups have the isUnnamed set to true)
     internal int GroupNamesIndex;
 
-    #region header
-
     private readonly List<string> comments;
     private readonly HeaderVariables drawingVariables;
-
-    #endregion
-
-    #region collections
 
     private ApplicationRegistries appRegistries;
     private BlockRecords blocks;
@@ -89,12 +81,6 @@ public sealed class DxfDocument :
     private Groups groups;
     private Layouts layouts;
     private RasterVariables rasterVariables;
-
-    #endregion
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>DxfDocument</c> class.
@@ -120,7 +106,7 @@ public sealed class DxfDocument :
     /// </summary>
     /// <param name="version">AutoCAD drawing database version number.</param>
     public DxfDocument(DxfVersion version)
-        : this(new HeaderVariables {AcadVer = version})
+        : this(new HeaderVariables { AcadVer = version })
     {
     }
 
@@ -185,10 +171,6 @@ public sealed class DxfDocument :
         }
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// Gets or sets the number of handles generated, this value is saved as an hexadecimal in the drawing variables HandleSeed property.
     /// </summary>
@@ -201,10 +183,6 @@ public sealed class DxfDocument :
             this.numHandles = value;
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the list of folders where the drawing support files are present.
@@ -270,8 +248,6 @@ public sealed class DxfDocument :
         }
     }
 
-    #region header
-
     /// <summary>
     /// Gets or sets the name of the document, once a file is saved or loaded this field is equals the file name without extension.
     /// </summary>
@@ -299,10 +275,6 @@ public sealed class DxfDocument :
         get { return this.name; }
         set { this.name = value; }
     }
-
-    #endregion
-
-    #region  public collection properties
 
     /// <summary>
     /// Gets the <see cref="ApplicationRegistries">application registries</see> collection.
@@ -469,12 +441,6 @@ public sealed class DxfDocument :
         get { return this.entities; }
     }
 
-    #endregion
-
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Loads a DXF file.
     /// </summary>
@@ -509,9 +475,9 @@ public sealed class DxfDocument :
 
         FileInfo fileInfo = new FileInfo(file);
         SupportFolders folders = new SupportFolders(supportFolders) { WorkingFolder = fileInfo.DirectoryName };
-        
+
         DxfReader dxfReader = new DxfReader();
-        
+
 #if DEBUG
         DxfDocument document = dxfReader.Read(stream, folders);
         stream.Close();
@@ -533,8 +499,8 @@ public sealed class DxfDocument :
         {
             stream.Close();
         }
-
 #endif
+
         document.name = Path.GetFileNameWithoutExtension(file);
         return document;
     }
@@ -570,7 +536,7 @@ public sealed class DxfDocument :
     public static DxfDocument Load(Stream stream, IEnumerable<string> supportFolders)
     {
         DxfReader dxfReader = new DxfReader();
-        
+
 #if DEBUG
         DxfDocument document = dxfReader.Read(stream, new SupportFolders(supportFolders));
 #else
@@ -587,8 +553,8 @@ public sealed class DxfDocument :
         {
             return null;
         }
-
 #endif
+
         return document;
     }
 
@@ -624,8 +590,6 @@ public sealed class DxfDocument :
     {
         FileInfo fileInfo = new FileInfo(file);
         this.name = Path.GetFileNameWithoutExtension(fileInfo.FullName);
-        
-
         DxfWriter dxfWriter = new DxfWriter();
 
         Stream stream = File.Create(file);
@@ -655,9 +619,9 @@ public sealed class DxfDocument :
         finally
         {
             stream.Close();
-        }
-            
+        }  
 #endif
+
         return true;
     }
 
@@ -706,8 +670,8 @@ public sealed class DxfDocument :
         {
             return false;
         }
-            
 #endif
+
         return true;
     }
 
@@ -760,7 +724,7 @@ public sealed class DxfDocument :
 
         try
         {
-            value = DxfReader.CheckHeaderVariable(stream, HeaderVariableCode.AcadVer, out isBinary);  
+            value = DxfReader.CheckHeaderVariable(stream, HeaderVariableCode.AcadVer, out isBinary);
         }
         catch
         {
@@ -785,10 +749,6 @@ public sealed class DxfDocument :
         this.AddedObjects.TryGetValue(objectHandle, out DxfObject o);
         return o;
     }
-
-    #endregion
-
-    #region internal methods
 
     internal void AddEntityToDocument(EntityObject entity, bool assignHandle)
     {
@@ -898,7 +858,7 @@ public sealed class DxfDocument :
             case EntityType.Line:
                 break;
             case EntityType.Shape:
-                Shape shape = (Shape) entity;
+                Shape shape = (Shape)entity;
                 shape.Style = this.shapeStyles.Add(shape.Style, assignHandle);
                 this.shapeStyles.References[shape.Style.Name].Add(shape);
                 //TODO: shape names and indexes, require check to external SHX file
@@ -911,7 +871,7 @@ public sealed class DxfDocument :
             case EntityType.Point:
                 break;
             case EntityType.PolyfaceMesh:
-                PolyfaceMesh mesh = (PolyfaceMesh) entity;
+                PolyfaceMesh mesh = (PolyfaceMesh)entity;
                 foreach (PolyfaceMeshFace face in mesh.Faces)
                 {
                     if (face.Layer != null)
@@ -937,25 +897,25 @@ public sealed class DxfDocument :
             case EntityType.Mesh:
                 break;
             case EntityType.Text:
-                Text text = (Text) entity;
+                Text text = (Text)entity;
                 text.Style = this.textStyles.Add(text.Style, assignHandle);
                 this.textStyles.References[text.Style.Name].Add(text);
                 text.TextStyleChanged += this.Entity_TextStyleChanged;
                 break;
             case EntityType.MText:
-                MText mText = (MText) entity;
+                MText mText = (MText)entity;
                 mText.Style = this.textStyles.Add(mText.Style, assignHandle);
                 this.textStyles.References[mText.Style.Name].Add(mText);
                 mText.TextStyleChanged += this.Entity_TextStyleChanged;
                 break;
             case EntityType.Image:
-                Image image = (Image) entity;
+                Image image = (Image)entity;
                 image.Definition = this.imageDefs.Add(image.Definition, assignHandle);
                 this.imageDefs.References[image.Definition.Name].Add(image);
                 image.ImageDefinitionChanged += this.Image_ImageDefinitionChanged;
                 break;
             case EntityType.MLine:
-                MLine mline = (MLine) entity;
+                MLine mline = (MLine)entity;
                 mline.Style = this.mlineStyles.Add(mline.Style, assignHandle);
                 this.mlineStyles.References[mline.Style.Name].Add(mline);
                 mline.MLineStyleChanged += this.MLine_MLineStyleChanged;
@@ -965,7 +925,7 @@ public sealed class DxfDocument :
             case EntityType.XLine:
                 break;
             case EntityType.Underlay:
-                Underlay underlay = (Underlay) entity;
+                Underlay underlay = (Underlay)entity;
                 switch (underlay.Definition.Type)
                 {
                     case UnderlayType.DGN:
@@ -986,7 +946,7 @@ public sealed class DxfDocument :
             case EntityType.Wipeout:
                 break;
             case EntityType.Viewport:
-                Viewport viewport = (Viewport) entity;
+                Viewport viewport = (Viewport)entity;
                 for (int i = 0; i < viewport.FrozenLayers.Count; i++)
                 {
                     viewport.FrozenLayers[i] = this.layers.Add(viewport.FrozenLayers[i], assignHandle);
@@ -1125,7 +1085,7 @@ public sealed class DxfDocument :
             case EntityType.Point:
                 break;
             case EntityType.PolyfaceMesh:
-                PolyfaceMesh mesh = (PolyfaceMesh) entity;
+                PolyfaceMesh mesh = (PolyfaceMesh)entity;
                 foreach (PolyfaceMeshFace face in mesh.Faces)
                 {
                     this.layers.References[face.Layer.Name].Remove(mesh);
@@ -1233,10 +1193,6 @@ public sealed class DxfDocument :
         return true;
     }
 
-    #endregion
-
-    #region private methods
-
     private void AddDimensionStyleOverridesReferencedDxfObjects(EntityObject entity, DimensionStyleOverrideDictionary overrides, bool assignHandle)
     {
         // add the style override referenced DxfObjects
@@ -1244,7 +1200,7 @@ public sealed class DxfDocument :
         // add referenced text style
         if (overrides.TryGetValue(DimensionStyleOverrideType.TextStyle, out DimensionStyleOverride styleOverride))
         {
-            TextStyle txtStyle = (TextStyle) styleOverride.Value;
+            TextStyle txtStyle = (TextStyle)styleOverride.Value;
             overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.textStyles.Add(txtStyle, assignHandle));
             this.textStyles.References[txtStyle.Name].Add(entity);
         }
@@ -1252,7 +1208,7 @@ public sealed class DxfDocument :
         // add referenced blocks
         if (overrides.TryGetValue(DimensionStyleOverrideType.LeaderArrow, out styleOverride))
         {
-            Block block = (Block) styleOverride.Value;
+            Block block = (Block)styleOverride.Value;
             if (block != null)
             {
                 overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.blocks.Add(block, assignHandle));
@@ -1262,7 +1218,7 @@ public sealed class DxfDocument :
 
         if (overrides.TryGetValue(DimensionStyleOverrideType.DimArrow1, out styleOverride))
         {
-            Block block = (Block) styleOverride.Value;
+            Block block = (Block)styleOverride.Value;
             if (block != null)
             {
                 overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.blocks.Add(block, assignHandle));
@@ -1272,7 +1228,7 @@ public sealed class DxfDocument :
 
         if (overrides.TryGetValue(DimensionStyleOverrideType.DimArrow2, out styleOverride))
         {
-            Block block = (Block) styleOverride.Value;
+            Block block = (Block)styleOverride.Value;
             if (block != null)
             {
                 overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.blocks.Add(block, assignHandle));
@@ -1283,21 +1239,21 @@ public sealed class DxfDocument :
         // add referenced line types
         if (overrides.TryGetValue(DimensionStyleOverrideType.DimLineLinetype, out styleOverride))
         {
-            Linetype linetype = (Linetype) styleOverride.Value;
+            Linetype linetype = (Linetype)styleOverride.Value;
             overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.linetypes.Add(linetype, assignHandle));
             this.linetypes.References[linetype.Name].Add(entity);
         }
 
         if (overrides.TryGetValue(DimensionStyleOverrideType.ExtLine1Linetype, out styleOverride))
         {
-            Linetype linetype = (Linetype) styleOverride.Value;
+            Linetype linetype = (Linetype)styleOverride.Value;
             overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.linetypes.Add(linetype, assignHandle));
             this.linetypes.References[linetype.Name].Add(entity);
         }
 
         if (overrides.TryGetValue(DimensionStyleOverrideType.ExtLine2Linetype, out styleOverride))
         {
-            Linetype linetype = (Linetype) styleOverride.Value;
+            Linetype linetype = (Linetype)styleOverride.Value;
             overrides[styleOverride.Type] = new DimensionStyleOverride(styleOverride.Type, this.linetypes.Add(linetype, assignHandle));
             this.linetypes.References[linetype.Name].Add(entity);
         }
@@ -1312,7 +1268,7 @@ public sealed class DxfDocument :
         overrides.TryGetValue(DimensionStyleOverrideType.TextStyle, out styleOverride);
         if (styleOverride != null)
         {
-            TextStyle txtStyle = (TextStyle) styleOverride.Value;
+            TextStyle txtStyle = (TextStyle)styleOverride.Value;
             this.textStyles.References[txtStyle.Name].Remove(entity);
         }
 
@@ -1320,7 +1276,7 @@ public sealed class DxfDocument :
         overrides.TryGetValue(DimensionStyleOverrideType.LeaderArrow, out styleOverride);
         if (styleOverride != null)
         {
-            Block block = (Block) styleOverride.Value;
+            Block block = (Block)styleOverride.Value;
             if (block != null)
             {
                 this.blocks.References[block.Name].Remove(entity);
@@ -1330,7 +1286,7 @@ public sealed class DxfDocument :
         overrides.TryGetValue(DimensionStyleOverrideType.DimArrow1, out styleOverride);
         if (styleOverride != null)
         {
-            Block block = (Block) styleOverride.Value;
+            Block block = (Block)styleOverride.Value;
             if (block != null)
             {
                 this.blocks.References[block.Name].Remove(entity);
@@ -1340,7 +1296,7 @@ public sealed class DxfDocument :
         overrides.TryGetValue(DimensionStyleOverrideType.DimArrow2, out styleOverride);
         if (styleOverride != null)
         {
-            Block block = (Block) styleOverride.Value;
+            Block block = (Block)styleOverride.Value;
             if (block != null)
             {
                 this.blocks.References[block.Name].Remove(entity);
@@ -1351,21 +1307,21 @@ public sealed class DxfDocument :
         overrides.TryGetValue(DimensionStyleOverrideType.DimLineLinetype, out styleOverride);
         if (styleOverride != null)
         {
-            Linetype linetype = (Linetype) styleOverride.Value;
+            Linetype linetype = (Linetype)styleOverride.Value;
             this.linetypes.References[linetype.Name].Remove(entity);
         }
 
         overrides.TryGetValue(DimensionStyleOverrideType.ExtLine1Linetype, out styleOverride);
         if (styleOverride != null)
         {
-            Linetype linetype = (Linetype) styleOverride.Value;
+            Linetype linetype = (Linetype)styleOverride.Value;
             this.linetypes.References[linetype.Name].Remove(entity);
         }
 
         overrides.TryGetValue(DimensionStyleOverrideType.ExtLine2Linetype, out styleOverride);
         if (styleOverride != null)
         {
-            Linetype linetype = (Linetype) styleOverride.Value;
+            Linetype linetype = (Linetype)styleOverride.Value;
             this.linetypes.References[linetype.Name].Remove(entity);
         }
     }
@@ -1421,10 +1377,6 @@ public sealed class DxfDocument :
         this.RasterVariables = new RasterVariables(this);
     }
 
-    #endregion
-
-    #region EntityObject events
-
     private void MLine_MLineStyleChanged(MLine sender, TableObjectChangedEventArgs<MLineStyle> e)
     {
         this.mlineStyles.References[e.OldValue.Name].Remove(sender);
@@ -1451,7 +1403,7 @@ public sealed class DxfDocument :
 
         if (e.NewValue != null)
         {
-            if(!e.NewValue.Name.StartsWith("*D")) e.NewValue.SetName("*D" + ++this.DimensionBlocksIndex, false);
+            if (!e.NewValue.Name.StartsWith("*D")) e.NewValue.SetName("*D" + ++this.DimensionBlocksIndex, false);
             e.NewValue = this.blocks.Add(e.NewValue);
             this.blocks.References[e.NewValue.Name].Add(sender);
         }
@@ -1464,21 +1416,21 @@ public sealed class DxfDocument :
             case DimensionStyleOverrideType.DimLineLinetype:
             case DimensionStyleOverrideType.ExtLine1Linetype:
             case DimensionStyleOverrideType.ExtLine2Linetype:
-                Linetype linetype = (Linetype) e.Item.Value;
+                Linetype linetype = (Linetype)e.Item.Value;
                 sender.StyleOverrides[e.Item.Type] = new DimensionStyleOverride(e.Item.Type, this.linetypes.Add(linetype));
                 this.linetypes.References[linetype.Name].Add(sender);
                 break;
             case DimensionStyleOverrideType.LeaderArrow:
             case DimensionStyleOverrideType.DimArrow1:
             case DimensionStyleOverrideType.DimArrow2:
-                Block block = (Block) e.Item.Value;
+                Block block = (Block)e.Item.Value;
                 if (block == null)
                     return; // the block might be defined as null to indicate that the default arrowhead will be used
                 sender.StyleOverrides[e.Item.Type] = new DimensionStyleOverride(e.Item.Type, this.blocks.Add(block));
                 this.blocks.References[block.Name].Add(sender);
                 break;
             case DimensionStyleOverrideType.TextStyle:
-                TextStyle style = (TextStyle) e.Item.Value;
+                TextStyle style = (TextStyle)e.Item.Value;
                 sender.StyleOverrides[e.Item.Type] = new DimensionStyleOverride(e.Item.Type, this.textStyles.Add(style));
                 this.textStyles.References[style.Name].Add(sender);
                 break;
@@ -1492,19 +1444,19 @@ public sealed class DxfDocument :
             case DimensionStyleOverrideType.DimLineLinetype:
             case DimensionStyleOverrideType.ExtLine1Linetype:
             case DimensionStyleOverrideType.ExtLine2Linetype:
-                Linetype linetype = (Linetype) e.Item.Value;
+                Linetype linetype = (Linetype)e.Item.Value;
                 this.linetypes.References[linetype.Name].Remove(sender);
                 break;
             case DimensionStyleOverrideType.LeaderArrow:
             case DimensionStyleOverrideType.DimArrow1:
             case DimensionStyleOverrideType.DimArrow2:
-                Block block = (Block) e.Item.Value;
+                Block block = (Block)e.Item.Value;
                 if (block == null)
                     return; // the block might be defined as null to indicate that the default arrowhead will be used
                 this.blocks.References[block.Name].Remove(sender);
                 break;
             case DimensionStyleOverrideType.TextStyle:
-                TextStyle style = (TextStyle) e.Item.Value;
+                TextStyle style = (TextStyle)e.Item.Value;
                 this.textStyles.References[style.Name].Remove(sender);
                 break;
         }
@@ -1525,14 +1477,14 @@ public sealed class DxfDocument :
             case DimensionStyleOverrideType.DimLineLinetype:
             case DimensionStyleOverrideType.ExtLine1Linetype:
             case DimensionStyleOverrideType.ExtLine2Linetype:
-                Linetype linetype = (Linetype) e.Item.Value;
+                Linetype linetype = (Linetype)e.Item.Value;
                 sender.StyleOverrides[e.Item.Type] = new DimensionStyleOverride(e.Item.Type, this.linetypes.Add(linetype));
                 this.linetypes.References[linetype.Name].Add(sender);
                 break;
             case DimensionStyleOverrideType.LeaderArrow:
             case DimensionStyleOverrideType.DimArrow1:
             case DimensionStyleOverrideType.DimArrow2:
-                Block block = (Block) e.Item.Value;
+                Block block = (Block)e.Item.Value;
                 if (block == null)
                 {
                     // the block might be defined as null to indicate that the default arrowhead will be used
@@ -1542,7 +1494,7 @@ public sealed class DxfDocument :
                 this.blocks.References[block.Name].Add(sender);
                 break;
             case DimensionStyleOverrideType.TextStyle:
-                TextStyle style = (TextStyle) e.Item.Value;
+                TextStyle style = (TextStyle)e.Item.Value;
                 sender.StyleOverrides[e.Item.Type] = new DimensionStyleOverride(e.Item.Type, this.textStyles.Add(style));
                 this.textStyles.References[style.Name].Add(sender);
                 break;
@@ -1556,19 +1508,19 @@ public sealed class DxfDocument :
             case DimensionStyleOverrideType.DimLineLinetype:
             case DimensionStyleOverrideType.ExtLine1Linetype:
             case DimensionStyleOverrideType.ExtLine2Linetype:
-                Linetype linetype = (Linetype) e.Item.Value;
+                Linetype linetype = (Linetype)e.Item.Value;
                 this.linetypes.References[linetype.Name].Remove(sender);
                 break;
             case DimensionStyleOverrideType.LeaderArrow:
             case DimensionStyleOverrideType.DimArrow1:
             case DimensionStyleOverrideType.DimArrow2:
-                Block block = (Block) e.Item.Value;
+                Block block = (Block)e.Item.Value;
                 if (block == null)
                     return; // the block might be defined as null to indicate that the default arrowhead will be used
                 this.blocks.References[block.Name].Remove(sender);
                 break;
             case DimensionStyleOverrideType.TextStyle:
-                TextStyle style = (TextStyle) e.Item.Value;
+                TextStyle style = (TextStyle)e.Item.Value;
                 this.textStyles.References[style.Name].Remove(sender);
                 break;
         }
@@ -1769,19 +1721,18 @@ public sealed class DxfDocument :
                 break;
         }
 
-
         switch (e.NewValue.Type)
         {
             case UnderlayType.DGN:
-                e.NewValue = this.underlayDgnDefs.Add((UnderlayDgnDefinition) e.NewValue);
+                e.NewValue = this.underlayDgnDefs.Add((UnderlayDgnDefinition)e.NewValue);
                 this.underlayDgnDefs.References[e.NewValue.Name].Add(sender);
                 break;
             case UnderlayType.DWF:
-                e.NewValue = this.underlayDwfDefs.Add((UnderlayDwfDefinition) e.NewValue);
+                e.NewValue = this.underlayDwfDefs.Add((UnderlayDwfDefinition)e.NewValue);
                 this.underlayDwfDefs.References[e.NewValue.Name].Add(sender);
                 break;
             case UnderlayType.PDF:
-                e.NewValue = this.underlayPdfDefs.Add((UnderlayPdfDefinition) e.NewValue);
+                e.NewValue = this.underlayPdfDefs.Add((UnderlayPdfDefinition)e.NewValue);
                 this.underlayPdfDefs.References[e.NewValue.Name].Add(sender);
                 break;
         }
@@ -1794,10 +1745,6 @@ public sealed class DxfDocument :
         e.NewValue = this.shapeStyles.Add(e.NewValue);
         this.shapeStyles.References[e.NewValue.Name].Add(sender);
     }
-
-    #endregion
-
-    #region DxfObject events
 
     private void AddedObjects_BeforeAddItem(ObservableDictionary<string, DxfObject> sender, ObservableDictionaryEventArgs<string, DxfObject> e)
     {
@@ -1820,7 +1767,7 @@ public sealed class DxfDocument :
     }
 
     private void AddedObjects_BeforeRemoveItem(ObservableDictionary<string, DxfObject> sender, ObservableDictionaryEventArgs<string, DxfObject> e)
-    {           
+    {
     }
 
     private void AddedObjects_RemoveItem(ObservableDictionary<string, DxfObject> sender, ObservableDictionaryEventArgs<string, DxfObject> e)
@@ -1847,6 +1794,4 @@ public sealed class DxfDocument :
     {
         this.appRegistries.References[e.Item.Name].Remove(sender);
     }
-
-    #endregion
 }

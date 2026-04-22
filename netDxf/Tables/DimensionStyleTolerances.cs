@@ -33,8 +33,6 @@ namespace netDxf.Tables;
 public class DimensionStyleTolerances :
     ICloneable
 {
-    #region private fields
-
     private DimensionStyleTolerancesDisplayMethod dimtol;
     private double dimtp;
     private double dimtm;
@@ -49,10 +47,6 @@ public class DimensionStyleTolerances :
     private bool altSuppressLinearTrailingZeros;
     private bool altSuppressZeroFeet;
     private bool altSuppressZeroInches;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>TolerancesFormat</c> class.
@@ -74,10 +68,6 @@ public class DimensionStyleTolerances :
         this.altSuppressZeroFeet = true;
         this.altSuppressZeroInches = true;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the method for calculating the tolerance. (DIMTOL)
@@ -255,10 +245,6 @@ public class DimensionStyleTolerances :
         set { this.altSuppressZeroInches = value; }
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new <c>DimensionStyle.TolerancesFormat</c> that is a copy of the current instance.
     /// </summary>
@@ -283,6 +269,4 @@ public class DimensionStyleTolerances :
             AlternateSuppressZeroInches = this.altSuppressZeroInches,
         };
     }
-
-    #endregion
 }

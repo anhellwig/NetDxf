@@ -35,16 +35,10 @@ namespace netDxf.Entities;
 public class OrdinateDimension :
     Dimension
 {
-    #region private fields
-
     private double rotation;
     private OrdinateDimensionAxis axis;
     private Vector2 firstPoint;
     private Vector2 secondPoint;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>OrdinateDimension</c> class.
@@ -66,7 +60,7 @@ public class OrdinateDimension :
     /// </remarks>
     public OrdinateDimension(Vector2 origin, Vector2 featurePoint, Vector2 leaderEndPoint)
         : this(origin, featurePoint, leaderEndPoint, DimensionStyle.Default)
-    {           
+    {
     }
 
     /// <summary>
@@ -184,10 +178,6 @@ public class OrdinateDimension :
         this.textRefPoint = this.secondPoint;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the origin <see cref="Vector2">point</see> in local coordinates.
     /// </summary>
@@ -244,10 +234,6 @@ public class OrdinateDimension :
             return MathHelper.PointLineDistance(this.firstPoint, this.defPoint, dirRef);
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -343,16 +329,16 @@ public class OrdinateDimension :
         OrdinateDimension entity = new OrdinateDimension
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Dimension properties
-            Style = (DimensionStyle) this.Style.Clone(),
+            Style = (DimensionStyle)this.Style.Clone(),
             DefinitionPoint = this.defPoint,
             TextReferencePoint = this.TextReferencePoint,
             TextPositionManuallySet = this.TextPositionManuallySet,
@@ -377,11 +363,9 @@ public class OrdinateDimension :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

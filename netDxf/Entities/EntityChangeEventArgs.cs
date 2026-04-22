@@ -33,13 +33,7 @@ namespace netDxf.Entities;
 public class EntityChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly EntityObject item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>EntityChangeEventArgs</c>.
@@ -50,10 +44,6 @@ public class EntityChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the entity that is being added or removed.
     /// </summary>
@@ -61,6 +51,4 @@ public class EntityChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

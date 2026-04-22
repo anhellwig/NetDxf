@@ -39,10 +39,9 @@ namespace netDxf.Entities;
 public abstract class Dimension :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void DimensionStyleChangedEventHandler(Dimension sender, TableObjectChangedEventArgs<DimensionStyle> e);
     public event DimensionStyleChangedEventHandler DimensionStyleChanged;
+
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
         DimensionStyleChangedEventHandler ae = this.DimensionStyleChanged;
@@ -57,6 +56,7 @@ public abstract class Dimension :
 
     public delegate void DimensionBlockChangedEventHandler(Dimension sender, TableObjectChangedEventArgs<Block> e);
     public event DimensionBlockChangedEventHandler DimensionBlockChanged;
+
     protected virtual Block OnDimensionBlockChangedEvent(Block oldBlock, Block newBlock)
     {
         DimensionBlockChangedEventHandler ae = this.DimensionBlockChanged;
@@ -68,10 +68,6 @@ public abstract class Dimension :
         }
         return newBlock;
     }
-
-    #endregion
-
-    #region delegates and events for style overrides
 
     public delegate void DimensionStyleOverrideAddedEventHandler(Dimension sender, DimensionStyleOverrideChangeEventArgs e);
     public event DimensionStyleOverrideAddedEventHandler DimensionStyleOverrideAdded;
@@ -95,10 +91,6 @@ public abstract class Dimension :
         }
     }
 
-    #endregion
-
-    #region protected fields
-
     protected Vector2 defPoint;
     protected Vector2 textRefPoint;
     private DimensionStyle style;
@@ -112,10 +104,6 @@ public abstract class Dimension :
     private double elevation;
     private readonly DimensionStyleOverrideDictionary styleOverrides;
     private bool userTextPosition;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Dimension</c> class.
@@ -141,10 +129,6 @@ public abstract class Dimension :
         this.styleOverrides.RemoveItem += this.StyleOverrides_RemoveItem;
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// Gets the reference <see cref="Vector2">position</see> for the dimension line in local coordinates.
     /// </summary>
@@ -153,10 +137,6 @@ public abstract class Dimension :
         get { return this.defPoint; }
         set { this.defPoint = value; }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the text reference point has been set by the user. Set to false to reset the dimension text to its original position.
@@ -309,10 +289,6 @@ public abstract class Dimension :
         set { this.elevation = value; }
     }
 
-    #endregion
-
-    #region abstract methods
-
     /// <summary>
     /// Calculate the dimension reference points.
     /// </summary>
@@ -324,10 +300,6 @@ public abstract class Dimension :
     /// <param name="name">Name to be assigned to the generated block.</param>
     /// <returns> The block that represents the actual dimension.</returns>
     protected abstract Block BuildBlock(string name);
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Updates the internal data of the dimension and if needed it rebuilds the block definition of the actual dimension.
@@ -345,10 +317,6 @@ public abstract class Dimension :
             this.block = this.OnDimensionBlockChangedEvent(this.block, newBlock);
         }
     }
-
-    #endregion
-
-    #region Dimension style overrides events
 
     private void StyleOverrides_BeforeAddItem(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e)
     {
@@ -374,6 +342,4 @@ public abstract class Dimension :
     {
         this.OnDimensionStyleOverrideRemovedEvent(e.Item);
     }
-
-    #endregion
 }

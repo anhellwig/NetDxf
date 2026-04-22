@@ -33,18 +33,12 @@ namespace netDxf.Entities;
 public class Solid :
     EntityObject
 {
-    #region private fields
-
     private Vector2 firstVertex;
     private Vector2 secondVertex;
     private Vector2 thirdVertex;
     private Vector2 fourthVertex;
     private double elevation;
     private double thickness;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Solid</c> class.
@@ -85,10 +79,6 @@ public class Solid :
         this.elevation = 0.0;
         this.thickness = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the first solid <see cref="Vector2">vertex in OCS (object coordinate system).</see>.
@@ -145,10 +135,6 @@ public class Solid :
         set { this.thickness = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -201,11 +187,11 @@ public class Solid :
         Solid entity = new Solid
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -219,11 +205,9 @@ public class Solid :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

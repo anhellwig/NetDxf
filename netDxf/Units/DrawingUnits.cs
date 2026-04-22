@@ -138,20 +138,20 @@ public enum DrawingUnits
     /// <summary>
     /// US Survey Feet
     /// </summary>
-    USSurveyFeet=21,
+    USSurveyFeet = 21,
 
     /// <summary>
     /// US Survey Inches
     /// </summary>
-    USSurveyInches=22,
+    USSurveyInches = 22,
 
     /// <summary>
     /// US Survey Yards
     /// </summary>
-    USSurveyYards=23,
+    USSurveyYards = 23,
 
     /// <summary>
     /// US Survey Miles
     /// </summary>
-    USSurveyMiles=24
+    USSurveyMiles = 24
 }

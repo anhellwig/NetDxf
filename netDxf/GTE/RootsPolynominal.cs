@@ -146,7 +146,7 @@ public static class RootsPolynomial
         SortedDictionary<double, int> rmLocalMap = new SortedDictionary<double, int>();
         SolveDepressedQuartic(c0, c1, c2, ref rmLocalMap);
 
-        rmMap= new SortedDictionary<double, int>();
+        rmMap = new SortedDictionary<double, int>();
         foreach (KeyValuePair<double, int> rm in rmLocalMap)
         {
             double root = rm.Key - q3fourth;
@@ -241,12 +241,12 @@ public static class RootsPolynomial
                 // The polynomial is a nonzero constant.
                 return 0;
             }
-            
+
             // The polynomial is identically zero.
             roots[0] = zero;
             return 1;
         }
-        
+
         // Invalid degree or c.
         return 0;
     }

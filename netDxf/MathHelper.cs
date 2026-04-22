@@ -33,32 +33,30 @@ namespace netDxf;
 /// </summary>
 public static class MathHelper
 {
-    #region constants
+    /// <summary>
+    /// Constant to transform an angle between degrees and radians.
+    /// </summary>
+    public const double DegToRad = Math.PI / 180.0;
 
     /// <summary>
     /// Constant to transform an angle between degrees and radians.
     /// </summary>
-    public const double DegToRad = Math.PI/180.0;
-
-    /// <summary>
-    /// Constant to transform an angle between degrees and radians.
-    /// </summary>
-    public const double RadToDeg = 180.0/Math.PI;
+    public const double RadToDeg = 180.0 / Math.PI;
 
     /// <summary>
     /// Constant to transform an angle between degrees and gradians.
     /// </summary>
-    public const double DegToGrad = 10.0/9.0;
+    public const double DegToGrad = 10.0 / 9.0;
 
     /// <summary>
     /// Constant to transform an angle between degrees and gradians.
     /// </summary>
-    public const double GradToDeg = 9.0/10.0;
+    public const double GradToDeg = 9.0 / 10.0;
 
     /// <summary>
     /// PI/2 (90 degrees)
     /// </summary>
-    public const double HalfPI = Math.PI*0.5;
+    public const double HalfPI = Math.PI * 0.5;
 
     /// <summary>
     /// PI (180 degrees)
@@ -68,16 +66,12 @@ public static class MathHelper
     /// <summary>
     /// 3*PI/2 (270 degrees)
     /// </summary>
-    public const double ThreeHalfPI = 3*Math.PI*0.5;
+    public const double ThreeHalfPI = 3 * Math.PI * 0.5;
 
     /// <summary>
     /// 2*PI (360 degrees)
     /// </summary>
-    public const double TwoPI = 2*Math.PI;
-
-    #endregion
-
-    #region public properties
+    public const double TwoPI = 2 * Math.PI;
 
     private static double epsilon = 1e-12;
 
@@ -99,10 +93,6 @@ public static class MathHelper
             epsilon = value;
         }
     }
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     /// Returns a value indicating the sign of a double-precision floating-point number.
@@ -226,9 +216,9 @@ public static class MathHelper
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
-                return new Vector2(point.X*cos + point.Y*sin, -point.X*sin + point.Y*cos);
+                return new Vector2(point.X * cos + point.Y * sin, -point.X * sin + point.Y * cos);
             case CoordinateSystem.Object when to == CoordinateSystem.World:
-                return new Vector2(point.X*cos - point.Y*sin, point.X*sin + point.Y*cos);
+                return new Vector2(point.X * cos - point.Y * sin, point.X * sin + point.Y * cos);
             default:
                 return point;
         }
@@ -262,23 +252,23 @@ public static class MathHelper
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
-            {
-                transPoints = new List<Vector2>();
-                foreach (Vector2 p in points)
                 {
-                    transPoints.Add(new Vector2(p.X * cos + p.Y * sin, -p.X * sin + p.Y * cos));
+                    transPoints = new List<Vector2>();
+                    foreach (Vector2 p in points)
+                    {
+                        transPoints.Add(new Vector2(p.X * cos + p.Y * sin, -p.X * sin + p.Y * cos));
+                    }
+                    return transPoints;
                 }
-                return transPoints;
-            }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
-            {
-                transPoints = new List<Vector2>();
-                foreach (Vector2 p in points)
                 {
-                    transPoints.Add(new Vector2(p.X * cos - p.Y * sin, p.X * sin + p.Y * cos));
+                    transPoints = new List<Vector2>();
+                    foreach (Vector2 p in points)
+                    {
+                        transPoints.Add(new Vector2(p.X * cos - p.Y * sin, p.X * sin + p.Y * cos));
+                    }
+                    return transPoints;
                 }
-                return transPoints;
-            }
             default:
                 return new List<Vector2>(points);
         }
@@ -327,24 +317,24 @@ public static class MathHelper
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
-            {
-                transPoints = new List<Vector3>();
-                trans = trans.Transpose();
-                foreach (Vector3 p in points)
                 {
-                    transPoints.Add(trans * p);
+                    transPoints = new List<Vector3>();
+                    trans = trans.Transpose();
+                    foreach (Vector3 p in points)
+                    {
+                        transPoints.Add(trans * p);
+                    }
+                    return transPoints;
                 }
-                return transPoints;
-            }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
-            {
-                transPoints = new List<Vector3>();
-                foreach (Vector3 p in points)
                 {
-                    transPoints.Add(trans * p);
+                    transPoints = new List<Vector3>();
+                    foreach (Vector3 p in points)
+                    {
+                        transPoints.Add(trans * p);
+                    }
+                    return transPoints;
                 }
-                return transPoints;
-            }
             default:
                 return new List<Vector3>(points);
         }
@@ -623,10 +613,10 @@ public static class MathHelper
     /// <returns>The number rounded to the nearest value.</returns>
     public static double RoundToNearest(double number, double roundTo)
     {
-        double multiplier = Math.Round(number/roundTo, 0);
+        double multiplier = Math.Round(number / roundTo, 0);
         return multiplier * roundTo;
     }
-    
+
     /// <summary>
     /// Obtains the data for an arc that has a start point, an end point, and a bulge value.
     /// </summary>
@@ -685,6 +675,4 @@ public static class MathHelper
 
         return new Tuple<Vector2, Vector2, double>(startPoint, endPoint, bulge);
     }
-
-    #endregion
 }

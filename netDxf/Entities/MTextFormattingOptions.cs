@@ -33,8 +33,6 @@ namespace netDxf.Entities;
 /// <remarks>Old DXF versions might not support all available formatting codes.</remarks>
 public class MTextFormattingOptions
 {
-    #region private fields
-
     private double superSubScriptHeightFactor;
     private bool bold;
     private bool italic;
@@ -49,10 +47,6 @@ public class MTextFormattingOptions
     private double obliqueAngle;
     private double characterSpaceFactor;
     private double widthFactor;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>MTextFormattingOptions</c> class.
@@ -71,10 +65,6 @@ public class MTextFormattingOptions
         this.widthFactor = 1.0;
         this.superSubScriptHeightFactor = 0.7;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the text is bold.
@@ -262,6 +252,4 @@ public class MTextFormattingOptions
             this.widthFactor = value;
         }
     }
-
-    #endregion
 }

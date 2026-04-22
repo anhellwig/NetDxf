@@ -717,7 +717,7 @@ public class GMatrix :
             return false;
         }
 
-        return obj.GetType() == this.GetType() && this.Equals((GMatrix) obj);
+        return obj.GetType() == this.GetType() && this.Equals((GMatrix)obj);
     }
 
     public override int GetHashCode()

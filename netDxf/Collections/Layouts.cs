@@ -42,17 +42,10 @@ namespace netDxf.Collections;
 public sealed class Layouts :
     TableObjects<Layout>
 {
-
-    #region private fields
-
     /// <summary>
     /// Maximum number of layouts that can be added to the document.
     /// </summary>
     public const short MaxCapacity = 256;
-
-    #endregion
-
-    #region constructor
 
     internal Layouts(DxfDocument document)
         : this(document, null)
@@ -63,10 +56,6 @@ public sealed class Layouts :
         : base(document, DxfObjectCode.LayoutDictionary, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     ///// <summary>
     ///// Gets the <see cref="DxfObject">dxf objects</see> referenced by a T.
@@ -145,7 +134,7 @@ public sealed class Layouts :
             associatedBlock = new Block(spaceName, null, null, false);
             if (layout.TabOrder == 0)
             {
-                layout.TabOrder = (short) this.List.Count;
+                layout.TabOrder = (short)this.List.Count;
             }
         }
 
@@ -261,10 +250,6 @@ public sealed class Layouts :
         return true;
     }
 
-    #endregion
-
-    #region internal methods
-
     internal void RenameAssociatedBlocks()
     {
         List<int> names = new List<int>();
@@ -293,10 +278,6 @@ public sealed class Layouts :
         }
     }
 
-    #endregion
-
-    #region Linetype events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -305,8 +286,6 @@ public sealed class Layouts :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Layout) sender);
+        this.List.Add(e.NewValue, (Layout)sender);
     }
-
-    #endregion
 }

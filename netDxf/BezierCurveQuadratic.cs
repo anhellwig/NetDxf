@@ -34,8 +34,6 @@ namespace netDxf;
 public class BezierCurveQuadratic :
     BezierCurve
 {
-    #region constructors
-
     /// <summary>
     /// Initializes a new instance of the <c>BezierCurveQuadratic</c> class.
     /// </summary>
@@ -58,13 +56,9 @@ public class BezierCurveQuadratic :
     /// <param name="controlPoint">Second control point.</param>
     /// <param name="endPoint">End anchor point.</param>
     public BezierCurveQuadratic(Vector3 startPoint, Vector3 controlPoint, Vector3 endPoint)
-        : base (new []{startPoint, controlPoint, endPoint}, 2)
+        : base(new[] { startPoint, controlPoint, endPoint }, 2)
     {
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the curve start point.
@@ -92,10 +86,6 @@ public class BezierCurveQuadratic :
         get { return this.controlPoints[2]; }
         set { this.controlPoints[2] = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Obtains a point along the curve at parameter t.
@@ -183,6 +173,4 @@ public class BezierCurveQuadratic :
 
         return vertexes;
     }
-
-    #endregion
 }

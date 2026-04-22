@@ -289,7 +289,7 @@ public class FIQueryIntervals
     {
         this.intersect = false;
         this.numIntersections = 0;
-        this.overlap = new[] {0.0, 0.0};
+        this.overlap = new[] { 0.0, 0.0 };
         this.type = FIQueryIntervalsType.IsEmpty;
         this.firstTime = 0.0;
         this.lastTime = 0.0;

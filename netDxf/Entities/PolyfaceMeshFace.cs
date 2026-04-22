@@ -44,10 +44,9 @@ namespace netDxf.Entities;
 public class PolyfaceMeshFace :
     ICloneable
 {
-    #region delegates and events
-
     public delegate void LayerChangedEventHandler(PolyfaceMeshFace sender, TableObjectChangedEventArgs<Layer> e);
     public event LayerChangedEventHandler LayerChanged;
+
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = this.LayerChanged;
@@ -60,17 +59,9 @@ public class PolyfaceMeshFace :
         return newLayer;
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly short[] vertexIndexes;
     private AciColor color;
     private Layer layer;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>PolyfaceMeshFace</c> class.
@@ -103,10 +94,6 @@ public class PolyfaceMeshFace :
         this.layer = null;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the list of indexes to the vertex list of a polyface mesh that makes up the face.
     /// </summary>
@@ -133,10 +120,6 @@ public class PolyfaceMeshFace :
         set { this.layer = this.OnLayerChangedEvent(this.layer, value); }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -154,11 +137,9 @@ public class PolyfaceMeshFace :
     {
         return new PolyfaceMeshFace(this.vertexIndexes)
         {
-            Layer = (Layer) this.layer.Clone(),
-            Color = (AciColor) this.color.Clone()
-            
+            Layer = (Layer)this.layer.Clone(),
+            Color = (AciColor)this.color.Clone()
+
         };
     }
-
-    #endregion
 }

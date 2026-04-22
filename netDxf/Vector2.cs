@@ -34,15 +34,9 @@ namespace netDxf;
 public struct Vector2 :
     IEquatable<Vector2>
 {
-    #region private fields
-
     private double x;
     private double y;
     private bool isNormalized;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of Vector2.
@@ -88,10 +82,6 @@ public struct Vector2 :
         this.isNormalized = false;
     }
 
-    #endregion
-
-    #region constants
-
     /// <summary>
     /// Zero vector.
     /// </summary>
@@ -123,10 +113,6 @@ public struct Vector2 :
     {
         get { return new Vector2(double.NaN, double.NaN); }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the X component.
@@ -196,10 +182,6 @@ public struct Vector2 :
     {
         get { return this.isNormalized; }
     }
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     /// Returns a value indicating if any component of the specified vector evaluates to a value that is not a number <see cref="System.Double.NaN"/>.
@@ -438,12 +420,8 @@ public struct Vector2 :
         }
 
         double modInv = 1 / mod;
-        return new Vector2(u.x * modInv, u.y * modInv) {isNormalized = true};
+        return new Vector2(u.x * modInv, u.y * modInv) { isNormalized = true };
     }
-
-    #endregion
-
-    #region overloaded operators
 
     /// <summary>
     /// Check if the components of two vectors are equal.
@@ -518,7 +496,7 @@ public struct Vector2 :
     /// <returns>The negative vector of u.</returns>
     public static Vector2 operator -(Vector2 u)
     {
-        return new Vector2(-u.X, -u.Y) {isNormalized = u.IsNormalized};
+        return new Vector2(-u.X, -u.Y) { isNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -528,7 +506,7 @@ public struct Vector2 :
     /// <returns>The negative vector of u.</returns>
     public static Vector2 Negate(Vector2 u)
     {
-        return new Vector2(-u.X, -u.Y) {isNormalized = u.IsNormalized};
+        return new Vector2(-u.X, -u.Y) { isNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -643,10 +621,6 @@ public struct Vector2 :
         return new Vector2(u.X / v.X, u.Y / v.Y);
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Normalizes the vector.
     /// </summary>
@@ -686,12 +660,8 @@ public struct Vector2 :
     /// <returns>Array.</returns>
     public double[] ToArray()
     {
-        return new[] {this.x, this.y};
+        return new[] { this.x, this.y };
     }
-
-    #endregion
-
-    #region comparison methods
 
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
@@ -761,10 +731,6 @@ public struct Vector2 :
         return this.X.GetHashCode() ^ this.Y.GetHashCode();
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the vector.
     /// </summary>
@@ -783,6 +749,4 @@ public struct Vector2 :
     {
         return string.Format("{0}{2} {1}", this.x.ToString(provider), this.y.ToString(provider), Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
-
-    #endregion
 }

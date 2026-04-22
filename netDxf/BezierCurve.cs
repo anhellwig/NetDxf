@@ -34,14 +34,8 @@ namespace netDxf;
 /// </summary>
 public abstract class BezierCurve
 {
-    #region private fields
-
     protected readonly Vector3[] controlPoints;
     protected readonly int degree;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>BezierCurve</c> class.
@@ -64,16 +58,12 @@ public abstract class BezierCurve
 
         this.controlPoints = controlPoints.ToArray();
         this.degree = degree;
-        
+
         if (this.degree != this.controlPoints.Length - 1)
         {
             throw new ArgumentException("The bezier curve degree must be equal to the number of control points minus one.");
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the control points.
@@ -91,10 +81,6 @@ public abstract class BezierCurve
         get { return this.degree; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Obtains a point along the curve at parameter t.
     /// </summary>
@@ -108,6 +94,4 @@ public abstract class BezierCurve
     /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
     /// <returns>A normalized tangent vector.</returns>
     public abstract Vector3 CalculateTangent(double t);
-
-    #endregion
 }

@@ -187,8 +187,6 @@ public class BasisFunction
             get { return this.knotIndex; }
         }
     }
-
-
     // Constructor inputs and values derived from them.
     private int numControls;
     private int degree;
@@ -280,7 +278,7 @@ public class BasisFunction
             this.keys[i] = new Key(tCommon, sum - 1);
             sum += mult;
         }
-        
+
         this.tMin = this.knots[this.degree];
         this.tMax = this.knots[this.numControls];
         this.tLength = this.tMax - this.tMin;

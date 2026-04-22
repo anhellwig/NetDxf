@@ -36,8 +36,6 @@ namespace netDxf.Tables;
 public class TextStyle :
     TableObject
 {
-    #region private fields
-
     private string file;
     private string bigFont;
     private double height;
@@ -48,10 +46,6 @@ public class TextStyle :
     private double widthFactor;
     private FontStyle fontStyle;
     private string fontFamilyName;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Default text style name.
@@ -70,10 +64,6 @@ public class TextStyle :
     {
         get { return new TextStyle(DefaultName, DefaultFont); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>TextStyle</c> class.
@@ -162,10 +152,6 @@ public class TextStyle :
         this.fontStyle = fontStyle;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the text style font file name.
     /// </summary>
@@ -228,7 +214,7 @@ public class TextStyle :
                 }
 
                 this.bigFont = value;
-            }               
+            }
         }
     }
 
@@ -359,13 +345,9 @@ public class TextStyle :
     /// </summary>
     public new TextStyles Owner
     {
-        get { return (TextStyles) base.Owner; }
+        get { return (TextStyles)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region public methods
 
 #if NETFRAMEWORK
 
@@ -410,10 +392,6 @@ public class TextStyle :
     }
 
 #endif
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -495,6 +473,4 @@ public class TextStyle :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

@@ -35,8 +35,6 @@ namespace netDxf;
 public class BezierCurveCubic :
     BezierCurve
 {
-    #region constructors
-
     /// <summary>
     /// Initializes a new instance of the <c>BezierCurve</c> class.
     /// </summary>
@@ -61,13 +59,9 @@ public class BezierCurveCubic :
     /// <param name="secondControlPoint">Second control point.</param>
     /// <param name="endPoint">End anchor point.</param>
     public BezierCurveCubic(Vector3 startPoint, Vector3 firstControlPoint, Vector3 secondControlPoint, Vector3 endPoint)
-        : base(new[]{startPoint, firstControlPoint, secondControlPoint, endPoint}, 3)
+        : base(new[] { startPoint, firstControlPoint, secondControlPoint, endPoint }, 3)
     {
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the curve start point.
@@ -104,10 +98,6 @@ public class BezierCurveCubic :
         get { return this.controlPoints[3]; }
         set { this.controlPoints[3] = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Obtains a point along the curve at parameter t.
@@ -237,7 +227,7 @@ public class BezierCurveCubic :
         {
             // Special case: Bezier curve should be a straight line.
             firstControlPoint = points[0] + (points[1] - points[0]) / 3.0;
-            secondControlPoint =  points[1] + (points[0] - points[1]) / 3.0;
+            secondControlPoint = points[1] + (points[0] - points[1]) / 3.0;
 
             curves.Add(new BezierCurveCubic(points[0], firstControlPoint, secondControlPoint, points[1]));
             return curves;
@@ -288,8 +278,8 @@ public class BezierCurveCubic :
             if (i < n - 1)
             {
                 secondControlPoint = new Vector3(
-                    2 * points[i + 1].X - x[i + 1], 
-                    2 * points[i + 1].Y - y[i + 1], 
+                    2 * points[i + 1].X - x[i + 1],
+                    2 * points[i + 1].Y - y[i + 1],
                     2 * points[i + 1].Z - z[i + 1]);
             }
             else
@@ -305,10 +295,6 @@ public class BezierCurveCubic :
 
         return curves;
     }
-
-    #endregion
-
-    #region private methods
 
     /// <summary>
     /// Solves a tri-diagonal system for one of coordinates (X, Y, or Z) of first Bezier control points.
@@ -337,6 +323,4 @@ public class BezierCurveCubic :
 
         return x;
     }
-
-    #endregion
 }

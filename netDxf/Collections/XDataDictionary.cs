@@ -36,10 +36,9 @@ namespace netDxf.Collections;
 public sealed class XDataDictionary :
     IDictionary<string, XData>
 {
-    #region delegates and events
-
     public delegate void AddAppRegEventHandler(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
     public event AddAppRegEventHandler AddAppReg;
+
     private void OnAddAppRegEvent(ApplicationRegistry item)
     {
         AddAppRegEventHandler ae = this.AddAppReg;
@@ -49,6 +48,7 @@ public sealed class XDataDictionary :
 
     public delegate void RemoveAppRegEventHandler(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
     public event RemoveAppRegEventHandler RemoveAppReg;
+
     private void OnRemoveAppRegEvent(ApplicationRegistry item)
     {
         RemoveAppRegEventHandler ae = this.RemoveAppReg;
@@ -56,15 +56,7 @@ public sealed class XDataDictionary :
             ae(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly Dictionary<string, XData> innerDictionary;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>XDataDictionary</c>.
@@ -92,10 +84,6 @@ public sealed class XDataDictionary :
     {
         this.innerDictionary = new Dictionary<string, XData>(capacity, StringComparer.OrdinalIgnoreCase);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the <see cref="XData">extended data</see> with the specified application registry name.
@@ -152,10 +140,6 @@ public sealed class XDataDictionary :
     {
         get { return false; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Adds an <see cref="XData">extended data</see> to the current dictionary.
@@ -274,18 +258,10 @@ public sealed class XDataDictionary :
         return this.innerDictionary.GetEnumerator();
     }
 
-    #endregion
-
-    #region private properties
-
     ICollection<string> IDictionary<string, XData>.Keys
     {
         get { return this.innerDictionary.Keys; }
     }
-
-    #endregion
-
-    #region private methods
 
     bool IDictionary<string, XData>.ContainsKey(string tag)
     {
@@ -309,12 +285,12 @@ public sealed class XDataDictionary :
 
     bool ICollection<KeyValuePair<string, XData>>.Contains(KeyValuePair<string, XData> item)
     {
-        return ((IDictionary<string, XData>) this.innerDictionary).Contains(item);
+        return ((IDictionary<string, XData>)this.innerDictionary).Contains(item);
     }
 
     void ICollection<KeyValuePair<string, XData>>.CopyTo(KeyValuePair<string, XData>[] array, int arrayIndex)
     {
-        ((IDictionary<string, XData>) this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<string, XData>)this.innerDictionary).CopyTo(array, arrayIndex);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
@@ -322,16 +298,10 @@ public sealed class XDataDictionary :
         return this.GetEnumerator();
     }
 
-    #endregion
-
-    #region ApplicationRegistry events
-
     private void ApplicationRegistry_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         XData xdata = this.innerDictionary[e.OldValue];
         this.innerDictionary.Remove(e.OldValue);
         this.innerDictionary.Add(e.NewValue, xdata);
     }
-
-    #endregion
 }

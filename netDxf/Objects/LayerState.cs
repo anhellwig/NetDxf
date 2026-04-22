@@ -39,8 +39,6 @@ namespace netDxf.Objects;
 public class LayerState :
     TableObject
 {
-    #region private fields
-
     private const string LayerStateDictionary = "LAYERSTATEDICTIONARY";
     private const string LayerStateName = "LAYERSTATE";
 
@@ -48,10 +46,6 @@ public class LayerState :
     private string currentLayer;
     private bool paperSpace;
     private readonly ObservableDictionary<string, LayerStateProperties> properties;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>LayerState</c> class.
@@ -89,10 +83,6 @@ public class LayerState :
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the layer state description.
     /// </summary>
@@ -117,7 +107,7 @@ public class LayerState :
 
             if (this.Owner != null)
             {
-                if(!this.Owner.Owner.Layers.Contains(value))
+                if (!this.Owner.Owner.Layers.Contains(value))
                 {
                     throw new ArgumentException("The value cannot be set as the current layer. It does not exist in the document owner of this layer state.", nameof(value));
                 }
@@ -148,13 +138,9 @@ public class LayerState :
     /// </summary>
     public new LayerStateManager Owner
     {
-        get { return (LayerStateManager) base.Owner; }
+        get { return (LayerStateManager)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Loads a layer state from an LAS file.
@@ -202,10 +188,6 @@ public class LayerState :
         }
     }
 
-    #endregion
-
-    #region private methods
-
     private static void Write(Stream stream, LayerState ls)
     {
         if (stream == null)
@@ -231,9 +213,9 @@ public class LayerState :
         foreach (LayerStateProperties lp in ls.Properties.Values)
         {
             chunk.Write(8, lp.Name);
-            chunk.Write(90, (int) lp.Flags);
+            chunk.Write(90, (int)lp.Flags);
             chunk.Write(62, lp.Color.Index);
-            chunk.Write(370, (short) lp.Lineweight);
+            chunk.Write(370, (short)lp.Lineweight);
             chunk.Write(6, lp.LinetypeName);
             //chunk.Write(2, properties.PlotStyleName);
             chunk.Write(440, lp.Transparency.Value == 0 ? 0 : Transparency.ToAlphaValue(lp.Transparency));
@@ -256,7 +238,7 @@ public class LayerState :
         TextCodeValueReader chunk = new TextCodeValueReader(new StreamReader(stream, Encoding.UTF8, true));
 
         chunk.Next();
-        if (chunk.Code == 0 )
+        if (chunk.Code == 0)
         {
             if (chunk.ReadString() != LayerStateDictionary)
             {
@@ -279,7 +261,7 @@ public class LayerState :
         bool paperSpace = false;
         List<LayerStateProperties> layerProperties = new List<LayerStateProperties>();
 
-        if (chunk.Code == 0 )
+        if (chunk.Code == 0)
         {
             if (chunk.ReadString() != LayerStateName)
             {
@@ -359,7 +341,7 @@ public class LayerState :
             switch (chunk.Code)
             {
                 case 90:
-                    flags = (LayerPropertiesFlags) chunk.ReadInt();
+                    flags = (LayerPropertiesFlags)chunk.ReadInt();
                     chunk.Next();
                     break;
                 case 62:
@@ -367,7 +349,7 @@ public class LayerState :
                     chunk.Next();
                     break;
                 case 370:
-                    lineweight = (Lineweight) chunk.ReadShort();
+                    lineweight = (Lineweight)chunk.ReadShort();
                     chunk.Next();
                     break;
                 case 6:
@@ -410,10 +392,6 @@ public class LayerState :
 
         return properties;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -465,7 +443,7 @@ public class LayerState :
 
         foreach (LayerStateProperties item in this.properties.Values)
         {
-            LayerStateProperties lp = (LayerStateProperties) item.Clone();
+            LayerStateProperties lp = (LayerStateProperties)item.Clone();
             ls.Properties.Add(lp.Name, lp);
         }
 
@@ -480,10 +458,6 @@ public class LayerState :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
-
-    #region Properties events
 
     private void Properties_BeforeAddItem(ObservableDictionary<string, LayerStateProperties> sender, ObservableDictionaryEventArgs<string, LayerStateProperties> e)
     {
@@ -509,7 +483,4 @@ public class LayerState :
             e.Cancel = false;
         }
     }
-
-
-    #endregion
 }

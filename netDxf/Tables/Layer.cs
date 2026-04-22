@@ -35,10 +35,9 @@ namespace netDxf.Tables;
 public class Layer :
     TableObject
 {
-    #region delegates and events
-
     public delegate void LinetypeChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<Linetype> e);
     public event LinetypeChangedEventHandler LinetypeChanged;
+
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = this.LinetypeChanged;
@@ -51,10 +50,6 @@ public class Layer :
         return newLinetype;
     }
 
-    #endregion
-
-    #region private fields
-
     private string description;
     private AciColor color;
     private bool isVisible;
@@ -64,10 +59,6 @@ public class Layer :
     private Linetype linetype;
     private Lineweight lineweight;
     private Transparency transparency;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Default layer name.
@@ -81,10 +72,6 @@ public class Layer :
     {
         get { return new Layer(DefaultName); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Layer</c> class.
@@ -112,10 +99,6 @@ public class Layer :
         this.lineweight = Lineweight.Default;
         this.transparency = new Transparency(0);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the layer description.
@@ -237,13 +220,9 @@ public class Layer :
     /// </summary>
     public new Layers Owner
     {
-        get { return (Layers) base.Owner; }
+        get { return (Layers)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -284,14 +263,14 @@ public class Layer :
     {
         Layer copy = new Layer(newName)
         {
-            Color = (AciColor) this.Color.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             IsVisible = this.isVisible,
             IsFrozen = this.isFrozen,
             IsLocked = this.isLocked,
             Plot = this.plot,
-            Linetype = (Linetype) this.Linetype.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone()
+            Transparency = (Transparency)this.Transparency.Clone()
         };
 
         foreach (XData data in this.XData.Values)
@@ -310,6 +289,4 @@ public class Layer :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

@@ -33,14 +33,8 @@ namespace netDxf;
 /// </summary>
 public class XDataRecord
 {
-    #region private fields
-
     private readonly XDataCode code;
     private readonly object value;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// An extended data control string can be either "{"or "}".
@@ -61,10 +55,6 @@ public class XDataRecord
     {
         get { return new XDataRecord(XDataCode.ControlString, "}"); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new XDataRecord.
@@ -129,26 +119,26 @@ public class XDataRecord
             case XDataCode.WorldSpaceDisplacementZ:
                 if (!(value is double))
                 {
-                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be a {1}.", code, typeof (double)), nameof(value));
+                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be a {1}.", code, typeof(double)), nameof(value));
                 }
                 break;
             case XDataCode.Int16:
                 if (!(value is short))
                 {
-                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be a {1}.", code, typeof (short)), nameof(value));
+                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be a {1}.", code, typeof(short)), nameof(value));
                 }
                 break;
             case XDataCode.Int32:
                 if (!(value is int))
                 {
-                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be an {1}.", code, typeof (int)), nameof(value));
+                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be an {1}.", code, typeof(int)), nameof(value));
                 }
                 break;
             case XDataCode.LayerName:
             case XDataCode.String:
                 if (!(value is string text))
                 {
-                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be a {1}.", code, typeof (string)), nameof(value));
+                    throw new ArgumentException(string.Format("The value of a XDataCode.{0} must be a {1}.", code, typeof(string)), nameof(value));
                 }
                 if (text.Length > 255)
                 {
@@ -160,10 +150,6 @@ public class XDataRecord
         this.code = code;
         this.value = value;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the XData code.
@@ -182,10 +168,6 @@ public class XDataRecord
         get { return this.value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the XDataRecord.
     /// </summary>
@@ -194,6 +176,4 @@ public class XDataRecord
     {
         return string.Format("{0} - {1}", this.code, this.value);
     }
-
-    #endregion
 }

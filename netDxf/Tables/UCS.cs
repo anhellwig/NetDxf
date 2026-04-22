@@ -35,16 +35,10 @@ namespace netDxf.Tables;
 public class UCS :
     TableObject
 {
-    #region private fields
-
     private Vector3 origin;
     private Vector3 xAxis;
     private Vector3 yAxis;
     private Vector3 zAxis;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>UCS</c> class.
@@ -100,10 +94,6 @@ public class UCS :
         this.zAxis = Vector3.CrossProduct(this.xAxis, this.yAxis);
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the user coordinate system origin in WCS.
     /// </summary>
@@ -142,13 +132,9 @@ public class UCS :
     /// </summary>
     public new UCSs Owner
     {
-        get { return (UCSs) base.Owner; }
+        get { return (UCSs)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Sets the user coordinate system x-axis and y-axis direction.
@@ -255,14 +241,14 @@ public class UCS :
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
-            {
-                transformation = transformation.Transpose();
-                return transformation * (point - translation);
-            }
+                {
+                    transformation = transformation.Transpose();
+                    return transformation * (point - translation);
+                }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
-            {
-                return transformation * point + translation;
-            }
+                {
+                    return transformation * point + translation;
+                }
             default:
                 return point;
         }
@@ -289,33 +275,29 @@ public class UCS :
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
-            {
-                transPoints = new List<Vector3>();
-                transformation = transformation.Transpose();
-                foreach (Vector3 p in points)
                 {
-                    transPoints.Add(transformation * (p - translation));
-                }
+                    transPoints = new List<Vector3>();
+                    transformation = transformation.Transpose();
+                    foreach (Vector3 p in points)
+                    {
+                        transPoints.Add(transformation * (p - translation));
+                    }
 
-                return transPoints;
-            }
-            case CoordinateSystem.Object when to == CoordinateSystem.World:
-            {
-                transPoints = new List<Vector3>();
-                foreach (Vector3 p in points)
-                {
-                    transPoints.Add(transformation * p + translation);
+                    return transPoints;
                 }
-                return transPoints;
-            }
+            case CoordinateSystem.Object when to == CoordinateSystem.World:
+                {
+                    transPoints = new List<Vector3>();
+                    foreach (Vector3 p in points)
+                    {
+                        transPoints.Add(transformation * p + translation);
+                    }
+                    return transPoints;
+                }
             default:
                 return new List<Vector3>(points);
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -378,6 +360,4 @@ public class UCS :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

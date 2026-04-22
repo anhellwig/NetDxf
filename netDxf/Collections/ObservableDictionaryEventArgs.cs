@@ -36,14 +36,8 @@ namespace netDxf.Collections;
 public class ObservableDictionaryEventArgs<TKey, TValue> :
     EventArgs
 {
-    #region private fields
-
     private readonly KeyValuePair<TKey, TValue> item;
     private bool cancel;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>ObservableDictionaryEventArgs</c>.
@@ -54,10 +48,6 @@ public class ObservableDictionaryEventArgs<TKey, TValue> :
         this.item = item;
         this.cancel = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Get the item that is being added to or removed from the dictionary.
@@ -76,6 +66,4 @@ public class ObservableDictionaryEventArgs<TKey, TValue> :
         get { return this.cancel; }
         set { this.cancel = value; }
     }
-
-    #endregion
 }

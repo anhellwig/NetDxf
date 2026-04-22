@@ -39,8 +39,6 @@ namespace netDxf.Tables;
 public class ApplicationRegistry :
     TableObject
 {
-    #region constants
-
     /// <summary>
     /// Default application registry name.
     /// </summary>
@@ -53,10 +51,6 @@ public class ApplicationRegistry :
     {
         get { return new ApplicationRegistry(DefaultName); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>ApplicationRegistry</c> class.
@@ -85,22 +79,14 @@ public class ApplicationRegistry :
         this.IsReserved = name.Equals(DefaultName, StringComparison.OrdinalIgnoreCase);
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the owner of the actual DXF object.
     /// </summary>
     public new ApplicationRegistries Owner
     {
-        get { return (ApplicationRegistries) base.Owner; }
+        get { return (ApplicationRegistries)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -142,7 +128,7 @@ public class ApplicationRegistry :
         // container to temporary store application registries that has already been cloned,
         // this will handle possible circular references inside de extended data structure
         Dictionary<string, ApplicationRegistry> cloned = new Dictionary<string, ApplicationRegistry>();
-        return CloneApplicationRegistry(this, ref cloned) ;
+        return CloneApplicationRegistry(this, ref cloned);
     }
 
     private static ApplicationRegistry CloneApplicationRegistry(ApplicationRegistry appReg, ref Dictionary<string, ApplicationRegistry> cloned)
@@ -151,7 +137,7 @@ public class ApplicationRegistry :
         {
             copy = new ApplicationRegistry(appReg.Name);
             cloned.Add(copy.Name, copy);
-            
+
             foreach (XData data in appReg.XData.Values)
             {
                 ApplicationRegistry xdataAppReg = CloneApplicationRegistry(data.ApplicationRegistry, ref cloned);
@@ -166,7 +152,7 @@ public class ApplicationRegistry :
 
         return copy;
     }
-    
+
     /// <summary>
     /// Creates a new ApplicationRegistry that is a copy of the current instance.
     /// </summary>
@@ -175,6 +161,4 @@ public class ApplicationRegistry :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

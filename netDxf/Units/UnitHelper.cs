@@ -30,8 +30,6 @@ namespace netDxf.Units;
 /// </summary>
 public static class UnitHelper
 {
-    #region constants
-
     // conversion factors from the DrawingUnits to meters
     private static readonly double[] UnitFactors =
     {
@@ -62,10 +60,6 @@ public static class UnitHelper
         1609.3472187
     };
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Converts a value from one drawing unit to another.
     /// </summary>
@@ -91,9 +85,9 @@ public static class UnitHelper
             return 1.0;
         }
 
-        decimal factor1 = (decimal) UnitFactors[(int) from];
-        decimal factor2 = (decimal) UnitFactors[(int) to];
-        return (double) (factor1 / factor2);
+        decimal factor1 = (decimal)UnitFactors[(int)from];
+        decimal factor2 = (decimal)UnitFactors[(int)to];
+        return (double)(factor1 / factor2);
     }
 
     /// <summary>
@@ -117,10 +111,6 @@ public static class UnitHelper
     {
         return ConversionFactor(from, ImageToDrawingUnits(to));
     }
-
-    #endregion
-
-    #region private methods
 
     private static DrawingUnits ImageToDrawingUnits(ImageUnits units)
     {
@@ -162,6 +152,4 @@ public static class UnitHelper
 
         return rasterUnits;
     }
-
-    #endregion
 }

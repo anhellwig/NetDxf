@@ -312,7 +312,7 @@ public enum DimensionStyleOverrideType
     /// <summary>
     /// Controls the display of the alternate units.
     /// </summary>
-    AltUnitsEnabled ,
+    AltUnitsEnabled,
 
     /// <summary>
     /// Alternate units for all dimension types except angular.

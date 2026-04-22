@@ -75,7 +75,7 @@ public class BandedMatrix
         else
         {
             // Invalid argument to BandedMatrix constructor.
-           this.size = 0;
+            this.size = 0;
         }
     }
 

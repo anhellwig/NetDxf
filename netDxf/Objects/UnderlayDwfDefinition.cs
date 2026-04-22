@@ -36,8 +36,6 @@ namespace netDxf.Objects;
 public class UnderlayDwfDefinition :
     UnderlayDefinition
 {
-    #region constructor
-
     /// <summary>
     /// Initializes a new instance of the <c>UnderlayDwfDefinition</c> class.
     /// </summary>
@@ -63,10 +61,6 @@ public class UnderlayDwfDefinition :
     {
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the owner of the actual underlay DWF definition.
     /// </summary>
@@ -75,10 +69,6 @@ public class UnderlayDwfDefinition :
         get { return (UnderlayDwfDefinitions)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -140,6 +130,4 @@ public class UnderlayDwfDefinition :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

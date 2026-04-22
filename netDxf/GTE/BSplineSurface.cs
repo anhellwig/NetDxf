@@ -50,8 +50,8 @@ public class BSplineSurface
     public BSplineSurface(BasisFunctionInput input0, BasisFunctionInput input1, Vector3[] controls)
         : base(0.0, 1.0, 0.0, 1.0, true)
     {
-        this.basisFunctions = new[] {new BasisFunction(input0), new BasisFunction(input1)};
-        this.numControls = new[] {input0.NumControls, input1.NumControls};
+        this.basisFunctions = new[] { new BasisFunction(input0), new BasisFunction(input1) };
+        this.numControls = new[] { input0.NumControls, input1.NumControls };
 
         // The mBasisFunction stores the domain but so does ParametricCurve.
         this.uMin = this.basisFunctions[0].MinDomain;

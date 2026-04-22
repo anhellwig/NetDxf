@@ -33,10 +33,9 @@ namespace netDxf;
 /// </summary>
 public abstract class DxfObject
 {
-    #region delegates and events
-
     public delegate void XDataAddAppRegEventHandler(DxfObject sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
     public event XDataAddAppRegEventHandler XDataAddAppReg;
+
     protected virtual void OnXDataAddAppRegEvent(ApplicationRegistry item)
     {
         XDataAddAppRegEventHandler ae = this.XDataAddAppReg;
@@ -48,6 +47,7 @@ public abstract class DxfObject
 
     public delegate void XDataRemoveAppRegEventHandler(DxfObject sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
     public event XDataRemoveAppRegEventHandler XDataRemoveAppReg;
+
     protected virtual void OnXDataRemoveAppRegEvent(ApplicationRegistry item)
     {
         XDataRemoveAppRegEventHandler ae = this.XDataRemoveAppReg;
@@ -57,18 +57,10 @@ public abstract class DxfObject
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private string codename;
     private string handle;
     private DxfObject owner;
     private readonly XDataDictionary xData;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>DxfObject</c> class.
@@ -83,10 +75,6 @@ public abstract class DxfObject
         this.xData.AddAppReg += this.XData_AddAppReg;
         this.xData.RemoveAppReg += this.XData_RemoveAppReg;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the <see cref="DxfObjectCode">DXF object name</see>.
@@ -127,10 +115,6 @@ public abstract class DxfObject
         get { return this.xData; }
     }
 
-    #endregion
-
-    #region internal methods
-
     /// <summary>
     /// Assigns a handle to the object based in a integer counter.
     /// </summary>
@@ -146,10 +130,6 @@ public abstract class DxfObject
         return entityNumber + 1;
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the DXF object.
     /// </summary>
@@ -158,10 +138,6 @@ public abstract class DxfObject
     {
         return this.codename;
     }
-
-    #endregion
-
-    #region XData events
 
     private void XData_AddAppReg(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e)
     {
@@ -172,6 +148,4 @@ public abstract class DxfObject
     {
         this.OnXDataRemoveAppRegEvent(e.Item);
     }
-
-    #endregion
 }

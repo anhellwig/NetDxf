@@ -38,14 +38,8 @@ namespace netDxf;
 public class ClippingBoundary :
     ICloneable
 {
-    #region private fields
-
     private readonly ClippingBoundaryType type;
     private readonly IReadOnlyList<Vector2> vertexes;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>ClippingBoundary</c> class as a rectangular clipping boundary.
@@ -57,7 +51,7 @@ public class ClippingBoundary :
     public ClippingBoundary(double x, double y, double width, double height)
     {
         this.type = ClippingBoundaryType.Rectangular;
-        this.vertexes = new List<Vector2> {new Vector2(x, y), new Vector2(x + width, y + height)};
+        this.vertexes = new List<Vector2> { new Vector2(x, y), new Vector2(x + width, y + height) };
     }
 
     /// <summary>
@@ -68,7 +62,7 @@ public class ClippingBoundary :
     public ClippingBoundary(Vector2 firstCorner, Vector2 secondCorner)
     {
         this.type = ClippingBoundaryType.Rectangular;
-        this.vertexes = new List<Vector2> {firstCorner, secondCorner};
+        this.vertexes = new List<Vector2> { firstCorner, secondCorner };
     }
 
     /// <summary>
@@ -84,10 +78,6 @@ public class ClippingBoundary :
             throw new ArgumentOutOfRangeException(nameof(vertexes), this.vertexes.Count, "The number of vertexes for the polygonal clipping boundary must be equal or greater than three.");
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the clipping boundary type, rectangular or polygonal.
@@ -105,10 +95,6 @@ public class ClippingBoundary :
         get { return this.vertexes; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Creates a new ClippingBoundary that is a copy of the current instance.
     /// </summary>
@@ -119,6 +105,4 @@ public class ClippingBoundary :
             ? new ClippingBoundary(this.vertexes[0], this.vertexes[1])
             : new ClippingBoundary(this.vertexes);
     }
-
-    #endregion
 }

@@ -37,8 +37,6 @@ namespace netDxf.Collections;
 public sealed class VPorts :
     TableObjects<VPort>
 {
-    #region constructor
-
     internal VPorts(DxfDocument document)
         : this(document, null)
     {
@@ -56,10 +54,6 @@ public sealed class VPorts :
         this.References.Add(active.Name, new DxfObjectReferences());
         active.Owner = this;
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds an viewports to the list.
@@ -96,6 +90,4 @@ public sealed class VPorts :
     {
         throw new ArgumentException("VPorts cannot be removed from the collection.", nameof(item));
     }
-
-    #endregion
 }

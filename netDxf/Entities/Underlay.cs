@@ -36,10 +36,9 @@ namespace netDxf.Entities;
 public class Underlay :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void UnderlayDefinitionChangedEventHandler(Underlay sender, TableObjectChangedEventArgs<UnderlayDefinition> e);
     public event UnderlayDefinitionChangedEventHandler UnderlayDefinitionChanged;
+
     protected virtual UnderlayDefinition OnUnderlayDefinitionChangedEvent(UnderlayDefinition oldUnderlayDefinition, UnderlayDefinition newUnderlayDefinition)
     {
         UnderlayDefinitionChangedEventHandler ae = this.UnderlayDefinitionChanged;
@@ -52,10 +51,6 @@ public class Underlay :
         return newUnderlayDefinition;
     }
 
-    #endregion
-
-    #region private fields
-
     private UnderlayDefinition definition;
     private Vector3 position;
     private Vector2 scale;
@@ -64,10 +59,6 @@ public class Underlay :
     private short fade;
     private UnderlayDisplayFlags displayOptions;
     private ClippingBoundary clippingBoundary;
-
-    #endregion
-
-    #region constructor
 
     internal Underlay()
         : base(EntityType.Underlay, DxfObjectCode.Underlay)
@@ -127,10 +118,6 @@ public class Underlay :
                 break;
         }
     }
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the underlay definition.
     /// </summary>
@@ -256,10 +243,6 @@ public class Underlay :
         set { this.clippingBoundary = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -294,7 +277,7 @@ public class Underlay :
             CoordinateSystem.Object, CoordinateSystem.World);
 
         Vector3 v;
-        v = transOW * new Vector3(uv[0].X , uv[0].Y, 0.0);
+        v = transOW * new Vector3(uv[0].X, uv[0].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
         Vector2 newUvector = new Vector2(v.X, v.Y);
@@ -317,7 +300,7 @@ public class Underlay :
         this.Position = newPosition;
         this.Normal = newNormal;
         this.Rotation = newRotation;
-        this.Scale = newScale;           
+        this.Scale = newScale;
     }
 
     /// <summary>
@@ -329,30 +312,28 @@ public class Underlay :
         Underlay entity = new Underlay
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Underlay properties
-            Definition = (UnderlayDefinition) this.definition.Clone(),
+            Definition = (UnderlayDefinition)this.definition.Clone(),
             Position = this.position,
             Scale = this.scale,
             Rotation = this.rotation,
             Contrast = this.contrast,
             Fade = this.fade,
             DisplayOptions = this.displayOptions,
-            ClippingBoundary = this.clippingBoundary != null ? (ClippingBoundary) this.clippingBoundary.Clone() : null
+            ClippingBoundary = this.clippingBoundary != null ? (ClippingBoundary)this.clippingBoundary.Clone() : null
         };
 
         foreach (XData data in this.XData.Values)
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
 
         return entity;
     }
-
-    #endregion
 }

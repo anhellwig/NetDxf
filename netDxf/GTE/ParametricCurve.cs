@@ -54,7 +54,7 @@ public abstract class ParametricCurve
     // constructor is for single-segment curves. The second constructor is
     // for multiple-segment curves. The times must be strictly increasing.
     protected ParametricCurve(double tmin, double tmax) :
-        this(1, new []{tmin, tmax})
+        this(1, new[] { tmin, tmax })
     {
     }
 
@@ -104,14 +104,14 @@ public abstract class ParametricCurve
     // The default value is 8.
     public int RombergOrder
     {
-        get { return this.rombergOrder;}
+        get { return this.rombergOrder; }
         set { this.rombergOrder = Math.Max(value, 1); }
     }
 
     // The default value is 1024.
     public int MaxBisections
     {
-        get { return this.maxBisections;}
+        get { return this.maxBisections; }
         set { this.maxBisections = Math.Max(value, 1); }
     }
 
@@ -142,7 +142,7 @@ public abstract class ParametricCurve
         return position[0];
     }
 
-    public Vector3 GetTangent(double t) 
+    public Vector3 GetTangent(double t)
     {
         // (position, tangent)
         this.Evaluate(t, 1, out Vector3[] jet);
@@ -193,9 +193,9 @@ public abstract class ParametricCurve
         t1 = Math.Min(t1, this.TMax);
 
         double iter0 = LowerBound(this.times, 0, this.times.Length, t0);
-        int index0 = (int) (iter0 - this.times[0]);
+        int index0 = (int)(iter0 - this.times[0]);
         double iter1 = LowerBound(this.times, 0, this.times.Length, t1);
-        int index1 = (int) (iter1 - this.times[0]);
+        int index1 = (int)(iter1 - this.times[0]);
 
         double length;
         if (index0 < index1)
@@ -283,10 +283,10 @@ public abstract class ParametricCurve
 
                 return tmid;
             }
-                
+
             return this.times[this.times.Length - 1];
         }
-        
+
         return this.times[0];
     }
 

@@ -30,13 +30,7 @@ namespace netDxf.Tables;
 public class LinetypeSegmentChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly LinetypeSegment item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>LinetypeSegmentChangeEventArgs</c>.
@@ -47,10 +41,6 @@ public class LinetypeSegmentChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the item that is being added or removed from the line type segment list.
     /// </summary>
@@ -58,6 +48,4 @@ public class LinetypeSegmentChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

@@ -32,15 +32,9 @@ namespace netDxf.Header;
 /// </summary>
 public class HeaderVariable
 {
-    #region private fields
-
     private readonly string name;
     private readonly short groupCode;
     private object variable;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>HeaderVariable</c> class.
@@ -57,16 +51,12 @@ public class HeaderVariable
     /// </remarks>
     public HeaderVariable(string name, short groupCode, object value)
     {
-        if(!name.StartsWith("$", StringComparison.InvariantCultureIgnoreCase))
+        if (!name.StartsWith("$", StringComparison.InvariantCultureIgnoreCase))
             throw new ArgumentException("Header variable names always starts with '$'", nameof(name));
         this.name = name;
         this.groupCode = groupCode;
         this.variable = value;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the header variable name.
@@ -101,10 +91,6 @@ public class HeaderVariable
         set { this.variable = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the header variable.
     /// </summary>
@@ -113,6 +99,4 @@ public class HeaderVariable
     {
         return string.Format("{0}:{1}", this.name, this.variable);
     }
-
-    #endregion
 }

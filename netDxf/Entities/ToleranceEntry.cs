@@ -36,18 +36,12 @@ namespace netDxf.Entities;
 public class ToleranceEntry :
     ICloneable
 {
-    #region private fields
-
     private ToleranceGeometricSymbol geometricSymbol;
     private ToleranceValue tolerance1;
     private ToleranceValue tolerance2;
     private DatumReferenceValue datum1;
     private DatumReferenceValue datum2;
     private DatumReferenceValue datum3;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>ToleranceEntry</c> class.
@@ -61,10 +55,6 @@ public class ToleranceEntry :
         this.datum2 = null;
         this.datum3 = null;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the geometric characteristics symbol.
@@ -120,10 +110,6 @@ public class ToleranceEntry :
         set { this.datum3 = value; }
     }
 
-    #endregion
-
-    #region ICloneable
-
     /// <summary>
     /// Creates a new ToleranceEntry that is a copy of the current instance.
     /// </summary>
@@ -133,13 +119,11 @@ public class ToleranceEntry :
         return new ToleranceEntry
         {
             GeometricSymbol = this.geometricSymbol,
-            Tolerance1 = (ToleranceValue) this.tolerance1?.Clone(),
-            Tolerance2 = (ToleranceValue) this.tolerance2?.Clone(),
-            Datum1 = (DatumReferenceValue) this.datum1?.Clone(),
-            Datum2 = (DatumReferenceValue) this.datum2?.Clone(),
-            Datum3 = (DatumReferenceValue) this.datum3?.Clone(),
+            Tolerance1 = (ToleranceValue)this.tolerance1?.Clone(),
+            Tolerance2 = (ToleranceValue)this.tolerance2?.Clone(),
+            Datum1 = (DatumReferenceValue)this.datum1?.Clone(),
+            Datum2 = (DatumReferenceValue)this.datum2?.Clone(),
+            Datum3 = (DatumReferenceValue)this.datum3?.Clone(),
         };
     }
-
-    #endregion
 }

@@ -39,10 +39,9 @@ public abstract class TableObject :
     IComparable<TableObject>,
     IEquatable<TableObject>
 {
-    #region delegates and events
-
     public delegate void NameChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<string> e);
     public event NameChangedEventHandler NameChanged;
+
     protected virtual void OnNameChangedEvent(string oldName, string newName)
     {
         NameChangedEventHandler ae = this.NameChanged;
@@ -53,17 +52,9 @@ public abstract class TableObject :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private static readonly char[] invalidCharacters = { '\\', '/', ':', '*', '?', '"', '<', '>', '|', ';', ',', '=', '`' };
     private bool reserved;
     private string name;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>TableObject</c> class.
@@ -86,10 +77,6 @@ public abstract class TableObject :
         this.name = name;
         this.reserved = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the name of the table object.
@@ -117,10 +104,6 @@ public abstract class TableObject :
     {
         get { return invalidCharacters.ToArray(); }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Checks if a string is valid as a table object name.
@@ -160,10 +143,6 @@ public abstract class TableObject :
     /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
     /// </remarks>
     public abstract List<DxfObjectReference> GetReferences();
-    
-    #endregion
-
-    #region internal methods
 
     internal void SetName(string newName, bool checkName)
     {
@@ -195,10 +174,6 @@ public abstract class TableObject :
         this.name = newName;
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -207,10 +182,6 @@ public abstract class TableObject :
     {
         return this.Name;
     }
-
-    #endregion
-
-    #region implements IComparable
 
     /// <summary>
     /// Compares the current TableObject with another TableObject of the same type.
@@ -224,7 +195,7 @@ public abstract class TableObject :
     /// <remarks>If both table objects are no of the same type it will return zero. The comparison is made by their names.</remarks>
     public int CompareTo(object other)
     {
-        return this.CompareTo((TableObject) other);
+        return this.CompareTo((TableObject)other);
     }
 
     /// <summary>
@@ -318,10 +289,6 @@ public abstract class TableObject :
     //    return string.Compare(u.Name, v.Name, StringComparison.OrdinalIgnoreCase) > 0;
     //}
 
-    #endregion
-
-    #region implements IEquatable
-
     /// <summary>
     /// Check if two TableObject are equal.
     /// </summary>
@@ -343,7 +310,7 @@ public abstract class TableObject :
             return false;
         }
 
-        return this.Equals((TableObject) other);
+        return this.Equals((TableObject)other);
     }
 
     /// <summary>
@@ -365,10 +332,6 @@ public abstract class TableObject :
         return string.Equals(this.Name, other.Name, StringComparison.OrdinalIgnoreCase);
     }
 
-    #endregion
-
-    #region ICloneable
-
     /// <summary>
     /// Creates a new table object that is a copy of the current instance.
     /// </summary>
@@ -381,7 +344,4 @@ public abstract class TableObject :
     /// </summary>
     /// <returns>A new table object that is a copy of this instance.</returns>
     public abstract object Clone();
-
-    #endregion
-
 }

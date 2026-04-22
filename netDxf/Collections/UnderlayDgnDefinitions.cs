@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class UnderlayDgnDefinitions :
     TableObjects<UnderlayDgnDefinition>
 {
-    #region constructor
-
     internal UnderlayDgnDefinitions(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class UnderlayDgnDefinitions :
         : base(document, DxfObjectCode.UnderlayDgnDefinitionDictionary, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a DGN underlay definition to the list.
@@ -141,10 +135,6 @@ public sealed class UnderlayDgnDefinitions :
         return true;
     }
 
-    #endregion
-
-    #region TableObject events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -153,13 +143,11 @@ public sealed class UnderlayDgnDefinitions :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (UnderlayDgnDefinition) sender);
+        this.List.Add(e.NewValue, (UnderlayDgnDefinition)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

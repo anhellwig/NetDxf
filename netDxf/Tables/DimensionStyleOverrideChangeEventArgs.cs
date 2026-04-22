@@ -30,13 +30,7 @@ namespace netDxf.Tables;
 public class DimensionStyleOverrideChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly DimensionStyleOverride item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>DimensionStyleOverrideChangeEventArgs</c>.
@@ -47,10 +41,6 @@ public class DimensionStyleOverrideChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the DimensionStyleOverride that is being added or removed.
     /// </summary>
@@ -58,6 +48,4 @@ public class DimensionStyleOverrideChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿#region netDxf library licensed under the MIT License
+#region netDxf library licensed under the MIT License
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -36,8 +36,6 @@ namespace netDxf.Entities;
 public class PolygonMesh :
     EntityObject
 {
-    #region private fields
-
     private static short defaultSurfU = 6;
     private static short defaultSurfV = 6;
 
@@ -48,10 +46,6 @@ public class PolygonMesh :
     private short densityV;
     private PolylineTypeFlags flags;
     private PolylineSmoothType smoothType;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>PolygonMesh</c> class.
@@ -92,10 +86,6 @@ public class PolygonMesh :
         this.flags = PolylineTypeFlags.PolygonMesh;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the mesh vertexes.
     /// </summary>
@@ -132,7 +122,7 @@ public class PolygonMesh :
 
         return this.vertexes[0];
     }
-    
+
     /// <summary>
     /// Gets the number of vertexes along the U direction (local X axis).
     /// </summary>
@@ -284,10 +274,6 @@ public class PolygonMesh :
         }
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// Gets the polygon mesh flags.
     /// </summary>
@@ -296,10 +282,6 @@ public class PolygonMesh :
         get { return this.flags; }
         set { this.flags = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Obtains a list of vertexes that represent the polygon mesh approximating the surface faces as necessary.
@@ -499,7 +481,7 @@ public class PolygonMesh :
             for (int j = 0; j < precU; j++)
             {
                 int v1, v2, v3, v4;
-                
+
                 if (j == precU - 1)
                 {
                     if (this.IsClosedInU && i < precV - 1)
@@ -508,7 +490,7 @@ public class PolygonMesh :
                         v2 = i * precU;
                         v3 = (i + 1) * precU;
                         v4 = (i + 1) * precU + j;
-                        faces.Add(new []{v1, v2, v3, v4});
+                        faces.Add(new[] { v1, v2, v3, v4 });
                     }
                     continue;
                 }
@@ -521,7 +503,7 @@ public class PolygonMesh :
                         v2 = v1 + 1;
                         v4 = j;
                         v3 = v4 + 1;
-                        faces.Add(new []{v1, v2, v3, v4});
+                        faces.Add(new[] { v1, v2, v3, v4 });
                     }
                     continue;
                 }
@@ -530,7 +512,7 @@ public class PolygonMesh :
                 v2 = v1 + 1;
                 v4 = (i + 1) * precU + j;
                 v3 = v4 + 1;
-                faces.Add(new []{v1, v2, v3, v4});
+                faces.Add(new[] { v1, v2, v3, v4 });
             }
         }
 
@@ -602,10 +584,6 @@ public class PolygonMesh :
         return faces;
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -636,11 +614,11 @@ public class PolygonMesh :
         PolygonMesh entity = new PolygonMesh(this.u, this.v, this.vertexes)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -652,11 +630,9 @@ public class PolygonMesh :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

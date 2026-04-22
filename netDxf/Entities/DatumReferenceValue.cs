@@ -33,14 +33,8 @@ namespace netDxf.Entities;
 public class DatumReferenceValue :
     ICloneable
 {
-    #region private fields
-
     private string datum;
     private ToleranceMaterialCondition materialCondition;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
@@ -62,10 +56,6 @@ public class DatumReferenceValue :
         this.materialCondition = materialCondition;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the datum value.
     /// </summary>
@@ -84,10 +74,6 @@ public class DatumReferenceValue :
         set { this.materialCondition = value; }
     }
 
-    #endregion
-
-    #region ICloneable
-
     /// <summary>
     /// Creates a new DatumReferenceValue that is a copy of the current instance.
     /// </summary>
@@ -100,6 +86,4 @@ public class DatumReferenceValue :
             MaterialCondition = this.materialCondition
         };
     }
-
-    #endregion
 }

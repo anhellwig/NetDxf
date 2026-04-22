@@ -30,16 +30,10 @@ namespace netDxf.Objects;
 /// </summary>
 public struct PaperMargin
 {
-    #region private fields
-
     private double left;
     private double bottom;
     private double right;
     private double top;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of <c>PaperMargin</c>.
@@ -55,10 +49,6 @@ public struct PaperMargin
         this.right = right;
         this.top = top;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or set the size, in millimeters, of unprintable margin on left side of paper.
@@ -95,6 +85,4 @@ public struct PaperMargin
         get { return this.top; }
         set { this.top = value; }
     }
-
-    #endregion      
 }

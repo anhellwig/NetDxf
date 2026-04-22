@@ -43,8 +43,6 @@ namespace netDxf.Entities;
 public class HatchBoundaryPath :
     ICloneable
 {
-    #region Hatch boundary path edge classes
-
     /// <summary>
     /// Specifies the type of HatchBoundaryPath.Edge.
     /// </summary>
@@ -127,7 +125,7 @@ public class HatchBoundaryPath :
 
             if (entity.Type == EntityType.Polyline2D)
             {
-                Entities.Polyline2D poly = (Entities.Polyline2D) entity;
+                Entities.Polyline2D poly = (Entities.Polyline2D)entity;
                 this.IsClosed = poly.IsClosed;
                 this.Vertexes = new Vector3[poly.Vertexes.Count];
                 for (int i = 0; i < poly.Vertexes.Count; i++)
@@ -139,7 +137,7 @@ public class HatchBoundaryPath :
             {
                 Matrix3 trans = MathHelper.ArbitraryAxis(entity.Normal).Transpose();
 
-                Entities.Polyline3D poly = (Entities.Polyline3D) entity;
+                Entities.Polyline3D poly = (Entities.Polyline3D)entity;
                 this.IsClosed = poly.IsClosed;
                 this.Vertexes = new Vector3[poly.Vertexes.Count];
                 for (int i = 0; i < poly.Vertexes.Count; i++)
@@ -408,7 +406,7 @@ public class HatchBoundaryPath :
             switch (entity.Type)
             {
                 case EntityType.Arc:
-                    Entities.Arc arc = (Entities.Arc) entity;
+                    Entities.Arc arc = (Entities.Arc)entity;
                     point = trans * arc.Center;
                     this.Center = new Vector2(point.X, point.Y);
                     this.Radius = arc.Radius;
@@ -417,7 +415,7 @@ public class HatchBoundaryPath :
                     this.IsCounterclockwise = true;
                     break;
                 case EntityType.Circle:
-                    Entities.Circle circle = (Circle) entity;
+                    Entities.Circle circle = (Circle)entity;
                     point = trans * circle.Center;
                     this.Center = new Vector2(point.X, point.Y);
                     this.Radius = circle.Radius;
@@ -540,10 +538,10 @@ public class HatchBoundaryPath :
             Vector3 point = trans * ellipse.Center;
             this.Center = new Vector2(point.X, point.Y);
 
-            double sine = 0.5*ellipse.MajorAxis*Math.Sin(ellipse.Rotation*MathHelper.DegToRad);
-            double cosine = 0.5*ellipse.MajorAxis*Math.Cos(ellipse.Rotation*MathHelper.DegToRad);
+            double sine = 0.5 * ellipse.MajorAxis * Math.Sin(ellipse.Rotation * MathHelper.DegToRad);
+            double cosine = 0.5 * ellipse.MajorAxis * Math.Cos(ellipse.Rotation * MathHelper.DegToRad);
             this.EndMajorAxis = new Vector2(cosine, sine);
-            this.MinorRatio = ellipse.MinorAxis/ellipse.MajorAxis;
+            this.MinorRatio = ellipse.MinorAxis / ellipse.MajorAxis;
             if (ellipse.IsFullEllipse)
             {
                 this.StartAngle = 0.0;
@@ -578,9 +576,9 @@ public class HatchBoundaryPath :
                 Vector3.UnitZ,
                 CoordinateSystem.World,
                 CoordinateSystem.Object);
-            double rotation = Vector2.Angle(new Vector2(ocsAxisPoint.X, ocsAxisPoint.Y))*MathHelper.RadToDeg;
-            double majorAxis = 2*axisPoint.Modulus();
-            return new Entities.Ellipse(center, majorAxis, majorAxis*this.MinorRatio)
+            double rotation = Vector2.Angle(new Vector2(ocsAxisPoint.X, ocsAxisPoint.Y)) * MathHelper.RadToDeg;
+            double majorAxis = 2 * axisPoint.Modulus();
+            return new Entities.Ellipse(center, majorAxis, majorAxis * this.MinorRatio)
             {
                 Rotation = rotation,
                 StartAngle = this.IsCounterclockwise ? this.StartAngle : 360 - this.EndAngle,
@@ -745,17 +743,9 @@ public class HatchBoundaryPath :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly List<EntityObject> entities;
     private readonly List<Edge> edges;
     private HatchBoundaryPathTypeFlags pathType;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchBoundaryPath</c> class.
@@ -809,10 +799,6 @@ public class HatchBoundaryPath :
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the list of edges that makes a loop for the hatch boundary path.
     /// </summary>
@@ -839,10 +825,6 @@ public class HatchBoundaryPath :
         get { return this.entities; }
     }
 
-    #endregion
-
-    #region internal methods
-
     internal void AddContour(EntityObject entity)
     {
         this.entities.Add(entity);
@@ -858,10 +840,6 @@ public class HatchBoundaryPath :
         return this.entities.Remove(entity);
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Updates the internal HatchBoundaryPath data. 
     /// </summary>
@@ -873,10 +851,6 @@ public class HatchBoundaryPath :
     {
         this.SetInternalInfo(this.entities, true);
     }
-
-    #endregion
-
-    #region private methods
 
     private void SetInternalInfo(IEnumerable<EntityObject> contour, bool clearEdges)
     {
@@ -926,7 +900,7 @@ public class HatchBoundaryPath :
                         this.SetInternalInfo(lwpoly.Explode(), false); // open polylines will always be exploded, only one polyline can be present in a path
                     break;
                 case EntityType.Polyline3D:
-                    Entities.Polyline3D poly = (Entities.Polyline3D) entity;
+                    Entities.Polyline3D poly = (Entities.Polyline3D)entity;
                     if (poly.IsClosed)
                     {
                         if (this.edges.Count != 0)
@@ -949,10 +923,6 @@ public class HatchBoundaryPath :
         }
     }
 
-    #endregion
-
-    #region ICloneable
-
     /// <summary>
     /// Creates a new HatchBoundaryPath that is a copy of the current instance.
     /// </summary>
@@ -963,11 +933,9 @@ public class HatchBoundaryPath :
         List<Edge> copyEdges = new List<Edge>();
         foreach (Edge edge in this.edges)
         {
-            copyEdges.Add((Edge) edge.Clone());
+            copyEdges.Add((Edge)edge.Clone());
         }
 
         return new HatchBoundaryPath(copyEdges);
     }
-
-    #endregion
 }

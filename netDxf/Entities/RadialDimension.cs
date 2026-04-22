@@ -36,14 +36,8 @@ namespace netDxf.Entities;
 public class RadialDimension :
     Dimension
 {
-    #region private fields
-
     private Vector2 center;
     private Vector2 refPoint;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>RadialDimension</c> class.
@@ -81,7 +75,7 @@ public class RadialDimension :
 
         Vector3 ocsCenter = MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
         this.center = new Vector2(ocsCenter.X, ocsCenter.Y);
-        this.refPoint = Vector2.Polar(this.center, arc.Radius, rotation*MathHelper.DegToRad);
+        this.refPoint = Vector2.Polar(this.center, arc.Radius, rotation * MathHelper.DegToRad);
 
         this.Style = style ?? throw new ArgumentNullException(nameof(style));
         this.Normal = arc.Normal;
@@ -117,7 +111,7 @@ public class RadialDimension :
 
         Vector3 ocsCenter = MathHelper.Transform(circle.Center, circle.Normal, CoordinateSystem.World, CoordinateSystem.Object);
         this.center = new Vector2(ocsCenter.X, ocsCenter.Y);
-        this.refPoint = Vector2.Polar(this.center, circle.Radius, rotation*MathHelper.DegToRad);
+        this.refPoint = Vector2.Polar(this.center, circle.Radius, rotation * MathHelper.DegToRad);
 
         this.Style = style ?? throw new ArgumentNullException(nameof(style));
         this.Normal = circle.Normal;
@@ -157,10 +151,6 @@ public class RadialDimension :
         this.Update();
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the center <see cref="Vector2">point</see> of the circumference in OCS (object coordinate system).
     /// </summary>
@@ -186,10 +176,6 @@ public class RadialDimension :
     {
         get { return Vector2.Distance(this.center, this.refPoint); }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Calculates the reference point and dimension offset from a point along the dimension line.
@@ -231,10 +217,6 @@ public class RadialDimension :
         }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -267,7 +249,7 @@ public class RadialDimension :
         v = transWO * v;
         Vector2 newRefPoint = new Vector2(v.X, v.Y);
 
-        if(Vector2.Equals(newCenter, newRefPoint))
+        if (Vector2.Equals(newCenter, newRefPoint))
         {
             Debug.Assert(false, "The transformation cannot be applied, the resulting center and reference points are the same.");
             return;
@@ -350,16 +332,16 @@ public class RadialDimension :
         RadialDimension entity = new RadialDimension
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Dimension properties
-            Style = (DimensionStyle) this.Style.Clone(),
+            Style = (DimensionStyle)this.Style.Clone(),
             DefinitionPoint = this.DefinitionPoint,
             TextReferencePoint = this.TextReferencePoint,
             TextPositionManuallySet = this.TextPositionManuallySet,
@@ -382,11 +364,9 @@ public class RadialDimension :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

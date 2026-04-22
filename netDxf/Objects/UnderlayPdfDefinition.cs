@@ -36,13 +36,8 @@ namespace netDxf.Objects;
 public class UnderlayPdfDefinition :
     UnderlayDefinition
 {
-    #region private fields
 
     private string page;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>UnderlayPdfDefinition</c> class.
@@ -70,10 +65,6 @@ public class UnderlayPdfDefinition :
         this.page = "1";
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the PDF page to show.
     /// </summary>
@@ -91,10 +82,6 @@ public class UnderlayPdfDefinition :
         get { return (UnderlayPdfDefinitions)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -159,6 +146,4 @@ public class UnderlayPdfDefinition :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

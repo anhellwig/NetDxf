@@ -35,19 +35,12 @@ namespace netDxf;
 public struct Matrix2 :
     IEquatable<Matrix2>
 {
-    #region private fields
-
     private double m11;
     private double m12;
     private double m21;
     private double m22;
-
     private bool dirty;
     private bool isIdentity;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of Matrix2.
@@ -69,10 +62,6 @@ public struct Matrix2 :
         this.isIdentity = false;
     }
 
-    #endregion
-
-    #region constants
-
     /// <summary>
     /// Gets the zero matrix.
     /// </summary>
@@ -81,7 +70,8 @@ public struct Matrix2 :
         get
         {
             return new Matrix2(0.0, 0.0,
-                               0.0, 0.0) {dirty = false, isIdentity = false};
+                               0.0, 0.0)
+            { dirty = false, isIdentity = false };
         }
     }
 
@@ -93,13 +83,10 @@ public struct Matrix2 :
         get
         {
             return new Matrix2(1.0, 0.0,
-                               0.0, 1.0) {dirty = false, isIdentity = true};
+                               0.0, 1.0)
+            { dirty = false, isIdentity = true };
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the matrix element [0,0].
@@ -270,10 +257,6 @@ public struct Matrix2 :
         }
     }
 
-    #endregion
-
-    #region overloaded operators
-
     /// <summary>
     /// Matrix addition.
     /// </summary>
@@ -438,10 +421,6 @@ public struct Matrix2 :
         return !Equals(u, v);
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Calculate the determinant of the actual matrix.
     /// </summary>
@@ -483,10 +462,6 @@ public struct Matrix2 :
         return this.IsIdentity ? Identity : new Matrix2(this.m11, this.m21,
                                                         this.m12, this.m22);
     }
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     /// Builds a rotation matrix for a rotation.
@@ -532,10 +507,6 @@ public struct Matrix2 :
         return new Matrix2(x, 0.0,
                            0.0, y);
     }
-
-    #endregion
-
-    #region comparison methods
 
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
@@ -609,10 +580,6 @@ public struct Matrix2 :
         return this.M11.GetHashCode() ^ this.M12.GetHashCode() ^ this.M21.GetHashCode() ^ this.M22.GetHashCode();
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
@@ -639,6 +606,4 @@ public struct Matrix2 :
         s.Append(string.Format("|{0}{2} {1}|", this.m21.ToString(provider), this.m22.ToString(provider), separator));
         return s.ToString();
     }
-
-    #endregion
 }

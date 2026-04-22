@@ -39,5 +39,4 @@ public enum DimensionStyleTextDirection
     /// Displays dimension text in a Right-to-Left reading style.
     /// </summary>
     RightToLeft = 1
-
 }

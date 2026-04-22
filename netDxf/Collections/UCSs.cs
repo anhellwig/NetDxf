@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class UCSs :
     TableObjects<UCS>
 {
-    #region constructor
-
     internal UCSs(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class UCSs :
         : base(document, DxfObjectCode.UcsTable, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a user coordinate system to the list.
@@ -141,10 +135,6 @@ public sealed class UCSs :
         return true;
     }
 
-    #endregion
-
-    #region UCS events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -153,13 +143,11 @@ public sealed class UCSs :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (UCS) sender);
+        this.List.Add(e.NewValue, (UCS)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

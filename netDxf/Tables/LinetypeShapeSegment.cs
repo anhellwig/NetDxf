@@ -33,10 +33,9 @@ namespace netDxf.Tables;
 public class LinetypeShapeSegment :
     LinetypeSegment
 {
-    #region delegates and events
-
     public delegate void ShapeStyleChangedEventHandler(LinetypeShapeSegment sender, TableObjectChangedEventArgs<ShapeStyle> e);
     public event ShapeStyleChangedEventHandler ShapeStyleChanged;
+
     protected virtual ShapeStyle OnShapeStyleChangedEvent(ShapeStyle oldShapeStyle, ShapeStyle newShapeStyle)
     {
         ShapeStyleChangedEventHandler ae = this.ShapeStyleChanged;
@@ -49,20 +48,12 @@ public class LinetypeShapeSegment :
         return newShapeStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private string name;
     private ShapeStyle style;
     private Vector2 offset;
     private LinetypeSegmentRotationType rotationType;
     private double rotation;
     private double scale;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
@@ -111,7 +102,7 @@ public class LinetypeShapeSegment :
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
     /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
     /// </remarks>
-    public LinetypeShapeSegment(string name, ShapeStyle style, double length, Vector2 offset, LinetypeSegmentRotationType rotationType, double rotation, double scale) 
+    public LinetypeShapeSegment(string name, ShapeStyle style, double length, Vector2 offset, LinetypeSegmentRotationType rotationType, double rotation, double scale)
         : base(LinetypeSegmentType.Shape, length)
     {
         if (string.IsNullOrEmpty(name))
@@ -125,10 +116,6 @@ public class LinetypeShapeSegment :
         this.rotation = MathHelper.NormalizeAngle(rotation);
         this.scale = scale;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the name of the shape.
@@ -206,17 +193,13 @@ public class LinetypeShapeSegment :
         set { this.scale = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Creates a new <c>LinetypeShapeSegment</c> that is a copy of the current instance.
     /// </summary>
     /// <returns>A new <c>LinetypeShapeSegment</c> that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return new LinetypeShapeSegment(this.name, (ShapeStyle) this.style.Clone(), this.Length)
+        return new LinetypeShapeSegment(this.name, (ShapeStyle)this.style.Clone(), this.Length)
         {
             Offset = this.offset,
             RotationType = this.rotationType,
@@ -224,6 +207,4 @@ public class LinetypeShapeSegment :
             Scale = this.scale
         };
     }
-
-    #endregion
 }

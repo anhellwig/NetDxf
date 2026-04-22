@@ -34,14 +34,8 @@ namespace netDxf.Collections;
 public class DimensionStyleOverrideDictionaryEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly DimensionStyleOverride item;
     private bool cancel;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>DimensionStyleOverrideDictionaryEventArgs</c>.
@@ -52,10 +46,6 @@ public class DimensionStyleOverrideDictionaryEventArgs :
         this.item = item;
         this.cancel = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Get the item that is being added to or removed from the dictionary.
@@ -74,6 +64,4 @@ public class DimensionStyleOverrideDictionaryEventArgs :
         get { return this.cancel; }
         set { this.cancel = value; }
     }
-
-    #endregion
 }

@@ -38,8 +38,6 @@ namespace netDxf.Entities;
 public class Insert :
     EntityObject
 {
-    #region delegates and events
-
     //public delegate void BlockChangedEventHandler(Insert sender, TableObjectChangedEventArgs<Block> e);
     //public event BlockChangedEventHandler BlockChanged;
     //protected virtual Block OnBlockChangedEvent(Block oldBlock, Block newBlock)
@@ -76,19 +74,11 @@ public class Insert :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private Block block;
     private Vector3 position;
     private Vector3 scale;
     private double rotation;
     private AttributeCollection attributes;
-
-    #endregion
-
-    #region constructors
 
     internal Insert(List<Attribute> attributes)
         : base(EntityType.Insert, DxfObjectCode.Insert)
@@ -140,7 +130,7 @@ public class Insert :
     /// <param name="position">Insert <see cref="Vector3">point</see> in world coordinates.</param>
     public Insert(Block block, Vector3 position)
         : base(EntityType.Insert, DxfObjectCode.Insert)
-    {  
+    {
         this.block = block ?? throw new ArgumentNullException(nameof(block));
         this.position = position;
         this.scale = new Vector3(1.0);
@@ -159,10 +149,6 @@ public class Insert :
 
         this.attributes = new AttributeCollection(atts);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the default drawing units to obtain the Insert transformation matrix, when the current Insert entity does not belong to a DXF document.
@@ -249,10 +235,6 @@ public class Insert :
         get { return this.rotation; }
         set { this.rotation = MathHelper.NormalizeAngle(value); }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Updates the attribute list of the actual insert with the attribute definition list of the referenced block. This does not affect any value assigned to the Value property.
@@ -414,140 +396,140 @@ public class Insert :
                 continue;
             }
 
-            if(!isUniformScale)
+            if (!isUniformScale)
             {
                 switch (entity.Type)
                 {
                     case EntityType.Circle:
-                    {
-                        Circle circle = (Circle) entity;
-                        Ellipse ellipse = new Ellipse(circle.Center, 2 * circle.Radius, 2 * circle.Radius)
                         {
-                            //EntityObject properties
-                            Layer = (Layer) entity.Layer.Clone(),
-                            Linetype = (Linetype) entity.Linetype.Clone(),
-                            Color = (AciColor) entity.Color.Clone(),
-                            Lineweight = entity.Lineweight,
-                            Transparency = (Transparency) entity.Transparency.Clone(),
-                            LinetypeScale = entity.LinetypeScale,
-                            Normal = entity.Normal,
-                            IsVisible = entity.IsVisible,
-                            //Ellipse properties
-                            Thickness = circle.Thickness
-                        };
+                            Circle circle = (Circle)entity;
+                            Ellipse ellipse = new Ellipse(circle.Center, 2 * circle.Radius, 2 * circle.Radius)
+                            {
+                                //EntityObject properties
+                                Layer = (Layer)entity.Layer.Clone(),
+                                Linetype = (Linetype)entity.Linetype.Clone(),
+                                Color = (AciColor)entity.Color.Clone(),
+                                Lineweight = entity.Lineweight,
+                                Transparency = (Transparency)entity.Transparency.Clone(),
+                                LinetypeScale = entity.LinetypeScale,
+                                Normal = entity.Normal,
+                                IsVisible = entity.IsVisible,
+                                //Ellipse properties
+                                Thickness = circle.Thickness
+                            };
 
-                        ellipse.TransformBy(transformation, translation);
-                        entities.Add(ellipse);
-                        break;
-                    }
+                            ellipse.TransformBy(transformation, translation);
+                            entities.Add(ellipse);
+                            break;
+                        }
                     case EntityType.Arc:
-                    {
-                        Arc arc = (Arc) entity;
-                        Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
                         {
-                            //EntityObject properties
-                            Layer = (Layer) entity.Layer.Clone(),
-                            Linetype = (Linetype) entity.Linetype.Clone(),
-                            Color = (AciColor) entity.Color.Clone(),
-                            Lineweight = entity.Lineweight,
-                            Transparency = (Transparency) entity.Transparency.Clone(),
-                            LinetypeScale = entity.LinetypeScale,
-                            Normal = entity.Normal,
-                            IsVisible = entity.IsVisible,
-                            //Ellipse properties
-                            StartAngle = arc.StartAngle,
-                            EndAngle = arc.EndAngle,
-                            Thickness = arc.Thickness
-                        };
+                            Arc arc = (Arc)entity;
+                            Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
+                            {
+                                //EntityObject properties
+                                Layer = (Layer)entity.Layer.Clone(),
+                                Linetype = (Linetype)entity.Linetype.Clone(),
+                                Color = (AciColor)entity.Color.Clone(),
+                                Lineweight = entity.Lineweight,
+                                Transparency = (Transparency)entity.Transparency.Clone(),
+                                LinetypeScale = entity.LinetypeScale,
+                                Normal = entity.Normal,
+                                IsVisible = entity.IsVisible,
+                                //Ellipse properties
+                                StartAngle = arc.StartAngle,
+                                EndAngle = arc.EndAngle,
+                                Thickness = arc.Thickness
+                            };
 
-                        ellipse.TransformBy(transformation, translation);
-                        entities.Add(ellipse);
-                        break;
-                    }
+                            ellipse.TransformBy(transformation, translation);
+                            entities.Add(ellipse);
+                            break;
+                        }
                     case EntityType.Polyline2D:
-                    {
-                        List<EntityObject> newEntities = ((Polyline2D) entity).Explode();
-                        foreach (EntityObject newEntity in newEntities)
                         {
-                            if (newEntity.Type == EntityType.Arc)
+                            List<EntityObject> newEntities = ((Polyline2D)entity).Explode();
+                            foreach (EntityObject newEntity in newEntities)
                             {
-                                Arc arc = (Arc) newEntity;
-                                Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
+                                if (newEntity.Type == EntityType.Arc)
                                 {
-                                    //EntityObject properties
-                                    Layer = (Layer) entity.Layer.Clone(),
-                                    Linetype = (Linetype) entity.Linetype.Clone(),
-                                    Color = (AciColor) entity.Color.Clone(),
-                                    Lineweight = entity.Lineweight,
-                                    Transparency = (Transparency) entity.Transparency.Clone(),
-                                    LinetypeScale = entity.LinetypeScale,
-                                    Normal = entity.Normal,
-                                    IsVisible = entity.IsVisible,
-                                    //Ellipse properties
-                                    StartAngle = arc.StartAngle,
-                                    EndAngle = arc.EndAngle,
-                                    Thickness = arc.Thickness
-                                };
+                                    Arc arc = (Arc)newEntity;
+                                    Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
+                                    {
+                                        //EntityObject properties
+                                        Layer = (Layer)entity.Layer.Clone(),
+                                        Linetype = (Linetype)entity.Linetype.Clone(),
+                                        Color = (AciColor)entity.Color.Clone(),
+                                        Lineweight = entity.Lineweight,
+                                        Transparency = (Transparency)entity.Transparency.Clone(),
+                                        LinetypeScale = entity.LinetypeScale,
+                                        Normal = entity.Normal,
+                                        IsVisible = entity.IsVisible,
+                                        //Ellipse properties
+                                        StartAngle = arc.StartAngle,
+                                        EndAngle = arc.EndAngle,
+                                        Thickness = arc.Thickness
+                                    };
 
-                                ellipse.TransformBy(transformation, translation);
-                                entities.Add(ellipse);
+                                    ellipse.TransformBy(transformation, translation);
+                                    entities.Add(ellipse);
+                                }
+                                else
+                                {
+                                    newEntity.TransformBy(transformation, translation);
+                                    entities.Add(newEntity);
+                                }
                             }
-                            else
-                            {
-                                newEntity.TransformBy(transformation, translation);
-                                entities.Add(newEntity);
-                            }                                
+                            break;
                         }
-                        break;
-                    }
                     case EntityType.MLine:
-                    {
-                        List<EntityObject> newEntities = ((MLine)entity).Explode();
-                        foreach (EntityObject newEntity in newEntities)
                         {
-                            if (newEntity.Type == EntityType.Arc)
+                            List<EntityObject> newEntities = ((MLine)entity).Explode();
+                            foreach (EntityObject newEntity in newEntities)
                             {
-                                Arc arc = (Arc) newEntity;
-                                Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
+                                if (newEntity.Type == EntityType.Arc)
                                 {
-                                    //EntityObject properties
-                                    Layer = (Layer) entity.Layer.Clone(),
-                                    Linetype = (Linetype) entity.Linetype.Clone(),
-                                    Color = (AciColor) entity.Color.Clone(),
-                                    Lineweight = entity.Lineweight,
-                                    Transparency = (Transparency) entity.Transparency.Clone(),
-                                    LinetypeScale = entity.LinetypeScale,
-                                    Normal = entity.Normal,
-                                    IsVisible = entity.IsVisible,
-                                    //Ellipse properties
-                                    StartAngle = arc.StartAngle,
-                                    EndAngle = arc.EndAngle,
-                                    Thickness = arc.Thickness
-                                };
+                                    Arc arc = (Arc)newEntity;
+                                    Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
+                                    {
+                                        //EntityObject properties
+                                        Layer = (Layer)entity.Layer.Clone(),
+                                        Linetype = (Linetype)entity.Linetype.Clone(),
+                                        Color = (AciColor)entity.Color.Clone(),
+                                        Lineweight = entity.Lineweight,
+                                        Transparency = (Transparency)entity.Transparency.Clone(),
+                                        LinetypeScale = entity.LinetypeScale,
+                                        Normal = entity.Normal,
+                                        IsVisible = entity.IsVisible,
+                                        //Ellipse properties
+                                        StartAngle = arc.StartAngle,
+                                        EndAngle = arc.EndAngle,
+                                        Thickness = arc.Thickness
+                                    };
 
-                                ellipse.TransformBy(transformation, translation);
-                                entities.Add(ellipse);
+                                    ellipse.TransformBy(transformation, translation);
+                                    entities.Add(ellipse);
+                                }
+                                else
+                                {
+                                    newEntity.TransformBy(transformation, translation);
+                                    entities.Add(newEntity);
+                                }
                             }
-                            else
-                            {
-                                newEntity.TransformBy(transformation, translation);
-                                entities.Add(newEntity);
-                            }                             
+                            break;
                         }
-                        break;
-                    }
                     default:
-                    {
-                        EntityObject newEntity = (EntityObject) entity.Clone();
-                        newEntity.TransformBy(transformation, translation);
-                        entities.Add(newEntity);
-                        break;
-                    }
+                        {
+                            EntityObject newEntity = (EntityObject)entity.Clone();
+                            newEntity.TransformBy(transformation, translation);
+                            entities.Add(newEntity);
+                            break;
+                        }
                 }
             }
             else
             {
-                EntityObject newEntity = (EntityObject) entity.Clone();
+                EntityObject newEntity = (EntityObject)entity.Clone();
                 newEntity.TransformBy(transformation, translation);
                 entities.Add(newEntity);
             }
@@ -559,11 +541,11 @@ public class Insert :
             Text text = new Text
             {
                 //Attribute properties
-                Layer = (Layer) attribute.Layer.Clone(),
-                Linetype = (Linetype) attribute.Linetype.Clone(),
-                Color = (AciColor) attribute.Color.Clone(),
+                Layer = (Layer)attribute.Layer.Clone(),
+                Linetype = (Linetype)attribute.Linetype.Clone(),
+                Color = (AciColor)attribute.Color.Clone(),
                 Lineweight = attribute.Lineweight,
-                Transparency = (Transparency) attribute.Transparency.Clone(),
+                Transparency = (Transparency)attribute.Transparency.Clone(),
                 LinetypeScale = attribute.LinetypeScale,
                 Normal = attribute.Normal,
                 IsVisible = attribute.IsVisible,
@@ -571,7 +553,7 @@ public class Insert :
                 WidthFactor = attribute.WidthFactor,
                 ObliqueAngle = attribute.ObliqueAngle,
                 Value = attribute.Value,
-                Style = (TextStyle) attribute.Style.Clone(),
+                Style = (TextStyle)attribute.Style.Clone(),
                 Position = attribute.Position,
                 Rotation = attribute.Rotation,
                 Alignment = attribute.Alignment,
@@ -583,10 +565,6 @@ public class Insert :
 
         return entities;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -655,8 +633,6 @@ public class Insert :
         }
         return base.AssignHandle(entityNumber);
     }
-
-
     /// <summary>
     /// Creates a new Insert that is a copy of the current instance.
     /// </summary>
@@ -671,27 +647,25 @@ public class Insert :
         Insert entity = new Insert(copyAttributes)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Insert properties
             Position = this.position,
-            Block = (Block) this.block.Clone(),
+            Block = (Block)this.block.Clone(),
             Scale = this.scale,
             Rotation = this.rotation,
         };
 
         // copy extended data
         foreach (XData data in this.XData.Values)
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
 
         return entity;
     }
-
-    #endregion
 }

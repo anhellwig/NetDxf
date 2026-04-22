@@ -36,13 +36,7 @@ namespace netDxf.Objects;
 public class UnderlayDgnDefinition :
     UnderlayDefinition
 {
-    #region private fields
-
     private string layout;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>UnderlayDgnDefinition</c> class.
@@ -70,10 +64,6 @@ public class UnderlayDgnDefinition :
         this.layout = "Model";
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the layout name to show.
     /// </summary>
@@ -91,10 +81,6 @@ public class UnderlayDgnDefinition :
         get { return (UnderlayDgnDefinitions)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -159,6 +145,4 @@ public class UnderlayDgnDefinition :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

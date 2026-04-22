@@ -31,12 +31,6 @@ namespace netDxf.Tables;
 public class LinetypeSimpleSegment :
     LinetypeSegment
 {
-    #region private fields
-
-    #endregion
-
-    #region constructors
-
     /// <summary>
     /// Initializes a new instance of the <c>LinetypeSimpleSegment</c> class.
     /// </summary>
@@ -48,17 +42,9 @@ public class LinetypeSimpleSegment :
     /// Initializes a new instance of the <c>LinetypeSimpleSegment</c> class.
     /// </summary>
     /// <param name="length">Dash or space length of the segment.</param>
-    public LinetypeSimpleSegment(double length) : base (LinetypeSegmentType.Simple, length)
+    public LinetypeSimpleSegment(double length) : base(LinetypeSegmentType.Simple, length)
     {
     }
-
-    #endregion
-
-    #region public properties
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Creates a new <c>LinetypeSimpleSegment</c> that is a copy of the current instance.
@@ -68,6 +54,4 @@ public class LinetypeSimpleSegment :
     {
         return new LinetypeSimpleSegment(this.Length);
     }
-
-    #endregion
 }

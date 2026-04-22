@@ -36,10 +36,9 @@ namespace netDxf.Objects;
 public class MLineStyle :
     TableObject
 {
-    #region delegates and events
-
     public delegate void MLineStyleElementAddedEventHandler(MLineStyle sender, MLineStyleElementChangeEventArgs e);
     public event MLineStyleElementAddedEventHandler MLineStyleElementAdded;
+
     protected virtual void OnMLineStyleElementAddedEvent(MLineStyleElement item)
     {
         MLineStyleElementAddedEventHandler ae = this.MLineStyleElementAdded;
@@ -51,6 +50,7 @@ public class MLineStyle :
 
     public delegate void MLineStyleElementRemovedEventHandler(MLineStyle sender, MLineStyleElementChangeEventArgs e);
     public event MLineStyleElementRemovedEventHandler MLineStyleElementRemoved;
+
     protected virtual void OnMLineStyleElementRemovedEvent(MLineStyleElement item)
     {
         MLineStyleElementRemovedEventHandler ae = this.MLineStyleElementRemoved;
@@ -62,6 +62,7 @@ public class MLineStyle :
 
     public delegate void MLineStyleElementLinetypeChangedEventHandler(MLineStyle sender, TableObjectChangedEventArgs<Linetype> e);
     public event MLineStyleElementLinetypeChangedEventHandler MLineStyleElementLinetypeChanged;
+
     protected virtual Linetype OnMLineStyleElementLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         MLineStyleElementLinetypeChangedEventHandler ae = this.MLineStyleElementLinetypeChanged;
@@ -74,20 +75,12 @@ public class MLineStyle :
         return newLinetype;
     }
 
-    #endregion
-
-    #region private fields
-
     private MLineStyleFlags flags;
     private string description;
     private AciColor fillColor;
     private double startAngle;
     private double endAngle;
     private readonly ObservableCollection<MLineStyleElement> elements;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Default multiline style name.
@@ -101,10 +94,6 @@ public class MLineStyle :
     {
         get { return new MLineStyle(DefaultName); }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>MLineStyle</c> class.
@@ -170,10 +159,6 @@ public class MLineStyle :
             throw new ArgumentOutOfRangeException(nameof(elements), this.elements.Count, "The elements list must have at least one element.");
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the MLine style flags.
@@ -261,13 +246,9 @@ public class MLineStyle :
     /// </summary>
     public new MLineStyles Owner
     {
-        get { return (MLineStyles) base.Owner; }
+        get { return (MLineStyles)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -314,14 +295,14 @@ public class MLineStyle :
         List<MLineStyleElement> copyElements = new List<MLineStyleElement>();
         foreach (MLineStyleElement e in this.elements)
         {
-            copyElements.Add((MLineStyleElement) e.Clone());
+            copyElements.Add((MLineStyleElement)e.Clone());
         }
 
         MLineStyle copy = new MLineStyle(newName, copyElements)
         {
             Flags = this.flags,
             Description = this.description,
-            FillColor = (AciColor) this.fillColor.Clone(),
+            FillColor = (AciColor)this.fillColor.Clone(),
             StartAngle = this.startAngle,
             EndAngle = this.endAngle,
         };
@@ -342,10 +323,6 @@ public class MLineStyle :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
-
-    #region Elements collection events
 
     private void Elements_BeforeAddItem(ObservableCollection<MLineStyleElement> sender, ObservableCollectionEventArgs<MLineStyleElement> e)
     {
@@ -376,14 +353,8 @@ public class MLineStyle :
         e.Item.LinetypeChanged -= this.MLineStyleElement_LinetypeChanged;
     }
 
-    #endregion
-
-    #region MLineStyleElement events
-
     private void MLineStyleElement_LinetypeChanged(MLineStyleElement sender, TableObjectChangedEventArgs<Linetype> e)
     {
         e.NewValue = this.OnMLineStyleElementLinetypeChangedEvent(e.OldValue, e.NewValue);
     }
-
-    #endregion
 }

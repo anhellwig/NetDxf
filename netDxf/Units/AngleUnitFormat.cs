@@ -33,8 +33,6 @@ namespace netDxf.Units;
 /// </summary>
 public static class AngleUnitFormat
 {
-    #region public methods
-
     /// <summary>
     /// Converts an angle value in degrees into its decimal string representation.
     /// </summary>
@@ -70,8 +68,8 @@ public static class AngleUnitFormat
         }
 
         double degrees = angle;
-        double minutes = (degrees - (int) degrees) * 60;
-        double seconds = (minutes - (int) minutes) * 60;
+        double minutes = (degrees - (int)degrees) * 60;
+        double seconds = (minutes - (int)minutes) * 60;
 
         NumberFormatInfo numberFormat = new NumberFormatInfo
         {
@@ -80,22 +78,22 @@ public static class AngleUnitFormat
 
         if (format.AngularDecimalPlaces == 0)
         {
-            return string.Format(numberFormat, "{0}" + format.DegreesSymbol, (int) Math.Round(degrees, 0));
+            return string.Format(numberFormat, "{0}" + format.DegreesSymbol, (int)Math.Round(degrees, 0));
         }
 
         if (format.AngularDecimalPlaces == 1 || format.AngularDecimalPlaces == 2)
         {
-            return string.Format(numberFormat, "{0}" + format.DegreesSymbol + "{1}" + format.MinutesSymbol, (int) degrees, (int) Math.Round(minutes, 0));
+            return string.Format(numberFormat, "{0}" + format.DegreesSymbol + "{1}" + format.MinutesSymbol, (int)degrees, (int)Math.Round(minutes, 0));
         }
 
         if (format.AngularDecimalPlaces == 3 || format.AngularDecimalPlaces == 4)
         {
-            return string.Format(numberFormat, "{0}" + format.DegreesSymbol + "{1}" + format.MinutesSymbol + "{2}" + format.SecondsSymbol, (int) degrees, (int) minutes, (int) Math.Round(seconds, 0));
+            return string.Format(numberFormat, "{0}" + format.DegreesSymbol + "{1}" + format.MinutesSymbol + "{2}" + format.SecondsSymbol, (int)degrees, (int)minutes, (int)Math.Round(seconds, 0));
         }
 
         // the suppression of leading or trailing zeros is not applicable to DegreesMinutesSeconds angles format
         string f = "0." + new string('0', format.AngularDecimalPlaces - 4);
-        return string.Format(numberFormat, "{0}" + format.DegreesSymbol + "{1}" + format.MinutesSymbol + "{2}" + format.SecondsSymbol, (int) degrees, (int) minutes, seconds.ToString(f, numberFormat));
+        return string.Format(numberFormat, "{0}" + format.DegreesSymbol + "{1}" + format.MinutesSymbol + "{2}" + format.SecondsSymbol, (int)degrees, (int)minutes, seconds.ToString(f, numberFormat));
     }
 
     /// <summary>
@@ -116,7 +114,7 @@ public static class AngleUnitFormat
             NumberDecimalSeparator = format.DecimalSeparator
         };
 
-        return (angle*MathHelper.DegToGrad).ToString(DecimalNumberFormat(format), numberFormat) + format.GradiansSymbol;
+        return (angle * MathHelper.DegToGrad).ToString(DecimalNumberFormat(format), numberFormat) + format.GradiansSymbol;
     }
 
     /// <summary>
@@ -136,12 +134,8 @@ public static class AngleUnitFormat
         {
             NumberDecimalSeparator = format.DecimalSeparator
         };
-        return (angle*MathHelper.DegToRad).ToString(DecimalNumberFormat(format), numberFormat) + format.RadiansSymbol;
+        return (angle * MathHelper.DegToRad).ToString(DecimalNumberFormat(format), numberFormat) + format.RadiansSymbol;
     }
-
-    #endregion
-
-    #region private methods
 
     private static string DecimalNumberFormat(UnitStyleFormat format)
     {
@@ -170,6 +164,4 @@ public static class AngleUnitFormat
         }
         return new string(zeroes);
     }
-
-    #endregion
 }

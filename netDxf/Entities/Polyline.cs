@@ -1,4 +1,4 @@
-﻿#region netDxf library licensed under the MIT License
+#region netDxf library licensed under the MIT License
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -39,8 +39,6 @@ namespace netDxf.Entities;
 internal class Polyline :
     DxfObject
 {
-    #region private fields
-
     private string subclassMarker;
     private Layer layer;
     private double thickness;
@@ -58,10 +56,6 @@ internal class Polyline :
     private short densityM;
     private short densityN;
 
-    #endregion
-
-    #region constructor
-
     /// <summary>
     /// Initializes a new instance of the <c>Polyline</c> class.
     /// </summary>
@@ -70,10 +64,6 @@ internal class Polyline :
     {
         this.subclassMarker = netDxf.SubclassMarker.Polyline;
     }
-
-    #endregion
-
-    #region properties
 
     /// <summary>
     /// Gets or sets the polyline subclass marker.
@@ -200,6 +190,4 @@ internal class Polyline :
         get { return this.densityN; }
         set { this.densityN = value; }
     }
-
-    #endregion
 }

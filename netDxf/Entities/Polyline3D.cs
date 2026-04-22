@@ -35,16 +35,10 @@ namespace netDxf.Entities;
 public class Polyline3D :
     EntityObject
 {
-    #region private fields
-
     private static short defaultSplineSegs = 8;
     private readonly List<Vector3> vertexes;
     private PolylineTypeFlags flags;
     private PolylineSmoothType smoothType;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Polyline3d</c> class.
@@ -80,10 +74,6 @@ public class Polyline3D :
         this.flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM | PolylineTypeFlags.Polyline3D : PolylineTypeFlags.Polyline3D;
         this.smoothType = PolylineSmoothType.NoSmooth;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the default SplineSegs value, this value is used by the Explode method when the current Polyline2D does not belong to a DXF document.
@@ -170,10 +160,6 @@ public class Polyline3D :
         }
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// Gets the Polyline3D flags.
     /// </summary>
@@ -182,10 +168,6 @@ public class Polyline3D :
         get { return this.flags; }
         set { this.flags = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Switch the polyline direction.
@@ -233,11 +215,11 @@ public class Polyline3D :
 
                 entities.Add(new Line
                 {
-                    Layer = (Layer) this.Layer.Clone(),
-                    Linetype = (Linetype) this.Linetype.Clone(),
-                    Color = (AciColor) this.Color.Clone(),
+                    Layer = (Layer)this.Layer.Clone(),
+                    Linetype = (Linetype)this.Linetype.Clone(),
+                    Color = (AciColor)this.Color.Clone(),
                     Lineweight = this.Lineweight,
-                    Transparency = (Transparency) this.Transparency.Clone(),
+                    Transparency = (Transparency)this.Transparency.Clone(),
                     LinetypeScale = this.LinetypeScale,
                     Normal = this.Normal,
                     StartPoint = start,
@@ -261,11 +243,11 @@ public class Polyline3D :
             Vector3 end = splinePoints[i];
             entities.Add(new Line
             {
-                Layer = (Layer) this.Layer.Clone(),
-                Linetype = (Linetype) this.Linetype.Clone(),
-                Color = (AciColor) this.Color.Clone(),
+                Layer = (Layer)this.Layer.Clone(),
+                Linetype = (Linetype)this.Linetype.Clone(),
+                Color = (AciColor)this.Color.Clone(),
                 Lineweight = this.Lineweight,
-                Transparency = (Transparency) this.Transparency.Clone(),
+                Transparency = (Transparency)this.Transparency.Clone(),
                 LinetypeScale = this.LinetypeScale,
                 Normal = this.Normal,
                 StartPoint = start,
@@ -277,11 +259,11 @@ public class Polyline3D :
         {
             entities.Add(new Line
             {
-                Layer = (Layer) this.Layer.Clone(),
-                Linetype = (Linetype) this.Linetype.Clone(),
-                Color = (AciColor) this.Color.Clone(),
+                Layer = (Layer)this.Layer.Clone(),
+                Linetype = (Linetype)this.Linetype.Clone(),
+                Color = (AciColor)this.Color.Clone(),
                 Lineweight = this.Lineweight,
-                Transparency = (Transparency) this.Transparency.Clone(),
+                Transparency = (Transparency)this.Transparency.Clone(),
                 LinetypeScale = this.LinetypeScale,
                 Normal = this.Normal,
                 StartPoint = splinePoints[splinePoints.Count - 1],
@@ -343,11 +325,11 @@ public class Polyline3D :
         List<Vector2> vertexes2D = MathHelper.Transform(vertexes3D, this.Normal, out double _);
         Polyline2D polyline2D = new Polyline2D(vertexes2D)
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsClosed = this.IsClosed
@@ -355,10 +337,6 @@ public class Polyline3D :
 
         return polyline2D;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -390,11 +368,11 @@ public class Polyline3D :
         Polyline3D entity = new Polyline3D(this.vertexes)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -404,11 +382,9 @@ public class Polyline3D :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

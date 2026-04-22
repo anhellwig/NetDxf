@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class AttributeDefinitionDictionary :
     IDictionary<string, AttributeDefinition>
 {
-    #region delegates and events
-
     public delegate void BeforeAddItemEventHandler(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e);
 
     public event BeforeAddItemEventHandler BeforeAddItem;
@@ -92,15 +90,7 @@ public sealed class AttributeDefinitionDictionary :
             ae(this, new AttributeDefinitionDictionaryEventArgs(item));
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly Dictionary<string, AttributeDefinition> innerDictionary;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>AttributeDefinitionDictionary</c>.
@@ -118,10 +108,6 @@ public sealed class AttributeDefinitionDictionary :
     {
         this.innerDictionary = new Dictionary<string, AttributeDefinition>(capacity, StringComparer.OrdinalIgnoreCase);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the <see cref="AttributeDefinition">attribute definition</see> with the specified tag.
@@ -196,10 +182,6 @@ public sealed class AttributeDefinitionDictionary :
     {
         get { return false; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Adds an <see cref="AttributeDefinition">attribute definition</see> to the dictionary.
@@ -315,18 +297,10 @@ public sealed class AttributeDefinitionDictionary :
         return this.innerDictionary.GetEnumerator();
     }
 
-    #endregion
-
-    #region private properties
-
     ICollection<string> IDictionary<string, AttributeDefinition>.Keys
     {
         get { return this.innerDictionary.Keys; }
     }
-
-    #endregion
-
-    #region private methods
 
     bool IDictionary<string, AttributeDefinition>.ContainsKey(string tag)
     {
@@ -354,18 +328,16 @@ public sealed class AttributeDefinitionDictionary :
 
     bool ICollection<KeyValuePair<string, AttributeDefinition>>.Contains(KeyValuePair<string, AttributeDefinition> item)
     {
-        return ((IDictionary<string, AttributeDefinition>) this.innerDictionary).Contains(item);
+        return ((IDictionary<string, AttributeDefinition>)this.innerDictionary).Contains(item);
     }
 
     void ICollection<KeyValuePair<string, AttributeDefinition>>.CopyTo(KeyValuePair<string, AttributeDefinition>[] array, int arrayIndex)
     {
-        ((IDictionary<string, AttributeDefinition>) this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<string, AttributeDefinition>)this.innerDictionary).CopyTo(array, arrayIndex);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
         return this.GetEnumerator();
     }
-
-    #endregion
 }

@@ -252,7 +252,7 @@ public static class GaussianElimination
     // as BSNumber or BSRational).
     private static void Set(int numElements, double[] source, out double[] target)
     {
-        target = new double[numElements]; 
+        target = new double[numElements];
         if (source != null)
         {
             source.CopyTo(target, 0);

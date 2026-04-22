@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class Linetypes :
     TableObjects<Linetype>
 {
-    #region constructor
-
     internal Linetypes(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class Linetypes :
         : base(document, DxfObjectCode.LinetypeTable, handle)
     {
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Gets the list of linetype names defined in a LIN file.
@@ -133,7 +127,7 @@ public sealed class Linetypes :
 
             existing.Description = linetype.Description;
             existing.Segments.Clear();
-            existing.Segments.AddRange(linetype.Segments);         
+            existing.Segments.AddRange(linetype.Segments);
             return true;
         }
 
@@ -149,7 +143,7 @@ public sealed class Linetypes :
     /// <remarks>Only non reserved linetypes will be saved, therefore Continuous, ByLayer, and ByBlock will be excluded.</remarks>
     public void Save(string file, bool overwrite)
     {
-        if(overwrite) File.Delete(file);
+        if (overwrite) File.Delete(file);
         foreach (Linetype lt in this.List.Values)
         {
             if (!lt.IsReserved)
@@ -158,10 +152,6 @@ public sealed class Linetypes :
             }
         }
     }
-
-    # endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a line type to the list.
@@ -191,15 +181,15 @@ public sealed class Linetypes :
 
         foreach (LinetypeSegment segment in linetype.Segments)
         {
-            if(segment.Type == LinetypeSegmentType.Text)               
+            if (segment.Type == LinetypeSegmentType.Text)
             {
-                LinetypeTextSegment textSegment = (LinetypeTextSegment) segment;
+                LinetypeTextSegment textSegment = (LinetypeTextSegment)segment;
                 textSegment.Style = this.Owner.TextStyles.Add(textSegment.Style);
                 this.Owner.TextStyles.References[textSegment.Style.Name].Add(linetype);
             }
             if (segment.Type == LinetypeSegmentType.Shape)
             {
-                LinetypeShapeSegment shapeSegment = (LinetypeShapeSegment) segment;
+                LinetypeShapeSegment shapeSegment = (LinetypeShapeSegment)segment;
                 shapeSegment.Style = this.Owner.ShapeStyles.Add(shapeSegment.Style);
                 this.Owner.ShapeStyles.References[shapeSegment.Style.Name].Add(linetype);
                 //TODO: shape names and indexes, require check to external SHX file
@@ -285,10 +275,6 @@ public sealed class Linetypes :
         return true;
     }
 
-    #endregion
-
-    #region Linetype events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -297,7 +283,7 @@ public sealed class Linetypes :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Linetype) sender);
+        this.List.Add(e.NewValue, (Linetype)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
@@ -347,6 +333,4 @@ public sealed class Linetypes :
         e.NewValue = this.Owner.ShapeStyles.Add(e.NewValue);
         this.Owner.ShapeStyles.References[e.NewValue.Name].Add(sender);
     }
-
-    #endregion
 }

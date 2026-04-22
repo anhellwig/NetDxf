@@ -33,16 +33,10 @@ namespace netDxf.Entities;
 public class Polyline2DVertex :
     ICloneable
 {
-    #region private fields
-
     private Vector2 position;
     private double startWidth;
     private double endWidth;
     private double bulge;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
@@ -107,10 +101,6 @@ public class Polyline2DVertex :
         this.endWidth = vertex.EndWidth;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the polyline 2D vertex <see cref="Vector2">position</see>.
     /// </summary>
@@ -166,10 +156,6 @@ public class Polyline2DVertex :
         set { this.bulge = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -187,6 +173,4 @@ public class Polyline2DVertex :
     {
         return new Polyline2DVertex(this);
     }
-
-    #endregion
 }

@@ -29,7 +29,7 @@ namespace netDxf.Entities;
 /// Paragraph text horizontal alignment.
 /// </summary>
 public enum MTextParagraphAlignment
-{ 
+{
     /// <summary>
     /// Default
     /// </summary>

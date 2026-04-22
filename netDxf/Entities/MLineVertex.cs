@@ -32,16 +32,10 @@ namespace netDxf.Entities;
 /// </summary>
 public class MLineVertex
 {
-    #region private fields
-
     private Vector2 position;
     private readonly Vector2 direction;
     private readonly Vector2 miter;
     private readonly List<double>[] distances;
-
-    #endregion
-
-    #region constructors
 
     internal MLineVertex(Vector2 location, Vector2 direction, Vector2 miter, List<double>[] distances)
     {
@@ -50,10 +44,6 @@ public class MLineVertex
         this.miter = miter;
         this.distances = distances;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the MLine vertex position.
@@ -104,10 +94,6 @@ public class MLineVertex
         get { return this.distances; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -131,6 +117,4 @@ public class MLineVertex
         }
         return new MLineVertex(this.position, this.direction, this.miter, copyDistances);
     }
-
-    #endregion
 }

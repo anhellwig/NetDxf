@@ -35,16 +35,10 @@ namespace netDxf.Entities;
 public class Angular3PointDimension :
     Dimension
 {
-    #region private fields
-
     private double offset;
     private Vector2 center;
     private Vector2 start;
     private Vector2 end;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
@@ -119,10 +113,6 @@ public class Angular3PointDimension :
         this.Style = style ?? throw new ArgumentNullException(nameof(style));
         this.Update();
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the center <see cref="Vector2">point</see> of the arc in OCS (object coordinate system).
@@ -201,10 +191,6 @@ public class Angular3PointDimension :
         }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Calculates the dimension offset from a point along the dimension line.
     /// </summary>
@@ -234,22 +220,18 @@ public class Angular3PointDimension :
             double textGap = this.Style.TextOffset;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
-                textGap = (double) styleOverride.Value;
+                textGap = (double)styleOverride.Value;
             }
             double scale = this.Style.DimScaleOverall;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
-                scale = (double) styleOverride.Value;
+                scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
             this.textRefPoint = midDim + gap * Vector2.Normalize(midDim - this.center);
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -372,16 +354,16 @@ public class Angular3PointDimension :
         Angular3PointDimension entity = new Angular3PointDimension
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Dimension properties
-            Style = (DimensionStyle) this.Style.Clone(),
+            Style = (DimensionStyle)this.Style.Clone(),
             DefinitionPoint = this.DefinitionPoint,
             TextReferencePoint = this.TextReferencePoint,
             TextPositionManuallySet = this.TextPositionManuallySet,
@@ -406,11 +388,9 @@ public class Angular3PointDimension :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

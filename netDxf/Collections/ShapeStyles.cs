@@ -35,8 +35,6 @@ namespace netDxf.Collections;
 public class ShapeStyles :
     TableObjects<ShapeStyle>
 {
-    #region constructor
-
     internal ShapeStyles(DxfDocument document)
         : this(document, null)
     {
@@ -46,10 +44,6 @@ public class ShapeStyles :
         : base(document, DxfObjectCode.TextStyleTable, handle)
     {
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Looks for a shape style that contains a shape with the specified name.
@@ -65,10 +59,6 @@ public class ShapeStyles :
         // there are no shape styles in the list that contain a shape with the specified name
         return null;
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a shape style to the list.
@@ -159,10 +149,6 @@ public class ShapeStyles :
         return true;
     }
 
-    #endregion
-
-    #region ShapeStyle events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -178,6 +164,4 @@ public class ShapeStyles :
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

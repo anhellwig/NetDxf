@@ -36,16 +36,10 @@ namespace netDxf.Entities;
 public class LinearDimension :
     Dimension
 {
-    #region private fields
-
     private Vector2 firstRefPoint;
     private Vector2 secondRefPoint;
     private double offset;
     private double rotation;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>LinearDimension</c> class.
@@ -111,7 +105,7 @@ public class LinearDimension :
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3> {referenceLine.StartPoint, referenceLine.EndPoint}, normal, CoordinateSystem.World, CoordinateSystem.Object);
+            new List<Vector3> { referenceLine.StartPoint, referenceLine.EndPoint }, normal, CoordinateSystem.World, CoordinateSystem.Object);
         this.firstRefPoint = new Vector2(ocsPoints[0].X, ocsPoints[0].Y);
         this.secondRefPoint = new Vector2(ocsPoints[1].X, ocsPoints[1].Y);
         this.offset = offset;
@@ -154,10 +148,6 @@ public class LinearDimension :
         this.Style = style ?? throw new ArgumentNullException(nameof(style));
         this.Update();
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the first definition point of the dimension in OCS (object coordinate system).
@@ -218,10 +208,6 @@ public class LinearDimension :
         }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Calculates the dimension offset from a point along the dimension line.
     /// </summary>
@@ -233,7 +219,7 @@ public class LinearDimension :
 
         Vector2 pointDir = point - this.firstRefPoint;
         Vector2 dimDir = Vector2.Normalize(Vector2.Rotate(Vector2.UnitX, dimRotation));
-        
+
         this.offset = MathHelper.PointLineDistance(midRef, point, dimDir);
         double cross = Vector2.CrossProduct(dimDir, pointDir);
         if (cross < 0)
@@ -267,10 +253,6 @@ public class LinearDimension :
             this.textRefPoint = midDimLine + gap * offsetDir;
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -405,16 +387,16 @@ public class LinearDimension :
         LinearDimension entity = new LinearDimension
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Dimension properties
-            Style = (DimensionStyle) this.Style.Clone(),
+            Style = (DimensionStyle)this.Style.Clone(),
             DefinitionPoint = this.DefinitionPoint,
             TextReferencePoint = this.TextReferencePoint,
             TextPositionManuallySet = this.TextPositionManuallySet,
@@ -439,11 +421,9 @@ public class LinearDimension :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

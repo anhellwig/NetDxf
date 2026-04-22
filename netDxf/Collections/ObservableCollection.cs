@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public class ObservableCollection<T> :
     IList<T>
 {
-    #region delegates and events
-
     public delegate void AddItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
     public delegate void BeforeAddItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
@@ -93,15 +91,7 @@ public class ObservableCollection<T> :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly List<T> innerArray;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>ObservableCollection</c>.
@@ -123,10 +113,6 @@ public class ObservableCollection<T> :
         }
         this.innerArray = new List<T>(capacity);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the object at the specified index.
@@ -172,10 +158,6 @@ public class ObservableCollection<T> :
     {
         get { return false; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Reverses the order of the elements in the entire list.
@@ -394,10 +376,6 @@ public class ObservableCollection<T> :
         return this.innerArray.GetEnumerator();
     }
 
-    #endregion
-
-    #region private fields
-
     void ICollection<T>.Add(T item)
     {
         this.Add(item);
@@ -412,6 +390,4 @@ public class ObservableCollection<T> :
     {
         return this.GetEnumerator();
     }
-
-    #endregion
 }

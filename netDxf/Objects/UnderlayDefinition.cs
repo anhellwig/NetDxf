@@ -35,14 +35,8 @@ namespace netDxf.Objects;
 public abstract class UnderlayDefinition :
     TableObject
 {
-    #region private fields
-
     private readonly UnderlayType type;
     private string file;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>UnderlayDefinition</c> class.
@@ -96,10 +90,6 @@ public abstract class UnderlayDefinition :
         this.file = file;
         this.type = type;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Get the underlay type.
@@ -160,6 +150,4 @@ public abstract class UnderlayDefinition :
             this.file = value;
         }
     }
-
-    #endregion
 }

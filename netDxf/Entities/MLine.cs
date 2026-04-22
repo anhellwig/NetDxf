@@ -36,8 +36,6 @@ namespace netDxf.Entities;
 public class MLine :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void MLineStyleChangedEventHandler(MLine sender, TableObjectChangedEventArgs<MLineStyle> e);
     public event MLineStyleChangedEventHandler MLineStyleChanged;
     protected virtual MLineStyle OnMLineStyleChangedEvent(MLineStyle oldMLineStyle, MLineStyle newMLineStyle)
@@ -52,20 +50,12 @@ public class MLine :
         return newMLineStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private double scale;
     private MLineStyle style;
     private MLineJustification justification;
     private double elevation;
     private MLineFlags flags;
     private readonly List<MLineVertex> vertexes;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>MLine</c> class.
@@ -165,10 +155,6 @@ public class MLine :
         }
         this.Update();
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the multiline <see cref="MLineVertex">vertexes</see> list.
@@ -278,10 +264,6 @@ public class MLine :
         }
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// MLine flags.
     /// </summary>
@@ -290,10 +272,6 @@ public class MLine :
         get { return this.flags; }
         set { this.flags = value; }
     }
-
-    #endregion
-
-    #region private methods
 
     private List<EntityObject> CreateRoundCap(Vector2 start, Vector2 end, Matrix3 transformation, AciColor color1, Linetype linetype1, AciColor color2, Linetype linetype2)
     {
@@ -356,11 +334,11 @@ public class MLine :
     {
         return new Line(start, end)
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) linetype.Clone(),
-            Color = (AciColor) color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)linetype.Clone(),
+            Color = (AciColor)color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal
         };
@@ -370,20 +348,16 @@ public class MLine :
     {
         return new Arc(center, radius, startAngle, endAngle)
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) linetype.Clone(),
-            Color = (AciColor) color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)linetype.Clone(),
+            Color = (AciColor)color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
         };
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Calculates the internal information of the multiline vertexes.
@@ -452,7 +426,7 @@ public class MLine :
                 }
                 else
                 {
-                    miter = -MathHelper.Transform(dir, this.style.StartAngle*MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
+                    miter = -MathHelper.Transform(dir, this.style.StartAngle * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
                     miter.Normalize();
                 }
             }
@@ -475,7 +449,7 @@ public class MLine :
                 else
                 {
                     dir = prevDir;
-                    miter = -MathHelper.Transform(dir, this.style.EndAngle*MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
+                    miter = -MathHelper.Transform(dir, this.style.EndAngle * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
                     miter.Normalize();
                 }
             }
@@ -563,8 +537,8 @@ public class MLine :
                     Vector2 end;
                     if (k >= vertex.Distances[j].Count - 1)
                     {
-                        end = nextVertex.Position + nextVertex.Miter * nextVertex.Distances[j][0];                       
-                        if(!this.IsClosed) cornerVertexes[i + 1][j] = end;
+                        end = nextVertex.Position + nextVertex.Miter * nextVertex.Distances[j][0];
+                        if (!this.IsClosed) cornerVertexes[i + 1][j] = end;
                     }
                     else
                     {
@@ -576,7 +550,7 @@ public class MLine :
                     line.TransformBy(transformation, Vector3.Zero);
                     entities.Add(line);
                 }
-            }                
+            }
         }
 
         if (this.style.Flags.HasFlag(MLineStyleFlags.DisplayJoints))
@@ -622,7 +596,7 @@ public class MLine :
 
             if (this.style.Flags.HasFlag(MLineStyleFlags.StartInnerArcsCap))
             {
-                int j = (int) (this.style.Elements.Count * 0.5); // Math.Floor
+                int j = (int)(this.style.Elements.Count * 0.5); // Math.Floor
 
                 for (int i = 1; i < j; i++)
                 {
@@ -662,7 +636,7 @@ public class MLine :
                 AciColor color2 = this.style.Elements[0].Color;
                 Linetype linetype1 = this.style.Elements[this.style.Elements.Count - 1].Linetype;
                 Linetype linetype2 = this.style.Elements[0].Linetype;
-               
+
                 Vector2 start = cornerVertexes[this.vertexes.Count - 1][cornerVertexes[0].Length - 1];
                 Vector2 end = cornerVertexes[this.vertexes.Count - 1][0];
 
@@ -673,7 +647,7 @@ public class MLine :
 
             if (this.style.Flags.HasFlag(MLineStyleFlags.EndInnerArcsCap))
             {
-                int j = (int) (this.style.Elements.Count * 0.5); // Math.Floor
+                int j = (int)(this.style.Elements.Count * 0.5); // Math.Floor
 
                 for (int i = 1; i < j; i++)
                 {
@@ -708,10 +682,6 @@ public class MLine :
         return entities;
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -742,7 +712,7 @@ public class MLine :
         double newScale = axisPoint.Modulus();
 
         for (int i = 0; i < this.Vertexes.Count; i++)
-        {                
+        {
             Vector2 p = this.Vertexes[i].Position;
             Vector3 v = transOW * new Vector3(p.X, p.Y, this.Elevation);
             v = transformation * v + translation;
@@ -765,10 +735,10 @@ public class MLine :
             List<double>[] newDistances = new List<double>[this.style.Elements.Count];
             for (int j = 0; j < this.style.Elements.Count; j++)
             {
-                newDistances[j] = new List<double>(); 
+                newDistances[j] = new List<double>();
                 for (int k = 0; k < this.Vertexes[i].Distances[j].Count; k++)
                 {
-                    newDistances[j].Add(this.Vertexes[i].Distances[j][k]*newScale);
+                    newDistances[j].Add(this.Vertexes[i].Distances[j][k] * newScale);
                 }
             }
             this.vertexes[i] = new MLineVertex(position, direction, miter, newDistances);
@@ -790,11 +760,11 @@ public class MLine :
         MLine entity = new MLine
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -802,22 +772,20 @@ public class MLine :
             Elevation = this.elevation,
             Scale = this.scale,
             Justification = this.justification,
-            Style = (MLineStyle) this.style.Clone(),
+            Style = (MLineStyle)this.style.Clone(),
             Flags = this.flags
         };
 
         foreach (MLineVertex vertex in this.vertexes)
         {
-            entity.vertexes.Add((MLineVertex) vertex.Clone());
+            entity.vertexes.Add((MLineVertex)vertex.Clone());
         }
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

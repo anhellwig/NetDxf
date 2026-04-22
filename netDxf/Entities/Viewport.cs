@@ -39,8 +39,6 @@ namespace netDxf.Entities;
 public class Viewport :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void ClippingBoundaryAddedEventHandler(Viewport sender, EntityChangeEventArgs e);
 
     public event ClippingBoundaryAddedEventHandler ClippingBoundaryAdded;
@@ -62,10 +60,6 @@ public class Viewport :
         if (ae != null)
             ae(this, new EntityChangeEventArgs(item));
     }
-
-    #endregion
-
-    #region private fields
 
     private Vector3 center;
     private double width;
@@ -93,10 +87,6 @@ public class Viewport :
     private double elevation;
     private EntityObject boundary;
 
-    #endregion
-
-    #region constructors
-
     /// <summary>
     /// Initializes a new viewport object.
     /// </summary>
@@ -107,7 +97,7 @@ public class Viewport :
     }
 
     public Viewport(Vector2 bottomLeftCorner, Vector2 topRightCorner)
-        :this(2)
+        : this(2)
     {
         this.center = new Vector3((topRightCorner.X + bottomLeftCorner.X) * 0.5, (topRightCorner.Y + bottomLeftCorner.Y) * 0.5, 0);
         this.width = (topRightCorner.X - bottomLeftCorner.X) * 0.5;
@@ -115,7 +105,7 @@ public class Viewport :
     }
 
     public Viewport(Vector2 center, double width, double height)
-        :this(2)
+        : this(2)
     {
         this.center = new Vector3(center.X, center.Y, 0.0);
         this.width = width;
@@ -123,7 +113,7 @@ public class Viewport :
     }
 
     public Viewport(EntityObject clippingBoundary)
-        :this(2)
+        : this(2)
     {
         this.ClippingBoundary = clippingBoundary;
     }
@@ -162,10 +152,6 @@ public class Viewport :
         this.elevation = 0.0;
         this.boundary = null;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the center point in paper space units.
@@ -419,19 +405,19 @@ public class Viewport :
                 switch (value.Type)
                 {
                     case EntityType.Circle:
-                        Circle circle = (Circle) value;
+                        Circle circle = (Circle)value;
                         abbr = new BoundingRectangle(new Vector2(circle.Center.X, circle.Center.Y), circle.Radius);
                         break;
                     case EntityType.Ellipse:
-                        Ellipse ellipse = (Ellipse) value;
+                        Ellipse ellipse = (Ellipse)value;
                         abbr = new BoundingRectangle(new Vector2(ellipse.Center.X, ellipse.Center.Y), ellipse.MajorAxis, ellipse.MinorAxis, ellipse.Rotation);
                         break;
                     case EntityType.Polyline2D:
-                        Polyline2D poly2D = (Polyline2D) value;
+                        Polyline2D poly2D = (Polyline2D)value;
                         abbr = new BoundingRectangle(poly2D.PolygonalVertexes(6, MathHelper.Epsilon, MathHelper.Epsilon));
                         break;
                     case EntityType.Polyline3D:
-                        Polyline3D poly3D = (Polyline3D) value;
+                        Polyline3D poly3D = (Polyline3D)value;
                         List<Vector2> pPoints = new List<Vector2>();
                         foreach (Vector3 point in poly3D.Vertexes)
                         {
@@ -440,7 +426,7 @@ public class Viewport :
                         abbr = new BoundingRectangle(pPoints);
                         break;
                     case EntityType.Spline:
-                        Spline spline = (Spline) value;
+                        Spline spline = (Spline)value;
                         List<Vector2> sPoints = new List<Vector2>();
                         foreach (Vector3 point in spline.ControlPoints)
                         {
@@ -483,10 +469,6 @@ public class Viewport :
             this.boundary = value;
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -536,16 +518,16 @@ public class Viewport :
         Viewport viewport = new Viewport
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //viewport properties
-            ClippingBoundary = (EntityObject) this.boundary?.Clone(),
+            ClippingBoundary = (EntityObject)this.boundary?.Clone(),
             Center = this.center,
             Width = this.width,
             Height = this.height,
@@ -572,24 +554,20 @@ public class Viewport :
         };
 
         foreach (Layer layer in this.frozenLayers)
-            viewport.frozenLayers.Add((Layer) layer.Clone());
+            viewport.frozenLayers.Add((Layer)layer.Clone());
 
         foreach (XData data in this.XData.Values)
-            viewport.XData.Add((XData) data.Clone());
+            viewport.XData.Add((XData)data.Clone());
 
         return viewport;
     }
-
-    #endregion
-
-    #region FrozenLayers events
 
     private void FrozenLayers_BeforeAddItem(ObservableCollection<Layer> sender, ObservableCollectionEventArgs<Layer> e)
     {
         if (e.Item == null)
         {
             // the frozen layer list cannot contain null items
-            e.Cancel = true; 
+            e.Cancel = true;
         }
         else if (this.Owner != null && e.Item.Owner == null)
         {
@@ -603,11 +581,11 @@ public class Viewport :
         }
         else if (this.Owner != null && e.Item.Owner != null)
         {
-           // the frozen layer and the viewport must belong to the same document
-           if (!ReferenceEquals(this.Owner.Owner.Owner.Owner, e.Item.Owner.Owner))
-           {
-               e.Cancel = true;
-           }
+            // the frozen layer and the viewport must belong to the same document
+            if (!ReferenceEquals(this.Owner.Owner.Owner.Owner, e.Item.Owner.Owner))
+            {
+                e.Cancel = true;
+            }
         }
         else if (this.frozenLayers.Contains(e.Item))
         {
@@ -615,6 +593,4 @@ public class Viewport :
             e.Cancel = true;
         }
     }
-
-    #endregion
 }

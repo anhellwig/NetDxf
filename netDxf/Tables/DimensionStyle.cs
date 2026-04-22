@@ -37,10 +37,9 @@ namespace netDxf.Tables;
 public class DimensionStyle :
     TableObject
 {
-    #region delegates and events
-
     public delegate void LinetypeChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<Linetype> e);
     public event LinetypeChangedEventHandler LinetypeChanged;
+
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = this.LinetypeChanged;
@@ -55,6 +54,7 @@ public class DimensionStyle :
 
     public delegate void TextStyleChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<TextStyle> e);
     public event TextStyleChangedEventHandler TextStyleChanged;
+
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = this.TextStyleChanged;
@@ -69,6 +69,7 @@ public class DimensionStyle :
 
     public delegate void BlockChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<Block> e);
     public event BlockChangedEventHandler BlockChanged;
+
     protected virtual Block OnBlockChangedEvent(Block oldBlock, Block newBlock)
     {
         BlockChangedEventHandler ae = this.BlockChanged;
@@ -80,10 +81,6 @@ public class DimensionStyle :
         }
         return newBlock;
     }
-
-    #endregion
-
-    #region private fields
 
     // dimension and extension lines
     private AciColor dimclrd;
@@ -157,10 +154,6 @@ public class DimensionStyle :
     // tolerances
     private DimensionStyleTolerances tolerances;
 
-    #endregion
-
-    #region constants
-
     /// <summary>
     /// Default dimension style name.
     /// </summary>
@@ -213,10 +206,6 @@ public class DimensionStyle :
             return style;
         }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>DimensionStyle</c> class.
@@ -309,13 +298,6 @@ public class DimensionStyle :
         // tolerances
         this.tolerances = new DimensionStyleTolerances();
     }
-
-    #endregion
-
-    #region public properties
-
-    #region dimension and extension lines
-
     /// <summary>
     /// Gets or set the color assigned to dimension lines, arrowheads, and dimension leader lines. (DIMCLRD)
     /// </summary>
@@ -589,10 +571,6 @@ public class DimensionStyle :
         }
     }
 
-    #endregion
-
-    #region symbols and arrows
-
     /// <summary>
     /// Gets or sets the arrowhead block for the first end of the dimension line. (DIMBLK1)
     /// </summary>
@@ -666,10 +644,6 @@ public class DimensionStyle :
         get { return this.dimcen; }
         set { this.dimcen = value; }
     }
-
-    #endregion
-
-    #region text appearance
 
     /// <summary>
     /// Gets or sets the text style of the dimension. (DIMTXTSTY)
@@ -832,10 +806,6 @@ public class DimensionStyle :
         }
     }
 
-    #endregion
-
-    #region fit
-
     /// <summary>
     /// Gets or sets the drawing of a dimension line between the extension lines even when the text is placed outside the extension lines. (DIMTOFL)
     /// </summary>
@@ -920,10 +890,6 @@ public class DimensionStyle :
         get { return this.dimtmove; }
         set { this.dimtmove = value; }
     }
-
-    #endregion
-
-    #region primary units
 
     /// <summary>
     /// Gets or sets the number of precision places displayed in angular dimensions. (DIMADEC)
@@ -1171,10 +1137,6 @@ public class DimensionStyle :
         }
     }
 
-    #endregion
-
-    #region alternate units
-
     /// <summary>
     /// Gets or sets the alternate units format for dimensions.
     /// </summary>
@@ -1188,10 +1150,6 @@ public class DimensionStyle :
         }
     }
 
-    #endregion
-
-    #region tolerances
-
     /// <summary>
     /// Gets or sets the tolerances format for dimensions.
     /// </summary>
@@ -1203,21 +1161,14 @@ public class DimensionStyle :
             this.tolerances = value ?? throw new ArgumentNullException(nameof(value));
         }
     }
-
-    #endregion
-
     /// <summary>
     /// Gets the owner of the actual dimension style.
     /// </summary>
     public new DimensionStyles Owner
     {
-        get { return (DimensionStyles) base.Owner; }
+        get { return (DimensionStyles)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -1259,8 +1210,8 @@ public class DimensionStyle :
         DimensionStyle copy = new DimensionStyle(newName)
         {
             // dimension lines
-            DimLineColor = (AciColor) this.dimclrd.Clone(),
-            DimLineLinetype = (Linetype) this.dimltype.Clone(),
+            DimLineColor = (AciColor)this.dimclrd.Clone(),
+            DimLineLinetype = (Linetype)this.dimltype.Clone(),
             DimLineLineweight = this.dimlwd,
             DimLine1Off = this.dimsd1,
             DimLine2Off = this.dimsd2,
@@ -1268,9 +1219,9 @@ public class DimensionStyle :
             DimLineExtend = this.dimdle,
 
             // extension lines
-            ExtLineColor = (AciColor) this.dimclre.Clone(),
-            ExtLine1Linetype = (Linetype) this.dimltex1.Clone(),
-            ExtLine2Linetype = (Linetype) this.dimltex2.Clone(),
+            ExtLineColor = (AciColor)this.dimclre.Clone(),
+            ExtLine1Linetype = (Linetype)this.dimltex1.Clone(),
+            ExtLine2Linetype = (Linetype)this.dimltex2.Clone(),
             ExtLineLineweight = this.dimlwe,
             ExtLine1Off = this.dimse1,
             ExtLine2Off = this.dimse2,
@@ -1280,14 +1231,14 @@ public class DimensionStyle :
             // symbols and arrows
             ArrowSize = this.dimasz,
             CenterMarkSize = this.dimcen,
-            LeaderArrow  = (Block) this.dimldrblk?.Clone(),
-            DimArrow1 = (Block) this.dimblk1?.Clone(),
-            DimArrow2 = (Block) this.dimblk2?.Clone(),
+            LeaderArrow = (Block)this.dimldrblk?.Clone(),
+            DimArrow1 = (Block)this.dimblk1?.Clone(),
+            DimArrow2 = (Block)this.dimblk2?.Clone(),
 
             // text appearance
-            TextStyle = (TextStyle) this.dimtxsty.Clone(),
-            TextColor = (AciColor) this.dimclrt.Clone(),
-            TextFillColor = (AciColor) this.dimtfillclr?.Clone(),
+            TextStyle = (TextStyle)this.dimtxsty.Clone(),
+            TextColor = (AciColor)this.dimclrt.Clone(),
+            TextFillColor = (AciColor)this.dimtfillclr?.Clone(),
             TextHeight = this.dimtxt,
             TextHorizontalPlacement = this.dimjust,
             TextVerticalPlacement = this.dimtad,
@@ -1321,10 +1272,10 @@ public class DimensionStyle :
             DimRoundoff = this.dimrnd,
 
             // alternate units
-            AlternateUnits = (DimensionStyleAlternateUnits) this.alternateUnits.Clone(),
+            AlternateUnits = (DimensionStyleAlternateUnits)this.alternateUnits.Clone(),
 
             // tolerances
-            Tolerances = (DimensionStyleTolerances) this.tolerances.Clone()
+            Tolerances = (DimensionStyleTolerances)this.tolerances.Clone()
         };
 
         foreach (XData data in this.XData.Values)
@@ -1343,6 +1294,4 @@ public class DimensionStyle :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

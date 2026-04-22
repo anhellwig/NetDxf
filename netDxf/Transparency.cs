@@ -39,20 +39,14 @@ public class Transparency :
     ICloneable,
     IEquatable<Transparency>
 {
-    #region private fields
-
     private short transparency;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Gets the ByLayer transparency.
     /// </summary>
     public static Transparency ByLayer
     {
-        get { return new Transparency {transparency = -1}; }
+        get { return new Transparency { transparency = -1 }; }
     }
 
     /// <summary>
@@ -60,12 +54,8 @@ public class Transparency :
     /// </summary>
     public static Transparency ByBlock
     {
-        get { return new Transparency {transparency = 100}; }
+        get { return new Transparency { transparency = 100 }; }
     }
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Transparency</c> class.
@@ -90,10 +80,6 @@ public class Transparency :
         }
         this.transparency = value;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Defines if the transparency is defined by layer.
@@ -130,10 +116,6 @@ public class Transparency :
         }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Gets the transparency value from a <see cref="Transparency">transparency</see> object.
     /// </summary>
@@ -146,8 +128,8 @@ public class Transparency :
             throw new ArgumentNullException(nameof(transparency));
         }
 
-        byte alpha = (byte) (255 * (100 - transparency.Value) / 100.0);
-        byte[] bytes = transparency.IsByBlock ? new byte[] {0, 0, 0, 1} : new byte[] {alpha, 0, 0, 2};
+        byte alpha = (byte)(255 * (100 - transparency.Value) / 100.0);
+        byte[] bytes = transparency.IsByBlock ? new byte[] { 0, 0, 0, 1 } : new byte[] { alpha, 0, 0, 2 };
         return BitConverter.ToInt32(bytes, 0);
     }
 
@@ -159,7 +141,7 @@ public class Transparency :
     public static Transparency FromAlphaValue(int value)
     {
         byte[] bytes = BitConverter.GetBytes(value);
-        short alpha = (short) (100 - (bytes[0] / 255.0) * 100);
+        short alpha = (short)(100 - (bytes[0] / 255.0) * 100);
         return FromCadIndex(alpha);
     }
 
@@ -185,10 +167,6 @@ public class Transparency :
         return new Transparency(alpha);
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new transparency that is a copy of the current instance.
     /// </summary>
@@ -197,10 +175,6 @@ public class Transparency :
     {
         return FromCadIndex(this.transparency);
     }
-
-    #endregion
-
-    #region implements IEquatable
 
     /// <summary>
     /// Check if the components of two transparencies are equal.
@@ -216,10 +190,6 @@ public class Transparency :
 
         return other.transparency == this.transparency;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
@@ -239,6 +209,4 @@ public class Transparency :
 
         return this.transparency.ToString(CultureInfo.CurrentCulture);
     }
-
-    #endregion
 }

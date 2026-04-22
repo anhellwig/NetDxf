@@ -34,14 +34,8 @@ namespace netDxf.Collections;
 public class EntityCollectionEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly EntityObject item;
     private bool cancel;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>EntityCollectionEventArgs</c>.
@@ -52,10 +46,6 @@ public class EntityCollectionEventArgs :
         this.item = item;
         this.cancel = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Get the item that is being added or removed from the collection.
@@ -74,6 +64,4 @@ public class EntityCollectionEventArgs :
         get { return this.cancel; }
         set { this.cancel = value; }
     }
-
-    #endregion
 }

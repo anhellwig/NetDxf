@@ -35,8 +35,6 @@ namespace netDxf.Tables;
 public class DimensionStyleAlternateUnits :
     ICloneable
 {
-    #region private fields
-
     private bool dimalt;
     private LinearUnitType dimaltu;
     private bool stackedUnits;
@@ -49,10 +47,6 @@ public class DimensionStyleAlternateUnits :
     private bool suppressLinearTrailingZeros;
     private bool suppressZeroFeet;
     private bool suppressZeroInches;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>DimensionStyleUnitsFormat</c> class.
@@ -72,10 +66,6 @@ public class DimensionStyleAlternateUnits :
         this.suppressZeroInches = true;
         this.dimaltrnd = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the alternate measurement units are added to the dimension text.  (DIMALT)
@@ -237,10 +227,6 @@ public class DimensionStyleAlternateUnits :
         }
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new <c>DimensionStyle.DimensionStyleAlternateUnits</c> that is a copy of the current instance.
     /// </summary>
@@ -265,6 +251,4 @@ public class DimensionStyleAlternateUnits :
 
         return copy;
     }
-
-    #endregion
 }

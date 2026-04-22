@@ -35,8 +35,6 @@ namespace netDxf.Collections;
 public sealed class Views :
     TableObjects<View>
 {
-    #region constructor
-
     internal Views(DxfDocument document)
         : this(document, null)
     {
@@ -46,10 +44,6 @@ public sealed class Views :
         : base(document, DxfObjectCode.ViewTable, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a view to the list.
@@ -140,10 +134,6 @@ public sealed class Views :
         return true;
     }
 
-    #endregion
-
-    #region UCS events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -152,13 +142,11 @@ public sealed class Views :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (View) sender);
+        this.List.Add(e.NewValue, (View)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

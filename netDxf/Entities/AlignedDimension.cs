@@ -36,15 +36,9 @@ namespace netDxf.Entities;
 public class AlignedDimension :
     Dimension
 {
-    #region private fields
-
     private Vector2 firstRefPoint;
     private Vector2 secondRefPoint;
     private double offset;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>AlignedDimension</c> class.
@@ -150,10 +144,6 @@ public class AlignedDimension :
         this.Update();
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the first definition point of the dimension in OCS (object coordinate system).
     /// </summary>
@@ -200,10 +190,6 @@ public class AlignedDimension :
         get { return Vector2.Distance(this.firstRefPoint, this.secondRefPoint); }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Calculates the dimension offset from a point along the dimension line.
     /// </summary>
@@ -226,22 +212,18 @@ public class AlignedDimension :
             double textGap = this.Style.TextOffset;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
-                textGap = (double) styleOverride.Value;
+                textGap = (double)styleOverride.Value;
             }
             double scale = this.Style.DimScaleOverall;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
-                scale = (double) styleOverride.Value;
+                scale = (double)styleOverride.Value;
             }
 
             double gap = this.offset + textGap * scale;
             this.textRefPoint = Vector2.MidPoint(this.firstRefPoint, this.secondRefPoint) + gap * vec;
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -258,7 +240,7 @@ public class AlignedDimension :
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
         Vector3 v;
-            
+
         v = transOW * new Vector3(this.FirstReferencePoint.X, this.FirstReferencePoint.Y, this.Elevation);
         v = transformation * v + translation;
         v = transWO * v;
@@ -313,7 +295,7 @@ public class AlignedDimension :
             DimensionStyleFitTextMove moveText = this.Style.FitTextMove;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
             {
-                moveText = (DimensionStyleFitTextMove) styleOverride.Value;
+                moveText = (DimensionStyleFitTextMove)styleOverride.Value;
             }
 
             if (moveText == DimensionStyleFitTextMove.BesideDimLine)
@@ -326,12 +308,12 @@ public class AlignedDimension :
             double textGap = this.Style.TextOffset;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
-                textGap = (double) styleOverride.Value;
+                textGap = (double)styleOverride.Value;
             }
             double scale = this.Style.DimScaleOverall;
             if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
-                scale = (double) styleOverride.Value;
+                scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
@@ -358,16 +340,16 @@ public class AlignedDimension :
         AlignedDimension entity = new AlignedDimension
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Dimension properties
-            Style = (DimensionStyle) this.Style.Clone(),
+            Style = (DimensionStyle)this.Style.Clone(),
             DefinitionPoint = this.DefinitionPoint,
             TextReferencePoint = this.TextReferencePoint,
             TextPositionManuallySet = this.TextPositionManuallySet,
@@ -391,11 +373,9 @@ public class AlignedDimension :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

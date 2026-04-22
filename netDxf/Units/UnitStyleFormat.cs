@@ -32,8 +32,6 @@ namespace netDxf.Units;
 /// </summary>
 public class UnitStyleFormat
 {
-    #region private fields
-
     private short linearDecimalPlaces;
     private short angularDecimalPlaces;
     private string decimalSeparator;
@@ -53,10 +51,6 @@ public class UnitStyleFormat
     private bool suppressAngularTrailingZeros;
     private bool suppressZeroFeet;
     private bool suppressZeroInches;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>UnitStyleFormat</c> class.
@@ -83,10 +77,6 @@ public class UnitStyleFormat
         this.suppressZeroFeet = true;
         this.suppressZeroInches = true;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the number of decimal places for linear units.
@@ -287,6 +277,4 @@ public class UnitStyleFormat
         get { return this.suppressZeroInches; }
         set { this.suppressZeroInches = value; }
     }
-
-    #endregion
 }

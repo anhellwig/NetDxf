@@ -129,13 +129,13 @@ public static class Integration
         const double half = 0.5;
         double[][] poly = new double[degree + 1][];
 
-        poly[0] = new[] {zero};
+        poly[0] = new[] { zero };
 
-        poly[1] = new[] {zero, one};
+        poly[1] = new[] { zero, one };
 
         for (int nm = 2, nm1 = 1, nm2 = 0, np1 = 3; nm <= degree; nm++, nm1++, nm2++, np1++)
         {
-            double mult0 = nm1 / (double) nm;
+            double mult0 = nm1 / (double)nm;
             double mult1 = (2.0 * nm - 1.0) / nm;
 
             poly[nm] = new double[np1];
@@ -165,9 +165,9 @@ public static class Integration
                 }
             }
 
-            double[] delta = {-one - subroots.Last(), one - subroots.Last()};
+            double[] delta = { -one - subroots.Last(), one - subroots.Last() };
             double[][] weights = new double[n][];
-            weights[0] = new[] {half * delta[0] * delta[0], half * delta[1] * delta[1]};
+            weights[0] = new[] { half * delta[0] * delta[0], half * delta[1] * delta[1] };
 
             for (int k = 1; k < n; k++)
             {
@@ -215,7 +215,7 @@ public static class Integration
             double[][] sum = new double[n][];
             for (int ni = 0; ni < n; ni++)
             {
-                sum[ni] = new[] {zero, zero};
+                sum[ni] = new[] { zero, zero };
             }
 
             for (int k = 0; k < info.Length; ++k)
@@ -224,7 +224,7 @@ public static class Integration
                 sum[info[k].NumBits][1] += info[k].Product[1];
             }
 
-            double[] total = {zero, zero};
+            double[] total = { zero, zero };
             for (int k = 0; k < n; ++k)
             {
                 total[0] += weights[n - 1 - k][0] * sum[k][0];
@@ -249,4 +249,3 @@ public static class Integration
         return result;
     }
 };
-

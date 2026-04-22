@@ -28,13 +28,7 @@ namespace netDxf.Objects;
 internal class ImageDefinitionReactor :
     DxfObject
 {
-    #region private fields
-
     private readonly string imageHandle;
-
-    #endregion
-
-    #region constructors
 
     public ImageDefinitionReactor(string imageHandle)
         : base(DxfObjectCode.ImageDefReactor)
@@ -42,14 +36,8 @@ internal class ImageDefinitionReactor :
         this.imageHandle = imageHandle;
     }
 
-    #endregion
-
-    #region public properties
-
     public string ImageHandle
     {
         get { return this.imageHandle; }
     }
-
-    #endregion
 }

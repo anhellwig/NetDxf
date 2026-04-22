@@ -30,13 +30,7 @@ namespace netDxf.Entities;
 public class AttributeChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly Attribute item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>AttributeChangeEventArgs</c>.
@@ -47,10 +41,6 @@ public class AttributeChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the attribute that is being added or removed.
     /// </summary>
@@ -58,6 +48,4 @@ public class AttributeChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

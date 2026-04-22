@@ -38,8 +38,6 @@ public class AciColor :
     ICloneable,
     IEquatable<AciColor>
 {
-    #region list of the indexed colors
-
     private static readonly IReadOnlyList<byte[]> indexRgb = new List<byte[]>
     {
         new byte[] { 255, 255, 255 },
@@ -300,19 +298,11 @@ public class AciColor :
         new byte[] { 255, 255, 255 }
     };
 
-    #endregion
-
-    #region private fields
-
     private short index;
     private byte r;
     private byte g;
     private byte b;
     private bool useTrueColor;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Gets the ByLayer color.
@@ -416,10 +406,6 @@ public class AciColor :
         get { return indexRgb; }
     }
 
-    #endregion
-
-    #region constructors
-
     /// <summary>
     /// Initializes a new instance of the <c>AciColor</c> class with black/white color index 7.
     /// </summary>
@@ -486,9 +472,9 @@ public class AciColor :
             throw new ArgumentOutOfRangeException(nameof(b), b, "Blue component input values range from 0 to 1.");
         }
 
-        this.r = (byte) Math.Round(r * 255);
-        this.g = (byte) Math.Round(g * 255);
-        this.b = (byte) Math.Round(b * 255);
+        this.r = (byte)Math.Round(r * 255);
+        this.g = (byte)Math.Round(g * 255);
+        this.b = (byte)Math.Round(b * 255);
         this.useTrueColor = true;
         this.index = RgbToAci(this.r, this.g, this.b);
     }
@@ -519,17 +505,13 @@ public class AciColor :
             throw new ArgumentOutOfRangeException(nameof(index), index, "Accepted color index values range from 1 to 255.");
         }
 
-        byte[] rgb = IndexRgb[(byte) index];
+        byte[] rgb = IndexRgb[(byte)index];
         this.r = rgb[0];
         this.g = rgb[1];
         this.b = rgb[2];
         this.useTrueColor = false;
         this.index = index;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Defines if the color is defined by layer.
@@ -602,17 +584,13 @@ public class AciColor :
             }
 
             this.index = value;
-            byte[] rgb = IndexRgb[(byte) this.index];
+            byte[] rgb = IndexRgb[(byte)this.index];
             this.r = rgb[0];
             this.g = rgb[1];
             this.b = rgb[2];
             this.useTrueColor = false;
         }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Obtains the approximate color index from the RGB components.
@@ -685,9 +663,9 @@ public class AciColor :
         if (v > 0)
         {
             double m = lightness + lightness - v;
-            double sv = (v - m)/v;
+            double sv = (v - m) / v;
             hue *= 6.0;
-            int sextant = (int) hue;
+            int sextant = (int)hue;
             double fract = hue - sextant;
             double vsf = v * sv * fract;
             double mid1 = m + vsf;
@@ -909,10 +887,6 @@ public class AciColor :
         return BitConverter.ToInt32(new byte[] { color.B, color.G, color.R, 194 }, 0);
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -937,10 +911,6 @@ public class AciColor :
         return this.index.ToString(CultureInfo.CurrentCulture);
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new color that is a copy of the current instance.
     /// </summary>
@@ -959,10 +929,6 @@ public class AciColor :
         return color;
     }
 
-    #endregion
-
-    #region implements IEquatable
-
     /// <summary>
     /// Check if the components of two colors are equal.
     /// </summary>
@@ -977,6 +943,4 @@ public class AciColor :
 
         return (other.r == this.r) && (other.g == this.g) && (other.b == this.b);
     }
-
-    #endregion
 }

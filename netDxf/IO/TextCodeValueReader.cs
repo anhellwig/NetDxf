@@ -34,16 +34,10 @@ namespace netDxf.IO;
 internal class TextCodeValueReader :
     ICodeValueReader
 {
-    #region private fields
-
     private readonly TextReader reader;
     private short code;
     private object value;
     private long currentPosition;
-
-    #endregion
-
-    #region constructors
 
     public TextCodeValueReader(TextReader reader)
     {
@@ -52,10 +46,6 @@ internal class TextCodeValueReader :
         this.value = null;
         this.currentPosition = 0;
     }
-
-    #endregion
-
-    #region public properties
 
     public short Code
     {
@@ -71,10 +61,6 @@ internal class TextCodeValueReader :
     {
         get { return this.currentPosition; }
     }
-
-    #endregion
-
-    #region public methods
 
     public void Next()
     {
@@ -98,57 +84,53 @@ internal class TextCodeValueReader :
 
     public byte ReadByte()
     {
-        return (byte) this.value;
+        return (byte)this.value;
     }
 
     public byte[] ReadBytes()
     {
-        return (byte[]) this.value;
+        return (byte[])this.value;
     }
 
     public short ReadShort()
     {
-        return (short) this.value;
+        return (short)this.value;
     }
 
     public int ReadInt()
     {
-        return (int) this.value;
+        return (int)this.value;
     }
 
     public long ReadLong()
     {
-        return (long) this.value;
+        return (long)this.value;
     }
 
     public bool ReadBool()
     {
-        return (bool) this.value;
+        return (bool)this.value;
     }
 
     public double ReadDouble()
     {
-        return (double) this.value;
+        return (double)this.value;
     }
 
     public string ReadString()
     {
-        return (string) this.value;
+        return (string)this.value;
     }
 
     public string ReadHex()
     {
-        return (string) this.value;
+        return (string)this.value;
     }
 
     public override string ToString()
     {
         return string.Format("{0}:{1}", this.code, this.value);
     }
-
-    #endregion
-
-    #region private methods
 
     private object ReadValue(string valueString)
     {
@@ -433,6 +415,4 @@ internal class TextCodeValueReader :
 
         return string.Empty;
     }
-
-    #endregion
 }

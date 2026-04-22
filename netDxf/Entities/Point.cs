@@ -33,15 +33,9 @@ namespace netDxf.Entities;
 public class Point :
     EntityObject
 {
-    #region private fields
-
     private Vector3 position;
     private double thickness;
     private double rotation;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Point</c> class.
@@ -83,10 +77,6 @@ public class Point :
     {
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the point <see cref="Vector3">position</see>.
     /// </summary>
@@ -113,10 +103,6 @@ public class Point :
         get { return this.rotation; }
         set { this.rotation = MathHelper.NormalizeAngle(value); }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -156,11 +142,11 @@ public class Point :
         Point entity = new Point
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -172,11 +158,9 @@ public class Point :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

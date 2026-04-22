@@ -39,17 +39,11 @@ namespace netDxf.Entities;
 public class Mesh :
     EntityObject
 {
-    #region private fields
-
     private const int MaxFaces = 16000000;
     private readonly List<Vector3> vertexes;
     private readonly List<int[]> faces;
     private readonly List<MeshEdge> edges;
     private byte subdivisionLevel;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Mesh</c> class.
@@ -88,10 +82,6 @@ public class Mesh :
         this.subdivisionLevel = 0;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the mesh vertexes list.
     /// </summary>
@@ -128,10 +118,6 @@ public class Mesh :
         set { this.subdivisionLevel = value; }
     }
 
-    #endregion
-
-    #region public methods
-
     ///// <summary>
     ///// Decompose the actual mesh into <see cref="Face3D">faces 3D</see>.
     ///// </summary>
@@ -147,10 +133,6 @@ public class Mesh :
 
     //    return faces3D;
     //}
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -192,18 +174,18 @@ public class Mesh :
             copyEdges = new List<MeshEdge>(this.edges.Count);
             foreach (MeshEdge meshEdge in this.edges)
             {
-                copyEdges.Add((MeshEdge) meshEdge.Clone());
+                copyEdges.Add((MeshEdge)meshEdge.Clone());
             }
         }
 
         Mesh entity = new Mesh(copyVertexes, copyFaces, copyEdges)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -212,10 +194,8 @@ public class Mesh :
         };
 
         foreach (XData data in this.XData.Values)
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
 
         return entity;
     }
-
-    #endregion
 }

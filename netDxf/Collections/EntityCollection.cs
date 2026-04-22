@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public class EntityCollection :
     IList<EntityObject>
 {
-    #region delegates and events
-
     public delegate void BeforeAddItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
     public event BeforeAddItemEventHandler BeforeAddItem;
     protected virtual bool OnBeforeAddItemEvent(EntityObject item)
@@ -88,15 +86,7 @@ public class EntityCollection :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly List<EntityObject> innerArray;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>EntityCollection</c>.
@@ -118,10 +108,6 @@ public class EntityCollection :
         }
         this.innerArray = new List<EntityObject>(capacity);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the <see cref="EntityObject">entity</see> at the specified index.
@@ -171,10 +157,6 @@ public class EntityCollection :
     {
         get { return false; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Adds an <see cref="EntityObject">entity</see> to the collection.
@@ -347,10 +329,6 @@ public class EntityCollection :
         return this.innerArray.GetEnumerator();
     }
 
-    #endregion
-
-    #region private methods
-
     void ICollection<EntityObject>.Add(EntityObject item)
     {
         this.Add(item);
@@ -365,6 +343,4 @@ public class EntityCollection :
     {
         return this.GetEnumerator();
     }
-
-    #endregion
 }

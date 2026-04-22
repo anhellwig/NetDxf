@@ -37,8 +37,6 @@ namespace netDxf.Collections;
 public sealed class Groups :
     TableObjects<Group>
 {
-    #region constructor
-
     internal Groups(DxfDocument document)
         : this(document, null)
     {
@@ -48,10 +46,6 @@ public sealed class Groups :
         : base(document, DxfObjectCode.GroupDictionary, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a group to the list.
@@ -170,10 +164,6 @@ public sealed class Groups :
         return true;
     }
 
-    #endregion
-
-    #region Group events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -182,7 +172,7 @@ public sealed class Groups :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Group) sender);
+        this.List.Add(e.NewValue, (Group)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
@@ -213,6 +203,4 @@ public sealed class Groups :
     {
         this.References[sender.Name].Remove(e.Item);
     }
-
-    #endregion
 }

@@ -33,8 +33,6 @@ namespace netDxf.Units;
 /// </summary>
 public static class LinearUnitFormat
 {
-    #region public methods
-
     /// <summary>
     /// Converts a length value into its scientific string representation.
     /// </summary>
@@ -91,9 +89,9 @@ public static class LinearUnitFormat
             throw new ArgumentNullException(nameof(format));
         }
 
-        int feet = (int) (length/12);
-        double inchesDec = length - 12*feet;
-        int inches = (int) inchesDec;
+        int feet = (int)(length / 12);
+        double inchesDec = length - 12 * feet;
+        int inches = (int)inchesDec;
 
         if (MathHelper.IsZero(inchesDec))
         {
@@ -120,7 +118,7 @@ public static class LinearUnitFormat
             return string.Format("{0}{1}{2}0{3}", feet, format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
         }
 
-        GetFraction(inchesDec, (short) Math.Pow(2, format.LinearDecimalPlaces), out int numerator, out int denominator);
+        GetFraction(inchesDec, (short)Math.Pow(2, format.LinearDecimalPlaces), out int numerator, out int denominator);
 
         if (numerator == 0)
         {
@@ -152,7 +150,7 @@ public static class LinearUnitFormat
             {
                 if (format.SuppressZeroFeet)
                 {
-                    return string.Format("{0}{1}", inches, format.InchesSymbol );
+                    return string.Format("{0}{1}", inches, format.InchesSymbol);
                 }
 
                 return string.Format("0{0}{1}{2}{3}", format.FeetSymbol, format.FeetInchesSeparator, inches, format.InchesSymbol);
@@ -204,8 +202,8 @@ public static class LinearUnitFormat
         {
             NumberDecimalSeparator = format.DecimalSeparator
         };
-        int feet = (int) (length/12);
-        double inches = length - 12*feet;
+        int feet = (int)(length / 12);
+        double inches = length - 12 * feet;
 
         if (MathHelper.IsZero(inches))
         {
@@ -257,11 +255,11 @@ public static class LinearUnitFormat
             throw new ArgumentNullException(nameof(format));
         }
 
-        int num = (int) length;
-        GetFraction(length, (short) Math.Pow(2, format.LinearDecimalPlaces), out int numerator, out int denominator);
+        int num = (int)length;
+        GetFraction(length, (short)Math.Pow(2, format.LinearDecimalPlaces), out int numerator, out int denominator);
         if (numerator == 0)
         {
-            return string.Format("{0}", (int) length);
+            return string.Format("{0}", (int)length);
         }
 
         string text = string.Empty;
@@ -279,10 +277,6 @@ public static class LinearUnitFormat
         }
         return text;
     }
-
-    #endregion
-
-    #region private methods
 
     private static string DecimalNumberFormat(UnitStyleFormat format)
     {
@@ -314,14 +308,14 @@ public static class LinearUnitFormat
 
     private static void GetFraction(double number, int precision, out int numerator, out int denominator)
     {
-        numerator = Convert.ToInt32((number - (int) number)*precision);
+        numerator = Convert.ToInt32((number - (int)number) * precision);
         int commonFactor = GetGCD(numerator, precision);
         if (commonFactor <= 0)
         {
             commonFactor = 1;
         }
-        numerator = numerator/commonFactor;
-        denominator = precision/commonFactor;
+        numerator = numerator / commonFactor;
+        denominator = precision / commonFactor;
     }
 
     private static int GetGCD(int number1, int number2)
@@ -330,12 +324,10 @@ public static class LinearUnitFormat
         int b = number2;
         while (b != 0)
         {
-            int count = a%b;
+            int count = a % b;
             a = b;
             b = count;
         }
         return a;
     }
-
-    #endregion
 }

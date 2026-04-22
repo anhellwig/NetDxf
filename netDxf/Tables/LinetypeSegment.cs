@@ -33,14 +33,8 @@ namespace netDxf.Tables;
 public abstract class LinetypeSegment :
     ICloneable
 {
-    #region private fields
-
     private readonly LinetypeSegmentType type;
-    private double length ;
-
-    #endregion
-
-    #region constructors
+    private double length;
 
     /// <summary>
     /// Initializes a new instance of the <c>LinetypeSegment</c> class.
@@ -52,10 +46,6 @@ public abstract class LinetypeSegment :
         this.type = type;
         this.length = length;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the linetype segment simple, text, or shape.
@@ -79,15 +69,9 @@ public abstract class LinetypeSegment :
         set { this.length = value; }
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new <c>LinetypeSegment</c> that is a copy of the current instance.
     /// </summary>
     /// <returns>A new <c>LinetypeSegment</c> that is a copy of this instance.</returns>
     public abstract object Clone();
-
-    #endregion      
 }

@@ -36,14 +36,8 @@ namespace netDxf.Collections;
 public class SupportFolders :
     IList<string>
 {
-    #region private fields
-
     private readonly List<string> folders;
     private string workingFolder;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of <c>SupportFolders</c> class.
@@ -68,10 +62,6 @@ public class SupportFolders :
         this.workingFolder = Environment.CurrentDirectory;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the base folder to resolver relative paths of external references.
     /// </summary>
@@ -81,10 +71,6 @@ public class SupportFolders :
         get { return this.workingFolder; }
         set { this.workingFolder = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Looks for a file in one of the support folders.
@@ -103,7 +89,7 @@ public class SupportFolders :
         {
             foundFile = Path.GetFullPath(file);
         }
-        
+
         string name = Path.GetFileName(file);
 
         foreach (string folder in this.folders)
@@ -118,10 +104,6 @@ public class SupportFolders :
         Environment.CurrentDirectory = currentDirectory;
         return foundFile;
     }
-
-    #endregion
-
-    #region implements IList<string>
 
     /// <summary>
     /// Gets or sets the element at the specified index.
@@ -158,7 +140,7 @@ public class SupportFolders :
     /// <returns>Return always true.</returns>
     public bool IsReadOnly
     {
-        get {return false;}
+        get { return false; }
     }
 
     /// <summary>
@@ -286,6 +268,4 @@ public class SupportFolders :
     {
         this.folders.RemoveAt(index);
     }
-
-    #endregion
 }

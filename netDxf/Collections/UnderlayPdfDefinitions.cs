@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class UnderlayPdfDefinitions :
     TableObjects<UnderlayPdfDefinition>
 {
-    #region constructor
-
     internal UnderlayPdfDefinitions(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class UnderlayPdfDefinitions :
         : base(document, DxfObjectCode.UnderlayPdfDefinitionDictionary, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a PDF underlay definition to the list.
@@ -141,10 +135,6 @@ public sealed class UnderlayPdfDefinitions :
         return true;
     }
 
-    #endregion
-
-    #region TableObject events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -153,13 +143,11 @@ public sealed class UnderlayPdfDefinitions :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (UnderlayPdfDefinition) sender);
+        this.List.Add(e.NewValue, (UnderlayPdfDefinition)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

@@ -33,15 +33,9 @@ namespace netDxf.Objects;
 public class RasterVariables :
     DxfObject
 {
-    #region private fields
-
     private bool displayFrame;
     private ImageDisplayQuality quality;
     private ImageUnits units;
-
-    #endregion
-
-    #region constructors
 
     internal RasterVariables(DxfDocument document)
         : base(DxfObjectCode.RasterVariables)
@@ -51,10 +45,6 @@ public class RasterVariables :
         this.units = ImageUnits.Unitless;
         this.Owner = document;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the image frame is shown.
@@ -87,6 +77,4 @@ public class RasterVariables :
         get { return this.units; }
         set { this.units = value; }
     }
-
-    #endregion
 }

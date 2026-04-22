@@ -43,8 +43,6 @@ public class Attribute :
     DxfObject,
     ICloneable
 {
-    #region delegates and events
-
     public delegate void LayerChangedEventHandler(Attribute sender, TableObjectChangedEventArgs<Layer> e);
 
     public event LayerChangedEventHandler LayerChanged;
@@ -93,10 +91,6 @@ public class Attribute :
         return newTextStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private AciColor color;
     private Layer layer;
     private Linetype linetype;
@@ -120,10 +114,6 @@ public class Attribute :
     private TextAlignment alignment;
     private bool isBackward;
     private bool isUpsideDown;
-
-    #endregion
-
-    #region constructor
 
     internal Attribute(string tag)
         : base(DxfObjectCode.Attribute)
@@ -167,10 +157,6 @@ public class Attribute :
         this.isBackward = definition.IsBackward;
         this.isUpsideDown = definition.IsUpsideDown;
     }
-
-    #endregion
-
-    #region public property
 
     /// <summary>
     /// Gets or sets the entity <see cref="AciColor">color</see>.
@@ -283,7 +269,7 @@ public class Attribute :
     /// </summary>
     public new Insert Owner
     {
-        get { return (Insert) base.Owner; }
+        get { return (Insert)base.Owner; }
         internal set { base.Owner = value; }
     }
 
@@ -461,10 +447,6 @@ public class Attribute :
         set { this.isUpsideDown = value; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Moves, scales, and/or rotates the current attribute given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -536,7 +518,7 @@ public class Attribute :
             else
             {
                 newObliqueAngle = 90 + (newRotation - newObliqueAngle);
-            }              
+            }
         }
         else
         {
@@ -661,10 +643,6 @@ public class Attribute :
         this.TransformBy(m, v);
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Creates a new Attribute that is a copy of the current instance.
     /// </summary>
@@ -674,21 +652,21 @@ public class Attribute :
         Attribute entity = new Attribute(this.tag)
         {
             //Attribute properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.isVisible,
-            Definition = (AttributeDefinition) this.definition?.Clone(),
+            Definition = (AttributeDefinition)this.definition?.Clone(),
             Height = this.height,
             Width = this.width,
             WidthFactor = this.widthFactor,
             ObliqueAngle = this.obliqueAngle,
             Value = this.attValue,
-            Style = (TextStyle) this.style.Clone(),
+            Style = (TextStyle)this.style.Clone(),
             Position = this.position,
             Flags = this.flags,
             Rotation = this.rotation,
@@ -704,6 +682,4 @@ public class Attribute :
 
         return entity;
     }
-
-    #endregion
 }

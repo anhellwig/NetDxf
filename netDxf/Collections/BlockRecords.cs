@@ -38,8 +38,6 @@ namespace netDxf.Collections;
 public sealed class BlockRecords :
     TableObjects<Block>
 {
-    #region constructor
-
     internal BlockRecords(DxfDocument document)
         : this(document, null)
     {
@@ -49,10 +47,6 @@ public sealed class BlockRecords :
         : base(document, DxfObjectCode.BlockRecordTable, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a block to the list.
@@ -104,7 +98,7 @@ public sealed class BlockRecords :
         block.LayerChanged += this.Block_LayerChanged;
         block.EntityAdded += this.Block_EntityAdded;
         block.EntityRemoved += this.Block_EntityRemoved;
-        block.AttributeDefinitionAdded += this.Block_AttributeDefinitionAdded; 
+        block.AttributeDefinitionAdded += this.Block_AttributeDefinitionAdded;
         block.AttributeDefinitionRemoved += this.Block_AttributeDefinitionRemoved;
 
         Debug.Assert(!string.IsNullOrEmpty(block.Handle), "The block handle cannot be null or empty.");
@@ -188,10 +182,6 @@ public sealed class BlockRecords :
         return true;
     }
 
-    #endregion
-
-    #region Block events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -200,7 +190,7 @@ public sealed class BlockRecords :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Block) sender);
+        this.List.Add(e.NewValue, (Block)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
@@ -235,6 +225,4 @@ public sealed class BlockRecords :
     {
         this.Owner.RemoveAttributeDefinitionFromDocument(e.Item);
     }
-
-    #endregion
 }

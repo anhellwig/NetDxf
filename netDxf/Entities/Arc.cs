@@ -35,17 +35,11 @@ namespace netDxf.Entities;
 public class Arc :
     EntityObject
 {
-    #region private fields
-
     private Vector3 center;
     private double radius;
     private double startAngle;
     private double endAngle;
     private double thickness;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Arc</c> class.
@@ -102,16 +96,12 @@ public class Arc :
         {
             throw new ArgumentOutOfRangeException(nameof(radius), radius, "The arc radius must be greater than zero.");
         }
-        this.center = new Vector3(data.Item1.X, data.Item1.Y, 0.0) ;
+        this.center = new Vector3(data.Item1.X, data.Item1.Y, 0.0);
         this.radius = data.Item2;
         this.startAngle = data.Item3;
         this.endAngle = data.Item4;
         this.thickness = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the arc <see cref="Vector3">center</see> in world coordinates.
@@ -165,10 +155,6 @@ public class Arc :
         set { this.thickness = value; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Converts the arc in a list of vertexes.
     /// </summary>
@@ -192,7 +178,7 @@ public class Arc :
         double delta = (end - start) / (precision - 1);
         for (int i = 0; i < precision; i++)
         {
-            double angle = start + delta*i;
+            double angle = start + delta * i;
             double sine = this.radius * Math.Sin(angle);
             double cosine = this.radius * Math.Cos(angle);
             ocsVertexes.Add(new Vector2(cosine, sine));
@@ -213,11 +199,11 @@ public class Arc :
 
         Polyline2D poly = new Polyline2D
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             Elevation = ocsCenter.Z,
@@ -230,10 +216,6 @@ public class Arc :
         }
         return poly;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -305,11 +287,11 @@ public class Arc :
         Arc entity = new Arc
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -323,11 +305,9 @@ public class Arc :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

@@ -90,8 +90,8 @@ public class BezierCurve :
         // Compute combinatorial values Choose(n,k) and store in mChoose[n][k].
         // The values mChoose[r][c] are invalid for r < c; that is, we use only
         // the entries for r >= c.
-        this.choose[0] = new[] {1.0};
-        this.choose[1] = new[] {1.0, 1.0};
+        this.choose[0] = new[] { 1.0 };
+        this.choose[1] = new[] { 1.0, 1.0 };
         for (int i = 2; i <= this.degree; i++)
         {
             this.choose[i] = new double[i + 1];
@@ -191,5 +191,4 @@ public class BezierCurve :
 
         return result;
     }
-
 };

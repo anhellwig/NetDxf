@@ -35,13 +35,7 @@ namespace netDxf.IO;
 public class DxfVersionNotSupportedException :
     Exception
 {
-    #region private fields
-
     private readonly DxfVersion version;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
@@ -58,15 +52,10 @@ public class DxfVersionNotSupportedException :
     /// <param name="message">Exception message.</param>
     /// <param name="version">DXF file version.</param>
     public DxfVersionNotSupportedException(string message, DxfVersion version)
-        :base(message)
+        : base(message)
     {
         this.version = version;
     }
-
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the DXF file version that generated the exception.
@@ -75,6 +64,4 @@ public class DxfVersionNotSupportedException :
     {
         get { return this.version; }
     }
-
-    #endregion
 }

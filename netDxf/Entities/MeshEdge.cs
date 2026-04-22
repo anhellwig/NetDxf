@@ -34,15 +34,9 @@ namespace netDxf.Entities;
 public class MeshEdge :
     ICloneable
 {
-    #region private fields
-
     private int startVertexIndex;
     private int endVertexIndex;
     private double crease;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>MeshEdge</c> class.
@@ -71,10 +65,6 @@ public class MeshEdge :
         this.endVertexIndex = endVertexIndex;
         this.crease = crease < 0.0 ? -1.0 : crease;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the edge start vertex index.
@@ -120,10 +110,6 @@ public class MeshEdge :
         set { this.crease = value < 0 ? -1 : value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the mesh edge.
     /// </summary>
@@ -151,6 +137,4 @@ public class MeshEdge :
     {
         return new MeshEdge(this.startVertexIndex, this.endVertexIndex, this.crease);
     }
-
-    #endregion
 }

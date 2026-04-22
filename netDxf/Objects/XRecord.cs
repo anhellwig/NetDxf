@@ -29,17 +29,11 @@ namespace netDxf.Objects;
 
 internal sealed class XRecord
 {
-    #region private fields
-
     private DictionaryCloningFlags flags;
     private string handle;
     private string ownerHandle;
     private readonly string codename;
     private readonly List<XRecordEntry> entries;
-
-    #endregion
-
-    #region constructor
 
     public XRecord()
     {
@@ -49,10 +43,6 @@ internal sealed class XRecord
         this.flags = DictionaryCloningFlags.KeepExisting;
         this.entries = new List<XRecordEntry>();
     }
-
-    #endregion
-
-    #region public properties
 
     public string Handle
     {
@@ -81,6 +71,4 @@ internal sealed class XRecord
     {
         get { return this.entries; }
     }
-
-    #endregion
 }

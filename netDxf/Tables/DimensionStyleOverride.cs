@@ -34,8 +34,6 @@ namespace netDxf.Tables;
 /// </summary>
 public class DimensionStyleOverride
 {
-    #region constructor
-
     /// <summary>
     /// Initializes a new instance of <c>DimensionStyleOverride</c>.
     /// </summary>
@@ -717,10 +715,6 @@ public class DimensionStyleOverride
         this.value = value;
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the actual dimension style override.
     /// </summary>
@@ -730,16 +724,8 @@ public class DimensionStyleOverride
         return string.Format("{0} : {1}", this.type, this.value);
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly DimensionStyleOverrideType type;
     private readonly object value;
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the type of the dimension style to override.
@@ -756,6 +742,4 @@ public class DimensionStyleOverride
     {
         get { return this.value; }
     }
-
-    #endregion
 }

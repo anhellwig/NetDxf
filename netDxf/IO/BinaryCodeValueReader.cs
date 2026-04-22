@@ -35,16 +35,10 @@ namespace netDxf.IO;
 internal class BinaryCodeValueReader :
     ICodeValueReader
 {
-    #region private fields
-
     private readonly BinaryReader reader;
     private readonly Encoding encoding;
     private short code;
     private object value;
-
-    #endregion
-
-    #region constructors
 
     public BinaryCodeValueReader(BinaryReader reader, Encoding encoding)
     {
@@ -54,7 +48,7 @@ internal class BinaryCodeValueReader :
         StringBuilder sb = new StringBuilder(18);
         for (int i = 0; i < 18; i++)
         {
-            sb.Append((char) sentinel[i]);
+            sb.Append((char)sentinel[i]);
         }
 
         if (sb.ToString() != "AutoCAD Binary DXF")
@@ -65,10 +59,6 @@ internal class BinaryCodeValueReader :
         this.code = 0;
         this.value = null;
     }
-
-    #endregion
-
-    #region public properties
 
     public short Code
     {
@@ -84,10 +74,6 @@ internal class BinaryCodeValueReader :
     {
         get { return this.reader.BaseStream.Position; }
     }
-
-    #endregion
-
-    #region public methods
 
     public void Next()
     {
@@ -317,10 +303,6 @@ internal class BinaryCodeValueReader :
         return string.Format("{0}:{1}", this.code, this.value);
     }
 
-    #endregion
-
-    #region private methods
-
     private byte[] ReadBinaryData()
     {
         byte length = this.reader.ReadByte();
@@ -351,6 +333,4 @@ internal class BinaryCodeValueReader :
         return String.Empty;
 
     }
-
-    #endregion       
 }

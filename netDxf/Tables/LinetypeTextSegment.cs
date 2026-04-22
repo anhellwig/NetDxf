@@ -33,8 +33,6 @@ namespace netDxf.Tables;
 public class LinetypeTextSegment :
     LinetypeSegment
 {
-    #region delegates and events
-
     public delegate void TextStyleChangedEventHandler(LinetypeTextSegment sender, TableObjectChangedEventArgs<TextStyle> e);
     public event TextStyleChangedEventHandler TextStyleChanged;
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
@@ -49,20 +47,12 @@ public class LinetypeTextSegment :
         return newTextStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private string text;
     private TextStyle style;
     private Vector2 offset;
     private LinetypeSegmentRotationType rotationType;
     private double rotation;
     private double scale;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
@@ -101,10 +91,6 @@ public class LinetypeTextSegment :
         this.rotation = MathHelper.NormalizeAngle(rotation);
         this.scale = scale;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the text displayed by the linetype.
@@ -167,18 +153,12 @@ public class LinetypeTextSegment :
         set { this.scale = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Creates a new <c>LinetypeShapeSegment</c> that is a copy of the current instance.
     /// </summary>
     /// <returns>A new <c>LinetypeShapeSegment</c> that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return new LinetypeTextSegment(this.text, (TextStyle) this.style.Clone(), this.Length, this.offset, this.rotationType, this.rotation, this.scale);
+        return new LinetypeTextSegment(this.text, (TextStyle)this.style.Clone(), this.Length, this.offset, this.rotationType, this.rotation, this.scale);
     }
-
-    #endregion
 }

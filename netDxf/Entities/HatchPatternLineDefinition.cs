@@ -35,16 +35,10 @@ namespace netDxf.Entities;
 public class HatchPatternLineDefinition :
     ICloneable
 {
-    #region private fields
-
     private double angle;
     private Vector2 origin;
     private Vector2 delta;
     private readonly List<double> dashPattern;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchPatternLineDefinition</c> class.
@@ -56,10 +50,6 @@ public class HatchPatternLineDefinition :
         this.delta = Vector2.Zero;
         this.dashPattern = new List<double>();
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the angle of the line.
@@ -103,10 +93,6 @@ public class HatchPatternLineDefinition :
         get { return this.dashPattern; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Creates a new HatchPatternLineDefinition that is a copy of the current instance.
     /// </summary>
@@ -125,6 +111,4 @@ public class HatchPatternLineDefinition :
 
         return copy;
     }
-
-    #endregion
 }

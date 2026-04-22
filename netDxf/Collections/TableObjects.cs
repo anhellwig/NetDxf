@@ -38,14 +38,8 @@ public abstract class TableObjects<T> :
     DxfObject,
     IEnumerable<T> where T : TableObject
 {
-    #region private fields
-
     private readonly Dictionary<string, T> list;
     private readonly Dictionary<string, DxfObjectReferences> references;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>TableObjects</c> class.
@@ -71,10 +65,6 @@ public abstract class TableObjects<T> :
 
         this.Owner.AddedObjects.Add(this.Handle, this);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets a table object from the list by name.
@@ -116,13 +106,9 @@ public abstract class TableObjects<T> :
     /// </summary>
     public new DxfDocument Owner
     {
-        get { return (DxfDocument) base.Owner; }
+        get { return (DxfDocument)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region internal properties
 
     internal Dictionary<string, T> List
     {
@@ -133,10 +119,6 @@ public abstract class TableObjects<T> :
     {
         get { return this.references; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Checks if the specified TableObject has been referenced by other DxfObjects. 
@@ -271,10 +253,6 @@ public abstract class TableObjects<T> :
         }
     }
 
-    #endregion
-
-    #region implements IEnumerator<T>
-
     /// <summary>
     /// Returns an enumerator that iterates through the table object collection.
     /// </summary>
@@ -292,6 +270,4 @@ public abstract class TableObjects<T> :
     {
         return this.list.Values.GetEnumerator();
     }
-
-    #endregion
 }

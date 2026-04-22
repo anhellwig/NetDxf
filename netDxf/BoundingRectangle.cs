@@ -33,14 +33,8 @@ namespace netDxf;
 /// </summary>
 public class BoundingRectangle
 {
-    #region private fields
-
     private Vector2 min;
     private Vector2 max;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new axis aligned bounding rectangle from a rotated ellipse.
@@ -149,10 +143,6 @@ public class BoundingRectangle
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the bounding rectangle lower-left corner.
     /// </summary>
@@ -202,10 +192,6 @@ public class BoundingRectangle
     {
         get { return this.max.Y - this.min.Y; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Checks if a point is inside the bounding rectangle.
@@ -286,6 +272,4 @@ public class BoundingRectangle
 
         return rtnAABR;
     }
-
-    #endregion
 }

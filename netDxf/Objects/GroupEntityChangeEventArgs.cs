@@ -31,13 +31,7 @@ namespace netDxf.Objects;
 public class GroupEntityChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly EntityObject item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>BlockEntityChangeEventArgs</c>.
@@ -48,10 +42,6 @@ public class GroupEntityChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the entity that is being added or removed.
     /// </summary>
@@ -59,6 +49,4 @@ public class GroupEntityChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

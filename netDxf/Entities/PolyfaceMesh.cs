@@ -36,10 +36,9 @@ namespace netDxf.Entities;
 public class PolyfaceMesh :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void PolyfaceMeshFaceLayerChangedEventHandler(PolyfaceMesh sender, TableObjectChangedEventArgs<Layer> e);
     public event PolyfaceMeshFaceLayerChangedEventHandler PolyfaceMeshFaceLayerChanged;
+
     protected virtual Layer OnPolyfaceMeshFaceLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         PolyfaceMeshFaceLayerChangedEventHandler ae = this.PolyfaceMeshFaceLayerChanged;
@@ -52,17 +51,9 @@ public class PolyfaceMesh :
         return newLayer;
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly PolyfaceMeshFace[] faces;
     private readonly Vector3[] vertexes;
     private PolylineTypeFlags flags;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
@@ -140,10 +131,6 @@ public class PolyfaceMesh :
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the polyface mesh <see cref="Vector3">vertexes</see>.
     /// </summary>
@@ -160,10 +147,6 @@ public class PolyfaceMesh :
         get { return this.faces; }
     }
 
-    #endregion
-
-    #region internal properties
-
     /// <summary>
     /// Gets the polyface mesh flags.
     /// </summary>
@@ -172,10 +155,6 @@ public class PolyfaceMesh :
         get { return this.flags; }
         set { this.flags = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Decompose the actual polyface mesh faces in <see cref="Point">points</see> (one vertex polyface mesh face),
@@ -195,11 +174,11 @@ public class PolyfaceMesh :
             {
                 Point point = new Point
                 {
-                    Layer = (Layer) faceLayer.Clone(),
-                    Linetype = (Linetype) this.Linetype.Clone(),
-                    Color = (AciColor) faceColor.Clone(),
+                    Layer = (Layer)faceLayer.Clone(),
+                    Linetype = (Linetype)this.Linetype.Clone(),
+                    Color = (AciColor)faceColor.Clone(),
                     Lineweight = this.Lineweight,
-                    Transparency = (Transparency) this.Transparency.Clone(),
+                    Transparency = (Transparency)this.Transparency.Clone(),
                     LinetypeScale = this.LinetypeScale,
                     Normal = this.Normal,
                     Position = this.Vertexes[Math.Abs(face.VertexIndexes[0]) - 1],
@@ -211,11 +190,11 @@ public class PolyfaceMesh :
             {
                 Line line = new Line
                 {
-                    Layer = (Layer) faceLayer.Clone(),
-                    Linetype = (Linetype) this.Linetype.Clone(),
-                    Color = (AciColor) faceColor.Clone(),
+                    Layer = (Layer)faceLayer.Clone(),
+                    Linetype = (Linetype)this.Linetype.Clone(),
+                    Color = (AciColor)faceColor.Clone(),
                     Lineweight = this.Lineweight,
-                    Transparency = (Transparency) this.Transparency.Clone(),
+                    Transparency = (Transparency)this.Transparency.Clone(),
                     LinetypeScale = this.LinetypeScale,
                     Normal = this.Normal,
                     StartPoint = this.Vertexes[Math.Abs(face.VertexIndexes[0]) - 1],
@@ -260,11 +239,11 @@ public class PolyfaceMesh :
 
             Face3D face3D = new Face3D
             {
-                Layer = (Layer) faceLayer.Clone(),
-                Linetype = (Linetype) this.Linetype.Clone(),
-                Color = (AciColor) faceColor.Clone(),
+                Layer = (Layer)faceLayer.Clone(),
+                Linetype = (Linetype)this.Linetype.Clone(),
+                Color = (AciColor)faceColor.Clone(),
                 Lineweight = this.Lineweight,
-                Transparency = (Transparency) this.Transparency.Clone(),
+                Transparency = (Transparency)this.Transparency.Clone(),
                 LinetypeScale = this.LinetypeScale,
                 Normal = this.Normal,
                 FirstVertex = v1,
@@ -279,10 +258,6 @@ public class PolyfaceMesh :
 
         return entities;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -314,11 +289,11 @@ public class PolyfaceMesh :
         PolyfaceMesh entity = new PolyfaceMesh(this.vertexes, this.faces)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -329,20 +304,14 @@ public class PolyfaceMesh :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
 
-    #endregion
-
-    #region PolyfaceMeshFace events
-
     private void PolyfaceMeshFace_LayerChanged(PolyfaceMeshFace sender, TableObjectChangedEventArgs<Layer> e)
     {
         e.NewValue = this.OnPolyfaceMeshFaceLayerChangedEvent(e.OldValue, e.NewValue);
     }
-
-    #endregion
 }

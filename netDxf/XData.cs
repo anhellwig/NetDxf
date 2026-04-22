@@ -39,14 +39,8 @@ namespace netDxf;
 public class XData :
     ICloneable
 {
-    #region private fields
-
     private ApplicationRegistry appReg;
     private readonly List<XDataRecord> xData;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initialize a new instance of the <c>XData</c> class .
@@ -57,10 +51,6 @@ public class XData :
         this.appReg = appReg ?? throw new ArgumentNullException(nameof(appReg));
         this.xData = new List<XDataRecord>();
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the name of the application associated with the list of extended data records.
@@ -83,10 +73,6 @@ public class XData :
         get { return this.xData; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -96,17 +82,13 @@ public class XData :
         return this.appReg.Name;
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new XData that is a copy of the current instance.
     /// </summary>
     /// <returns>A new XData that is a copy of this instance.</returns>
     public object Clone()
     {
-        XData xdata = new XData((ApplicationRegistry) this.appReg.Clone());
+        XData xdata = new XData((ApplicationRegistry)this.appReg.Clone());
         foreach (XDataRecord record in this.xData)
         {
             xdata.XDataRecord.Add(new XDataRecord(record.Code, record.Value));
@@ -114,6 +96,4 @@ public class XData :
 
         return xdata;
     }
-
-    #endregion
 }

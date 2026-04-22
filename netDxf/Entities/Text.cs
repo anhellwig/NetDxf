@@ -35,10 +35,9 @@ namespace netDxf.Entities;
 public class Text :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void TextStyleChangedEventHandler(Text sender, TableObjectChangedEventArgs<TextStyle> e);
     public event TextStyleChangedEventHandler TextStyleChanged;
+
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = this.TextStyleChanged;
@@ -51,10 +50,6 @@ public class Text :
         return newTextStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private TextAlignment alignment;
     private Vector3 position;
     private double obliqueAngle;
@@ -66,10 +61,6 @@ public class Text :
     private double rotation;
     private bool isBackward;
     private bool isUpsideDown;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Text</c> class.
@@ -109,8 +100,6 @@ public class Text :
         : this(text, position, height, TextStyle.Default)
     {
     }
-
-
     /// <summary>
     /// Initializes a new instance of the <c>Text</c> class.
     /// </summary>
@@ -150,10 +139,6 @@ public class Text :
         this.isBackward = false;
         this.isUpsideDown = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the text will be mirrored when a symmetry is performed, when the current Text entity does not belong to a DXF document.
@@ -308,10 +293,6 @@ public class Text :
         set { this.isUpsideDown = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -368,13 +349,13 @@ public class Text :
             if (Vector2.CrossProduct(newUvector, newVvector) < 0)
             {
                 newObliqueAngle = 90 - (newRotation - newObliqueAngle);
-                if(!(this.Alignment == TextAlignment.Fit || this.Alignment == TextAlignment.Aligned)) newRotation += 180;
+                if (!(this.Alignment == TextAlignment.Fit || this.Alignment == TextAlignment.Aligned)) newRotation += 180;
                 this.IsBackward = !this.IsBackward;
             }
             else
             {
                 newObliqueAngle = 90 + (newRotation - newObliqueAngle);
-            }              
+            }
         }
         else
         {
@@ -494,11 +475,11 @@ public class Text :
         Text entity = new Text
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -512,17 +493,15 @@ public class Text :
             Alignment = this.alignment,
             IsBackward = this.isBackward,
             isUpsideDown = this.isUpsideDown,
-            Style = (TextStyle) this.style.Clone(),
+            Style = (TextStyle)this.style.Clone(),
             Value = this.text
         };
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

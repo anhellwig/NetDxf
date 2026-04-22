@@ -36,13 +36,7 @@ namespace netDxf.Collections;
 public sealed class Layers :
     TableObjects<Layer>
 {
-    #region private fields
-
     private readonly LayerStateManager stateManager;
-
-    #endregion
-
-    #region constructor
 
     internal Layers(DxfDocument document)
         : this(document, null)
@@ -55,10 +49,6 @@ public sealed class Layers :
         this.stateManager = new LayerStateManager(document);
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the layer state manager.
     /// </summary>
@@ -66,10 +56,6 @@ public sealed class Layers :
     {
         get { return this.stateManager; }
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a layer to the list.
@@ -166,10 +152,6 @@ public sealed class Layers :
         return true;
     }
 
-    #endregion
-
-    #region Layer events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -178,7 +160,7 @@ public sealed class Layers :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Layer) sender);
+        this.List.Add(e.NewValue, (Layer)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
@@ -193,6 +175,4 @@ public sealed class Layers :
         e.NewValue = this.Owner.Linetypes.Add(e.NewValue);
         this.Owner.Linetypes.References[e.NewValue.Name].Add(sender);
     }
-
-    #endregion
 }

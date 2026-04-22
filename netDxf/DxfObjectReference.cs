@@ -1,4 +1,4 @@
-﻿#region netDxf library licensed under the MIT License
+#region netDxf library licensed under the MIT License
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)

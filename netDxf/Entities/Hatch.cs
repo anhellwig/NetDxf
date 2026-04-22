@@ -36,10 +36,9 @@ namespace netDxf.Entities;
 public class Hatch :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void HatchBoundaryPathAddedEventHandler(Hatch sender, ObservableCollectionEventArgs<HatchBoundaryPath> e);
     public event HatchBoundaryPathAddedEventHandler HatchBoundaryPathAdded;
+
     protected virtual void OnHatchBoundaryPathAddedEvent(HatchBoundaryPath item)
     {
         HatchBoundaryPathAddedEventHandler ae = this.HatchBoundaryPathAdded;
@@ -51,6 +50,7 @@ public class Hatch :
 
     public delegate void HatchBoundaryPathRemovedEventHandler(Hatch sender, ObservableCollectionEventArgs<HatchBoundaryPath> e);
     public event HatchBoundaryPathRemovedEventHandler HatchBoundaryPathRemoved;
+
     protected virtual void OnHatchBoundaryPathRemovedEvent(HatchBoundaryPath item)
     {
         HatchBoundaryPathRemovedEventHandler ae = this.HatchBoundaryPathRemoved;
@@ -60,18 +60,10 @@ public class Hatch :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly ObservableCollection<HatchBoundaryPath> boundaryPaths;
     private HatchPattern pattern;
     private double elevation;
     private bool associative;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Hatch</c> class.
@@ -146,10 +138,6 @@ public class Hatch :
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the hatch pattern.
     /// </summary>
@@ -189,10 +177,6 @@ public class Hatch :
         get { return this.elevation; }
         set { this.elevation = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Unlinks the boundary from the hatch, turning the associative property to false.
@@ -245,23 +229,23 @@ public class Hatch :
                 switch (entity.Type)
                 {
                     case EntityType.Arc:
-                        boundary.Add(ProcessArc((Arc) entity, trans, pos));
+                        boundary.Add(ProcessArc((Arc)entity, trans, pos));
                         break;
                     case EntityType.Circle:
-                        boundary.Add(ProcessCircle((Circle) entity, trans, pos));
+                        boundary.Add(ProcessCircle((Circle)entity, trans, pos));
                         break;
                     case EntityType.Ellipse:
-                        boundary.Add(ProcessEllipse((Ellipse) entity, trans, pos));
+                        boundary.Add(ProcessEllipse((Ellipse)entity, trans, pos));
                         break;
                     case EntityType.Line:
-                        boundary.Add(ProcessLine((Line) entity, trans, pos));
+                        boundary.Add(ProcessLine((Line)entity, trans, pos));
                         break;
                     case EntityType.Polyline2D:
                         // LwPolylines need an special treatment since their vertexes are expressed in object coordinates.
-                        boundary.Add(ProcessLwPolyline((Polyline2D) entity, this.Normal, this.elevation));
+                        boundary.Add(ProcessLwPolyline((Polyline2D)entity, this.Normal, this.elevation));
                         break;
                     case EntityType.Spline:
-                        boundary.Add(ProcessSpline((Spline) entity, trans, pos));
+                        boundary.Add(ProcessSpline((Spline)entity, trans, pos));
                         break;
                 }
 
@@ -275,10 +259,6 @@ public class Hatch :
         }
         return boundary;
     }
-
-    #endregion
-
-    #region private methods
 
     private static EntityObject ProcessArc(Arc arc, Matrix3 trans, Vector3 pos)
     {
@@ -325,10 +305,6 @@ public class Hatch :
         spline.Normal = trans * spline.Normal;
         return spline;
     }
-
-    #endregion
-
-    #region overrides
 
     // TODO: apply the transformation directly to edges
     //public void TransformBy2(Matrix3 transformation, Vector3 translation)
@@ -447,22 +423,22 @@ public class Hatch :
                 switch (entity.Type)
                 {
                     case EntityType.Arc:
-                        entity = ProcessArc((Arc) entity, transOW, position);
+                        entity = ProcessArc((Arc)entity, transOW, position);
                         break;
                     case EntityType.Circle:
-                        entity = ProcessCircle((Circle) entity, transOW, position);
+                        entity = ProcessCircle((Circle)entity, transOW, position);
                         break;
                     case EntityType.Ellipse:
-                        entity = ProcessEllipse((Ellipse) entity, transOW, position);
+                        entity = ProcessEllipse((Ellipse)entity, transOW, position);
                         break;
                     case EntityType.Line:
-                        entity = ProcessLine((Line) entity, transOW, position);
+                        entity = ProcessLine((Line)entity, transOW, position);
                         break;
                     case EntityType.Polyline2D:
-                        entity = ProcessLwPolyline((Polyline2D) entity, this.Normal, this.Elevation);
+                        entity = ProcessLwPolyline((Polyline2D)entity, this.Normal, this.Elevation);
                         break;
                     case EntityType.Spline:
-                        entity = ProcessSpline((Spline) entity, transOW, position);
+                        entity = ProcessSpline((Spline)entity, transOW, position);
                         break;
                 }
                 entity.TransformBy(transformation, translation);
@@ -488,7 +464,7 @@ public class Hatch :
         this.Pattern.Scale = newScale;
         this.Pattern.Angle = newAngle;
         this.Elevation = position.Z;
-     
+
         this.Normal = newNormal;
         this.BoundaryPaths.Clear();
         this.BoundaryPaths.AddRange(paths);
@@ -504,14 +480,14 @@ public class Hatch :
     /// </remarks>
     public override object Clone()
     {
-        Hatch entity = new Hatch((HatchPattern) this.pattern.Clone(), false)
+        Hatch entity = new Hatch((HatchPattern)this.pattern.Clone(), false)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -521,20 +497,16 @@ public class Hatch :
 
         foreach (HatchBoundaryPath path in this.boundaryPaths)
         {
-            entity.boundaryPaths.Add((HatchBoundaryPath) path.Clone());
+            entity.boundaryPaths.Add((HatchBoundaryPath)path.Clone());
         }
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
-
-    #region HatchBoundaryPath collection events
 
     private void BoundaryPaths_BeforeAddItem(ObservableCollection<HatchBoundaryPath> sender, ObservableCollectionEventArgs<HatchBoundaryPath> e)
     {
@@ -579,6 +551,4 @@ public class Hatch :
 
         this.OnHatchBoundaryPathRemovedEvent(e.Item);
     }
-
-    #endregion
 }

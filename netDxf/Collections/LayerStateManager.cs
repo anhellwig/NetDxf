@@ -36,13 +36,7 @@ namespace netDxf.Collections;
 public class LayerStateManager :
     TableObjects<LayerState>
 {
-    #region private fields
-
     private LayerPropertiesRestoreFlags options;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>LayerStateManager</c> class.
@@ -59,10 +53,6 @@ public class LayerStateManager :
         this.options = LayerPropertiesRestoreFlags.All;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the restoring options when updating the layer state from the layers list and vice versa.
     /// </summary>
@@ -71,10 +61,6 @@ public class LayerStateManager :
         get { return this.options; }
         set { this.options = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Adds a new LayerState from the current state of the layers.
@@ -92,7 +78,7 @@ public class LayerStateManager :
     /// <param name="layerStateDescription">Layer state description.</param>
     public void AddNew(string layerStateName, string layerStateDescription)
     {
-        LayerState layerState = new LayerState(layerStateName, this.Owner.Layers) {Description = layerStateDescription};
+        LayerState layerState = new LayerState(layerStateName, this.Owner.Layers) { Description = layerStateDescription };
         this.Add(layerState);
     }
 
@@ -209,10 +195,6 @@ public class LayerStateManager :
         }
     }
 
-    #endregion
-
-    #region overrrides
-
     /// <summary>
     /// Adds a LayerState to the list.
     /// </summary>
@@ -317,10 +299,6 @@ public class LayerStateManager :
         return true;
     }
 
-    #endregion
-    
-    #region Layer events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -329,13 +307,11 @@ public class LayerStateManager :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (LayerState) sender);
+        this.List.Add(e.NewValue, (LayerState)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
         this.References.Add(e.NewValue, new DxfObjectReferences());
         this.References[e.NewValue].Add(refs);
     }
-
-    #endregion
 }

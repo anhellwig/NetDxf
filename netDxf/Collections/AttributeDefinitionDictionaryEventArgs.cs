@@ -34,14 +34,8 @@ namespace netDxf.Collections;
 public class AttributeDefinitionDictionaryEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly AttributeDefinition item;
     private bool cancel;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>AttributeDefinitionDictionaryEventArgs</c>.
@@ -52,10 +46,6 @@ public class AttributeDefinitionDictionaryEventArgs :
         this.item = item;
         this.cancel = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Get the item that is being added to or removed from the dictionary.
@@ -74,6 +64,4 @@ public class AttributeDefinitionDictionaryEventArgs :
         get { return this.cancel; }
         set { this.cancel = value; }
     }
-
-    #endregion
 }

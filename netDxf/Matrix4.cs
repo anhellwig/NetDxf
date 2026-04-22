@@ -35,8 +35,6 @@ namespace netDxf;
 public struct Matrix4 :
     IEquatable<Matrix4>
 {
-    #region private fields
-
     private double m11;
     private double m12;
     private double m13;
@@ -53,13 +51,8 @@ public struct Matrix4 :
     private double m42;
     private double m43;
     private double m44;
-
     private bool dirty;
     private bool isIdentity;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of Matrix4.
@@ -109,10 +102,6 @@ public struct Matrix4 :
         this.isIdentity = false;
     }
 
-    #endregion
-
-    #region constants
-
     /// <summary>
     /// Gets the zero matrix.
     /// </summary>
@@ -123,7 +112,11 @@ public struct Matrix4 :
             return new Matrix4(0.0, 0.0, 0.0, 0.0,
                                0.0, 0.0, 0.0, 0.0,
                                0.0, 0.0, 0.0, 0.0,
-                               0.0, 0.0, 0.0, 0.0) {dirty = false, isIdentity = false};
+                               0.0, 0.0, 0.0, 0.0)
+            {
+                dirty = false,
+                isIdentity = false
+            };
         }
     }
 
@@ -137,13 +130,13 @@ public struct Matrix4 :
             return new Matrix4(1.0, 0.0, 0.0, 0.0,
                                0.0, 1.0, 0.0, 0.0,
                                0.0, 0.0, 1.0, 0.0,
-                               0.0, 0.0, 0.0, 1.0) {dirty = false, isIdentity = true};
+                               0.0, 0.0, 0.0, 1.0)
+            {
+                dirty = false,
+                isIdentity = true
+            };
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the matrix element [0,0].
@@ -627,10 +620,6 @@ public struct Matrix4 :
         }
     }
 
-    #endregion
-
-    #region overloaded operators
-
     /// <summary>
     /// Matrix addition.
     /// </summary>
@@ -815,10 +804,6 @@ public struct Matrix4 :
         return !Equals(u, v);
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Calculate the determinant of the actual matrix.
     /// </summary>
@@ -882,10 +867,6 @@ public struct Matrix4 :
                                                         this.m13, this.m23, this.m33, this.m43,
                                                         this.m14, this.m24, this.m34, this.m44);
     }
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     /// Builds a rotation matrix for a rotation around the x-axis.
@@ -969,7 +950,7 @@ public struct Matrix4 :
                            0.0, 0.0, z, 0.0,
                            0.0, 0.0, 0.0, 1.0);
     }
-    
+
     /// <summary>
     /// Build a translation matrix.
     /// </summary>
@@ -983,7 +964,7 @@ public struct Matrix4 :
                            0.0, 0.0, 1.0, vector.Z,
                            0.0, 0.0, 0.0, 1.0);
     }
-    
+
     /// <summary>
     /// Build a translation matrix.
     /// </summary>
@@ -1008,7 +989,7 @@ public struct Matrix4 :
     /// <returns>A mirror plane reflection matrix that passes through a point.</returns>
     public static Matrix4 Reflection(Vector3 normal, Vector3 point)
     {
-        // plane equation that passes through a point ax + by + cz + d = 0 where d = -point·normal
+        // plane equation that passes through a point ax + by + cz + d = 0 where d = -pointÂ·normal
         Vector3 n = Vector3.Normalize(normal);
         double a = n.X;
         double b = n.Y;
@@ -1019,10 +1000,6 @@ public struct Matrix4 :
                            -2.0 * a * c, -2.0 * b * c, 1.0 - 2.0 * c * c, -2.0 * c * d,
                            0.0, 0.0, 0.0, 1.0);
     }
-
-    #endregion
-
-    #region comparison methods
 
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
@@ -1080,7 +1057,7 @@ public struct Matrix4 :
             MathHelper.IsEqual(obj.M32, this.M32, threshold) &&
             MathHelper.IsEqual(obj.M33, this.M33, threshold) &&
             MathHelper.IsEqual(obj.M34, this.M34, threshold) &&
-            
+
             MathHelper.IsEqual(obj.M41, this.M41, threshold) &&
             MathHelper.IsEqual(obj.M42, this.M42, threshold) &&
             MathHelper.IsEqual(obj.M43, this.M43, threshold) &&
@@ -1114,10 +1091,6 @@ public struct Matrix4 :
             this.M41.GetHashCode() ^ this.M42.GetHashCode() ^ this.M43.GetHashCode() ^ this.M44.GetHashCode();
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
@@ -1136,7 +1109,7 @@ public struct Matrix4 :
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
-    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information. </param>
+    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information.</param>
     /// <returns>A string text.</returns>
     public string ToString(IFormatProvider provider)
     {
@@ -1148,6 +1121,4 @@ public struct Matrix4 :
         s.Append(string.Format("|{0}{4} {1}{4} {2}{4} {3}|", this.m41.ToString(provider), this.m42.ToString(provider), this.m43.ToString(provider), this.m44.ToString(provider), separator));
         return s.ToString();
     }
-
-    #endregion
 }

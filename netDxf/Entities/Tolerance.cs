@@ -37,10 +37,9 @@ namespace netDxf.Entities;
 public class Tolerance :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void ToleranceStyleChangedEventHandler(Tolerance sender, TableObjectChangedEventArgs<DimensionStyle> e);
     public event ToleranceStyleChangedEventHandler ToleranceStyleChanged;
+
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
         ToleranceStyleChangedEventHandler ae = this.ToleranceStyleChanged;
@@ -53,10 +52,6 @@ public class Tolerance :
         return newStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private ToleranceEntry entry1;
     private ToleranceEntry entry2;
     private string projectedToleranceZoneValue;
@@ -67,10 +62,6 @@ public class Tolerance :
     private double textHeight;
     private Vector3 position;
     private double rotation;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Tolerance</c> class.
@@ -118,10 +109,6 @@ public class Tolerance :
         this.position = position;
         this.rotation = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the first tolerance entry.
@@ -229,10 +216,6 @@ public class Tolerance :
         get { return this.rotation; }
         set { this.rotation = MathHelper.NormalizeAngle(value); }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Converts the actual tolerance to its string representation.
@@ -373,10 +356,6 @@ public class Tolerance :
         return true;
     }
 
-    #endregion
-
-    #region private ToString methods
-
     private static string ToleranceEntryToString(ToleranceEntry entry)
     {
         StringBuilder value = new StringBuilder();
@@ -492,10 +471,6 @@ public class Tolerance :
 
         return value.ToString();
     }
-
-    #endregion
-
-    #region private Parse methods
 
     private static ToleranceEntry ParseToleranceEntry(string line)
     {
@@ -740,10 +715,6 @@ public class Tolerance :
         return d;
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -792,21 +763,21 @@ public class Tolerance :
         Tolerance entity = new Tolerance
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Tolerance properties
-            Entry1 = (ToleranceEntry) this.entry1?.Clone(),
-            Entry2 = (ToleranceEntry) this.entry2?.Clone(),
+            Entry1 = (ToleranceEntry)this.entry1?.Clone(),
+            Entry2 = (ToleranceEntry)this.entry2?.Clone(),
             ProjectedToleranceZoneValue = this.projectedToleranceZoneValue,
             ShowProjectedToleranceZoneSymbol = this.showProjectedToleranceZoneSymbol,
             DatumIdentifier = this.datumIdentifier,
-            Style = (DimensionStyle) this.style.Clone(),
+            Style = (DimensionStyle)this.style.Clone(),
             TextHeight = this.textHeight,
             Position = this.position,
             Rotation = this.rotation
@@ -814,11 +785,9 @@ public class Tolerance :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

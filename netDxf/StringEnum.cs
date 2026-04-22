@@ -35,13 +35,7 @@ namespace netDxf;
 /// </summary>
 public class StringEnum<T> where T : Enum
 {
-    #region private fields
-
     private readonly Type enumType;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Creates a new <see cref="StringEnum{T}"/> instance.
@@ -51,10 +45,6 @@ public class StringEnum<T> where T : Enum
         this.enumType = typeof(T);
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the underlying enum type for this instance.
     /// </summary>
@@ -63,10 +53,6 @@ public class StringEnum<T> where T : Enum
     {
         get { return this.enumType; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Gets the string values associated with the enum.
@@ -114,16 +100,12 @@ public class StringEnum<T> where T : Enum
             if (attrs.Length > 0)
             {
                 object str = Enum.Parse(this.enumType, fi.Name);
-                values.Add((T) str, attrs[0].Value);
+                values.Add((T)str, attrs[0].Value);
             }
         }
 
         return values;
     }
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     /// Return the existence of the given string value within the enum.
@@ -167,7 +149,7 @@ public class StringEnum<T> where T : Enum
         {
             if (stringValues[value] != null)
             {
-                output = ((StringValueAttribute) stringValues[value]).Value;
+                output = ((StringValueAttribute)stringValues[value]).Value;
             }
         }
         else
@@ -229,7 +211,7 @@ public class StringEnum<T> where T : Enum
             {
                 if (Enum.IsDefined(type, fi.Name))
                 {
-                    output = (T) Enum.Parse(type, fi.Name);
+                    output = (T)Enum.Parse(type, fi.Name);
                 }
                 break;
             }
@@ -238,10 +220,7 @@ public class StringEnum<T> where T : Enum
         return output;
     }
 
-    #endregion
 }
-
-#region Class StringValueAttribute
 
 /// <summary>
 /// Simple attribute class for storing String Values
@@ -268,5 +247,3 @@ public sealed class StringValueAttribute : Attribute
         get { return this.value; }
     }
 }
-
-#endregion

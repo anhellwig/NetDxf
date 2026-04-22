@@ -40,10 +40,9 @@ namespace netDxf.Tables;
 public class Linetype :
     TableObject
 {
-    #region delegates and events
-
     public delegate void LinetypeSegmentAddedEventHandler(Linetype sender, LinetypeSegmentChangeEventArgs e);
     public event LinetypeSegmentAddedEventHandler LinetypeSegmentAdded;
+
     protected virtual void OnLinetypeSegmentAddedEvent(LinetypeSegment item)
     {
         LinetypeSegmentAddedEventHandler ae = this.LinetypeSegmentAdded;
@@ -55,6 +54,7 @@ public class Linetype :
 
     public delegate void LinetypeSegmentRemovedEventHandler(Linetype sender, LinetypeSegmentChangeEventArgs e);
     public event LinetypeSegmentRemovedEventHandler LinetypeSegmentRemoved;
+
     protected virtual void OnLinetypeSegmentRemovedEvent(LinetypeSegment item)
     {
         LinetypeSegmentRemovedEventHandler ae = this.LinetypeSegmentRemoved;
@@ -66,6 +66,7 @@ public class Linetype :
 
     public delegate void LinetypeTextSegmentStyleChangedEventHandler(Linetype sender, TableObjectChangedEventArgs<TextStyle> e);
     public event LinetypeTextSegmentStyleChangedEventHandler LinetypeTextSegmentStyleChanged;
+
     protected virtual TextStyle OnLinetypeTextSegmentStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         LinetypeTextSegmentStyleChangedEventHandler ae = this.LinetypeTextSegmentStyleChanged;
@@ -80,6 +81,7 @@ public class Linetype :
 
     public delegate void LinetypeShapeSegmentStyleChangedEventHandler(Linetype sender, TableObjectChangedEventArgs<ShapeStyle> e);
     public event LinetypeShapeSegmentStyleChangedEventHandler LinetypeShapeSegmentStyleChanged;
+
     protected virtual ShapeStyle OnLinetypeShapeSegmentStyleChangedEvent(ShapeStyle oldShapeStyle, ShapeStyle newShapeStyle)
     {
         LinetypeShapeSegmentStyleChangedEventHandler ae = this.LinetypeShapeSegmentStyleChanged;
@@ -92,16 +94,8 @@ public class Linetype :
         return newShapeStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private string description;
     private readonly ObservableCollection<LinetypeSegment> segments;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// ByLayer line type name.
@@ -214,10 +208,6 @@ public class Linetype :
         }
     }
 
-    #endregion
-
-    #region constructors
-
     /// <summary>
     /// Initializes a new instance of the <c>Linetype</c> class.
     /// </summary>
@@ -282,10 +272,6 @@ public class Linetype :
         }
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Defines if the line type is defined by layer.
     /// </summary>
@@ -327,13 +313,9 @@ public class Linetype :
     /// </summary>
     public new Linetypes Owner
     {
-        get { return (Linetypes) base.Owner; }
+        get { return (Linetypes)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Gets the total length of the line type.
@@ -416,7 +398,7 @@ public class Linetype :
             return null;
         }
 
-        Linetype linetype = null;            
+        Linetype linetype = null;
         List<LinetypeSegment> segments = new List<LinetypeSegment>();
         using (StreamReader reader = new StreamReader(File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), true))
         {
@@ -531,7 +513,7 @@ public class Linetype :
                     sb.Append(string.Format(",{0}", s.Length.ToString(CultureInfo.InvariantCulture)));
                     break;
                 case LinetypeSegmentType.Text:
-                    LinetypeTextSegment ts = (LinetypeTextSegment) s;
+                    LinetypeTextSegment ts = (LinetypeTextSegment)s;
                     string trt = "R=";
                     switch (ts.RotationType)
                     {
@@ -548,16 +530,16 @@ public class Linetype :
 
                     sb.Append(string.Format(",{0},[\"{1}\",{2},S={3},{4}{5},X={6},Y={7}]",
                         ts.Length.ToString(CultureInfo.InvariantCulture),
-                        ts.Text, 
+                        ts.Text,
                         ts.Style.Name,
                         ts.Scale.ToString(CultureInfo.InvariantCulture),
                         trt,
                         ts.Rotation.ToString(CultureInfo.InvariantCulture),
-                        ts.Offset.X.ToString(CultureInfo.InvariantCulture), 
+                        ts.Offset.X.ToString(CultureInfo.InvariantCulture),
                         ts.Offset.Y.ToString(CultureInfo.InvariantCulture)));
                     break;
                 case LinetypeSegmentType.Shape:
-                    LinetypeShapeSegment ss = (LinetypeShapeSegment) s;
+                    LinetypeShapeSegment ss = (LinetypeShapeSegment)s;
                     string srt = "R=";
                     switch (ss.RotationType)
                     {
@@ -579,7 +561,7 @@ public class Linetype :
                         ss.Scale.ToString(CultureInfo.InvariantCulture),
                         srt,
                         ss.Rotation.ToString(CultureInfo.InvariantCulture),
-                        ss.Offset.X.ToString(CultureInfo.InvariantCulture), 
+                        ss.Offset.X.ToString(CultureInfo.InvariantCulture),
                         ss.Offset.Y.ToString(CultureInfo.InvariantCulture)));
                     break;
             }
@@ -589,14 +571,10 @@ public class Linetype :
         File.AppendAllText(file, sb.ToString());
     }
 
-    #endregion
-
-    #region private methods
-
     private static LinetypeSegment ReadLineTypeComplexSegment(string[] data, double length)
     {
         // the data is enclosed in brackets
-        Debug.Assert(data[0][0] == '[' || data[data.Length - 1][data[data.Length - 1].Length-1] == ']', "The data is enclosed in brackets.");
+        Debug.Assert(data[0][0] == '[' || data[data.Length - 1][data[data.Length - 1].Length - 1] == ']', "The data is enclosed in brackets.");
 
         // the first data item in a complex linetype definition segment
         // can be a shape name or a text string, the last always is enclosed in ""
@@ -659,18 +637,18 @@ public class Linetype :
         switch (type)
         {
             case LinetypeSegmentType.Text:
-            {
-                // complex text linetype segments only holds the name of the style
-                TextStyle textStyle = new TextStyle(style, TextStyle.DefaultFont);
-                segment = new LinetypeTextSegment(name, textStyle, length, position, rotationType, rotation, scale);
-                break;
-            }
+                {
+                    // complex text linetype segments only holds the name of the style
+                    TextStyle textStyle = new TextStyle(style, TextStyle.DefaultFont);
+                    segment = new LinetypeTextSegment(name, textStyle, length, position, rotationType, rotation, scale);
+                    break;
+                }
             case LinetypeSegmentType.Shape:
-            {
-                ShapeStyle shapeStyle = new ShapeStyle(Path.GetFileNameWithoutExtension(style), style);
-                segment = new LinetypeShapeSegment(name, shapeStyle, length, position, rotationType, rotation, scale);
-                break;
-            }
+                {
+                    ShapeStyle shapeStyle = new ShapeStyle(Path.GetFileNameWithoutExtension(style), style);
+                    segment = new LinetypeShapeSegment(name, shapeStyle, length, position, rotationType, rotation, scale);
+                    break;
+                }
         }
 
         return segment;
@@ -693,13 +671,9 @@ public class Linetype :
             // the angle is in gradians
             return double.Parse(data.Remove(data.Length - 1, 1), NumberStyles.Float, CultureInfo.InvariantCulture) * MathHelper.GradToDeg;
         }
-                
+
         return double.Parse(data, NumberStyles.Float, CultureInfo.InvariantCulture);
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -763,10 +737,6 @@ public class Linetype :
         return this.Clone(this.Name);
     }
 
-    #endregion
-
-    #region Elements collection events
-
     private void Segments_BeforeAddItem(ObservableCollection<LinetypeSegment> sender, ObservableCollectionEventArgs<LinetypeSegment> e)
     {
         // null items are not allowed
@@ -805,10 +775,6 @@ public class Linetype :
         }
     }
 
-    #endregion
-
-    #region LinetypeSegment events
-
     private void LinetypeTextSegment_StyleChanged(LinetypeTextSegment sender, TableObjectChangedEventArgs<TextStyle> e)
     {
         e.NewValue = this.OnLinetypeTextSegmentStyleChangedEvent(e.OldValue, e.NewValue);
@@ -818,6 +784,4 @@ public class Linetype :
     {
         e.NewValue = this.OnLinetypeShapeSegmentStyleChangedEvent(e.OldValue, e.NewValue);
     }
-
-    #endregion
 }

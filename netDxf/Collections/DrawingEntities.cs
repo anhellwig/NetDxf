@@ -40,24 +40,14 @@ namespace netDxf.Collections;
 /// </summary>
 public sealed class DrawingEntities
 {
-    #region private fields
-
     private readonly DxfDocument document;
     private string activeLayout;
-
-    #endregion
-
-    #region constructors
 
     internal DrawingEntities(DxfDocument document)
     {
         this.document = document;
         this.activeLayout = Layout.ModelSpaceName;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the name of the active layout.
@@ -323,10 +313,6 @@ public sealed class DrawingEntities
     //    get { return this.document.Layouts[this.activeLayout].AssociatedBlock.AttributeDefinitions.Values; }
     //}
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Adds a list of <see cref="EntityObject">entities</see> to the active layout of the document.
     /// </summary>
@@ -428,6 +414,5 @@ public sealed class DrawingEntities
         return this.document.Blocks[entity.Owner.Name].Entities.Remove(entity);
 
     }
-
-    #endregion
 }
+

@@ -34,13 +34,7 @@ namespace netDxf.Blocks;
 public class BlockAttributeDefinitionChangeEventArgs :
     EventArgs
 {
-    #region private fields
-
     private readonly AttributeDefinition item;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>BlockAttributeDefinitionChangeEventArgs</c>.
@@ -51,10 +45,6 @@ public class BlockAttributeDefinitionChangeEventArgs :
         this.item = item;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the attribute definition that is being added or removed.
     /// </summary>
@@ -62,6 +52,4 @@ public class BlockAttributeDefinitionChangeEventArgs :
     {
         get { return this.item; }
     }
-
-    #endregion
 }

@@ -38,8 +38,6 @@ namespace netDxf.Entities;
 internal class Vertex :
     DxfObject
 {
-    #region private fields
-
     private VertexTypeFlags flags;
     private Vector3 position;
     private short[] vertexIndexes;
@@ -50,10 +48,6 @@ internal class Vertex :
     private Layer layer;
     private Linetype linetype;
     private string subclassMarker;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Vertex</c> class.
@@ -72,10 +66,6 @@ internal class Vertex :
         this.vertexIndexes = null;
         this.subclassMarker = netDxf.SubclassMarker.Polyline2DVertex;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the polyline vertex <see cref="Vector3">location</see>.
@@ -166,6 +156,4 @@ internal class Vertex :
         get { return this.subclassMarker; }
         set { this.subclassMarker = value; }
     }
-
-    #endregion
 }

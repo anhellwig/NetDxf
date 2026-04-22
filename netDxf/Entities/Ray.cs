@@ -35,14 +35,8 @@ namespace netDxf.Entities;
 public class Ray :
     EntityObject
 {
-    #region private fields
-
     private Vector3 origin;
     private Vector3 direction;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Ray</c> class.
@@ -79,10 +73,6 @@ public class Ray :
 
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the ray <see cref="netDxf.Vector3">origin</see>.
     /// </summary>
@@ -107,10 +97,6 @@ public class Ray :
             }
         }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -146,11 +132,11 @@ public class Ray :
         Ray entity = new Ray
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -161,11 +147,9 @@ public class Ray :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

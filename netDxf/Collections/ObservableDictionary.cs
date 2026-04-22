@@ -32,8 +32,6 @@ namespace netDxf.Collections;
 public sealed class ObservableDictionary<TKey, TValue> :
     IDictionary<TKey, TValue>
 {
-    #region delegates and events
-
     public delegate void AddItemEventHandler(ObservableDictionary<TKey, TValue> sender, ObservableDictionaryEventArgs<TKey, TValue> e);
 
     public delegate void BeforeAddItemEventHandler(ObservableDictionary<TKey, TValue> sender, ObservableDictionaryEventArgs<TKey, TValue> e);
@@ -85,15 +83,7 @@ public sealed class ObservableDictionary<TKey, TValue> :
             ae(this, new ObservableDictionaryEventArgs<TKey, TValue>(item));
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly Dictionary<TKey, TValue> innerDictionary;
-
-    #endregion
-
-    #region constructor
 
     public ObservableDictionary()
     {
@@ -114,10 +104,6 @@ public sealed class ObservableDictionary<TKey, TValue> :
     {
         this.innerDictionary = new Dictionary<TKey, TValue>(capacity, comparer);
     }
-
-    #endregion
-
-    #region public properties
 
     public TValue this[TKey key]
     {
@@ -162,10 +148,6 @@ public sealed class ObservableDictionary<TKey, TValue> :
     {
         get { return false; }
     }
-
-    #endregion
-
-    #region public methods
 
     public void Add(TKey key, TValue value)
     {
@@ -224,7 +206,7 @@ public sealed class ObservableDictionary<TKey, TValue> :
 
     bool ICollection<KeyValuePair<TKey, TValue>>.Contains(KeyValuePair<TKey, TValue> item)
     {
-        return ((IDictionary<TKey, TValue>) this.innerDictionary).Contains(item);
+        return ((IDictionary<TKey, TValue>)this.innerDictionary).Contains(item);
     }
 
     public bool ContainsKey(TKey key)
@@ -244,7 +226,7 @@ public sealed class ObservableDictionary<TKey, TValue> :
 
     void ICollection<KeyValuePair<TKey, TValue>>.CopyTo(KeyValuePair<TKey, TValue>[] array, int arrayIndex)
     {
-        ((IDictionary<TKey, TValue>) this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<TKey, TValue>)this.innerDictionary).CopyTo(array, arrayIndex);
     }
 
     public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
@@ -256,6 +238,4 @@ public sealed class ObservableDictionary<TKey, TValue> :
     {
         return this.GetEnumerator();
     }
-
-    #endregion
 }

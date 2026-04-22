@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class DimensionStyleOverrideDictionary :
     IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>
 {
-    #region delegates and events
-
     public delegate void BeforeAddItemEventHandler(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e);
 
     public event BeforeAddItemEventHandler BeforeAddItem;
@@ -92,15 +90,7 @@ public sealed class DimensionStyleOverrideDictionary :
             ae(this, new DimensionStyleOverrideDictionaryEventArgs(item));
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly Dictionary<DimensionStyleOverrideType, DimensionStyleOverride> innerDictionary;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of <c>DimensionStyleOverrideDictionary</c>.
@@ -118,10 +108,6 @@ public sealed class DimensionStyleOverrideDictionary :
     {
         this.innerDictionary = new Dictionary<DimensionStyleOverrideType, DimensionStyleOverride>(capacity);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> with the specified type.
@@ -191,10 +177,6 @@ public sealed class DimensionStyleOverrideDictionary :
     {
         get { return false; }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Adds a <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to the dictionary from its type and value.
@@ -321,18 +303,10 @@ public sealed class DimensionStyleOverrideDictionary :
         return this.innerDictionary.GetEnumerator();
     }
 
-    #endregion
-
-    #region private properties
-
     ICollection<DimensionStyleOverrideType> IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.Keys
     {
         get { return this.innerDictionary.Keys; }
     }
-
-    #endregion
-
-    #region private methods
 
     bool IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.ContainsKey(DimensionStyleOverrideType tag)
     {
@@ -361,18 +335,16 @@ public sealed class DimensionStyleOverrideDictionary :
 
     bool ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Contains(KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
     {
-        return ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>) this.innerDictionary).Contains(item);
+        return ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>)this.innerDictionary).Contains(item);
     }
 
     void ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.CopyTo(KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>[] array, int arrayIndex)
     {
-        ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>) this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>)this.innerDictionary).CopyTo(array, arrayIndex);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
         return this.GetEnumerator();
     }
-
-    #endregion
 }

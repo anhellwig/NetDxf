@@ -37,8 +37,6 @@ namespace netDxf.Entities;
 public class HatchPattern :
     ICloneable
 {
-    #region private fields
-
     private readonly string name;
     private readonly List<HatchPatternLineDefinition> lineDefinitions;
     private HatchStyle style;
@@ -48,10 +46,6 @@ public class HatchPattern :
     private double angle;
     private double scale;
     private string description;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchPattern</c> class.
@@ -101,10 +95,6 @@ public class HatchPattern :
         this.lineDefinitions = lineDefinitions == null ? new List<HatchPatternLineDefinition>() : new List<HatchPatternLineDefinition>(lineDefinitions);
     }
 
-    #endregion
-
-    #region predefined patterns
-
     /// <summary>
     /// Solid hatch pattern.
     /// </summary>
@@ -113,7 +103,7 @@ public class HatchPattern :
     {
         get
         {
-            HatchPattern pattern = new HatchPattern("SOLID", "Solid fill") {type = HatchType.Predefined};
+            HatchPattern pattern = new HatchPattern("SOLID", "Solid fill") { type = HatchType.Predefined };
             // this is the pattern line definition for solid fills as defined in the acad.pat, but it is not needed
             //HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
             //                                                {
@@ -192,16 +182,12 @@ public class HatchPattern :
                 Origin = Vector2.Zero,
                 Delta = new Vector2(0.03125, 0.0625),
             };
-            lineDefinition.DashPattern.AddRange(new[] {0, -0.0625});
+            lineDefinition.DashPattern.AddRange(new[] { 0, -0.0625 });
             pattern.LineDefinitions.Add(lineDefinition);
             pattern.type = HatchType.Predefined;
             return pattern;
         }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the hatch pattern name.
@@ -288,10 +274,6 @@ public class HatchPattern :
         get { return this.lineDefinitions; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Gets the list of hatch pattern names defined in a PAT file.
     /// </summary>
@@ -371,7 +353,7 @@ public class HatchPattern :
 
                 pattern = new HatchPattern(name, description);
 
-                while (!string.IsNullOrEmpty(line) && !line.StartsWith("*") &&  !line.StartsWith(";"))
+                while (!string.IsNullOrEmpty(line) && !line.StartsWith("*") && !line.StartsWith(";"))
                 {
                     string[] tokens = line.Split(',');
                     if (tokens.Length < 5)
@@ -412,7 +394,7 @@ public class HatchPattern :
                         throw new FileLoadException("Unknown error reading PAT file.", file);
                     }
                     line = line.Trim();
-                } 
+                }
 
                 // there is no need to continue parsing the file, the info has been read
                 break;
@@ -431,7 +413,7 @@ public class HatchPattern :
         StringBuilder sb = new StringBuilder();
 
         sb.AppendLine(string.Format("*{0},{1}", this.Name, this.description));
-        
+
         foreach (HatchPatternLineDefinition def in this.lineDefinitions)
         {
             sb.Append(string.Format("{0},{1},{2},{3},{4}",
@@ -450,10 +432,6 @@ public class HatchPattern :
         File.AppendAllText(file, sb.ToString());
     }
 
-    #endregion
-
-    #region ICloneable
-
     public virtual object Clone()
     {
         HatchPattern copy = new HatchPattern(this.name, this.description)
@@ -467,10 +445,8 @@ public class HatchPattern :
         };
 
         foreach (HatchPatternLineDefinition def in this.lineDefinitions)
-            copy.LineDefinitions.Add((HatchPatternLineDefinition) def.Clone());
+            copy.LineDefinitions.Add((HatchPatternLineDefinition)def.Clone());
 
         return copy;
     }
-
-    #endregion
 }

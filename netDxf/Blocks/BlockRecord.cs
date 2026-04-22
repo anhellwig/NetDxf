@@ -36,18 +36,12 @@ namespace netDxf.Blocks;
 public class BlockRecord :
     DxfObject
 {
-    #region private fields
-
     private string name;
     private Layout layout;
     private static DrawingUnits defaultUnits = DrawingUnits.Unitless;
     private DrawingUnits units;
     private bool allowExploding;
     private bool scaleUniformly;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>BlockRecord</c> class.
@@ -66,10 +60,6 @@ public class BlockRecord :
         this.allowExploding = true;
         this.scaleUniformly = false;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the name of the block record.
@@ -141,7 +131,7 @@ public class BlockRecord :
     /// </summary>
     public new BlockRecords Owner
     {
-        get { return (BlockRecords) base.Owner; }
+        get { return (BlockRecords)base.Owner; }
         internal set { base.Owner = value; }
     }
 
@@ -156,10 +146,6 @@ public class BlockRecord :
         get { return this.name.StartsWith("*"); }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -168,6 +154,4 @@ public class BlockRecord :
     {
         return this.Name;
     }
-
-    #endregion
 }

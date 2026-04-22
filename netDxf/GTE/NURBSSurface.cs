@@ -50,10 +50,10 @@ public class NURBSSurface :
     // row-major order, attribute[i0 + numControls0*i1].  As a 2D array,
     // this corresponds to attribute2D[i1][i0].
     public NURBSSurface(BasisFunctionInput input0, BasisFunctionInput input1, Vector3[] controls, double[] weights)
-        : base(0-0, 1.0, 0.0, 1.0, true)
+        : base(0 - 0, 1.0, 0.0, 1.0, true)
     {
-        this.basisFunctions = new[] {new BasisFunction(input0), new BasisFunction(input1)};
-        this.numControls = new[] {input0.NumControls, input1.NumControls};
+        this.basisFunctions = new[] { new BasisFunction(input0), new BasisFunction(input1) };
+        this.numControls = new[] { input0.NumControls, input1.NumControls };
 
         // The mBasisFunction stores the domain but so does ParametricSurface.
         this.uMin = this.basisFunctions[0].MinDomain;
@@ -185,10 +185,8 @@ public class NURBSSurface :
             }
         }
     }
-
-
     // Support for Evaluate(...).
-    protected void Compute(int uOrder, int vOrder, int iumin, int iumax, int ivmin, int ivmax, out Vector3 x, out double  w)
+    protected void Compute(int uOrder, int vOrder, int iumin, int iumax, int ivmin, int ivmax, out Vector3 x, out double w)
     {
         // The j*-indices introduce a tiny amount of overhead in order to handle
         // both aperiodic and periodic splines.  For aperiodic splines, j* = i*

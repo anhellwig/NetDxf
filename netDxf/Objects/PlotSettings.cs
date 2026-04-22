@@ -33,8 +33,6 @@ namespace netDxf.Objects;
 public class PlotSettings :
     ICloneable
 {
-    #region private fields
-
     private string pageSetupName;
     private string plotterName;
     private string paperSizeName;
@@ -47,7 +45,7 @@ public class PlotSettings :
     private Vector2 windowUpRight;
     private Vector2 windowBottomLeft;
 
-    private bool scaleToFit ;
+    private bool scaleToFit;
     private double numeratorScale;
     private double denominatorScale;
     private PlotFlags flags;
@@ -60,10 +58,6 @@ public class PlotSettings :
     private ShadePlotResolutionMode shadePlotResolutionMode;
     private short shadePlotDPI;
     private Vector2 paperImageOrigin;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of <c>PlotSettings</c>.
@@ -97,10 +91,6 @@ public class PlotSettings :
         this.shadePlotDPI = 300;
         this.paperImageOrigin = Vector2.Zero;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the page setup name.
@@ -330,10 +320,6 @@ public class PlotSettings :
         set { this.paperImageOrigin = value; }
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a new plot settings that is a copy of the current instance.
     /// </summary>
@@ -365,6 +351,4 @@ public class PlotSettings :
             PaperImageOrigin = this.paperImageOrigin
         };
     }
-
-    #endregion
 }

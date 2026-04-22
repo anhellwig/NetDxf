@@ -34,16 +34,10 @@ namespace netDxf;
 public struct Vector3 :
     IEquatable<Vector3>
 {
-    #region private fields
-
     private double x;
     private double y;
     private double z;
     private bool isNormalized;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of Vector3.
@@ -93,10 +87,6 @@ public struct Vector3 :
         this.isNormalized = false;
     }
 
-    #endregion
-
-    #region constants
-
     /// <summary>
     /// Zero vector.
     /// </summary>
@@ -136,10 +126,6 @@ public struct Vector3 :
     {
         get { return new Vector3(double.NaN, double.NaN, double.NaN); }
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the X component.
@@ -228,10 +214,6 @@ public struct Vector3 :
     {
         get { return this.isNormalized; }
     }
-
-    #endregion
-
-    #region static methods
 
     /// <summary>
     ///  Returns a value indicating if any component of the specified vector evaluates to a value that is not a number <see cref="System.Double.NaN"/>.
@@ -459,10 +441,6 @@ public struct Vector3 :
         return new Vector3(u.x * modInv, u.y * modInv, u.z * modInv) { isNormalized = true };
     }
 
-    #endregion
-
-    #region overloaded operators
-
     /// <summary>
     /// Check if the components of two vectors are equal.
     /// </summary>
@@ -536,7 +514,7 @@ public struct Vector3 :
     /// <returns>The negative vector of u.</returns>
     public static Vector3 operator -(Vector3 u)
     {
-        return new Vector3(-u.X, -u.Y, -u.Z) {isNormalized = u.IsNormalized};
+        return new Vector3(-u.X, -u.Y, -u.Z) { isNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -546,7 +524,7 @@ public struct Vector3 :
     /// <returns>The negative vector of u.</returns>
     public static Vector3 Negate(Vector3 u)
     {
-        return new Vector3(-u.X, -u.Y, -u.Z) {isNormalized = u.IsNormalized};
+        return new Vector3(-u.X, -u.Y, -u.Z) { isNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -661,10 +639,6 @@ public struct Vector3 :
         return new Vector3(u.X / v.X, u.Y / v.Y, u.Z / v.Z);
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Normalizes the current vector.
     /// </summary>
@@ -705,12 +679,8 @@ public struct Vector3 :
     /// <returns>Array.</returns>
     public double[] ToArray()
     {
-        return new[] {this.x, this.y, this.z};
+        return new[] { this.x, this.y, this.z };
     }
-
-    #endregion
-
-    #region comparison methods
 
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
@@ -780,10 +750,6 @@ public struct Vector3 :
         return this.X.GetHashCode() ^ this.Y.GetHashCode() ^ this.Z.GetHashCode();
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Obtains a string that represents the vector.
     /// </summary>
@@ -802,6 +768,4 @@ public struct Vector3 :
     {
         return string.Format("{0}{3} {1}{3} {2}", this.x.ToString(provider), this.y.ToString(provider), this.z.ToString(provider), Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
-
-    #endregion
 }

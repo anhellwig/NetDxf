@@ -36,18 +36,12 @@ namespace netDxf.Entities;
 public class HatchGradientPattern :
     HatchPattern
 {
-    #region private fields
-
     private HatchGradientPatternType gradientType;
     private AciColor color1;
     private AciColor color2;
     private bool singleColor;
     private double tint;
     private bool centered;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a default linear gradient. 
@@ -130,10 +124,6 @@ public class HatchGradientPattern :
         this.centered = true;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or set the gradient pattern <see cref="HatchGradientPatternType">type</see>.
     /// </summary>
@@ -213,19 +203,11 @@ public class HatchGradientPattern :
         set { this.centered = value; }
     }
 
-    #endregion
-
-    #region private methods
-
     private AciColor Color2FromTint(double value)
     {
         AciColor.ToHsl(this.color1, out double h, out double s, out double _);
         return AciColor.FromHsl(h, s, value);
     }
-
-    #endregion
-
-    #region ICloneable
 
     public override object Clone()
     {
@@ -240,8 +222,8 @@ public class HatchGradientPattern :
             Style = this.Style,
             // GraientPattern
             GradientType = this.gradientType,
-            Color1 = (AciColor) this.color1.Clone(),
-            Color2 = (AciColor) this.color2.Clone(),
+            Color1 = (AciColor)this.color1.Clone(),
+            Color2 = (AciColor)this.color2.Clone(),
             SingleColor = this.singleColor,
             Tint = this.tint,
             Centered = this.centered
@@ -249,6 +231,4 @@ public class HatchGradientPattern :
 
         return copy;
     }
-
-    #endregion
 }

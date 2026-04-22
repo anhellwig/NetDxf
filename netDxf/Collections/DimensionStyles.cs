@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class DimensionStyles :
     TableObjects<DimensionStyle>
 {
-    #region constructor
-
     internal DimensionStyles(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class DimensionStyles :
         : base(document, DxfObjectCode.DimensionStyleTable, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a dimension style to the list.
@@ -202,10 +196,6 @@ public sealed class DimensionStyles :
         return true;
     }
 
-    #endregion
-
-    #region TableObject events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -214,7 +204,7 @@ public sealed class DimensionStyles :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (DimensionStyle) sender);
+        this.List.Add(e.NewValue, (DimensionStyle)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
@@ -250,6 +240,4 @@ public sealed class DimensionStyles :
             this.Owner.Blocks.References[e.NewValue.Name].Add(sender);
         }
     }
-
-    #endregion
 }

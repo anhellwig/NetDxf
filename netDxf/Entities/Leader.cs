@@ -37,10 +37,9 @@ namespace netDxf.Entities;
 public class Leader :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void LeaderStyleChangedEventHandler(Leader sender, TableObjectChangedEventArgs<DimensionStyle> e);
     public event LeaderStyleChangedEventHandler LeaderStyleChanged;
+
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
         LeaderStyleChangedEventHandler ae = this.LeaderStyleChanged;
@@ -55,6 +54,7 @@ public class Leader :
 
     public delegate void AnnotationAddedEventHandler(Leader sender, EntityChangeEventArgs e);
     public event AnnotationAddedEventHandler AnnotationAdded;
+
     protected virtual void OnAnnotationAddedEvent(EntityObject item)
     {
         AnnotationAddedEventHandler ae = this.AnnotationAdded;
@@ -64,19 +64,17 @@ public class Leader :
 
     public delegate void AnnotationRemovedEventHandler(Leader sender, EntityChangeEventArgs e);
     public event AnnotationRemovedEventHandler AnnotationRemoved;
+
     protected virtual void OnAnnotationRemovedEvent(EntityObject item)
     {
         AnnotationRemovedEventHandler ae = this.AnnotationRemoved;
         if (ae != null)
             ae(this, new EntityChangeEventArgs(item));
     }
-    
-    #endregion
-
-    #region delegates and events for style overrides
 
     public delegate void DimensionStyleOverrideAddedEventHandler(Leader sender, DimensionStyleOverrideChangeEventArgs e);
     public event DimensionStyleOverrideAddedEventHandler DimensionStyleOverrideAdded;
+
     protected virtual void OnDimensionStyleOverrideAddedEvent(DimensionStyleOverride item)
     {
         DimensionStyleOverrideAddedEventHandler ae = this.DimensionStyleOverrideAdded;
@@ -86,16 +84,13 @@ public class Leader :
 
     public delegate void DimensionStyleOverrideRemovedEventHandler(Leader sender, DimensionStyleOverrideChangeEventArgs e);
     public event DimensionStyleOverrideRemovedEventHandler DimensionStyleOverrideRemoved;
+
     protected virtual void OnDimensionStyleOverrideRemovedEvent(DimensionStyleOverride item)
     {
         DimensionStyleOverrideRemovedEventHandler ae = this.DimensionStyleOverrideRemoved;
         if (ae != null)
             ae(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
-
-    #endregion
-
-    #region private fields
 
     private DimensionStyle style;
     private bool showArrowhead;
@@ -108,10 +103,6 @@ public class Leader :
     private Vector2 offset;
     private Vector2 direction;
     private readonly DimensionStyleOverrideDictionary styleOverrides;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Leader</c> class.
@@ -229,10 +220,6 @@ public class Leader :
     {
         this.Annotation = this.BuildAnnotation(block);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the leader style.
@@ -433,10 +420,6 @@ public class Leader :
         set { this.direction = Vector2.Normalize(value); }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Updates the leader entity to reflect the latest changes made to its properties.
     /// </summary>
@@ -477,54 +460,50 @@ public class Leader :
         }
     }
 
-    #endregion
-
-    #region private methods
-
     private void CalculateAnnotationDirection()
     {
         double angle = 0.0;
 
-            if (this.annotation != null)
+        if (this.annotation != null)
+        {
+            switch (this.annotation.Type)
             {
-                switch (this.annotation.Type)
-                {
-                    case EntityType.MText:
-                        MText mText = (MText) this.annotation;
-                        angle = mText.Rotation;
-                        switch (mText.AttachmentPoint)
-                        {
-                            case MTextAttachmentPoint.TopRight:
-                            case MTextAttachmentPoint.MiddleRight:
-                            case MTextAttachmentPoint.BottomRight:
-                                angle += 180.0;
-                                break;
-                        }
-                        break;
-                    case EntityType.Text:
-                        Text text = (Text) this.annotation;
-                        angle = text.Rotation;
-                        switch (text.Alignment)
-                        {
-                            case TextAlignment.TopRight:
-                            case TextAlignment.MiddleRight:
-                            case TextAlignment.BottomRight:
-                            case TextAlignment.BaselineRight:
-                                angle += 180.0;
-                                break;
-                        }
-                        break;
-                    case EntityType.Insert:
-                        angle = ((Insert) this.annotation).Rotation;
-                        break;
-                    case EntityType.Tolerance:
-                        angle = ((Tolerance) this.annotation).Rotation;
-                        break;
-                    default:
-                        throw new ArgumentException("Only MText, Text, Insert, and Tolerance entities are supported as a leader annotation.", nameof(this.annotation));
-                }
+                case EntityType.MText:
+                    MText mText = (MText)this.annotation;
+                    angle = mText.Rotation;
+                    switch (mText.AttachmentPoint)
+                    {
+                        case MTextAttachmentPoint.TopRight:
+                        case MTextAttachmentPoint.MiddleRight:
+                        case MTextAttachmentPoint.BottomRight:
+                            angle += 180.0;
+                            break;
+                    }
+                    break;
+                case EntityType.Text:
+                    Text text = (Text)this.annotation;
+                    angle = text.Rotation;
+                    switch (text.Alignment)
+                    {
+                        case TextAlignment.TopRight:
+                        case TextAlignment.MiddleRight:
+                        case TextAlignment.BottomRight:
+                        case TextAlignment.BaselineRight:
+                            angle += 180.0;
+                            break;
+                    }
+                    break;
+                case EntityType.Insert:
+                    angle = ((Insert)this.annotation).Rotation;
+                    break;
+                case EntityType.Tolerance:
+                    angle = ((Tolerance)this.annotation).Rotation;
+                    break;
+                default:
+                    throw new ArgumentException("Only MText, Text, Insert, and Tolerance entities are supported as a leader annotation.", nameof(this.annotation));
             }
-            this.direction = Vector2.Rotate(Vector2.UnitX, angle * MathHelper.DegToRad);
+        }
+        this.direction = Vector2.Rotate(Vector2.UnitX, angle * MathHelper.DegToRad);
     }
 
     private Vector2 CalculateHookLine()
@@ -534,16 +513,16 @@ public class Leader :
         double dimScale = this.Style.DimScaleOverall;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
         {
-            dimScale = (double) styleOverride.Value;
+            dimScale = (double)styleOverride.Value;
         }
 
         double arrowSize = this.Style.ArrowSize;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.ArrowSize, out styleOverride))
         {
-            arrowSize = (double) styleOverride.Value;
+            arrowSize = (double)styleOverride.Value;
         }
 
-        return  this.Hook - this.Direction * arrowSize * dimScale;
+        return this.Hook - this.Direction * arrowSize * dimScale;
     }
 
     /// <summary>
@@ -556,31 +535,31 @@ public class Leader :
         DimensionStyleTextVerticalPlacement textVerticalPlacement = this.Style.TextVerticalPlacement;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextVerticalPlacement, out styleOverride))
         {
-            textVerticalPlacement = (DimensionStyleTextVerticalPlacement) styleOverride.Value;
+            textVerticalPlacement = (DimensionStyleTextVerticalPlacement)styleOverride.Value;
         }
 
         double textGap = this.Style.TextOffset;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
         {
-            textGap = (double) styleOverride.Value;
+            textGap = (double)styleOverride.Value;
         }
 
         double dimScale = this.Style.DimScaleOverall;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
         {
-            dimScale = (double) styleOverride.Value;
+            dimScale = (double)styleOverride.Value;
         }
 
         double textHeight = this.Style.TextHeight;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextHeight, out styleOverride))
         {
-            textHeight = (double) styleOverride.Value;
+            textHeight = (double)styleOverride.Value;
         }
 
         AciColor textColor = this.Style.TextColor;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextColor, out styleOverride))
         {
-            textColor = (AciColor) styleOverride.Value;
+            textColor = (AciColor)styleOverride.Value;
         }
 
         Vector2 position;
@@ -592,9 +571,9 @@ public class Leader :
         switch (this.annotation.Type)
         {
             case EntityType.MText:
-                MText mText = (MText) this.annotation;
+                MText mText = (MText)this.annotation;
                 side = MathHelper.Sign(dir.X);
-                if(side == 0) side = MathHelper.Sign(dir.Y);
+                if (side == 0) side = MathHelper.Sign(dir.Y);
                 if (mText.Rotation > 90.0 && mText.Rotation <= 270.0) side *= -1;
 
                 if (side >= 0)
@@ -640,9 +619,9 @@ public class Leader :
                 break;
 
             case EntityType.Text:
-                Text text = (Text) this.annotation;
+                Text text = (Text)this.annotation;
                 side = MathHelper.Sign(dir.X);
-                if(side == 0) side = MathHelper.Sign(dir.Y);
+                if (side == 0) side = MathHelper.Sign(dir.Y);
                 if (text.Rotation > 90.0 && text.Rotation <= 270.0) side *= -1;
 
                 if (side >= 0)
@@ -694,14 +673,14 @@ public class Leader :
                 break;
 
             case EntityType.Insert:
-                Insert ins = (Insert) this.annotation;
+                Insert ins = (Insert)this.annotation;
                 position = MathHelper.Transform(ins.Position, this.Normal, out _);
                 this.Hook = position - this.offset;
                 ins.Color = textColor.IsByBlock ? AciColor.ByLayer : textColor;
                 break;
 
             case EntityType.Tolerance:
-                Tolerance tol = (Tolerance) this.annotation;
+                Tolerance tol = (Tolerance)this.annotation;
                 position = MathHelper.Transform(tol.Position, this.Normal, out _);
                 this.Hook = position - this.offset;
                 tol.Color = textColor.IsByBlock ? AciColor.ByLayer : textColor;
@@ -722,31 +701,31 @@ public class Leader :
         DimensionStyleTextVerticalPlacement textVerticalPlacement = this.Style.TextVerticalPlacement;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextVerticalPlacement, out styleOverride))
         {
-            textVerticalPlacement = (DimensionStyleTextVerticalPlacement) styleOverride.Value;
+            textVerticalPlacement = (DimensionStyleTextVerticalPlacement)styleOverride.Value;
         }
 
         double textGap = this.Style.TextOffset;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
         {
-            textGap = (double) styleOverride.Value;
+            textGap = (double)styleOverride.Value;
         }
 
         double dimScale = this.Style.DimScaleOverall;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
         {
-            dimScale = (double) styleOverride.Value;
+            dimScale = (double)styleOverride.Value;
         }
 
         double textHeight = this.Style.TextHeight;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextHeight, out styleOverride))
         {
-            textHeight = (double) styleOverride.Value;
+            textHeight = (double)styleOverride.Value;
         }
 
         AciColor textColor = this.Style.TextColor;
         if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextColor, out styleOverride))
         {
-            textColor = (AciColor) styleOverride.Value;
+            textColor = (AciColor)styleOverride.Value;
         }
 
         Vector2 hook = this.Hook;
@@ -759,9 +738,9 @@ public class Leader :
         switch (this.annotation.Type)
         {
             case EntityType.MText:
-                MText mText = (MText) this.annotation;
+                MText mText = (MText)this.annotation;
                 side = MathHelper.Sign(dir.X);
-                if(side == 0) side = MathHelper.Sign(dir.Y);
+                if (side == 0) side = MathHelper.Sign(dir.Y);
                 if (mText.Rotation > 90.0 && mText.Rotation <= 270.0) side *= -1;
 
                 if (side >= 0)
@@ -807,9 +786,9 @@ public class Leader :
                 break;
 
             case EntityType.Text:
-                Text text = (Text) this.annotation;
+                Text text = (Text)this.annotation;
                 side = MathHelper.Sign(dir.X);
-                if(side == 0) side = MathHelper.Sign(dir.Y);
+                if (side == 0) side = MathHelper.Sign(dir.Y);
                 if (text.Rotation > 90.0 && text.Rotation <= 270.0) side *= -1;
 
                 if (side >= 0)
@@ -860,14 +839,14 @@ public class Leader :
                 break;
 
             case EntityType.Insert:
-                Insert ins = (Insert) this.annotation;
+                Insert ins = (Insert)this.annotation;
                 position = hook + this.offset;
                 ins.Position = MathHelper.Transform(position, this.Normal, this.elevation);
                 ins.Color = textColor.IsByBlock ? AciColor.ByLayer : textColor;
                 break;
 
             case EntityType.Tolerance:
-                Tolerance tol = (Tolerance) this.annotation;
+                Tolerance tol = (Tolerance)this.annotation;
                 position = hook + this.offset;
                 tol.Position = MathHelper.Transform(position, this.Normal, this.elevation);
                 tol.Color = textColor.IsByBlock ? AciColor.ByLayer : textColor;
@@ -927,10 +906,6 @@ public class Leader :
         };
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -978,21 +953,21 @@ public class Leader :
         Leader entity = new Leader(this.vertexes)
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
             //Leader properties
             Elevation = this.elevation,
-            Style = (DimensionStyle) this.style.Clone(),
+            Style = (DimensionStyle)this.style.Clone(),
             ShowArrowhead = this.showArrowhead,
             PathType = this.pathType,
             LineColor = this.lineColor,
-            Annotation = (EntityObject) this.annotation?.Clone(),
+            Annotation = (EntityObject)this.annotation?.Clone(),
             Offset = this.offset,
             hasHookline = this.hasHookline
         };
@@ -1005,15 +980,11 @@ public class Leader :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
-
-    #region Dimension style overrides events
 
     private void StyleOverrides_BeforeAddItem(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e)
     {
@@ -1039,6 +1010,4 @@ public class Leader :
     {
         this.OnDimensionStyleOverrideRemovedEvent(e.Item);
     }
-
-    #endregion
 }

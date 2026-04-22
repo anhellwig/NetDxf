@@ -30,15 +30,9 @@ namespace netDxf.Objects;
 internal class DictionaryObject :
     DxfObject
 {
-    #region private fields
-
     private readonly Dictionary<string, string> entries;
     private bool isHardOwner;
     private DictionaryCloningFlags cloning;
-
-    #endregion
-
-    #region private fields
 
     public DictionaryObject(DxfObject owner)
         : base(DxfObjectCode.Dictionary)
@@ -48,10 +42,6 @@ internal class DictionaryObject :
         this.entries = new Dictionary<string, string>();
         this.Owner = owner;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the entries dictionary (key: owner entry handle, value: name)
@@ -78,6 +68,4 @@ internal class DictionaryObject :
         get { return this.cloning; }
         set { this.cloning = value; }
     }
-
-    #endregion
 }

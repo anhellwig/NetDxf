@@ -36,8 +36,6 @@ namespace netDxf.Collections;
 public sealed class MLineStyles :
     TableObjects<MLineStyle>
 {
-    #region constructor
-
     internal MLineStyles(DxfDocument document)
         : this(document, null)
     {
@@ -47,10 +45,6 @@ public sealed class MLineStyles :
         : base(document, DxfObjectCode.MLineStyleDictionary, handle)
     {
     }
-
-    #endregion
-
-    #region override methods
 
     /// <summary>
     /// Adds a multiline style to the list.
@@ -157,10 +151,6 @@ public sealed class MLineStyles :
         return true;
     }
 
-    #endregion
-
-    #region MLineStyle events
-
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
         if (this.Contains(e.NewValue))
@@ -169,7 +159,7 @@ public sealed class MLineStyles :
         }
 
         this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (MLineStyle) sender);
+        this.List.Add(e.NewValue, (MLineStyle)sender);
 
         List<DxfObjectReference> refs = this.GetReferences(sender.Name);
         this.References.Remove(sender.Name);
@@ -195,6 +185,4 @@ public sealed class MLineStyles :
     {
         this.Owner.Linetypes.References[e.Item.Linetype.Name].Remove(sender);
     }
-
-    #endregion
 }

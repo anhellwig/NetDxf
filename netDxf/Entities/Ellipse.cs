@@ -36,8 +36,6 @@ namespace netDxf.Entities;
 public class Ellipse :
     EntityObject
 {
-    #region private classes
-
     private static class ConicThroughFivePoints
     {
         private static double[] CoefficientsLine(Vector2 p1, Vector2 p2)
@@ -103,7 +101,7 @@ public class Ellipse :
 
             double lambda = Lambda(alphaBeta, gammaDelta, point5);
             if (double.IsNaN(lambda))
-            { 
+            {
                 // conic coefficients cannot be found, duplicate points
                 return null;
             }
@@ -120,7 +118,7 @@ public class Ellipse :
         }
 
         public static bool EllipseProperties(Vector2 point1, Vector2 point2, Vector2 point3, Vector2 point4, Vector2 point5, out Vector2 center, out double semiMajorAxis, out double semiMinorAxis, out double rotation)
-        {         
+        {
             center = Vector2.NaN;
             semiMajorAxis = double.NaN;
             semiMinorAxis = double.NaN;
@@ -140,7 +138,7 @@ public class Ellipse :
             double f = coefficients[5];
 
             double q = b * b - 4 * a * c;
-                       
+
             if (q >= 0)
             {
                 // not an ellipse
@@ -187,10 +185,6 @@ public class Ellipse :
         }
     }
 
-    #endregion
-
-    #region private fields
-
     private Vector3 center;
     private double majorAxis;
     private double minorAxis;
@@ -198,10 +192,6 @@ public class Ellipse :
     private double startAngle;
     private double endAngle;
     private double thickness;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Ellipse</c> class.
@@ -265,10 +255,6 @@ public class Ellipse :
         this.rotation = 0.0;
         this.thickness = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the ellipse <see cref="Vector3">center</see> in world coordinates.
@@ -343,10 +329,6 @@ public class Ellipse :
     {
         get { return MathHelper.IsEqual(this.startAngle, this.endAngle); }
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Sets the ellipse major and minor axis from the two parameters.
@@ -441,7 +423,7 @@ public class Ellipse :
             }
             steps = precision - 1;
         }
-       
+
         double delta = (end - start) / steps;
 
         for (int i = 0; i < precision; i++)
@@ -470,11 +452,11 @@ public class Ellipse :
         Vector3 ocsCenter = MathHelper.Transform(this.center, this.Normal, CoordinateSystem.World, CoordinateSystem.Object);
         Polyline2D poly = new Polyline2D
         {
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             Elevation = ocsCenter.Z,
@@ -489,10 +471,6 @@ public class Ellipse :
 
         return poly;
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -513,13 +491,13 @@ public class Ellipse :
         Vector2 p2 = new Vector2(semiMajorAxis, semiMinorAxis);
         Vector2 p3 = new Vector2(-semiMajorAxis, -semiMinorAxis);
         Vector2 p4 = new Vector2(semiMajorAxis, -semiMinorAxis);
-        List<Vector2> ocsPoints = MathHelper.Transform(new[] {p1, p2, p3, p4}, this.Rotation * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
+        List<Vector2> ocsPoints = MathHelper.Transform(new[] { p1, p2, p3, p4 }, this.Rotation * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
 
         Vector3 p1Prime = new Vector3(ocsPoints[0].X, ocsPoints[0].Y, 0.0);
         Vector3 p2Prime = new Vector3(ocsPoints[1].X, ocsPoints[1].Y, 0.0);
         Vector3 p3Prime = new Vector3(ocsPoints[2].X, ocsPoints[2].Y, 0.0);
         Vector3 p4Prime = new Vector3(ocsPoints[3].X, ocsPoints[3].Y, 0.0);
-        List<Vector3> wcsPoints = MathHelper.Transform(new[] {p1Prime, p2Prime, p3Prime, p4Prime}, this.Normal, CoordinateSystem.Object, CoordinateSystem.World);
+        List<Vector3> wcsPoints = MathHelper.Transform(new[] { p1Prime, p2Prime, p3Prime, p4Prime }, this.Normal, CoordinateSystem.Object, CoordinateSystem.World);
         for (int i = 0; i < wcsPoints.Count; i++)
         {
             wcsPoints[i] += this.Center;
@@ -535,7 +513,7 @@ public class Ellipse :
         }
 
         List<Vector3> rectPoints = MathHelper.Transform(wcsPoints, newNormal, CoordinateSystem.World, CoordinateSystem.Object);
-        
+
         // corners of the transformed rectangle that circumscribe the new ellipse        
         Vector2 pointA = new Vector2(rectPoints[0].X, rectPoints[0].Y);
         Vector2 pointB = new Vector2(rectPoints[1].X, rectPoints[1].Y);
@@ -562,12 +540,12 @@ public class Ellipse :
 
         // find the fifth point in the ellipse
         Vector2 pointZ = MathHelper.FindIntersection(pointM, pointX - pointM, pointN, pointY - pointN);
-        if(Vector2.IsNaN(pointZ))
+        if (Vector2.IsNaN(pointZ))
         {
             Debug.Assert(false, "The transformation cannot be applied.");
             return;
         }
-        
+
         Vector3 oldNormal = this.Normal;
         double oldRotation = this.Rotation * MathHelper.DegToRad;
 
@@ -635,11 +613,11 @@ public class Ellipse :
         Ellipse entity = new Ellipse
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -655,11 +633,9 @@ public class Ellipse :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

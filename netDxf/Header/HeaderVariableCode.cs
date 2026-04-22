@@ -189,7 +189,7 @@ public static class HeaderVariableCode
     /// <summary>
     /// Controls if the text will be mirrored during a symmetry.
     /// </summary>
-    public const string MirrText  = "$MIRRTEXT";
+    public const string MirrText = "$MIRRTEXT";
 
     /// <summary>
     /// Controls the <see cref="PointShape">shape</see> to draw a point entity.

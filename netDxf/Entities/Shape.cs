@@ -35,10 +35,9 @@ namespace netDxf.Entities;
 public class Shape :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void StyleChangedEventHandler(Shape sender, TableObjectChangedEventArgs<ShapeStyle> e);
     public event StyleChangedEventHandler StyleChanged;
+
     protected virtual ShapeStyle OnStyleChangedEvent(ShapeStyle oldStyle, ShapeStyle newStyle)
     {
         StyleChangedEventHandler ae = this.StyleChanged;
@@ -51,10 +50,6 @@ public class Shape :
         return newStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private string name;
     private ShapeStyle style;
     private Vector3 position;
@@ -64,16 +59,12 @@ public class Shape :
     private double widthFactor;
     private double thickness;
 
-    #endregion
-
-    #region constructors
-
     /// <summary>
     /// Initializes a new instance of the <c>Shape</c> class.
     /// </summary>
     /// <param name="name">Name of the shape which geometry is defined in the shape <see cref="ShapeStyle">style</see>.</param>
     /// <param name="style">Shape <see cref="ShapeStyle">style</see>.</param>
-    public Shape(string name, ShapeStyle style) 
+    public Shape(string name, ShapeStyle style)
         : this(name, style, Vector3.Zero, 1.0, 0.0)
     {
     }
@@ -86,7 +77,7 @@ public class Shape :
     /// <param name="position">Shape insertion point.</param>
     /// <param name="size">Shape size.</param>
     /// <param name="rotation">Shape rotation.</param>
-    public Shape(string name, ShapeStyle style, Vector3 position, double size, double rotation) 
+    public Shape(string name, ShapeStyle style, Vector3 position, double size, double rotation)
         : base(EntityType.Shape, DxfObjectCode.Shape)
     {
         if (string.IsNullOrEmpty(name))
@@ -106,10 +97,6 @@ public class Shape :
         this.widthFactor = 1.0;
         this.thickness = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the shape name.
@@ -218,10 +205,6 @@ public class Shape :
         get { return this.thickness; }
         set { this.thickness = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -354,6 +337,4 @@ public class Shape :
 
         return entity;
     }
-
-    #endregion
 }

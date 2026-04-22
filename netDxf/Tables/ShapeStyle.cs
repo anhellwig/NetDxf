@@ -37,16 +37,11 @@ namespace netDxf.Tables;
 public class ShapeStyle :
     TableObject
 {
-    #region private fields
 
     private string shapeFile;
     private readonly double size;
     private readonly double widthFactor;
     private readonly double obliqueAngle;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Default text style font.
@@ -59,13 +54,9 @@ public class ShapeStyle :
     /// <remarks>AutoCad stores the shapes for the predefined complex linetypes in the ltypeshp.shx file.</remarks>
     internal static ShapeStyle Default
     {
-        get { return new ShapeStyle("ltypeshp", ShapeStyle.DefaultShapeFile);}
+        get { return new ShapeStyle("ltypeshp", ShapeStyle.DefaultShapeFile); }
     }
 
-    #endregion
-
-    #region constructors
-    
     /// <summary>
     /// Initializes a new instance of the <c>ShapeStyle</c> class.
     /// </summary>
@@ -94,10 +85,6 @@ public class ShapeStyle :
         this.widthFactor = widthFactor;
         this.obliqueAngle = obliqueAngle;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the shape SHX file name.
@@ -157,10 +144,6 @@ public class ShapeStyle :
         internal set { base.Owner = value; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Gets the list of shapes names defined in a SHX file.
     /// </summary>
@@ -188,7 +171,7 @@ public class ShapeStyle :
             StringBuilder sb = new StringBuilder(21);
             for (int i = 0; i < 21; i++)
             {
-                sb.Append((char) sentinel[i]);
+                sb.Append((char)sentinel[i]);
             }
 
             if (sb.ToString() != "AutoCAD-86 shapes 1.0")
@@ -282,10 +265,6 @@ public class ShapeStyle :
         return false;
     }
 
-    #endregion
-
-    #region internal methods
-
     /// <summary>
     /// Gets the number of the shape with the specified name.
     /// </summary>
@@ -325,7 +304,7 @@ public class ShapeStyle :
             StringBuilder sb = new StringBuilder(21);
             for (int i = 0; i < 21; i++)
             {
-                sb.Append((char) sentinel[i]);
+                sb.Append((char)sentinel[i]);
             }
 
             if (sb.ToString() != "AutoCAD-86 shapes 1.0")
@@ -394,7 +373,7 @@ public class ShapeStyle :
             StringBuilder sb = new StringBuilder(21);
             for (int i = 0; i < 21; i++)
             {
-                sb.Append((char) sentinel[i]);
+                sb.Append((char)sentinel[i]);
             }
 
             if (sb.ToString() != "AutoCAD-86 shapes 1.0")
@@ -436,10 +415,6 @@ public class ShapeStyle :
         return string.Empty;
     }
 
-    #endregion
-
-    #region private methods
-
     private static string NullTerminatedString(BinaryReader reader, Encoding encoding)
     {
         byte c = reader.ReadByte();
@@ -451,13 +426,6 @@ public class ShapeStyle :
         }
         return encoding.GetString(bytes.ToArray(), 0, bytes.Count);
     }
-
-    #endregion
-
-    #region Methods to read the shape info from .SHP files
-
-    #region public methods
-
     ///// <summary>
     ///// Gets the list of shapes names defined in a SHP file.
     ///// </summary>
@@ -623,10 +591,6 @@ public class ShapeStyle :
 
     //}
 
-    #endregion
-
-    #region internal methods
-
     ///// <summary>
     ///// Gets the number of the shape with the specified name.
     ///// </summary>
@@ -744,13 +708,6 @@ public class ShapeStyle :
 
     //    return string.Empty;
     //}
-
-    #endregion
-
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
     /// </summary>
@@ -806,6 +763,4 @@ public class ShapeStyle :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

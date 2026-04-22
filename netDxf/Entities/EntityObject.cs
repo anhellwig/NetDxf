@@ -37,10 +37,9 @@ public abstract class EntityObject :
     DxfObject,
     ICloneable
 {
-    #region delegates and events
-
     public delegate void LayerChangedEventHandler(EntityObject sender, TableObjectChangedEventArgs<Layer> e);
     public event LayerChangedEventHandler LayerChanged;
+
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = this.LayerChanged;
@@ -55,6 +54,7 @@ public abstract class EntityObject :
 
     public delegate void LinetypeChangedEventHandler(EntityObject sender, TableObjectChangedEventArgs<Linetype> e);
     public event LinetypeChangedEventHandler LinetypeChanged;
+
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = this.LinetypeChanged;
@@ -67,10 +67,6 @@ public abstract class EntityObject :
         return newLinetype;
     }
 
-    #endregion
-
-    #region private fields
-
     private readonly EntityType type;
     private AciColor color;
     private Layer layer;
@@ -81,10 +77,6 @@ public abstract class EntityObject :
     private bool isVisible;
     private Vector3 normal;
     private readonly List<DxfObject> reactors;
-
-    #endregion
-
-    #region constructors
 
     protected EntityObject(EntityType type, string dxfCode)
         : base(dxfCode)
@@ -100,10 +92,6 @@ public abstract class EntityObject :
         this.normal = Vector3.UnitZ;
         this.reactors = new List<DxfObject>();
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets the list of DXF objects that has been attached to this entity.
@@ -232,13 +220,9 @@ public abstract class EntityObject :
     /// </summary>
     public new Block Owner
     {
-        get { return (Block) base.Owner; }
+        get { return (Block)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region internal methods
 
     internal void AddReactor(DxfObject o)
     {
@@ -249,10 +233,6 @@ public abstract class EntityObject :
     {
         return this.reactors.Remove(o);
     }
-
-    #endregion
-
-    #region public methods
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -277,10 +257,6 @@ public abstract class EntityObject :
         this.TransformBy(m, v);
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
     /// </summary>
@@ -290,15 +266,9 @@ public abstract class EntityObject :
         return this.type.ToString();
     }
 
-    #endregion
-
-    #region ICloneable
-
     /// <summary>
     /// Creates a new entity that is a copy of the current instance.
     /// </summary>
     /// <returns>A new entity that is a copy of this instance.</returns>
     public abstract object Clone();
-
-    #endregion
 }

@@ -32,8 +32,6 @@ namespace netDxf.Tables;
 public class View :
     TableObject
 {
-    #region private fields
-
     private Vector3 target;
     private Vector3 camera;
     private double height;
@@ -43,14 +41,6 @@ public class View :
     private double fov;
     private double frontClippingPlane;
     private double backClippingPlane;
-
-    #endregion
-
-    #region constants
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>View</c> class.
@@ -79,10 +69,6 @@ public class View :
         this.frontClippingPlane = 0.0;
         this.backClippingPlane = 0.0;
     }
-
-    #endregion
-
-    #region public properties
 
     public Vector3 Target
     {
@@ -143,13 +129,9 @@ public class View :
     /// </summary>
     public new Views Owner
     {
-        get { return (Views) base.Owner; }
+        get { return (Views)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -217,6 +199,4 @@ public class View :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

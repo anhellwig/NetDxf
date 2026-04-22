@@ -36,10 +36,9 @@ namespace netDxf.Objects;
 public class Group :
     TableObject
 {
-    #region delegates and events
-
     public delegate void EntityAddedEventHandler(Group sender, GroupEntityChangeEventArgs e);
     public event EntityAddedEventHandler EntityAdded;
+
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
         EntityAddedEventHandler ae = this.EntityAdded;
@@ -49,6 +48,7 @@ public class Group :
 
     public delegate void EntityRemovedEventHandler(Group sender, GroupEntityChangeEventArgs e);
     public event EntityRemovedEventHandler EntityRemoved;
+
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
         EntityRemovedEventHandler ae = this.EntityRemoved;
@@ -56,18 +56,10 @@ public class Group :
             ae(this, new GroupEntityChangeEventArgs(item));
     }
 
-    #endregion
-
-    #region private fields
-
     private string description;
     private bool isSelectable;
     private bool isUnnamed;
     private readonly EntityCollection entities;
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initialized a new unnamed empty group.
@@ -142,10 +134,6 @@ public class Group :
         this.entities.RemoveItem += this.Entities_RemoveItem;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets the name of the table object.
     /// </summary>
@@ -204,13 +192,9 @@ public class Group :
     /// </summary>
     public new Groups Owner
     {
-        get { return (Groups) base.Owner; }
+        get { return (Groups)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -258,7 +242,7 @@ public class Group :
         EntityObject[] refs = new EntityObject[this.entities.Count];
         for (int i = 0; i < this.entities.Count; i++)
         {
-            refs[i] = (EntityObject) this.entities[i].Clone();
+            refs[i] = (EntityObject)this.entities[i].Clone();
         }
 
         Group copy = new Group(newName, refs)
@@ -283,10 +267,6 @@ public class Group :
     {
         return this.Clone(this.IsUnnamed ? string.Empty : this.Name);
     }
-
-    #endregion
-
-    #region Entities collection events
 
     private void Entities_BeforeAddItem(EntityCollection sender, EntityCollectionEventArgs e)
     {
@@ -320,6 +300,4 @@ public class Group :
         e.Item.RemoveReactor(this);
         this.OnEntityRemovedEvent(e.Item);
     }
-
-    #endregion
 }

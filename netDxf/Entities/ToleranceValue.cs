@@ -33,15 +33,9 @@ namespace netDxf.Entities;
 public class ToleranceValue :
     ICloneable
 {
-    #region private fields
-
     private bool showDiameterSymbol;
     private string tolerance;
     private ToleranceMaterialCondition materialCondition;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>ToleranceValue</c> class.
@@ -65,10 +59,6 @@ public class ToleranceValue :
         this.tolerance = string.IsNullOrEmpty(value) ? string.Empty : value;
         this.materialCondition = materialCondition;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets if the tolerance diameter symbol will be shown.
@@ -97,10 +87,6 @@ public class ToleranceValue :
         set { this.materialCondition = value; }
     }
 
-    #endregion
-
-    #region ICloneable
-
     /// <summary>
     /// Creates a new ToleranceValue that is a copy of the current instance.
     /// </summary>
@@ -114,6 +100,4 @@ public class ToleranceValue :
             MaterialCondition = this.materialCondition
         };
     }
-
-    #endregion
 }

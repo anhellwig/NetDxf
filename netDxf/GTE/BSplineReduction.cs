@@ -74,11 +74,11 @@ public class BSplineReduction
     private BSplineReduction()
     {
         this.degree = 0;
-        this.quantity = new[] {0, 0};
-        this.numKnots = new[] {0, 0};
-        this.mBasis = new[] {0, 0};
+        this.quantity = new[] { 0, 0 };
+        this.numKnots = new[] { 0, 0 };
+        this.mBasis = new[] { 0, 0 };
         this.knot = new double[2][];
-        this.mIndex = new[] {0, 0};
+        this.mIndex = new[] { 0, 0 };
     }
 
     public BSplineReduction(Vector3[] inControls, int degree, double fraction)
@@ -89,7 +89,7 @@ public class BSplineReduction
         Debug.Assert(numSamples >= 2 && 1 <= degree && degree < numSamples, "Invalid input.");
 
         // Clamp the number of control points to [degree+1,quantity-1].
-        int numControls = (int) Math.Round(fraction * numSamples);
+        int numControls = (int)Math.Round(fraction * numSamples);
         if (numControls >= numSamples)
         {
             this.controlData = inControls;
@@ -184,8 +184,8 @@ public class BSplineReduction
                 double tmin1 = this.MinSupport(1, i1);
                 double tmax1 = this.MaxSupport(1, i1);
 
-                double[] interval0 = {tmin0, tmax0};
-                double[] interval1 = {tmin1, tmax1};
+                double[] interval0 = { tmin0, tmax0 };
+                double[] interval1 = { tmin1, tmax1 };
                 FIQueryIntervals result = new FIQueryIntervals(interval0, interval1);
                 if (result.NumIntersections == 2)
                 {

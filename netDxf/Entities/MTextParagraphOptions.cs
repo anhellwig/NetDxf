@@ -33,22 +33,16 @@ namespace netDxf.Entities;
 /// <remarks>Old DXF versions might not support all available formatting codes.</remarks>
 public class MTextParagraphOptions
 {
-    #region private fields
-
     private double heightFactor;
     private MTextParagraphAlignment alignment;
     private MTextParagraphVerticalAlignment verticalAlignment;
-    private double spaceBefore ;
+    private double spaceBefore;
     private double spaceAfter;
     private double firstLineIndent;
     private double leftIndent;
     private double rightIndent;
     private double lineSpacing;
     private MTextLineSpacingStyle lineSpacingStyle;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>MTextParagraphOptions</c> class.
@@ -66,10 +60,6 @@ public class MTextParagraphOptions
         this.lineSpacing = 1.0;
         this.lineSpacingStyle = MTextLineSpacingStyle.Default;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the paragraph height factor.
@@ -130,7 +120,7 @@ public class MTextParagraphOptions
                 if (value < 0.25 || value > 4.0)
                     throw new ArgumentOutOfRangeException(nameof(value), value, "The paragraph spacing valid values range from 0.25 to 4.0");
                 this.spaceBefore = value;
-            }                
+            }
         }
     }
 
@@ -239,6 +229,4 @@ public class MTextParagraphOptions
         get { return this.lineSpacingStyle; }
         set { this.lineSpacingStyle = value; }
     }
-
-    #endregion
 }

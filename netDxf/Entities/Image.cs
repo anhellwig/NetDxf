@@ -36,10 +36,9 @@ namespace netDxf.Entities;
 public class Image :
     EntityObject
 {
-    #region delegates and events
-
     public delegate void ImageDefinitionChangedEventHandler(Image sender, TableObjectChangedEventArgs<ImageDefinition> e);
     public event ImageDefinitionChangedEventHandler ImageDefinitionChanged;
+
     protected virtual ImageDefinition OnImageDefinitionChangedEvent(ImageDefinition oldImageDefinition, ImageDefinition newImageDefinition)
     {
         ImageDefinitionChangedEventHandler ae = this.ImageDefinitionChanged;
@@ -51,10 +50,6 @@ public class Image :
         }
         return newImageDefinition;
     }
-
-    #endregion
-
-    #region private fields
 
     private Vector3 position;
     private Vector2 uvector;
@@ -68,10 +63,6 @@ public class Image :
     private short fade;
     private ImageDisplayFlags displayOptions;
     private ClippingBoundary clippingBoundary;
-
-    #endregion
-
-    #region constructors
 
     internal Image()
         : base(EntityType.Image, DxfObjectCode.Image)
@@ -143,10 +134,6 @@ public class Image :
         this.displayOptions = ImageDisplayFlags.ShowImage | ImageDisplayFlags.ShowImageWhenNotAlignedWithScreen | ImageDisplayFlags.UseClippingBoundary;
         this.clippingBoundary = new ClippingBoundary(0, 0, imageDefinition.Width, imageDefinition.Height);
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the image <see cref="Vector3">position</see> in world coordinates.
@@ -338,10 +325,6 @@ public class Image :
         set { this.clippingBoundary = value ?? new ClippingBoundary(0, 0, this.Definition.Width, this.Definition.Height); }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -367,7 +350,7 @@ public class Image :
         v = transformation * v;
         v = transWO * v;
         Vector2 newUvector = new Vector2(v.X, v.Y);
-        
+
         double newWidth;
         if (Vector2.Equals(Vector2.Zero, newUvector))
         {
@@ -412,11 +395,11 @@ public class Image :
         Image entity = new Image
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -427,22 +410,20 @@ public class Image :
             Uvector = this.uvector,
             Vvector = this.vvector,
             //Rotation = this.rotation,
-            Definition = (ImageDefinition) this.imageDefinition.Clone(),
+            Definition = (ImageDefinition)this.imageDefinition.Clone(),
             Clipping = this.clipping,
             Brightness = this.brightness,
             Contrast = this.contrast,
             Fade = this.fade,
             DisplayOptions = this.displayOptions,
-            ClippingBoundary = (ClippingBoundary) this.clippingBoundary.Clone()
+            ClippingBoundary = (ClippingBoundary)this.clippingBoundary.Clone()
         };
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

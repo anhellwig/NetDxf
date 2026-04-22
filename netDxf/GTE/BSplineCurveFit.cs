@@ -227,7 +227,7 @@ public class BSplineCurveFit
         Vector3 source = this.controlData[imin];
         double basisValue = this.basisFunction.GetValue(order, imin);
         value = basisValue * source;
-        
+
         for (int i = imin + 1; i <= imax; i++)
         {
             source = this.controlData[i];

@@ -39,8 +39,6 @@ public class Layout :
     TableObject,
     IComparable<Layout>
 {
-    #region private fields
-
     private PlotSettings plot;
     private Vector2 minLimit;
     private Vector2 maxLimit;
@@ -55,10 +53,6 @@ public class Layout :
     private Viewport viewport;
     private readonly bool isPaperSpace;
     private Block associatedBlock;
-
-    #endregion
-
-    #region constants
 
     /// <summary>
     /// Layout ModelSpace name.
@@ -75,10 +69,6 @@ public class Layout :
     {
         get { return new Layout(ModelSpaceName, Block.ModelSpace, new PlotSettings()); }
     }
-
-    #endregion
-
-    #region constructor
 
     /// <summary>
     /// Initializes a new layout.
@@ -131,10 +121,6 @@ public class Layout :
         this.xAxis = Vector3.UnitX;
         this.yAxis = Vector3.UnitY;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the tab order.
@@ -271,7 +257,7 @@ public class Layout :
     /// </summary>
     public new Layouts Owner
     {
-        get { return (Layouts) base.Owner; }
+        get { return (Layouts)base.Owner; }
         internal set { base.Owner = value; }
     }
 
@@ -283,10 +269,6 @@ public class Layout :
         get { return this.associatedBlock; }
         internal set { this.associatedBlock = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -339,7 +321,7 @@ public class Layout :
             throw new ArgumentException("The layout name \"Model\" is reserved for the ModelSpace.");
         }
 
-        Layout copy = new Layout(newName, null, (PlotSettings) this.plot.Clone())
+        Layout copy = new Layout(newName, null, (PlotSettings)this.plot.Clone())
         {
             TabOrder = this.tabOrder,
             MinLimit = this.minLimit,
@@ -351,7 +333,7 @@ public class Layout :
             UcsOrigin = this.origin,
             UcsXAxis = this.xAxis,
             UcsYAxis = this.yAxis,
-            Viewport = (Viewport) this.viewport.Clone()
+            Viewport = (Viewport)this.viewport.Clone()
         };
 
         foreach (XData data in this.XData.Values)
@@ -394,10 +376,6 @@ public class Layout :
         return base.AssignHandle(entityNumber);
     }
 
-    #endregion
-
-    #region implements IComparable
-
     /// <summary>
     /// Compares the current object with another object of the same type.
     /// </summary>
@@ -416,6 +394,4 @@ public class Layout :
 
         return this.tabOrder.CompareTo(other.tabOrder);
     }
-
-    #endregion
 }

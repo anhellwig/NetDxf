@@ -35,10 +35,9 @@ public class MLineStyleElement :
     IComparable<MLineStyleElement>,
     ICloneable
 {
-    #region delegates and events
-
     public delegate void LinetypeChangedEventHandler(MLineStyleElement sender, TableObjectChangedEventArgs<Linetype> e);
     public event LinetypeChangedEventHandler LinetypeChanged;
+
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = this.LinetypeChanged;
@@ -51,17 +50,9 @@ public class MLineStyleElement :
         return newLinetype;
     }
 
-    #endregion
-
-    #region private fields
-
     private double offset;
     private AciColor color;
     private Linetype linetype;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>MLineStyleElement</c> class.
@@ -84,10 +75,6 @@ public class MLineStyleElement :
         this.color = color;
         this.linetype = linetype;
     }
-
-    #endregion
-
-    #region public properties
 
     /// <summary>
     /// Gets or sets the element offset.
@@ -129,10 +116,6 @@ public class MLineStyleElement :
         }
     }
 
-    #endregion
-
-    #region implements IComparable
-
     /// <summary>
     /// Compares the current object with another object of the same type.
     /// </summary>
@@ -173,7 +156,7 @@ public class MLineStyleElement :
             return false;
         }
 
-        return this.Equals((MLineStyleElement) other);
+        return this.Equals((MLineStyleElement)other);
     }
 
     /// <summary>
@@ -203,10 +186,6 @@ public class MLineStyleElement :
         return this.Offset.GetHashCode();
     }
 
-    #endregion
-
-    #region implements ICloneable
-
     /// <summary>
     /// Creates a MLineStyleElement that is a copy of the current instance.
     /// </summary>
@@ -215,14 +194,10 @@ public class MLineStyleElement :
     {
         return new MLineStyleElement(this.offset)
         {
-            Color = (AciColor) this.Color.Clone(),
-            Linetype = (Linetype) this.linetype.Clone()
+            Color = (AciColor)this.Color.Clone(),
+            Linetype = (Linetype)this.linetype.Clone()
         };
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
@@ -232,6 +207,4 @@ public class MLineStyleElement :
     {
         return string.Format("{0}, color:{1}, line type:{2}", this.offset, this.color, this.linetype);
     }
-
-    #endregion
 }

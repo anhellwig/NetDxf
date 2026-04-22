@@ -90,7 +90,6 @@ namespace netDxf.Entities;
 public class MText :
     EntityObject
 {
-    #region delegates and events
 
     public delegate void TextStyleChangedEventHandler(MText sender, TableObjectChangedEventArgs<TextStyle> e);
     public event TextStyleChangedEventHandler TextStyleChanged;
@@ -106,10 +105,6 @@ public class MText :
         return newTextStyle;
     }
 
-    #endregion
-
-    #region private fields
-
     private Vector3 position;
     private double rectangleWidth;
     private double height;
@@ -120,10 +115,6 @@ public class MText :
     private MTextAttachmentPoint attachmentPoint;
     private TextStyle style;
     private string text;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>MText</c> class.
@@ -294,10 +285,6 @@ public class MText :
         this.rotation = 0.0;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets if the text will be mirrored when a symmetry is performed, when the current MText entity does not belong to a DXF document.
     /// </summary>
@@ -350,8 +337,6 @@ public class MText :
             this.lineSpacing = value;
         }
     }
-
-
     /// <summary>
     /// Get or sets the <see cref="MTextLineSpacingStyle">line spacing style</see>.
     /// </summary>
@@ -444,10 +429,6 @@ public class MText :
         set { this.text = value; }
     }
 
-    #endregion
-
-    #region public methods
-
     /// <summary>
     /// Formats a text string to represent a fraction.
     /// </summary>
@@ -460,7 +441,7 @@ public class MText :
     /// </remarks>
     public void WriteFraction(string numerator, string denominator, FractionFormatType fractionType)
     {
-       this.WriteFraction(numerator, denominator, fractionType, null);
+        this.WriteFraction(numerator, denominator, fractionType, null);
     }
 
     /// <summary>
@@ -645,7 +626,7 @@ public class MText :
         }
 
         string codes = string.Empty;
-        
+
         switch (options.Alignment)
         {
             case MTextParagraphAlignment.Left:
@@ -810,10 +791,6 @@ public class MText :
         return rawText.ToString();
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -845,7 +822,7 @@ public class MText :
             new[]
             {
                 Vector2.UnitX, Vector2.UnitY
-            }, 
+            },
             this.Rotation * MathHelper.DegToRad,
             CoordinateSystem.Object, CoordinateSystem.World);
 
@@ -870,7 +847,7 @@ public class MText :
             if (Vector2.CrossProduct(newUvector, newVvector) < 0.0)
             {
                 newRotation += 180;
-                newNormal = -newNormal; 
+                newNormal = -newNormal;
             }
         }
         else
@@ -950,11 +927,11 @@ public class MText :
         MText entity = new MText
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -966,17 +943,15 @@ public class MText :
             LineSpacingStyle = this.lineSpacingStyle,
             RectangleWidth = this.rectangleWidth,
             AttachmentPoint = this.attachmentPoint,
-            Style = (TextStyle) this.style.Clone(),
+            Style = (TextStyle)this.style.Clone(),
             Value = this.text
         };
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

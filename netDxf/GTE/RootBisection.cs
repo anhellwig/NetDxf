@@ -110,7 +110,7 @@ public static class RootsBisection
             }
             return i;
         }
-       
+
         // The interval endpoints are invalid.
         return 0;
     }
@@ -182,4 +182,3 @@ public static class RootsBisection
         return 0;
     }
 };
-

@@ -38,18 +38,12 @@ namespace netDxf.Objects;
 public class ImageDefinition :
     TableObject
 {
-    #region private fields
-
     private string file;
     private int width;
     private int height;
     private ImageResolutionUnits resolutionUnits;
     private double horizontalResolution;
     private double verticalResolution;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>ImageDefinition</c> class.
@@ -231,10 +225,6 @@ public class ImageDefinition :
 
 #endif
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the image file.
     /// </summary>
@@ -362,13 +352,9 @@ public class ImageDefinition :
     /// </summary>
     public new ImageDefinitions Owner
     {
-        get { return (ImageDefinitions) base.Owner; }
+        get { return (ImageDefinitions)base.Owner; }
         internal set { base.Owner = value; }
     }
-
-    #endregion
-
-    #region overrides
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -430,6 +416,4 @@ public class ImageDefinition :
     {
         return this.Clone(this.Name);
     }
-
-    #endregion
 }

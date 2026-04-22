@@ -33,17 +33,11 @@ namespace netDxf.Entities;
 public class Face3D :
     EntityObject
 {
-    #region private fields
-
     private Vector3 firstVertex;
     private Vector3 secondVertex;
     private Vector3 thirdVertex;
     private Vector3 fourthVertex;
     private Face3DEdgeFlags edgeFlags;
-
-    #endregion
-
-    #region constructors
 
     /// <summary>
     /// Initializes a new instance of the <c>Face3D</c> class.
@@ -110,10 +104,6 @@ public class Face3D :
         this.edgeFlags = Face3DEdgeFlags.None;
     }
 
-    #endregion
-
-    #region public properties
-
     /// <summary>
     /// Gets or sets the first Face3D <see cref="Vector3">vertex</see>.
     /// </summary>
@@ -159,10 +149,6 @@ public class Face3D :
         set { this.edgeFlags = value; }
     }
 
-    #endregion
-
-    #region overrides
-
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
     /// </summary>
@@ -193,11 +179,11 @@ public class Face3D :
         Face3D entity = new Face3D
         {
             //EntityObject properties
-            Layer = (Layer) this.Layer.Clone(),
-            Linetype = (Linetype) this.Linetype.Clone(),
-            Color = (AciColor) this.Color.Clone(),
+            Layer = (Layer)this.Layer.Clone(),
+            Linetype = (Linetype)this.Linetype.Clone(),
+            Color = (AciColor)this.Color.Clone(),
             Lineweight = this.Lineweight,
-            Transparency = (Transparency) this.Transparency.Clone(),
+            Transparency = (Transparency)this.Transparency.Clone(),
             LinetypeScale = this.LinetypeScale,
             Normal = this.Normal,
             IsVisible = this.IsVisible,
@@ -211,11 +197,9 @@ public class Face3D :
 
         foreach (XData data in this.XData.Values)
         {
-            entity.XData.Add((XData) data.Clone());
+            entity.XData.Add((XData)data.Clone());
         }
 
         return entity;
     }
-
-    #endregion
 }

@@ -66,9 +66,9 @@ public class BSplineSurfaceFit
 
         this.sampleData = sampleData;
         this.controlData = new Vector3[numControls0 * numControls1];
-        this.degree = new[] {degree0, degree1};
-        this.numSamples = new[] {numSamples0, numSamples1};
-        this.numControls = new[] {numControls0, numControls1};
+        this.degree = new[] { degree0, degree1 };
+        this.numSamples = new[] { numSamples0, numSamples1 };
+        this.numControls = new[] { numControls0, numControls1 };
         this.basisFunctions = new BasisFunction[2];
 
         BasisFunctionInput input = new BasisFunctionInput();
