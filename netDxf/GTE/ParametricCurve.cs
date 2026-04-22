@@ -323,4 +323,4 @@ public abstract class ParametricCurve
 
         return points;
     }
-};
+}

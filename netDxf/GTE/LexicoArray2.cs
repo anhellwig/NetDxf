@@ -80,4 +80,4 @@ public class LexicoArray2
     {
         this.matrix.CopyTo(array, 0);
     }
-};
+}

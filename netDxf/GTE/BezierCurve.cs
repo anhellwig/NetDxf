@@ -191,4 +191,4 @@ public class BezierCurve :
 
         return result;
     }
-};
+}

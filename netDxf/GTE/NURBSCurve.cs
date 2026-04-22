@@ -196,4 +196,4 @@ public class NURBSCurve :
             w += tmp;
         }
     }
-};
+}

@@ -181,4 +181,4 @@ public static class RootsBisection
         // The interval endpoints are invalid.
         return 0;
     }
-};
+}

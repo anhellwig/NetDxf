@@ -241,4 +241,4 @@ public class BSplineCurveFit
         this.Evaluate(t, 0, out Vector3 position);
         return position;
     }
-};
+}

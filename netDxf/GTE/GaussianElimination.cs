@@ -258,4 +258,4 @@ public static class GaussianElimination
             source.CopyTo(target, 0);
         }
     }
-};
+}

@@ -496,4 +496,4 @@ public class BandedMatrix
         }
         return true;
     }
-};
+}

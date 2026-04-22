@@ -1040,4 +1040,4 @@ public static class RootsPolynomial
         }
         return result;
     }
-};
+}

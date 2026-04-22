@@ -136,4 +136,4 @@ public class BSplineCurve :
         }
         return result;
     }
-};
+}

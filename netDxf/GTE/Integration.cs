@@ -248,4 +248,4 @@ public static class Integration
         result *= radius;
         return result;
     }
-};
+}
