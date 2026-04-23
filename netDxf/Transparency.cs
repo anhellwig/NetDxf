@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -44,25 +46,19 @@ public class Transparency :
     /// <summary>
     /// Gets the ByLayer transparency.
     /// </summary>
-    public static Transparency ByLayer
-    {
-        get { return new Transparency { transparency = -1 }; }
-    }
+    public static Transparency ByLayer => new() { transparency = -1 };
 
     /// <summary>
     /// Gets the ByBlock transparency.
     /// </summary>
-    public static Transparency ByBlock
-    {
-        get { return new Transparency { transparency = 100 }; }
-    }
+    public static Transparency ByBlock => new() { transparency = 100 };
 
     /// <summary>
     /// Initializes a new instance of the <c>Transparency</c> class.
     /// </summary>
     public Transparency()
     {
-        this.transparency = -1;
+        transparency = -1;
     }
 
     /// <summary>
@@ -74,28 +70,24 @@ public class Transparency :
     /// </remarks>
     public Transparency(short value)
     {
-        if (value < 0 || value > 90)
+        if (value is < 0 or > 90)
         {
-            throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted transparency values range from 0 to 90.");
+            throw new ArgumentOutOfRangeException(nameof(value), value,
+                "Accepted transparency values range from 0 to 90.");
         }
-        this.transparency = value;
+
+        transparency = value;
     }
 
     /// <summary>
     /// Defines if the transparency is defined by layer.
     /// </summary>
-    public bool IsByLayer
-    {
-        get { return this.transparency == -1; }
-    }
+    public bool IsByLayer => transparency == -1;
 
     /// <summary>
     /// Defines if the transparency is defined by block.
     /// </summary>
-    public bool IsByBlock
-    {
-        get { return this.transparency == 100; }
-    }
+    public bool IsByBlock => transparency == 100;
 
     /// <summary>
     /// Gets or sets the transparency value range from 0 to 90.
@@ -105,14 +97,16 @@ public class Transparency :
     /// </remarks>
     public short Value
     {
-        get { return this.transparency; }
+        get => transparency;
         set
         {
-            if (value < 0 || value > 90)
+            if (value is < 0 or > 90)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted transparency values range from 0 to 90.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "Accepted transparency values range from 0 to 90.");
             }
-            this.transparency = value;
+
+            transparency = value;
         }
     }
 
@@ -129,7 +123,7 @@ public class Transparency :
         }
 
         byte alpha = (byte)(255 * (100 - transparency.Value) / 100.0);
-        byte[] bytes = transparency.IsByBlock ? new byte[] { 0, 0, 0, 1 } : new byte[] { alpha, 0, 0, 2 };
+        byte[] bytes = transparency.IsByBlock ? [0, 0, 0, 1] : [alpha, 0, 0, 2];
         return BitConverter.ToInt32(bytes, 0);
     }
 
@@ -151,14 +145,17 @@ public class Transparency :
         {
             return ByLayer;
         }
+
         if (alpha == 100)
         {
             return ByBlock;
         }
+
         if (alpha < 0)
         {
             return new Transparency(0);
         }
+
         if (alpha > 90)
         {
             return new Transparency(90);
@@ -173,7 +170,7 @@ public class Transparency :
     /// <returns>A new transparency that is a copy of this instance.</returns>
     public object Clone()
     {
-        return FromCadIndex(this.transparency);
+        return FromCadIndex(transparency);
     }
 
     /// <summary>
@@ -188,7 +185,7 @@ public class Transparency :
             return false;
         }
 
-        return other.transparency == this.transparency;
+        return other.transparency == transparency;
     }
 
     /// <summary>
@@ -197,16 +194,16 @@ public class Transparency :
     /// <returns>The string representation.</returns>
     public override string ToString()
     {
-        if (this.transparency == -1)
+        if (transparency == -1)
         {
             return "ByLayer";
         }
 
-        if (this.transparency == 100)
+        if (transparency == 100)
         {
             return "ByBlock";
         }
 
-        return this.transparency.ToString(CultureInfo.CurrentCulture);
+        return transparency.ToString(CultureInfo.CurrentCulture);
     }
 }

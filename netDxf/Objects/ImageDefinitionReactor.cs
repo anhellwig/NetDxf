@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf.Objects;
@@ -28,16 +30,11 @@ namespace netDxf.Objects;
 internal class ImageDefinitionReactor :
     DxfObject
 {
-    private readonly string imageHandle;
-
     public ImageDefinitionReactor(string imageHandle)
         : base(DxfObjectCode.ImageDefReactor)
     {
-        this.imageHandle = imageHandle;
+        ImageHandle = imageHandle;
     }
 
-    public string ImageHandle
-    {
-        get { return this.imageHandle; }
-    }
+    public string ImageHandle { get; }
 }

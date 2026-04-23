@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,28 +38,28 @@ public class Shape :
     EntityObject
 {
     public delegate void StyleChangedEventHandler(Shape sender, TableObjectChangedEventArgs<ShapeStyle> e);
+
     public event StyleChangedEventHandler StyleChanged;
 
     protected virtual ShapeStyle OnStyleChangedEvent(ShapeStyle oldStyle, ShapeStyle newStyle)
     {
-        StyleChangedEventHandler ae = this.StyleChanged;
+        StyleChangedEventHandler ae = StyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<ShapeStyle> eventArgs = new TableObjectChangedEventArgs<ShapeStyle>(oldStyle, newStyle);
+            TableObjectChangedEventArgs<ShapeStyle> eventArgs = new(oldStyle, newStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newStyle;
     }
 
     private string name;
     private ShapeStyle style;
-    private Vector3 position;
     private double size;
     private double rotation;
     private double obliqueAngle;
     private double widthFactor;
-    private double thickness;
 
     /// <summary>
     /// Initializes a new instance of the <c>Shape</c> class.
@@ -84,18 +86,20 @@ public class Shape :
         {
             throw new ArgumentNullException(nameof(name));
         }
+
         this.name = name;
         this.style = style ?? throw new ArgumentNullException(nameof(style));
-        this.position = position;
+        Position = position;
         if (size <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(size), size, "The shape size must be greater than zero.");
         }
+
         this.size = size;
         this.rotation = rotation;
-        this.obliqueAngle = 0.0;
-        this.widthFactor = 1.0;
-        this.thickness = 0.0;
+        obliqueAngle = 0.0;
+        widthFactor = 1.0;
+        Thickness = 0.0;
     }
 
     /// <summary>
@@ -103,7 +107,7 @@ public class Shape :
     /// </summary>
     public string Name
     {
-        get { return this.name; }
+        get => name;
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -111,7 +115,7 @@ public class Shape :
                 throw new ArgumentNullException(nameof(value));
             }
 
-            this.name = value;
+            name = value;
         }
     }
 
@@ -120,25 +124,22 @@ public class Shape :
     /// </summary>
     public ShapeStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnStyleChangedEvent(this.style, value);
+
+            style = OnStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the shape <see cref="Vector3">insertion point</see> in world coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the size of the shape.
@@ -151,14 +152,16 @@ public class Shape :
     /// </remarks>
     public double Size
     {
-        get { return this.size; }
+        get => size;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The shape size must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The shape size must be greater than zero.");
             }
-            this.size = value;
+
+            size = value;
         }
     }
 
@@ -167,8 +170,8 @@ public class Shape :
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -176,8 +179,8 @@ public class Shape :
     /// </summary>
     public double ObliqueAngle
     {
-        get { return this.obliqueAngle; }
-        set { this.obliqueAngle = MathHelper.NormalizeAngle(value); }
+        get => obliqueAngle;
+        set => obliqueAngle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -186,25 +189,22 @@ public class Shape :
     /// <remarks>Width factor values cannot be zero. Default: 1.0.</remarks>
     public double WidthFactor
     {
-        get { return this.widthFactor; }
+        get => widthFactor;
         set
         {
             if (MathHelper.IsZero(value))
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "The shape width factor cannot be zero.");
             }
-            this.widthFactor = value;
+
+            widthFactor = value;
         }
     }
 
     /// <summary>
     /// Gets or set the shape thickness.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -216,37 +216,36 @@ public class Shape :
     {
         bool mirrorShape;
 
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
 
         List<Vector2> uv = MathHelper.Transform(
-            new[]
-            {
-                Vector2.UnitX * this.WidthFactor * this.Size,
-                new Vector2(this.Size * Math.Tan(this.ObliqueAngle * MathHelper.DegToRad), this.Size)
-            },
-            this.Rotation * MathHelper.DegToRad,
+            [
+                Vector2.UnitX * WidthFactor * Size,
+                new Vector2(Size * Math.Tan(ObliqueAngle * MathHelper.DegToRad), Size)
+            ],
+            Rotation * MathHelper.DegToRad,
             CoordinateSystem.Object, CoordinateSystem.World);
 
         Vector3 v;
         v = transOW * new Vector3(uv[0].X, uv[0].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newUvector = new Vector2(v.X, v.Y);
+        Vector2 newUvector = new(v.X, v.Y);
 
         v = transOW * new Vector3(uv[1].X, uv[1].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newVvector = new Vector2(v.X, v.Y);
+        Vector2 newVvector = new(v.X, v.Y);
 
         double newRotation = Vector2.Angle(newUvector) * MathHelper.RadToDeg;
         double newObliqueAngle = Vector2.Angle(newVvector) * MathHelper.RadToDeg;
@@ -259,6 +258,7 @@ public class Shape :
             {
                 newObliqueAngle -= 360;
             }
+
             mirrorShape = true;
         }
         else
@@ -297,12 +297,12 @@ public class Shape :
             newWidthFactor = 100;
         }
 
-        this.Position = newPosition;
-        this.Normal = newNormal;
-        this.Rotation = newRotation;
-        this.Size = newHeight;
-        this.WidthFactor = mirrorShape ? -newWidthFactor : newWidthFactor;
-        this.ObliqueAngle = mirrorShape ? -newObliqueAngle : newObliqueAngle;
+        Position = newPosition;
+        Normal = newNormal;
+        Rotation = newRotation;
+        Size = newHeight;
+        WidthFactor = mirrorShape ? -newWidthFactor : newWidthFactor;
+        ObliqueAngle = mirrorShape ? -newObliqueAngle : newObliqueAngle;
     }
 
     /// <summary>
@@ -311,26 +311,26 @@ public class Shape :
     /// <returns>A new Shape that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Shape entity = new Shape(this.name, (ShapeStyle)this.style.Clone())
+        Shape entity = new(name, (ShapeStyle)style.Clone())
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Shape properties
-            Position = this.position,
-            Size = this.size,
-            Rotation = this.rotation,
-            ObliqueAngle = this.obliqueAngle,
-            Thickness = this.thickness
+            Position = Position,
+            Size = size,
+            Rotation = rotation,
+            ObliqueAngle = obliqueAngle,
+            Thickness = Thickness
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

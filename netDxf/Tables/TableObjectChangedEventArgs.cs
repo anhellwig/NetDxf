@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -34,9 +36,6 @@ namespace netDxf.Tables;
 public class TableObjectChangedEventArgs<T> :
     EventArgs
 {
-    private readonly T oldValue;
-    private T newValue;
-
     /// <summary>
     /// Initializes a new instance of <c>TableObjectModifiedEventArgs</c>.
     /// </summary>
@@ -44,24 +43,17 @@ public class TableObjectChangedEventArgs<T> :
     /// <param name="newTable">The new table object.</param>
     public TableObjectChangedEventArgs(T oldTable, T newTable)
     {
-        this.oldValue = oldTable;
-        this.newValue = newTable;
+        OldValue = oldTable;
+        NewValue = newTable;
     }
 
     /// <summary>
     /// Gets the previous property value.
     /// </summary>
-    public T OldValue
-    {
-        get { return this.oldValue; }
-    }
+    public T OldValue { get; }
 
     /// <summary>
     /// Gets or sets the new property value.
     /// </summary>
-    public T NewValue
-    {
-        get { return this.newValue; }
-        set { this.newValue = value; }
-    }
+    public T NewValue { get; set; }
 }

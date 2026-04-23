@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,58 +38,62 @@ namespace netDxf.Collections;
 public sealed class DimensionStyleOverrideDictionary :
     IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>
 {
-    public delegate void BeforeAddItemEventHandler(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e);
+    public delegate void BeforeAddItemEventHandler(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e);
 
     public event BeforeAddItemEventHandler BeforeAddItem;
 
     private bool OnBeforeAddItemEvent(DimensionStyleOverride item)
     {
-        BeforeAddItemEventHandler ae = this.BeforeAddItem;
+        BeforeAddItemEventHandler ae = BeforeAddItem;
         if (ae != null)
         {
-            DimensionStyleOverrideDictionaryEventArgs e = new DimensionStyleOverrideDictionaryEventArgs(item);
+            DimensionStyleOverrideDictionaryEventArgs e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
-    public delegate void AddItemEventHandler(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e);
+    public delegate void AddItemEventHandler(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e);
 
     public event AddItemEventHandler AddItem;
 
     private void OnAddItemEvent(DimensionStyleOverride item)
     {
-        AddItemEventHandler ae = this.AddItem;
-        if (ae != null)
-            ae(this, new DimensionStyleOverrideDictionaryEventArgs(item));
+        AddItemEventHandler ae = AddItem;
+        ae?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
     }
 
-    public delegate void BeforeRemoveItemEventHandler(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e);
+    public delegate void BeforeRemoveItemEventHandler(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e);
 
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
 
     private bool OnBeforeRemoveItemEvent(DimensionStyleOverride item)
     {
-        BeforeRemoveItemEventHandler ae = this.BeforeRemoveItem;
+        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
         if (ae != null)
         {
-            DimensionStyleOverrideDictionaryEventArgs e = new DimensionStyleOverrideDictionaryEventArgs(item);
+            DimensionStyleOverrideDictionaryEventArgs e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
-    public delegate void RemoveItemEventHandler(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e);
+    public delegate void RemoveItemEventHandler(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e);
 
     public event RemoveItemEventHandler RemoveItem;
 
     private void OnRemoveItemEvent(DimensionStyleOverride item)
     {
-        RemoveItemEventHandler ae = this.RemoveItem;
-        if (ae != null)
-            ae(this, new DimensionStyleOverrideDictionaryEventArgs(item));
+        RemoveItemEventHandler ae = RemoveItem;
+        ae?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
     }
 
     private readonly Dictionary<DimensionStyleOverrideType, DimensionStyleOverride> innerDictionary;
@@ -97,7 +103,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// </summary>
     public DimensionStyleOverrideDictionary()
     {
-        this.innerDictionary = new Dictionary<DimensionStyleOverrideType, DimensionStyleOverride>();
+        innerDictionary = new Dictionary<DimensionStyleOverrideType, DimensionStyleOverride>();
     }
 
     /// <summary>
@@ -106,7 +112,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public DimensionStyleOverrideDictionary(int capacity)
     {
-        this.innerDictionary = new Dictionary<DimensionStyleOverrideType, DimensionStyleOverride>(capacity);
+        innerDictionary = new Dictionary<DimensionStyleOverrideType, DimensionStyleOverride>(capacity);
     }
 
     /// <summary>
@@ -116,7 +122,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <returns>The <see cref="DimensionStyleOverride">DimensionStyleOverride</see> with the specified type.</returns>
     public DimensionStyleOverride this[DimensionStyleOverrideType type]
     {
-        get { return this.innerDictionary[type]; }
+        get => innerDictionary[type];
         set
         {
             if (value == null)
@@ -126,57 +132,46 @@ public sealed class DimensionStyleOverrideDictionary :
 
             if (type != value.Type)
             {
-                throw new ArgumentException(string.Format("The dictionary type: {0}, and the DimensionStyleOverride type: {1}, must be the same", type, value.Type));
+                throw new ArgumentException(
+                    $"The dictionary type: {type}, and the DimensionStyleOverride type: {value.Type}, must be the same");
             }
 
-            DimensionStyleOverride remove = this.innerDictionary[type];
-            if (this.OnBeforeRemoveItemEvent(remove))
+            DimensionStyleOverride remove = innerDictionary[type];
+            if (OnBeforeRemoveItemEvent(remove))
             {
                 return;
             }
 
-            if (this.OnBeforeAddItemEvent(value))
+            if (OnBeforeAddItemEvent(value))
             {
                 return;
             }
 
-            this.innerDictionary[type] = value;
-            this.OnAddItemEvent(value);
-            this.OnRemoveItemEvent(remove);
+            innerDictionary[type] = value;
+            OnAddItemEvent(value);
+            OnRemoveItemEvent(remove);
         }
     }
 
     /// <summary>
     /// Gets an ICollection containing the types of the current dictionary.
     /// </summary>
-    public ICollection<DimensionStyleOverrideType> Types
-    {
-        get { return this.innerDictionary.Keys; }
-    }
+    public ICollection<DimensionStyleOverrideType> Types => innerDictionary.Keys;
 
     /// <summary>
     /// Gets an ICollection containing the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> list of the current dictionary.
     /// </summary>
-    public ICollection<DimensionStyleOverride> Values
-    {
-        get { return this.innerDictionary.Values; }
-    }
+    public ICollection<DimensionStyleOverride> Values => innerDictionary.Values;
 
     /// <summary>
     /// Gets the number of <see cref="DimensionStyleOverride">DimensionStyleOverride</see> contained in the current dictionary.
     /// </summary>
-    public int Count
-    {
-        get { return this.innerDictionary.Count; }
-    }
+    public int Count => innerDictionary.Count;
 
     /// <summary>
     /// Gets a value indicating whether the actual dictionary is read-only.
     /// </summary>
-    public bool IsReadOnly
-    {
-        get { return false; }
-    }
+    public bool IsReadOnly => false;
 
     /// <summary>
     /// Adds a <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to the dictionary from its type and value.
@@ -186,7 +181,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <remarks>A new DimensionStyleOverride will be created from the specified arguments.</remarks>
     public void Add(DimensionStyleOverrideType type, object value)
     {
-        this.Add(new DimensionStyleOverride(type, value));
+        Add(new DimensionStyleOverride(type, value));
     }
 
     /// <summary>
@@ -200,13 +195,14 @@ public sealed class DimensionStyleOverrideDictionary :
             throw new ArgumentNullException(nameof(item));
         }
 
-        if (this.OnBeforeAddItemEvent(item))
+        if (OnBeforeAddItemEvent(item))
         {
-            throw new ArgumentException(string.Format("The DimensionStyleOverride {0} cannot be added to the collection.", item), nameof(item));
+            throw new ArgumentException($"The DimensionStyleOverride {item} cannot be added to the collection.",
+                nameof(item));
         }
 
-        this.innerDictionary.Add(item.Type, item);
-        this.OnAddItemEvent(item);
+        innerDictionary.Add(item.Type, item);
+        OnAddItemEvent(item);
     }
 
     /// <summary>
@@ -223,7 +219,7 @@ public sealed class DimensionStyleOverrideDictionary :
         // we will make room for so the collection will fit without having to resize the internal array during the Add method
         foreach (DimensionStyleOverride item in collection)
         {
-            this.Add(item);
+            Add(item);
         }
     }
 
@@ -234,18 +230,18 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <returns>True if the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> is successfully removed; otherwise, false.</returns>
     public bool Remove(DimensionStyleOverrideType type)
     {
-        if (!this.innerDictionary.TryGetValue(type, out DimensionStyleOverride remove))
+        if (!innerDictionary.TryGetValue(type, out DimensionStyleOverride remove))
         {
             return false;
         }
 
-        if (this.OnBeforeRemoveItemEvent(remove))
+        if (OnBeforeRemoveItemEvent(remove))
         {
             return false;
         }
 
-        this.innerDictionary.Remove(type);
-        this.OnRemoveItemEvent(remove);
+        innerDictionary.Remove(type);
+        OnRemoveItemEvent(remove);
         return true;
     }
 
@@ -254,11 +250,11 @@ public sealed class DimensionStyleOverrideDictionary :
     /// </summary>
     public void Clear()
     {
-        DimensionStyleOverrideType[] types = new DimensionStyleOverrideType[this.innerDictionary.Count];
-        this.innerDictionary.Keys.CopyTo(types, 0);
+        DimensionStyleOverrideType[] types = new DimensionStyleOverrideType[innerDictionary.Count];
+        innerDictionary.Keys.CopyTo(types, 0);
         foreach (DimensionStyleOverrideType tag in types)
         {
-            this.Remove(tag);
+            Remove(tag);
         }
     }
 
@@ -269,7 +265,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <returns>True if the current dictionary contains an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> of the type; otherwise, false.</returns>
     public bool ContainsType(DimensionStyleOverrideType type)
     {
-        return this.innerDictionary.ContainsKey(type);
+        return innerDictionary.ContainsKey(type);
     }
 
     /// <summary>
@@ -279,7 +275,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <returns>True if the current dictionary contains the <see cref="DimensionStyleOverride">DimensionStyleOverride</see>; otherwise, false.</returns>
     public bool ContainsValue(DimensionStyleOverride value)
     {
-        return this.innerDictionary.ContainsValue(value);
+        return innerDictionary.ContainsValue(value);
     }
 
     /// <summary>
@@ -291,7 +287,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <returns>True if the current dictionary contains an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> of the specified type; otherwise, false.</returns>
     public bool TryGetValue(DimensionStyleOverrideType type, out DimensionStyleOverride value)
     {
-        return this.innerDictionary.TryGetValue(type, out value);
+        return innerDictionary.TryGetValue(type, out value);
     }
 
     /// <summary>
@@ -300,51 +296,54 @@ public sealed class DimensionStyleOverrideDictionary :
     /// <returns>An enumerator that can be used to iterate through the dictionary.</returns>
     public IEnumerator<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>> GetEnumerator()
     {
-        return this.innerDictionary.GetEnumerator();
+        return innerDictionary.GetEnumerator();
     }
 
-    ICollection<DimensionStyleOverrideType> IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.Keys
-    {
-        get { return this.innerDictionary.Keys; }
-    }
+    ICollection<DimensionStyleOverrideType> IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.Keys =>
+        innerDictionary.Keys;
 
     bool IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.ContainsKey(DimensionStyleOverrideType tag)
     {
-        return this.innerDictionary.ContainsKey(tag);
+        return innerDictionary.ContainsKey(tag);
     }
 
-    void IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.Add(DimensionStyleOverrideType key, DimensionStyleOverride value)
+    void IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>.Add(DimensionStyleOverrideType key,
+        DimensionStyleOverride value)
     {
-        this.Add(value);
+        Add(value);
     }
 
-    void ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Add(KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
+    void ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Add(
+        KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
     {
-        this.Add(item.Value);
+        Add(item.Value);
     }
 
-    bool ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Remove(KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
+    bool ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Remove(
+        KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
     {
-        if (!ReferenceEquals(item.Value, this.innerDictionary[item.Key]))
+        if (!ReferenceEquals(item.Value, innerDictionary[item.Key]))
         {
             return false;
         }
 
-        return this.Remove(item.Key);
+        return Remove(item.Key);
     }
 
-    bool ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Contains(KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
+    bool ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.Contains(
+        KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride> item)
     {
-        return ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>)this.innerDictionary).Contains(item);
+        return ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>)innerDictionary).Contains(item);
     }
 
-    void ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.CopyTo(KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>[] array, int arrayIndex)
+    void ICollection<KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>>.CopyTo(
+        KeyValuePair<DimensionStyleOverrideType, DimensionStyleOverride>[] array, int arrayIndex)
     {
-        ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>)this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>)innerDictionary).CopyTo(array, arrayIndex);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.GetEnumerator();
+        return GetEnumerator();
     }
 }

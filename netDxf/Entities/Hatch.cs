@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,34 +38,29 @@ namespace netDxf.Entities;
 public class Hatch :
     EntityObject
 {
-    public delegate void HatchBoundaryPathAddedEventHandler(Hatch sender, ObservableCollectionEventArgs<HatchBoundaryPath> e);
+    public delegate void HatchBoundaryPathAddedEventHandler(Hatch sender,
+        ObservableCollectionEventArgs<HatchBoundaryPath> e);
+
     public event HatchBoundaryPathAddedEventHandler HatchBoundaryPathAdded;
 
     protected virtual void OnHatchBoundaryPathAddedEvent(HatchBoundaryPath item)
     {
-        HatchBoundaryPathAddedEventHandler ae = this.HatchBoundaryPathAdded;
-        if (ae != null)
-        {
-            ae(this, new ObservableCollectionEventArgs<HatchBoundaryPath>(item));
-        }
+        HatchBoundaryPathAddedEventHandler ae = HatchBoundaryPathAdded;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<HatchBoundaryPath>(item));
     }
 
-    public delegate void HatchBoundaryPathRemovedEventHandler(Hatch sender, ObservableCollectionEventArgs<HatchBoundaryPath> e);
+    public delegate void HatchBoundaryPathRemovedEventHandler(Hatch sender,
+        ObservableCollectionEventArgs<HatchBoundaryPath> e);
+
     public event HatchBoundaryPathRemovedEventHandler HatchBoundaryPathRemoved;
 
     protected virtual void OnHatchBoundaryPathRemovedEvent(HatchBoundaryPath item)
     {
-        HatchBoundaryPathRemovedEventHandler ae = this.HatchBoundaryPathRemoved;
-        if (ae != null)
-        {
-            ae(this, new ObservableCollectionEventArgs<HatchBoundaryPath>(item));
-        }
+        HatchBoundaryPathRemovedEventHandler ae = HatchBoundaryPathRemoved;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<HatchBoundaryPath>(item));
     }
 
-    private readonly ObservableCollection<HatchBoundaryPath> boundaryPaths;
     private HatchPattern pattern;
-    private double elevation;
-    private bool associative;
 
     /// <summary>
     /// Initializes a new instance of the <c>Hatch</c> class.
@@ -81,12 +78,12 @@ public class Hatch :
         : base(EntityType.Hatch, DxfObjectCode.Hatch)
     {
         this.pattern = pattern ?? throw new ArgumentNullException(nameof(pattern));
-        this.boundaryPaths = new ObservableCollection<HatchBoundaryPath>();
-        this.boundaryPaths.BeforeAddItem += this.BoundaryPaths_BeforeAddItem;
-        this.boundaryPaths.AddItem += this.BoundaryPaths_AddItem;
-        this.boundaryPaths.BeforeRemoveItem += this.BoundaryPaths_BeforeRemoveItem;
-        this.boundaryPaths.RemoveItem += this.BoundaryPaths_RemoveItem;
-        this.associative = associative;
+        BoundaryPaths = [];
+        BoundaryPaths.BeforeAddItem += BoundaryPaths_BeforeAddItem;
+        BoundaryPaths.AddItem += BoundaryPaths_AddItem;
+        BoundaryPaths.BeforeRemoveItem += BoundaryPaths_BeforeRemoveItem;
+        BoundaryPaths.RemoveItem += BoundaryPaths_RemoveItem;
+        Associative = associative;
     }
 
     /// <summary>
@@ -109,12 +106,13 @@ public class Hatch :
         {
             throw new ArgumentNullException(nameof(paths));
         }
-        this.boundaryPaths = new ObservableCollection<HatchBoundaryPath>();
-        this.boundaryPaths.BeforeAddItem += this.BoundaryPaths_BeforeAddItem;
-        this.boundaryPaths.AddItem += this.BoundaryPaths_AddItem;
-        this.boundaryPaths.BeforeRemoveItem += this.BoundaryPaths_BeforeRemoveItem;
-        this.boundaryPaths.RemoveItem += this.BoundaryPaths_RemoveItem;
-        this.associative = associative;
+
+        BoundaryPaths = [];
+        BoundaryPaths.BeforeAddItem += BoundaryPaths_BeforeAddItem;
+        BoundaryPaths.AddItem += BoundaryPaths_AddItem;
+        BoundaryPaths.BeforeRemoveItem += BoundaryPaths_BeforeRemoveItem;
+        BoundaryPaths.RemoveItem += BoundaryPaths_RemoveItem;
+        Associative = associative;
 
         foreach (HatchBoundaryPath path in paths)
         {
@@ -134,7 +132,7 @@ public class Hatch :
                 path.ClearContour();
             }
 
-            this.boundaryPaths.Add(path);
+            BoundaryPaths.Add(path);
         }
     }
 
@@ -143,11 +141,8 @@ public class Hatch :
     /// </summary>
     public HatchPattern Pattern
     {
-        get { return this.pattern; }
-        set
-        {
-            this.pattern = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => pattern;
+        set => pattern = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -156,27 +151,17 @@ public class Hatch :
     /// <remarks>
     /// The hatch must contain at least on valid boundary path to be able to add it to the DxfDocument, otherwise it will be rejected.
     /// </remarks>
-    public ObservableCollection<HatchBoundaryPath> BoundaryPaths
-    {
-        get { return this.boundaryPaths; }
-    }
+    public ObservableCollection<HatchBoundaryPath> BoundaryPaths { get; }
 
     /// <summary>
     /// Gets if the hatch is associative or not, which means if the hatch object is associated with the hatch boundary entities.
     /// </summary>
-    public bool Associative
-    {
-        get { return this.associative; }
-    }
+    public bool Associative { get; private set; }
 
     /// <summary>
     /// Gets or sets the hatch elevation, its position along its normal.
     /// </summary>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Unlinks the boundary from the hatch, turning the associative property to false.
@@ -185,17 +170,19 @@ public class Hatch :
     /// <remarks>The entities that make the hatch boundaries will not be deleted from the document if they already belong to one.</remarks>
     public List<EntityObject> UnLinkBoundary()
     {
-        List<EntityObject> boundary = new List<EntityObject>();
-        this.associative = false;
-        foreach (HatchBoundaryPath path in this.boundaryPaths)
+        List<EntityObject> boundary = [];
+        Associative = false;
+        foreach (HatchBoundaryPath path in BoundaryPaths)
         {
             foreach (EntityObject entity in path.Entities)
             {
                 entity.RemoveReactor(this);
                 boundary.Add(entity);
             }
+
             path.ClearContour();
         }
+
         return boundary;
     }
 
@@ -212,16 +199,16 @@ public class Hatch :
     /// </remarks>
     public List<EntityObject> CreateBoundary(bool linkBoundary)
     {
-        if (this.associative)
+        if (Associative)
         {
-            this.UnLinkBoundary();
+            UnLinkBoundary();
         }
 
-        this.associative = linkBoundary;
-        List<EntityObject> boundary = new List<EntityObject>();
-        Matrix3 trans = MathHelper.ArbitraryAxis(this.Normal);
-        Vector3 pos = trans * new Vector3(0.0, 0.0, this.elevation);
-        foreach (HatchBoundaryPath path in this.boundaryPaths)
+        Associative = linkBoundary;
+        List<EntityObject> boundary = [];
+        Matrix3 trans = MathHelper.ArbitraryAxis(Normal);
+        Vector3 pos = trans * new Vector3(0.0, 0.0, Elevation);
+        foreach (HatchBoundaryPath path in BoundaryPaths)
         {
             foreach (HatchBoundaryPath.Edge edge in path.Edges)
             {
@@ -242,21 +229,22 @@ public class Hatch :
                         break;
                     case EntityType.Polyline2D:
                         // LwPolylines need an special treatment since their vertexes are expressed in object coordinates.
-                        boundary.Add(ProcessLwPolyline((Polyline2D)entity, this.Normal, this.elevation));
+                        boundary.Add(ProcessLwPolyline((Polyline2D)entity, Normal, Elevation));
                         break;
                     case EntityType.Spline:
                         boundary.Add(ProcessSpline((Spline)entity, trans, pos));
                         break;
                 }
 
-                if (this.associative)
+                if (Associative)
                 {
                     path.AddContour(entity);
                     entity.AddReactor(this);
-                    this.OnHatchBoundaryPathAddedEvent(path);
+                    OnHatchBoundaryPathAddedEvent(path);
                 }
             }
         }
+
         return boundary;
     }
 
@@ -302,6 +290,7 @@ public class Hatch :
         {
             spline.ControlPoints[i] = trans * spline.ControlPoints[i] + pos;
         }
+
         spline.Normal = trans * spline.Normal;
         return spline;
     }
@@ -394,27 +383,27 @@ public class Hatch :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        if (this.associative)
+        if (Associative)
         {
-            this.UnLinkBoundary();
+            UnLinkBoundary();
         }
 
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        Vector3 position = transOW * new Vector3(0.0, 0.0, this.Elevation);
+        Vector3 position = transOW * new Vector3(0.0, 0.0, Elevation);
 
-        List<HatchBoundaryPath> paths = new List<HatchBoundaryPath>();
+        List<HatchBoundaryPath> paths = [];
 
-        foreach (HatchBoundaryPath path in this.BoundaryPaths)
+        foreach (HatchBoundaryPath path in BoundaryPaths)
         {
-            List<EntityObject> data = new List<EntityObject>();
+            List<EntityObject> data = [];
 
             foreach (HatchBoundaryPath.Edge edge in path.Edges)
             {
@@ -435,39 +424,41 @@ public class Hatch :
                         entity = ProcessLine((Line)entity, transOW, position);
                         break;
                     case EntityType.Polyline2D:
-                        entity = ProcessLwPolyline((Polyline2D)entity, this.Normal, this.Elevation);
+                        entity = ProcessLwPolyline((Polyline2D)entity, Normal, Elevation);
                         break;
                     case EntityType.Spline:
                         entity = ProcessSpline((Spline)entity, transOW, position);
                         break;
                 }
+
                 entity.TransformBy(transformation, translation);
                 data.Add(entity);
             }
+
             paths.Add(new HatchBoundaryPath(data));
         }
 
         position = transformation * position + translation;
         position = transWO * position;
 
-        Vector2 refAxis = Vector2.Rotate(Vector2.UnitX, this.Pattern.Angle * MathHelper.DegToRad);
-        refAxis = this.Pattern.Scale * refAxis;
+        Vector2 refAxis = Vector2.Rotate(Vector2.UnitX, Pattern.Angle * MathHelper.DegToRad);
+        refAxis = Pattern.Scale * refAxis;
         Vector3 v = transOW * new Vector3(refAxis.X, refAxis.Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 axis = new Vector2(v.X, v.Y);
+        Vector2 axis = new(v.X, v.Y);
         double newAngle = Vector2.Angle(axis) * MathHelper.RadToDeg;
 
         double newScale = axis.Modulus();
         newScale = MathHelper.IsZero(newScale) ? MathHelper.Epsilon : newScale;
 
-        this.Pattern.Scale = newScale;
-        this.Pattern.Angle = newAngle;
-        this.Elevation = position.Z;
+        Pattern.Scale = newScale;
+        Pattern.Angle = newAngle;
+        Elevation = position.Z;
 
-        this.Normal = newNormal;
-        this.BoundaryPaths.Clear();
-        this.BoundaryPaths.AddRange(paths);
+        Normal = newNormal;
+        BoundaryPaths.Clear();
+        BoundaryPaths.AddRange(paths);
     }
 
     /// <summary>
@@ -480,27 +471,27 @@ public class Hatch :
     /// </remarks>
     public override object Clone()
     {
-        Hatch entity = new Hatch((HatchPattern)this.pattern.Clone(), false)
+        Hatch entity = new((HatchPattern)pattern.Clone(), false)
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Hatch properties
-            Elevation = this.elevation
+            Elevation = Elevation
         };
 
-        foreach (HatchBoundaryPath path in this.boundaryPaths)
+        foreach (HatchBoundaryPath path in BoundaryPaths)
         {
-            entity.boundaryPaths.Add((HatchBoundaryPath)path.Clone());
+            entity.BoundaryPaths.Add((HatchBoundaryPath)path.Clone());
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }
@@ -508,19 +499,22 @@ public class Hatch :
         return entity;
     }
 
-    private void BoundaryPaths_BeforeAddItem(ObservableCollection<HatchBoundaryPath> sender, ObservableCollectionEventArgs<HatchBoundaryPath> e)
+    private void BoundaryPaths_BeforeAddItem(ObservableCollection<HatchBoundaryPath> sender,
+        ObservableCollectionEventArgs<HatchBoundaryPath> e)
     {
         // null items are not allowed in the list.
         if (e.Item == null)
         {
             e.Cancel = true;
         }
+
         e.Cancel = false;
     }
 
-    private void BoundaryPaths_AddItem(ObservableCollection<HatchBoundaryPath> sender, ObservableCollectionEventArgs<HatchBoundaryPath> e)
+    private void BoundaryPaths_AddItem(ObservableCollection<HatchBoundaryPath> sender,
+        ObservableCollectionEventArgs<HatchBoundaryPath> e)
     {
-        if (this.associative)
+        if (Associative)
         {
             foreach (EntityObject entity in e.Item.Entities)
             {
@@ -532,16 +526,18 @@ public class Hatch :
             e.Item.ClearContour();
         }
 
-        this.OnHatchBoundaryPathAddedEvent(e.Item);
+        OnHatchBoundaryPathAddedEvent(e.Item);
     }
 
-    private void BoundaryPaths_BeforeRemoveItem(ObservableCollection<HatchBoundaryPath> sender, ObservableCollectionEventArgs<HatchBoundaryPath> e)
+    private void BoundaryPaths_BeforeRemoveItem(ObservableCollection<HatchBoundaryPath> sender,
+        ObservableCollectionEventArgs<HatchBoundaryPath> e)
     {
     }
 
-    private void BoundaryPaths_RemoveItem(ObservableCollection<HatchBoundaryPath> sender, ObservableCollectionEventArgs<HatchBoundaryPath> e)
+    private void BoundaryPaths_RemoveItem(ObservableCollection<HatchBoundaryPath> sender,
+        ObservableCollectionEventArgs<HatchBoundaryPath> e)
     {
-        if (this.associative)
+        if (Associative)
         {
             foreach (EntityObject entity in e.Item.Entities)
             {
@@ -549,6 +545,6 @@ public class Hatch :
             }
         }
 
-        this.OnHatchBoundaryPathRemovedEvent(e.Item);
+        OnHatchBoundaryPathRemovedEvent(e.Item);
     }
 }

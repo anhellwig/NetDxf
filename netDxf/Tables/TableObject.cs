@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -40,20 +42,24 @@ public abstract class TableObject :
     IEquatable<TableObject>
 {
     public delegate void NameChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<string> e);
+
     public event NameChangedEventHandler NameChanged;
 
     protected virtual void OnNameChangedEvent(string oldName, string newName)
     {
-        NameChangedEventHandler ae = this.NameChanged;
+        NameChangedEventHandler ae = NameChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<string> eventArgs = new TableObjectChangedEventArgs<string>(oldName, newName);
+            TableObjectChangedEventArgs<string> eventArgs = new(oldName, newName);
             ae(this, eventArgs);
         }
     }
 
-    private static readonly char[] invalidCharacters = { '\\', '/', ':', '*', '?', '"', '<', '>', '|', ';', ',', '=', '`' };
-    private bool reserved;
+    private static readonly char[] invalidCharacters =
+    [
+        '\\', '/', ':', '*', '?', '"', '<', '>', '|', ';', ',', '=', '`'
+    ];
+
     private string name;
 
     /// <summary>
@@ -70,12 +76,14 @@ public abstract class TableObject :
         {
             if (!IsValidName(name))
             {
-                throw new ArgumentException("The name should be at least one character long and the following characters \\<>/?\":;*|,=` are not supported.", nameof(name));
+                throw new ArgumentException(
+                    "The name should be at least one character long and the following characters \\<>/?\":;*|,=` are not supported.",
+                    nameof(name));
             }
         }
 
         this.name = name;
-        this.reserved = false;
+        IsReserved = false;
     }
 
     /// <summary>
@@ -84,26 +92,19 @@ public abstract class TableObject :
     /// <remarks>Table object names are case insensitive.</remarks>
     public string Name
     {
-        get { return this.name; }
-        set { this.SetName(value, true); }
+        get => name;
+        set => SetName(value, true);
     }
 
     /// <summary>
     /// Gets if the table object is reserved and cannot be deleted.
     /// </summary>
-    public bool IsReserved
-    {
-        get { return this.reserved; }
-        internal set { this.reserved = value; }
-    }
+    public bool IsReserved { get; internal set; }
 
     /// <summary>
     /// Gets the array of characters not supported as table object names.
     /// </summary>
-    public static char[] InvalidCharacters
-    {
-        get { return invalidCharacters.ToArray(); }
-    }
+    public static char[] InvalidCharacters => invalidCharacters.ToArray();
 
     /// <summary>
     /// Checks if a string is valid as a table object name.
@@ -153,12 +154,12 @@ public abstract class TableObject :
             throw new ArgumentNullException(nameof(newName));
         }
 
-        if (this.IsReserved)
+        if (IsReserved)
         {
             throw new ArgumentException("Reserved table objects cannot be renamed.", nameof(newName));
         }
 
-        if (string.Equals(this.name, newName, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(name, newName, StringComparison.OrdinalIgnoreCase))
         {
             return;
         }
@@ -167,11 +168,14 @@ public abstract class TableObject :
         {
             if (!IsValidName(newName))
             {
-                throw new ArgumentException("The following characters \\<>/?\":;*|,=` are not supported for table object names.", nameof(newName));
+                throw new ArgumentException(
+                    "The following characters \\<>/?\":;*|,=` are not supported for table object names.",
+                    nameof(newName));
             }
         }
-        this.OnNameChangedEvent(this.name, newName);
-        this.name = newName;
+
+        OnNameChangedEvent(name, newName);
+        name = newName;
     }
 
     /// <summary>
@@ -180,7 +184,7 @@ public abstract class TableObject :
     /// <returns>The string representation.</returns>
     public override string ToString()
     {
-        return this.Name;
+        return Name;
     }
 
     /// <summary>
@@ -195,7 +199,7 @@ public abstract class TableObject :
     /// <remarks>If both table objects are no of the same type it will return zero. The comparison is made by their names.</remarks>
     public int CompareTo(object other)
     {
-        return this.CompareTo((TableObject)other);
+        return CompareTo((TableObject)other);
     }
 
     /// <summary>
@@ -215,7 +219,7 @@ public abstract class TableObject :
             throw new ArgumentNullException(nameof(other));
         }
 
-        return this.GetType() == other.GetType() ? string.Compare(this.Name, other.Name, StringComparison.OrdinalIgnoreCase) : 0;
+        return GetType() == other.GetType() ? string.Compare(Name, other.Name, StringComparison.OrdinalIgnoreCase) : 0;
     }
 
     /// <summary>
@@ -224,7 +228,7 @@ public abstract class TableObject :
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
     public override int GetHashCode()
     {
-        return this.Name.GetHashCode();
+        return Name.GetHashCode();
     }
 
     ///// <summary>
@@ -305,12 +309,12 @@ public abstract class TableObject :
             return false;
         }
 
-        if (this.GetType() != other.GetType())
+        if (GetType() != other.GetType())
         {
             return false;
         }
 
-        return this.Equals((TableObject)other);
+        return Equals((TableObject)other);
     }
 
     /// <summary>
@@ -329,7 +333,7 @@ public abstract class TableObject :
             return false;
         }
 
-        return string.Equals(this.Name, other.Name, StringComparison.OrdinalIgnoreCase);
+        return string.Equals(Name, other.Name, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

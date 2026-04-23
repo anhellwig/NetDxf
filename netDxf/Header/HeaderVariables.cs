@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -47,52 +49,61 @@ public class HeaderVariables
     /// <remarks>The default values are the same ones that are apply to a new AutoCad drawing.</remarks>
     public HeaderVariables()
     {
-        this.variables = new Dictionary<string, HeaderVariable>(StringComparer.OrdinalIgnoreCase)
+        variables = new Dictionary<string, HeaderVariable>(StringComparer.OrdinalIgnoreCase)
         {
-            {HeaderVariableCode.AcadVer, new HeaderVariable(HeaderVariableCode.AcadVer, 1, DxfVersion.AutoCad2000)},
-            {HeaderVariableCode.DwgCodePage, new HeaderVariable(HeaderVariableCode.DwgCodePage, 3, "ANSI_" + Encoding.ASCII.WindowsCodePage)},
-            {HeaderVariableCode.LastSavedBy, new HeaderVariable(HeaderVariableCode.LastSavedBy, 1, Environment.UserName)},
-            {HeaderVariableCode.HandleSeed, new HeaderVariable(HeaderVariableCode.HandleSeed, 5, "1")},
-            {HeaderVariableCode.Angbase, new HeaderVariable(HeaderVariableCode.Angbase, 50, 0.0)},
-            {HeaderVariableCode.Angdir, new HeaderVariable(HeaderVariableCode.Angdir, 70, AngleDirection.CCW)},
-            {HeaderVariableCode.AttMode, new HeaderVariable(HeaderVariableCode.AttMode, 70, AttMode.Normal)},
-            {HeaderVariableCode.AUnits, new HeaderVariable(HeaderVariableCode.AUnits, 70, AngleUnitType.DecimalDegrees)},
-            {HeaderVariableCode.AUprec, new HeaderVariable(HeaderVariableCode.AUprec, 70, (short) 0)},
-            {HeaderVariableCode.CeColor, new HeaderVariable(HeaderVariableCode.CeColor, 62, AciColor.ByLayer)},
-            {HeaderVariableCode.CeLtScale, new HeaderVariable(HeaderVariableCode.CeLtScale, 40, 1.0)},
-            {HeaderVariableCode.CeLtype, new HeaderVariable(HeaderVariableCode.CeLtype, 6, "ByLayer")},
-            {HeaderVariableCode.CeLweight, new HeaderVariable(HeaderVariableCode.CeLweight, 370, Lineweight.ByLayer)},
-            {HeaderVariableCode.CLayer, new HeaderVariable(HeaderVariableCode.CLayer,  8, "0")},
-            {HeaderVariableCode.CMLJust, new HeaderVariable(HeaderVariableCode.CMLJust, 70, MLineJustification.Top)},
-            {HeaderVariableCode.CMLScale, new HeaderVariable(HeaderVariableCode.CMLScale, 40, 20.0)},
-            {HeaderVariableCode.CMLStyle, new HeaderVariable(HeaderVariableCode.CMLStyle, 2, "Standard")},
-            {HeaderVariableCode.DimStyle, new HeaderVariable(HeaderVariableCode.DimStyle, 2, "Standard")},
-            {HeaderVariableCode.TextSize, new HeaderVariable(HeaderVariableCode.TextSize, 40, 2.5)},
-            {HeaderVariableCode.TextStyle, new HeaderVariable(HeaderVariableCode.TextStyle, 7, "Standard")},
-            {HeaderVariableCode.LUnits, new HeaderVariable(HeaderVariableCode.LUnits, 70, LinearUnitType.Decimal)},
-            {HeaderVariableCode.LUprec, new HeaderVariable(HeaderVariableCode.LUprec, 70, (short) 4)},
-            {HeaderVariableCode.MirrText, new HeaderVariable(HeaderVariableCode.MirrText, 70, false)},
-            {HeaderVariableCode.Extnames, new HeaderVariable(HeaderVariableCode.Extnames, 290, true)},
-            {HeaderVariableCode.InsBase, new HeaderVariable(HeaderVariableCode.InsBase, 10, Vector3.Zero)},
-            {HeaderVariableCode.InsUnits, new HeaderVariable(HeaderVariableCode.InsUnits, 70, DrawingUnits.Unitless)},
-            {HeaderVariableCode.LtScale, new HeaderVariable(HeaderVariableCode.LtScale, 40, 1.0)},
-            {HeaderVariableCode.LwDisplay, new HeaderVariable(HeaderVariableCode.LwDisplay, 290, false)},
-            {HeaderVariableCode.PdMode, new HeaderVariable(HeaderVariableCode.PdMode, 70, PointShape.Dot)},
-            {HeaderVariableCode.PdSize, new HeaderVariable(HeaderVariableCode.PdSize, 40, 0.0)},
-            {HeaderVariableCode.PLineGen, new HeaderVariable(HeaderVariableCode.PLineGen, 70, (short) 0)},
-            {HeaderVariableCode.PsLtScale, new HeaderVariable(HeaderVariableCode.PsLtScale, 70, (short) 1)},
-            {HeaderVariableCode.SplineSegs, new HeaderVariable(HeaderVariableCode.SplineSegs, 70, (short) 8)},
-            {HeaderVariableCode.SurfU, new HeaderVariable(HeaderVariableCode.SurfU, 70, (short) 6)},
-            {HeaderVariableCode.SurfV, new HeaderVariable(HeaderVariableCode.SurfV, 70, (short) 6)},
-            {HeaderVariableCode.TdCreate, new HeaderVariable(HeaderVariableCode.TdCreate, 40, DateTime.Now)},
-            {HeaderVariableCode.TduCreate, new HeaderVariable(HeaderVariableCode.TduCreate, 40, DateTime.UtcNow)},
-            {HeaderVariableCode.TdUpdate, new HeaderVariable(HeaderVariableCode.TdUpdate, 40, DateTime.Now)},
-            {HeaderVariableCode.TduUpdate, new HeaderVariable(HeaderVariableCode.TduUpdate, 40, DateTime.UtcNow)},
-            {HeaderVariableCode.TdinDwg, new HeaderVariable(HeaderVariableCode.TdinDwg, 40, new TimeSpan())}
+            { HeaderVariableCode.AcadVer, new HeaderVariable(HeaderVariableCode.AcadVer, 1, DxfVersion.AutoCad2000) },
+            {
+                HeaderVariableCode.DwgCodePage,
+                new HeaderVariable(HeaderVariableCode.DwgCodePage, 3, "ANSI_" + Encoding.ASCII.WindowsCodePage)
+            },
+            {
+                HeaderVariableCode.LastSavedBy,
+                new HeaderVariable(HeaderVariableCode.LastSavedBy, 1, Environment.UserName)
+            },
+            { HeaderVariableCode.HandleSeed, new HeaderVariable(HeaderVariableCode.HandleSeed, 5, "1") },
+            { HeaderVariableCode.Angbase, new HeaderVariable(HeaderVariableCode.Angbase, 50, 0.0) },
+            { HeaderVariableCode.Angdir, new HeaderVariable(HeaderVariableCode.Angdir, 70, AngleDirection.CCW) },
+            { HeaderVariableCode.AttMode, new HeaderVariable(HeaderVariableCode.AttMode, 70, AttMode.Normal) },
+            {
+                HeaderVariableCode.AUnits,
+                new HeaderVariable(HeaderVariableCode.AUnits, 70, AngleUnitType.DecimalDegrees)
+            },
+            { HeaderVariableCode.AUprec, new HeaderVariable(HeaderVariableCode.AUprec, 70, (short)0) },
+            { HeaderVariableCode.CeColor, new HeaderVariable(HeaderVariableCode.CeColor, 62, AciColor.ByLayer) },
+            { HeaderVariableCode.CeLtScale, new HeaderVariable(HeaderVariableCode.CeLtScale, 40, 1.0) },
+            { HeaderVariableCode.CeLtype, new HeaderVariable(HeaderVariableCode.CeLtype, 6, "ByLayer") },
+            { HeaderVariableCode.CeLweight, new HeaderVariable(HeaderVariableCode.CeLweight, 370, Lineweight.ByLayer) },
+            { HeaderVariableCode.CLayer, new HeaderVariable(HeaderVariableCode.CLayer, 8, "0") },
+            { HeaderVariableCode.CMLJust, new HeaderVariable(HeaderVariableCode.CMLJust, 70, MLineJustification.Top) },
+            { HeaderVariableCode.CMLScale, new HeaderVariable(HeaderVariableCode.CMLScale, 40, 20.0) },
+            { HeaderVariableCode.CMLStyle, new HeaderVariable(HeaderVariableCode.CMLStyle, 2, "Standard") },
+            { HeaderVariableCode.DimStyle, new HeaderVariable(HeaderVariableCode.DimStyle, 2, "Standard") },
+            { HeaderVariableCode.TextSize, new HeaderVariable(HeaderVariableCode.TextSize, 40, 2.5) },
+            { HeaderVariableCode.TextStyle, new HeaderVariable(HeaderVariableCode.TextStyle, 7, "Standard") },
+            { HeaderVariableCode.LUnits, new HeaderVariable(HeaderVariableCode.LUnits, 70, LinearUnitType.Decimal) },
+            { HeaderVariableCode.LUprec, new HeaderVariable(HeaderVariableCode.LUprec, 70, (short)4) },
+            { HeaderVariableCode.MirrText, new HeaderVariable(HeaderVariableCode.MirrText, 70, false) },
+            { HeaderVariableCode.Extnames, new HeaderVariable(HeaderVariableCode.Extnames, 290, true) },
+            { HeaderVariableCode.InsBase, new HeaderVariable(HeaderVariableCode.InsBase, 10, Vector3.Zero) },
+            { HeaderVariableCode.InsUnits, new HeaderVariable(HeaderVariableCode.InsUnits, 70, DrawingUnits.Unitless) },
+            { HeaderVariableCode.LtScale, new HeaderVariable(HeaderVariableCode.LtScale, 40, 1.0) },
+            { HeaderVariableCode.LwDisplay, new HeaderVariable(HeaderVariableCode.LwDisplay, 290, false) },
+            { HeaderVariableCode.PdMode, new HeaderVariable(HeaderVariableCode.PdMode, 70, PointShape.Dot) },
+            { HeaderVariableCode.PdSize, new HeaderVariable(HeaderVariableCode.PdSize, 40, 0.0) },
+            { HeaderVariableCode.PLineGen, new HeaderVariable(HeaderVariableCode.PLineGen, 70, (short)0) },
+            { HeaderVariableCode.PsLtScale, new HeaderVariable(HeaderVariableCode.PsLtScale, 70, (short)1) },
+            { HeaderVariableCode.SplineSegs, new HeaderVariable(HeaderVariableCode.SplineSegs, 70, (short)8) },
+            { HeaderVariableCode.SurfU, new HeaderVariable(HeaderVariableCode.SurfU, 70, (short)6) },
+            { HeaderVariableCode.SurfV, new HeaderVariable(HeaderVariableCode.SurfV, 70, (short)6) },
+            { HeaderVariableCode.TdCreate, new HeaderVariable(HeaderVariableCode.TdCreate, 40, DateTime.Now) },
+            { HeaderVariableCode.TduCreate, new HeaderVariable(HeaderVariableCode.TduCreate, 40, DateTime.UtcNow) },
+            { HeaderVariableCode.TdUpdate, new HeaderVariable(HeaderVariableCode.TdUpdate, 40, DateTime.Now) },
+            { HeaderVariableCode.TduUpdate, new HeaderVariable(HeaderVariableCode.TduUpdate, 40, DateTime.UtcNow) },
+            { HeaderVariableCode.TdinDwg, new HeaderVariable(HeaderVariableCode.TdinDwg, 40, new TimeSpan()) }
         };
 
-        this.currentUCS = new UCS("Unnamed");
-        this.customVariables = new Dictionary<string, HeaderVariable>(StringComparer.OrdinalIgnoreCase);
+        currentUCS = new UCS("Unnamed");
+        customVariables = new Dictionary<string, HeaderVariable>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -102,14 +113,15 @@ public class HeaderVariables
     /// <exception cref="NotSupportedException">Only AutoCad2000 and higher DXF versions are supported.</exception>
     public DxfVersion AcadVer
     {
-        get { return (DxfVersion)this.variables[HeaderVariableCode.AcadVer].Value; }
+        get => (DxfVersion)variables[HeaderVariableCode.AcadVer].Value;
         set
         {
             if (value < DxfVersion.AutoCad2000)
             {
                 throw new NotSupportedException("Only AutoCad2000 and newer DXF versions are supported.");
             }
-            this.variables[HeaderVariableCode.AcadVer].Value = value;
+
+            variables[HeaderVariableCode.AcadVer].Value = value;
         }
     }
 
@@ -118,8 +130,8 @@ public class HeaderVariables
     /// </summary>
     public string HandleSeed
     {
-        get { return (string)this.variables[HeaderVariableCode.HandleSeed].Value; }
-        internal set { this.variables[HeaderVariableCode.HandleSeed].Value = value; }
+        get => (string)variables[HeaderVariableCode.HandleSeed].Value;
+        internal set => variables[HeaderVariableCode.HandleSeed].Value = value;
     }
 
     /// <summary>
@@ -128,8 +140,8 @@ public class HeaderVariables
     /// <remarks>Default value: 0.</remarks>
     public double Angbase
     {
-        get { return (double)this.variables[HeaderVariableCode.Angbase].Value; }
-        internal set { this.variables[HeaderVariableCode.Angbase].Value = value; }
+        get => (double)variables[HeaderVariableCode.Angbase].Value;
+        internal set => variables[HeaderVariableCode.Angbase].Value = value;
     }
 
     /// <summary>
@@ -138,8 +150,8 @@ public class HeaderVariables
     /// <remarks>Default value: CCW.</remarks>
     public AngleDirection Angdir
     {
-        get { return (AngleDirection)this.variables[HeaderVariableCode.Angdir].Value; }
-        internal set { this.variables[HeaderVariableCode.Angdir].Value = value; }
+        get => (AngleDirection)variables[HeaderVariableCode.Angdir].Value;
+        internal set => variables[HeaderVariableCode.Angdir].Value = value;
     }
 
     /// <summary>
@@ -148,8 +160,8 @@ public class HeaderVariables
     /// <remarks>Default value: Normal.</remarks>
     public AttMode AttMode
     {
-        get { return (AttMode)this.variables[HeaderVariableCode.AttMode].Value; }
-        set { this.variables[HeaderVariableCode.AttMode].Value = value; }
+        get => (AttMode)variables[HeaderVariableCode.AttMode].Value;
+        set => variables[HeaderVariableCode.AttMode].Value = value;
     }
 
     /// <summary>
@@ -158,8 +170,8 @@ public class HeaderVariables
     /// <remarks>Default value: Decimal degrees.</remarks>
     public AngleUnitType AUnits
     {
-        get { return (AngleUnitType)this.variables[HeaderVariableCode.AUnits].Value; }
-        set { this.variables[HeaderVariableCode.AUnits].Value = value; }
+        get => (AngleUnitType)variables[HeaderVariableCode.AUnits].Value;
+        set => variables[HeaderVariableCode.AUnits].Value = value;
     }
 
     /// <summary>
@@ -168,14 +180,15 @@ public class HeaderVariables
     /// <remarks>Valid values are integers from 0 to 8. Default value: 0.</remarks>
     public short AUprec
     {
-        get { return (short)this.variables[HeaderVariableCode.AUprec].Value; }
+        get => (short)variables[HeaderVariableCode.AUprec].Value;
         set
         {
-            if (value < 0 || value > 8)
+            if (value is < 0 or > 8)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), "Valid values are integers from 0 to 8.");
             }
-            this.variables[HeaderVariableCode.AUprec].Value = value;
+
+            variables[HeaderVariableCode.AUprec].Value = value;
         }
     }
 
@@ -185,14 +198,15 @@ public class HeaderVariables
     /// <remarks>Default value: 256 (ByLayer). This header variable only supports indexed colors.</remarks>
     public AciColor CeColor
     {
-        get { return (AciColor)this.variables[HeaderVariableCode.CeColor].Value; }
+        get => (AciColor)variables[HeaderVariableCode.CeColor].Value;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.variables[HeaderVariableCode.CeColor].Value = value;
+
+            variables[HeaderVariableCode.CeColor].Value = value;
         }
     }
 
@@ -202,14 +216,16 @@ public class HeaderVariables
     /// <remarks>Default value: 1.0.</remarks>
     public double CeLtScale
     {
-        get { return (double)this.variables[HeaderVariableCode.CeLtScale].Value; }
+        get => (double)variables[HeaderVariableCode.CeLtScale].Value;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The current entity line type scale must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The current entity line type scale must be greater than zero.");
             }
-            this.variables[HeaderVariableCode.CeLtScale].Value = value;
+
+            variables[HeaderVariableCode.CeLtScale].Value = value;
         }
     }
 
@@ -219,8 +235,8 @@ public class HeaderVariables
     /// <remarks>Default value: -1 (ByLayer).</remarks>
     public Lineweight CeLweight
     {
-        get { return (Lineweight)this.variables[HeaderVariableCode.CeLweight].Value; }
-        set { this.variables[HeaderVariableCode.CeLweight].Value = value; }
+        get => (Lineweight)variables[HeaderVariableCode.CeLweight].Value;
+        set => variables[HeaderVariableCode.CeLweight].Value = value;
     }
 
     /// <summary>
@@ -229,14 +245,16 @@ public class HeaderVariables
     /// <remarks>Default value: ByLayer.</remarks>
     public string CeLtype
     {
-        get { return (string)this.variables[HeaderVariableCode.CeLtype].Value; }
+        get => (string)variables[HeaderVariableCode.CeLtype].Value;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(value), "The current entity line type name should be at least one character long.");
+                throw new ArgumentNullException(nameof(value),
+                    "The current entity line type name should be at least one character long.");
             }
-            this.variables[HeaderVariableCode.CeLtype].Value = value;
+
+            variables[HeaderVariableCode.CeLtype].Value = value;
         }
     }
 
@@ -246,14 +264,16 @@ public class HeaderVariables
     /// <remarks>Default value: 0.</remarks>
     public string CLayer
     {
-        get { return (string)this.variables[HeaderVariableCode.CLayer].Value; }
+        get => (string)variables[HeaderVariableCode.CLayer].Value;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(value), "The current layer name should be at least one character long.");
+                throw new ArgumentNullException(nameof(value),
+                    "The current layer name should be at least one character long.");
             }
-            this.variables[HeaderVariableCode.CLayer].Value = value;
+
+            variables[HeaderVariableCode.CLayer].Value = value;
         }
     }
 
@@ -263,8 +283,8 @@ public class HeaderVariables
     /// <remarks>Default value: 0 (Top).</remarks>
     public MLineJustification CMLJust
     {
-        get { return (MLineJustification)this.variables[HeaderVariableCode.CMLJust].Value; }
-        set { this.variables[HeaderVariableCode.CMLJust].Value = value; }
+        get => (MLineJustification)variables[HeaderVariableCode.CMLJust].Value;
+        set => variables[HeaderVariableCode.CMLJust].Value = value;
     }
 
     /// <summary>
@@ -273,8 +293,8 @@ public class HeaderVariables
     /// <remarks>Default value: 20.</remarks>
     public double CMLScale
     {
-        get { return (double)this.variables[HeaderVariableCode.CMLScale].Value; }
-        set { this.variables[HeaderVariableCode.CMLScale].Value = value; }
+        get => (double)variables[HeaderVariableCode.CMLScale].Value;
+        set => variables[HeaderVariableCode.CMLScale].Value = value;
     }
 
     /// <summary>
@@ -283,14 +303,16 @@ public class HeaderVariables
     /// <remarks>Default value: Standard.</remarks>
     public string CMLStyle
     {
-        get { return (string)this.variables[HeaderVariableCode.CMLStyle].Value; }
+        get => (string)variables[HeaderVariableCode.CMLStyle].Value;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(value), "The current multiline style name should be at least one character long.");
+                throw new ArgumentNullException(nameof(value),
+                    "The current multiline style name should be at least one character long.");
             }
-            this.variables[HeaderVariableCode.CMLStyle].Value = value;
+
+            variables[HeaderVariableCode.CMLStyle].Value = value;
         }
     }
 
@@ -300,14 +322,16 @@ public class HeaderVariables
     /// <remarks>Default value: Standard.</remarks>
     public string DimStyle
     {
-        get { return (string)this.variables[HeaderVariableCode.DimStyle].Value; }
+        get => (string)variables[HeaderVariableCode.DimStyle].Value;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(value), "The current dimension style name should be at least one character long.");
+                throw new ArgumentNullException(nameof(value),
+                    "The current dimension style name should be at least one character long.");
             }
-            this.variables[HeaderVariableCode.DimStyle].Value = value;
+
+            variables[HeaderVariableCode.DimStyle].Value = value;
         }
     }
 
@@ -317,14 +341,16 @@ public class HeaderVariables
     /// <remarks>Default value: 2.5.</remarks>
     public double TextSize
     {
-        get { return (double)this.variables[HeaderVariableCode.TextSize].Value; }
+        get => (double)variables[HeaderVariableCode.TextSize].Value;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The default text height must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The default text height must be greater than zero.");
             }
-            this.variables[HeaderVariableCode.TextSize].Value = value;
+
+            variables[HeaderVariableCode.TextSize].Value = value;
         }
     }
 
@@ -334,14 +360,16 @@ public class HeaderVariables
     /// <remarks>Default value: Standard.</remarks>
     public string TextStyle
     {
-        get { return (string)this.variables[HeaderVariableCode.TextStyle].Value; }
+        get => (string)variables[HeaderVariableCode.TextStyle].Value;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(value), "The current text style name should be at least one character long.");
+                throw new ArgumentNullException(nameof(value),
+                    "The current text style name should be at least one character long.");
             }
-            this.variables[HeaderVariableCode.TextStyle].Value = value;
+
+            variables[HeaderVariableCode.TextStyle].Value = value;
         }
     }
 
@@ -354,14 +382,15 @@ public class HeaderVariables
     /// </remarks>
     public LinearUnitType LUnits
     {
-        get { return (LinearUnitType)this.variables[HeaderVariableCode.LUnits].Value; }
+        get => (LinearUnitType)variables[HeaderVariableCode.LUnits].Value;
         set
         {
-            if (value == LinearUnitType.Architectural || value == LinearUnitType.Engineering)
+            if (value is LinearUnitType.Architectural or LinearUnitType.Engineering)
             {
-                this.InsUnits = DrawingUnits.Inches;
+                InsUnits = DrawingUnits.Inches;
             }
-            this.variables[HeaderVariableCode.LUnits].Value = value;
+
+            variables[HeaderVariableCode.LUnits].Value = value;
         }
     }
 
@@ -371,14 +400,15 @@ public class HeaderVariables
     /// <remarks>Valid values are integers from 0 to 8. Default value: 4.</remarks>
     public short LUprec
     {
-        get { return (short)this.variables[HeaderVariableCode.LUprec].Value; }
+        get => (short)variables[HeaderVariableCode.LUprec].Value;
         set
         {
-            if (value < 0 || value > 8)
+            if (value is < 0 or > 8)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), "Valid values are integers from 0 to 8.");
             }
-            this.variables[HeaderVariableCode.LUprec].Value = value;
+
+            variables[HeaderVariableCode.LUprec].Value = value;
         }
     }
 
@@ -387,8 +417,8 @@ public class HeaderVariables
     /// </summary>
     public string DwgCodePage
     {
-        get { return (string)this.variables[HeaderVariableCode.DwgCodePage].Value; }
-        internal set { this.variables[HeaderVariableCode.DwgCodePage].Value = value; }
+        get => (string)variables[HeaderVariableCode.DwgCodePage].Value;
+        internal set => variables[HeaderVariableCode.DwgCodePage].Value = value;
     }
 
     /// <summary>
@@ -407,8 +437,8 @@ public class HeaderVariables
     /// </remarks>
     public bool Extnames
     {
-        get { return (bool)this.variables[HeaderVariableCode.Extnames].Value; }
-        internal set { this.variables[HeaderVariableCode.Extnames].Value = value; }
+        get => (bool)variables[HeaderVariableCode.Extnames].Value;
+        internal set => variables[HeaderVariableCode.Extnames].Value = value;
     }
 
     /// <summary>
@@ -419,8 +449,8 @@ public class HeaderVariables
     /// </remarks>
     public Vector3 InsBase
     {
-        get { return (Vector3)this.variables[HeaderVariableCode.InsBase].Value; }
-        set { this.variables[HeaderVariableCode.InsBase].Value = value; }
+        get => (Vector3)variables[HeaderVariableCode.InsBase].Value;
+        set => variables[HeaderVariableCode.InsBase].Value = value;
     }
 
     /// <summary>
@@ -432,8 +462,8 @@ public class HeaderVariables
     /// </remarks>
     public DrawingUnits InsUnits
     {
-        get { return (DrawingUnits)this.variables[HeaderVariableCode.InsUnits].Value; }
-        set { this.variables[HeaderVariableCode.InsUnits].Value = value; }
+        get => (DrawingUnits)variables[HeaderVariableCode.InsUnits].Value;
+        set => variables[HeaderVariableCode.InsUnits].Value = value;
     }
 
     /// <summary>
@@ -445,8 +475,8 @@ public class HeaderVariables
     /// </remarks>
     public string LastSavedBy
     {
-        get { return (string)this.variables[HeaderVariableCode.LastSavedBy].Value; }
-        set { this.variables[HeaderVariableCode.LastSavedBy].Value = value; }
+        get => (string)variables[HeaderVariableCode.LastSavedBy].Value;
+        set => variables[HeaderVariableCode.LastSavedBy].Value = value;
     }
 
     /// <summary>
@@ -455,14 +485,16 @@ public class HeaderVariables
     /// <remarks>Default value: 1.0.</remarks>
     public double LtScale
     {
-        get { return (double)this.variables[HeaderVariableCode.LtScale].Value; }
+        get => (double)variables[HeaderVariableCode.LtScale].Value;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The global line type scale must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The global line type scale must be greater than zero.");
             }
-            this.variables[HeaderVariableCode.LtScale].Value = value;
+
+            variables[HeaderVariableCode.LtScale].Value = value;
         }
     }
 
@@ -476,8 +508,8 @@ public class HeaderVariables
     /// </remarks>
     public bool LwDisplay
     {
-        get { return (bool)this.variables[HeaderVariableCode.LwDisplay].Value; }
-        set { this.variables[HeaderVariableCode.LwDisplay].Value = value; }
+        get => (bool)variables[HeaderVariableCode.LwDisplay].Value;
+        set => variables[HeaderVariableCode.LwDisplay].Value = value;
     }
 
     /// <summary>
@@ -485,8 +517,8 @@ public class HeaderVariables
     /// </summary>
     public bool MirrText
     {
-        get { return (bool)this.variables[HeaderVariableCode.MirrText].Value; }
-        set { this.variables[HeaderVariableCode.MirrText].Value = value; }
+        get => (bool)variables[HeaderVariableCode.MirrText].Value;
+        set => variables[HeaderVariableCode.MirrText].Value = value;
     }
 
     /// <summary>
@@ -495,8 +527,8 @@ public class HeaderVariables
     /// <remarks>Default value: PointShape.Dot.</remarks>
     public PointShape PdMode
     {
-        get { return (PointShape)this.variables[HeaderVariableCode.PdMode].Value; }
-        set { this.variables[HeaderVariableCode.PdMode].Value = value; }
+        get => (PointShape)variables[HeaderVariableCode.PdMode].Value;
+        set => variables[HeaderVariableCode.PdMode].Value = value;
     }
 
     /// <summary>
@@ -510,8 +542,8 @@ public class HeaderVariables
     /// </remarks>
     public double PdSize
     {
-        get { return (double)this.variables[HeaderVariableCode.PdSize].Value; }
-        set { this.variables[HeaderVariableCode.PdSize].Value = value; }
+        get => (double)variables[HeaderVariableCode.PdSize].Value;
+        set => variables[HeaderVariableCode.PdSize].Value = value;
     }
 
     /// <summary>
@@ -524,14 +556,15 @@ public class HeaderVariables
     /// </remarks>
     public short PLineGen
     {
-        get { return (short)this.variables[HeaderVariableCode.PLineGen].Value; }
+        get => (short)variables[HeaderVariableCode.PLineGen].Value;
         set
         {
             if (value != 0 && value != 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted values are 0 or 1.");
             }
-            this.variables[HeaderVariableCode.PLineGen].Value = value;
+
+            variables[HeaderVariableCode.PLineGen].Value = value;
         }
     }
 
@@ -545,14 +578,15 @@ public class HeaderVariables
     /// </remarks>
     public short PsLtScale
     {
-        get { return (short)this.variables[HeaderVariableCode.PsLtScale].Value; }
+        get => (short)variables[HeaderVariableCode.PsLtScale].Value;
         set
         {
             if (value != 0 && value != 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted values are 0 or 1.");
             }
-            this.variables[HeaderVariableCode.PsLtScale].Value = value;
+
+            variables[HeaderVariableCode.PsLtScale].Value = value;
         }
     }
 
@@ -565,14 +599,15 @@ public class HeaderVariables
     /// </remarks>
     public short SplineSegs
     {
-        get { return (short)this.variables[HeaderVariableCode.SplineSegs].Value; }
+        get => (short)variables[HeaderVariableCode.SplineSegs].Value;
         set
         {
             if (value <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be greater than 0.");
             }
-            this.variables[HeaderVariableCode.SplineSegs].Value = value;
+
+            variables[HeaderVariableCode.SplineSegs].Value = value;
         }
     }
 
@@ -585,14 +620,15 @@ public class HeaderVariables
     /// </remarks>
     public short SurfU
     {
-        get { return (short)this.variables[HeaderVariableCode.SurfU].Value; }
+        get => (short)variables[HeaderVariableCode.SurfU].Value;
         set
         {
-            if (value < 0 || value > 200)
+            if (value is < 0 or > 200)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be between 0 and 200.");
             }
-            this.variables[HeaderVariableCode.SurfU].Value = value;
+
+            variables[HeaderVariableCode.SurfU].Value = value;
         }
     }
 
@@ -605,14 +641,15 @@ public class HeaderVariables
     /// </remarks>
     public short SurfV
     {
-        get { return (short)this.variables[HeaderVariableCode.SurfV].Value; }
+        get => (short)variables[HeaderVariableCode.SurfV].Value;
         set
         {
-            if (value < 0 || value > 200)
+            if (value is < 0 or > 200)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be between 0 and 200.");
             }
-            this.variables[HeaderVariableCode.SurfV].Value = value;
+
+            variables[HeaderVariableCode.SurfV].Value = value;
         }
     }
 
@@ -624,8 +661,8 @@ public class HeaderVariables
     /// </remarks>
     public DateTime TdCreate
     {
-        get { return (DateTime)this.variables[HeaderVariableCode.TdCreate].Value; }
-        set { this.variables[HeaderVariableCode.TdCreate].Value = value; }
+        get => (DateTime)variables[HeaderVariableCode.TdCreate].Value;
+        set => variables[HeaderVariableCode.TdCreate].Value = value;
     }
 
     /// <summary>
@@ -633,8 +670,8 @@ public class HeaderVariables
     /// </summary>
     public DateTime TduCreate
     {
-        get { return (DateTime)this.variables[HeaderVariableCode.TduCreate].Value; }
-        set { this.variables[HeaderVariableCode.TduCreate].Value = value; }
+        get => (DateTime)variables[HeaderVariableCode.TduCreate].Value;
+        set => variables[HeaderVariableCode.TduCreate].Value = value;
     }
 
     /// <summary>
@@ -643,8 +680,8 @@ public class HeaderVariables
     /// <remarks>This date/time is local to the time zone where the file was created.</remarks>
     public DateTime TdUpdate
     {
-        get { return (DateTime)this.variables[HeaderVariableCode.TdUpdate].Value; }
-        set { this.variables[HeaderVariableCode.TdUpdate].Value = value; }
+        get => (DateTime)variables[HeaderVariableCode.TdUpdate].Value;
+        set => variables[HeaderVariableCode.TdUpdate].Value = value;
     }
 
     /// <summary>
@@ -652,8 +689,8 @@ public class HeaderVariables
     /// </summary>
     public DateTime TduUpdate
     {
-        get { return (DateTime)this.variables[HeaderVariableCode.TduUpdate].Value; }
-        set { this.variables[HeaderVariableCode.TduUpdate].Value = value; }
+        get => (DateTime)variables[HeaderVariableCode.TduUpdate].Value;
+        set => variables[HeaderVariableCode.TduUpdate].Value = value;
     }
 
     /// <summary>
@@ -661,8 +698,8 @@ public class HeaderVariables
     /// </summary>
     public TimeSpan TdinDwg
     {
-        get { return (TimeSpan)this.variables[HeaderVariableCode.TdinDwg].Value; }
-        set { this.variables[HeaderVariableCode.TdinDwg].Value = value; }
+        get => (TimeSpan)variables[HeaderVariableCode.TdinDwg].Value;
+        set => variables[HeaderVariableCode.TdinDwg].Value = value;
     }
 
     /// <summary>
@@ -673,8 +710,8 @@ public class HeaderVariables
     /// </remarks>
     public UCS CurrentUCS
     {
-        get { return this.currentUCS; }
-        set { this.currentUCS = value ?? throw new ArgumentNullException(nameof(value)); }
+        get => currentUCS;
+        set => currentUCS = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -683,7 +720,7 @@ public class HeaderVariables
     /// <returns>A list with the known header variables.</returns>
     public List<HeaderVariable> KnownValues()
     {
-        return new List<HeaderVariable>(this.variables.Values);
+        return [..variables.Values];
     }
 
     /// <summary>
@@ -692,7 +729,7 @@ public class HeaderVariables
     /// <returns>A list with the known header variables names.</returns>
     public List<string> KnownNames()
     {
-        return new List<string>(this.variables.Keys);
+        return [..variables.Keys];
     }
 
     /// <summary>
@@ -701,7 +738,7 @@ public class HeaderVariables
     /// <returns>A list with the custom header variables.</returns>
     public List<HeaderVariable> CustomValues()
     {
-        return new List<HeaderVariable>(this.customVariables.Values);
+        return [..customVariables.Values];
     }
 
     /// <summary>
@@ -710,7 +747,7 @@ public class HeaderVariables
     /// <returns>A list with the custom header variables names.</returns>
     public List<string> CustomNames()
     {
-        return new List<string>(this.customVariables.Keys);
+        return [..customVariables.Keys];
     }
 
     /// <summary>
@@ -733,12 +770,12 @@ public class HeaderVariables
             throw new ArgumentException("A header variable name must start with '$'.", nameof(variable));
         }
 
-        if (this.variables.ContainsKey(variable.Name))
+        if (variables.ContainsKey(variable.Name))
         {
             throw new ArgumentException("A known header variable with the same name already exists.", nameof(variable));
         }
 
-        this.customVariables.Add(variable.Name, variable);
+        customVariables.Add(variable.Name, variable);
     }
 
     /// <summary>
@@ -749,7 +786,7 @@ public class HeaderVariables
     /// <remarks>The header variable name is case insensitive.</remarks>
     public bool ContainsCustomVariable(string name)
     {
-        return this.customVariables.ContainsKey(name);
+        return customVariables.ContainsKey(name);
     }
 
     /// <summary>Gets the header variable associated with the specified name.</summary>
@@ -758,7 +795,7 @@ public class HeaderVariables
     /// <returns>True if the list contains a header variable with the specified name; otherwise, false.</returns>
     public bool TryGetCustomVariable(string name, out HeaderVariable variable)
     {
-        return this.customVariables.TryGetValue(name, out variable);
+        return customVariables.TryGetValue(name, out variable);
     }
 
     /// <summary>
@@ -769,7 +806,7 @@ public class HeaderVariables
     /// <remarks>The header variable name is case insensitive.</remarks>
     public bool RemoveCustomVariable(string name)
     {
-        return this.customVariables.Remove(name);
+        return customVariables.Remove(name);
     }
 
     /// <summary>
@@ -777,6 +814,6 @@ public class HeaderVariables
     /// </summary>
     public void ClearCustomVariables()
     {
-        this.customVariables.Clear();
+        customVariables.Clear();
     }
 }

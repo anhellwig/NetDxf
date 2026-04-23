@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -64,12 +66,14 @@ public class ImageDefinition :
     /// <para>
     /// Note (this is from the ACAD docs): AutoCAD 2000, AutoCAD LT 2000, and later releases do not support LZW-compressed TIFF files,
     /// with the exception of English language versions sold in the US and Canada.<br />
-    /// If you have TIFF files that were created using LZW compression and want to insert them into a drawing 
+    /// If you have TIFF files that were created using LZW compression and want to insert them into a drawing
     /// you must save the TIFF files with LZW compression disabled.
     /// </para>
     /// </remarks>
-    public ImageDefinition(string file, int width, double horizontalResolution, int height, double verticalResolution, ImageResolutionUnits units)
-        : this(Path.GetFileNameWithoutExtension(file), file, width, horizontalResolution, height, verticalResolution, units)
+    public ImageDefinition(string file, int width, double horizontalResolution, int height, double verticalResolution,
+        ImageResolutionUnits units)
+        : this(Path.GetFileNameWithoutExtension(file), file, width, horizontalResolution, height, verticalResolution,
+            units)
     {
     }
 
@@ -93,11 +97,12 @@ public class ImageDefinition :
     /// <para>
     /// Note (this is from the ACAD docs): AutoCAD 2000, AutoCAD LT 2000, and later releases do not support LZW-compressed TIFF files,
     /// with the exception of English language versions sold in the US and Canada.<br />
-    /// If you have TIFF files that were created using LZW compression and want to insert them into a drawing 
+    /// If you have TIFF files that were created using LZW compression and want to insert them into a drawing
     /// you must save the TIFF files with LZW compression disabled.
     /// </para>
     /// </remarks>
-    public ImageDefinition(string name, string file, int width, double horizontalResolution, int height, double verticalResolution, ImageResolutionUnits units)
+    public ImageDefinition(string name, string file, int width, double horizontalResolution, int height,
+        double verticalResolution, ImageResolutionUnits units)
         : base(name, DxfObjectCode.ImageDef, false)
     {
         if (string.IsNullOrEmpty(file))
@@ -114,30 +119,37 @@ public class ImageDefinition :
 
         if (width <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(width), width, "The ImageDefinition width must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(width), width,
+                "The ImageDefinition width must be greater than zero.");
         }
+
         this.width = width;
 
         if (height <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(height), height, "The ImageDefinition height must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(height), height,
+                "The ImageDefinition height must be greater than zero.");
         }
+
         this.height = height;
 
         if (horizontalResolution <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(horizontalResolution), horizontalResolution, "The ImageDefinition horizontal resolution must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(horizontalResolution), horizontalResolution,
+                "The ImageDefinition horizontal resolution must be greater than zero.");
         }
+
         this.horizontalResolution = horizontalResolution;
 
         if (verticalResolution <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(verticalResolution), verticalResolution, "The ImageDefinition vertical resolution must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(verticalResolution), verticalResolution,
+                "The ImageDefinition vertical resolution must be greater than zero.");
         }
+
         this.verticalResolution = verticalResolution;
 
-        this.resolutionUnits = units;
-
+        resolutionUnits = units;
     }
 
 #if NETFRAMEWORK
@@ -158,7 +170,7 @@ public class ImageDefinition :
     ///  <para>
     ///  Note (this is from the ACAD docs): AutoCAD 2000, AutoCAD LT 2000, and later releases do not support LZW-compressed TIFF files,
     ///  with the exception of English language versions sold in the US and Canada.<br />
-    ///  If you have TIFF files that were created using LZW compression and want to insert them into a drawing 
+    ///  If you have TIFF files that were created using LZW compression and want to insert them into a drawing
     ///  you must save the TIFF files with LZW compression disabled.
     ///  </para>
     /// </remarks>
@@ -184,7 +196,7 @@ public class ImageDefinition :
     ///  <para>
     ///  Note (this is from the ACAD docs): AutoCAD 2000, AutoCAD LT 2000, and later releases do not support LZW-compressed TIFF files,
     ///  with the exception of English language versions sold in the US and Canada.<br />
-    ///  If you have TIFF files that were created using LZW compression and want to insert them into a drawing 
+    ///  If you have TIFF files that were created using LZW compression and want to insert them into a drawing
     ///  you must save the TIFF files with LZW compression disabled.
     ///  </para>
     /// </remarks>
@@ -196,7 +208,7 @@ public class ImageDefinition :
             throw new ArgumentNullException(nameof(file));
         }
 
-        FileInfo info = new FileInfo(file);
+        FileInfo info = new(file);
         if (!info.Exists)
         {
             throw new FileNotFoundException("Image file not found.", file);
@@ -206,21 +218,18 @@ public class ImageDefinition :
 
         try
         {
-            using (System.Drawing.Image bitmap = System.Drawing.Image.FromFile(file))
-            {
-                this.width = bitmap.Width;
-                this.height = bitmap.Height;
-                this.horizontalResolution = bitmap.HorizontalResolution;
-                this.verticalResolution = bitmap.VerticalResolution;
-                // the System.Drawing.Image stores the image resolution in inches
-                this.resolutionUnits = ImageResolutionUnits.Inches;
-            }
+            using System.Drawing.Image bitmap = System.Drawing.Image.FromFile(file);
+            width = bitmap.Width;
+            height = bitmap.Height;
+            horizontalResolution = bitmap.HorizontalResolution;
+            verticalResolution = bitmap.VerticalResolution;
+            // the System.Drawing.Image stores the image resolution in inches
+            resolutionUnits = ImageResolutionUnits.Inches;
         }
         catch (Exception)
         {
             throw new ArgumentException("Image file not supported.", file);
         }
-
     }
 
 #endif
@@ -233,7 +242,7 @@ public class ImageDefinition :
     /// </remarks>
     public string File
     {
-        get { return this.file; }
+        get => file;
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -246,7 +255,7 @@ public class ImageDefinition :
                 throw new ArgumentException("File path contains invalid characters.", nameof(value));
             }
 
-            this.file = value;
+            file = value;
         }
     }
 
@@ -255,15 +264,16 @@ public class ImageDefinition :
     /// </summary>
     public int Width
     {
-        get { return this.width; }
+        get => width;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The ImageDefinition width must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The ImageDefinition width must be greater than zero.");
             }
 
-            this.width = value;
+            width = value;
         }
     }
 
@@ -272,15 +282,16 @@ public class ImageDefinition :
     /// </summary>
     public int Height
     {
-        get { return this.height; }
+        get => height;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The ImageDefinition height must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The ImageDefinition height must be greater than zero.");
             }
 
-            this.height = value;
+            height = value;
         }
     }
 
@@ -289,15 +300,16 @@ public class ImageDefinition :
     /// </summary>
     public double HorizontalResolution
     {
-        get { return this.horizontalResolution; }
+        get => horizontalResolution;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The ImageDefinition horizontal resolution must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The ImageDefinition horizontal resolution must be greater than zero.");
             }
 
-            this.horizontalResolution = value;
+            horizontalResolution = value;
         }
     }
 
@@ -306,15 +318,16 @@ public class ImageDefinition :
     /// </summary>
     public double VerticalResolution
     {
-        get { return this.verticalResolution; }
+        get => verticalResolution;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The ImageDefinition vertical resolution must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The ImageDefinition vertical resolution must be greater than zero.");
             }
 
-            this.verticalResolution = value;
+            verticalResolution = value;
         }
     }
 
@@ -323,26 +336,27 @@ public class ImageDefinition :
     /// </summary>
     public ImageResolutionUnits ResolutionUnits
     {
-        get { return this.resolutionUnits; }
+        get => resolutionUnits;
         set
         {
-            if (this.resolutionUnits != value)
+            if (resolutionUnits != value)
             {
                 switch (value)
                 {
                     case ImageResolutionUnits.Centimeters:
-                        this.horizontalResolution /= 2.54;
-                        this.verticalResolution /= 2.54;
+                        horizontalResolution /= 2.54;
+                        verticalResolution /= 2.54;
                         break;
                     case ImageResolutionUnits.Inches:
-                        this.horizontalResolution *= 2.54;
-                        this.verticalResolution *= 2.54;
+                        horizontalResolution *= 2.54;
+                        verticalResolution *= 2.54;
                         break;
                     case ImageResolutionUnits.Unitless:
                         break;
                 }
             }
-            this.resolutionUnits = value;
+
+            resolutionUnits = value;
         }
     }
 
@@ -352,12 +366,12 @@ public class ImageDefinition :
     /// </summary>
     public new ImageDefinitions Owner
     {
-        get { return (ImageDefinitions)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (ImageDefinitions)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
-    /// Checks if this instance has been referenced by other DxfObjects. 
+    /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.
@@ -368,7 +382,7 @@ public class ImageDefinition :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -383,12 +397,12 @@ public class ImageDefinition :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        if (this.Owner == null)
+        if (Owner == null)
         {
             return null;
         }
 
-        return this.Owner.GetReferences(this.Name);
+        return Owner.GetReferences(Name);
     }
 
     /// <summary>
@@ -398,9 +412,10 @@ public class ImageDefinition :
     /// <returns>A new ImageDefinition that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        ImageDefinition copy = new ImageDefinition(newName, this.file, this.width, this.horizontalResolution, this.height, this.verticalResolution, this.resolutionUnits);
+        ImageDefinition copy = new(newName, file, width, horizontalResolution, height, verticalResolution,
+            resolutionUnits);
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -414,6 +429,6 @@ public class ImageDefinition :
     /// <returns>A new ImageDefinition that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

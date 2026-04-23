@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -37,15 +39,14 @@ public class SupportFolders :
     IList<string>
 {
     private readonly List<string> folders;
-    private string workingFolder;
 
     /// <summary>
     /// Initializes a new instance of <c>SupportFolders</c> class.
     /// </summary>
     public SupportFolders()
     {
-        this.folders = new List<string>();
-        this.workingFolder = Environment.CurrentDirectory;
+        folders = [];
+        WorkingFolder = Environment.CurrentDirectory;
     }
 
     /// <summary>
@@ -58,19 +59,16 @@ public class SupportFolders :
         {
             throw new ArgumentNullException(nameof(folders));
         }
+
         this.folders = new List<string>(folders);
-        this.workingFolder = Environment.CurrentDirectory;
+        WorkingFolder = Environment.CurrentDirectory;
     }
 
     /// <summary>
     /// Gets or sets the base folder to resolver relative paths of external references.
     /// </summary>
     /// <remarks>By default it points to the current System.Environment.CurrentDirectory when the DxfDocument was created.</remarks>
-    public string WorkingFolder
-    {
-        get { return this.workingFolder; }
-        set { this.workingFolder = value; }
-    }
+    public string WorkingFolder { get; set; }
 
     /// <summary>
     /// Looks for a file in one of the support folders.
@@ -83,7 +81,7 @@ public class SupportFolders :
         string foundFile = string.Empty;
 
         string currentDirectory = Environment.CurrentDirectory;
-        Environment.CurrentDirectory = this.workingFolder;
+        Environment.CurrentDirectory = WorkingFolder;
 
         if (File.Exists(file))
         {
@@ -92,9 +90,9 @@ public class SupportFolders :
 
         string name = Path.GetFileName(file);
 
-        foreach (string folder in this.folders)
+        foreach (string folder in folders)
         {
-            string newFile = string.Format("{0}{1}{2}", folder, Path.DirectorySeparatorChar, name);
+            string newFile = Path.Combine(folder, name);
             if (File.Exists(newFile))
             {
                 foundFile = Path.GetFullPath(newFile);
@@ -114,14 +112,15 @@ public class SupportFolders :
     /// <param name="index">The zero-based index of the element to get or set.</param>
     public string this[int index]
     {
-        get { return this.folders[index]; }
+        get => folders[index];
         set
         {
             if (string.IsNullOrEmpty(value))
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.folders[index] = value;
+
+            folders[index] = value;
         }
     }
 
@@ -129,19 +128,13 @@ public class SupportFolders :
     /// Gets the number of elements contained in the list.
     /// </summary>
     /// <returns>The number of elements contained in the list.</returns>
-    public int Count
-    {
-        get { return this.folders.Count; }
-    }
+    public int Count => folders.Count;
 
     /// <summary>
     /// Returns if the list is read only.
     /// </summary>
     /// <returns>Return always true.</returns>
-    public bool IsReadOnly
-    {
-        get { return false; }
-    }
+    public bool IsReadOnly => false;
 
     /// <summary>
     /// Returns an enumerator that iterates through the list.
@@ -149,7 +142,7 @@ public class SupportFolders :
     /// <returns>The enumerator for the list.</returns>
     public IEnumerator<string> GetEnumerator()
     {
-        return this.folders.GetEnumerator();
+        return folders.GetEnumerator();
     }
 
     /// <summary>
@@ -158,7 +151,7 @@ public class SupportFolders :
     /// <returns>The enumerator for the list.</returns>
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.folders.GetEnumerator();
+        return folders.GetEnumerator();
     }
 
     /// <summary>
@@ -171,7 +164,8 @@ public class SupportFolders :
         {
             throw new ArgumentNullException(nameof(item));
         }
-        this.folders.Add(item);
+
+        folders.Add(item);
     }
 
     /// <summary>
@@ -184,9 +178,10 @@ public class SupportFolders :
         {
             throw new ArgumentNullException(nameof(collection));
         }
+
         foreach (string s in collection)
         {
-            this.folders.Add(s);
+            folders.Add(s);
         }
     }
 
@@ -195,7 +190,7 @@ public class SupportFolders :
     /// </summary>
     public void Clear()
     {
-        this.folders.Clear();
+        folders.Clear();
     }
 
     /// <summary>
@@ -209,7 +204,8 @@ public class SupportFolders :
         {
             throw new ArgumentNullException(nameof(item));
         }
-        return this.folders.Contains(item);
+
+        return folders.Contains(item);
     }
 
     /// <summary>
@@ -219,7 +215,7 @@ public class SupportFolders :
     /// <param name="arrayIndex">The zero-based index in the array at which copying begins.</param>
     public void CopyTo(string[] array, int arrayIndex)
     {
-        this.folders.CopyTo(array, arrayIndex);
+        folders.CopyTo(array, arrayIndex);
     }
 
     /// <summary>
@@ -233,7 +229,8 @@ public class SupportFolders :
         {
             throw new ArgumentNullException(nameof(item));
         }
-        return this.folders.Remove(item);
+
+        return folders.Remove(item);
     }
 
     /// <summary>
@@ -243,7 +240,7 @@ public class SupportFolders :
     /// <returns>The index of <paramref name="item"/> if found in the list; otherwise, -1.</returns>
     public int IndexOf(string item)
     {
-        return this.folders.IndexOf(item);
+        return folders.IndexOf(item);
     }
 
     /// <summary>
@@ -257,7 +254,8 @@ public class SupportFolders :
         {
             throw new ArgumentNullException(nameof(item));
         }
-        this.folders.Insert(index, item);
+
+        folders.Insert(index, item);
     }
 
     /// <summary>
@@ -266,6 +264,6 @@ public class SupportFolders :
     /// <param name="index">The zero-based index of the item to remove.</param>
     public void RemoveAt(int index)
     {
-        this.folders.RemoveAt(index);
+        folders.RemoveAt(index);
     }
 }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -66,8 +68,8 @@ public class UnderlayDwfDefinition :
     /// </summary>
     public new UnderlayDwfDefinitions Owner
     {
-        get { return (UnderlayDwfDefinitions)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (UnderlayDwfDefinitions)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -82,7 +84,7 @@ public class UnderlayDwfDefinition :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -97,12 +99,12 @@ public class UnderlayDwfDefinition :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        if (this.Owner == null)
+        if (Owner == null)
         {
             return null;
         }
 
-        return this.Owner.GetReferences(this.Name);
+        return Owner.GetReferences(Name);
     }
 
     /// <summary>
@@ -112,9 +114,9 @@ public class UnderlayDwfDefinition :
     /// <returns>A new UnderlayDwfDefinition that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        UnderlayDwfDefinition copy = new UnderlayDwfDefinition(newName, this.File);
+        UnderlayDwfDefinition copy = new(newName, File);
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -128,6 +130,6 @@ public class UnderlayDwfDefinition :
     /// <returns>A new UnderlayDwfDefinition that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

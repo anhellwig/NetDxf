@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -53,8 +55,8 @@ public class BoundingRectangle
 
         double width = Math.Sqrt(a * a + b * b) * 2;
         double height = Math.Sqrt(c * c + d * d) * 2;
-        this.min = new Vector2(center.X - width * 0.5, center.Y - height * 0.5);
-        this.max = new Vector2(center.X + width * 0.5, center.Y + height * 0.5);
+        min = new Vector2(center.X - width * 0.5, center.Y - height * 0.5);
+        max = new Vector2(center.X + width * 0.5, center.Y + height * 0.5);
     }
 
     /// <summary>
@@ -64,8 +66,8 @@ public class BoundingRectangle
     /// <param name="radius">Radius of the circle.</param>
     public BoundingRectangle(Vector2 center, double radius)
     {
-        this.min = new Vector2(center.X - radius, center.Y - radius);
-        this.max = new Vector2(center.X + radius, center.Y + radius);
+        min = new Vector2(center.X - radius, center.Y - radius);
+        max = new Vector2(center.X + radius, center.Y + radius);
     }
 
     /// <summary>
@@ -76,8 +78,8 @@ public class BoundingRectangle
     /// <param name="height">Height of the bounding rectangle.</param>
     public BoundingRectangle(Vector2 center, double width, double height)
     {
-        this.min = new Vector2(center.X - width * 0.5, center.Y - height * 0.5);
-        this.max = new Vector2(center.X + width * 0.5, center.Y + height * 0.5);
+        min = new Vector2(center.X - width * 0.5, center.Y - height * 0.5);
+        max = new Vector2(center.X + width * 0.5, center.Y + height * 0.5);
     }
 
     /// <summary>
@@ -131,15 +133,16 @@ public class BoundingRectangle
                 maxY = point.Y;
             }
         }
+
         if (any)
         {
-            this.min = new Vector2(minX, minY);
-            this.max = new Vector2(maxX, maxY);
+            min = new Vector2(minX, minY);
+            max = new Vector2(maxX, maxY);
         }
         else
         {
-            this.min = new Vector2(double.MinValue, double.MinValue);
-            this.max = new Vector2(double.MaxValue, double.MaxValue);
+            min = new Vector2(double.MinValue, double.MinValue);
+            max = new Vector2(double.MaxValue, double.MaxValue);
         }
     }
 
@@ -148,8 +151,8 @@ public class BoundingRectangle
     /// </summary>
     public Vector2 Min
     {
-        get { return this.min; }
-        set { this.min = value; }
+        get => min;
+        set => min = value;
     }
 
     /// <summary>
@@ -157,41 +160,29 @@ public class BoundingRectangle
     /// </summary>
     public Vector2 Max
     {
-        get { return this.max; }
-        set { this.max = value; }
+        get => max;
+        set => max = value;
     }
 
     /// <summary>
     /// Gets the bounding rectangle center.
     /// </summary>
-    public Vector2 Center
-    {
-        get { return (this.min + this.max) * 0.5; }
-    }
+    public Vector2 Center => (min + max) * 0.5;
 
     /// <summary>
     /// Gets the radius of the circle that contains the bounding rectangle.
     /// </summary>
-    public double Radius
-    {
-        get { return Vector2.Distance(this.min, this.max) * 0.5; }
-    }
+    public double Radius => Vector2.Distance(min, max) * 0.5;
 
     /// <summary>
     /// Gets the bounding rectangle width.
     /// </summary>
-    public double Width
-    {
-        get { return this.max.X - this.min.X; }
-    }
+    public double Width => max.X - min.X;
 
     /// <summary>
     /// Gets the bounding rectangle height.
     /// </summary>
-    public double Height
-    {
-        get { return this.max.Y - this.min.Y; }
-    }
+    public double Height => max.Y - min.Y;
 
     /// <summary>
     /// Checks if a point is inside the bounding rectangle.
@@ -201,7 +192,7 @@ public class BoundingRectangle
     /// <remarks></remarks>
     public bool PointInside(Vector2 point)
     {
-        return point.X >= this.min.X && point.X <= this.max.X && point.Y >= this.min.Y && point.Y <= this.max.Y;
+        return point.X >= min.X && point.X <= max.X && point.Y >= min.Y && point.Y <= max.Y;
     }
 
     /// <summary>
@@ -227,8 +218,8 @@ public class BoundingRectangle
             return aabr1;
         }
 
-        Vector2 min = new Vector2();
-        Vector2 max = new Vector2();
+        Vector2 min = new();
+        Vector2 max = new();
         for (int i = 0; i < 2; i++)
         {
             if (aabr1.Min[i] <= aabr2.Min[i])
@@ -249,6 +240,7 @@ public class BoundingRectangle
                 max[i] = aabr2.Max[i];
             }
         }
+
         return new BoundingRectangle(min, max);
     }
 

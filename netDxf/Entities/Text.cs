@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,31 +38,28 @@ public class Text :
     EntityObject
 {
     public delegate void TextStyleChangedEventHandler(Text sender, TableObjectChangedEventArgs<TextStyle> e);
+
     public event TextStyleChangedEventHandler TextStyleChanged;
 
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        TextStyleChangedEventHandler ae = this.TextStyleChanged;
+        TextStyleChangedEventHandler ae = TextStyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<TextStyle> eventArgs = new TableObjectChangedEventArgs<TextStyle>(oldTextStyle, newTextStyle);
+            TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newTextStyle;
     }
 
-    private TextAlignment alignment;
-    private Vector3 position;
     private double obliqueAngle;
     private TextStyle style;
-    private string text;
     private double height;
     private double widthFactor;
     private double width;
     private double rotation;
-    private bool isBackward;
-    private bool isUpsideDown;
 
     /// <summary>
     /// Initializes a new instance of the <c>Text</c> class.
@@ -100,6 +99,7 @@ public class Text :
         : this(text, position, height, TextStyle.Default)
     {
     }
+
     /// <summary>
     /// Initializes a new instance of the <c>Text</c> class.
     /// </summary>
@@ -122,49 +122,42 @@ public class Text :
     public Text(string text, Vector3 position, double height, TextStyle style)
         : base(EntityType.Text, DxfObjectCode.Text)
     {
-        this.text = text;
-        this.position = position;
-        this.alignment = TextAlignment.BaselineLeft;
-        this.Normal = Vector3.UnitZ;
+        Value = text;
+        Position = position;
+        Alignment = TextAlignment.BaselineLeft;
+        Normal = Vector3.UnitZ;
         this.style = style ?? throw new ArgumentNullException(nameof(style));
         if (height <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(height), this.text, "The Text height must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(height), Value, "The Text height must be greater than zero.");
         }
+
         this.height = height;
-        this.width = 1.0;
-        this.widthFactor = style.WidthFactor;
-        this.obliqueAngle = style.ObliqueAngle;
-        this.rotation = 0.0;
-        this.isBackward = false;
-        this.isUpsideDown = false;
+        width = 1.0;
+        widthFactor = style.WidthFactor;
+        obliqueAngle = style.ObliqueAngle;
+        rotation = 0.0;
+        IsBackward = false;
+        IsUpsideDown = false;
     }
 
     /// <summary>
     /// Gets or sets if the text will be mirrored when a symmetry is performed, when the current Text entity does not belong to a DXF document.
     /// </summary>
-    public static bool DefaultMirrText
-    {
-        get;
-        set;
-    }
+    public static bool DefaultMirrText { get; set; }
 
     /// <summary>
     /// Gets or sets Text <see cref="Vector3">position</see> in world coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the text rotation in degrees.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -176,14 +169,16 @@ public class Text :
     /// </remarks>
     public double Height
     {
-        get { return this.height; }
+        get => height;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Text height must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Text height must be greater than zero.");
             }
-            this.height = value;
+
+            height = value;
         }
     }
 
@@ -193,14 +188,16 @@ public class Text :
     /// <remarks>Valid values must be greater than zero. Default: 1.0.</remarks>
     public double Width
     {
-        get { return this.width; }
+        get => width;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Text width must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Text width must be greater than zero.");
             }
-            this.width = value;
+
+            width = value;
         }
     }
 
@@ -213,14 +210,16 @@ public class Text :
     /// </remarks>
     public double WidthFactor
     {
-        get { return this.widthFactor; }
+        get => widthFactor;
         set
         {
-            if (value < 0.01 || value > 100.0)
+            if (value is < 0.01 or > 100.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Text width factor valid values range from 0.01 to 100.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Text width factor valid values range from 0.01 to 100.");
             }
-            this.widthFactor = value;
+
+            widthFactor = value;
         }
     }
 
@@ -230,68 +229,55 @@ public class Text :
     /// <remarks>Valid values range from -85 to 85. Default: 0.0.</remarks>
     public double ObliqueAngle
     {
-        get { return this.obliqueAngle; }
+        get => obliqueAngle;
         set
         {
-            if (value < -85.0 || value > 85.0)
+            if (value is < -85.0 or > 85.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Text oblique angle valid values range from -85 to 85.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Text oblique angle valid values range from -85 to 85.");
             }
-            this.obliqueAngle = value;
+
+            obliqueAngle = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the text alignment.
     /// </summary>
-    public TextAlignment Alignment
-    {
-        get { return this.alignment; }
-        set { this.alignment = value; }
-    }
+    public TextAlignment Alignment { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="TextStyle">text style</see>.
     /// </summary>
     public TextStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnTextStyleChangedEvent(this.style, value);
+
+            style = OnTextStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the text string.
     /// </summary>
-    public string Value
-    {
-        get { return this.text; }
-        set { this.text = value; }
-    }
+    public string Value { get; set; }
 
     /// <summary>
     /// Gets or sets if the text is backward (mirrored in X).
     /// </summary>
-    public bool IsBackward
-    {
-        get { return this.isBackward; }
-        set { this.isBackward = value; }
-    }
+    public bool IsBackward { get; set; }
 
     /// <summary>
     /// Gets or sets if the text is upside down (mirrored in Y).
     /// </summary>
-    public bool IsUpsideDown
-    {
-        get { return this.isUpsideDown; }
-        set { this.isUpsideDown = value; }
-    }
+    public bool IsUpsideDown { get; set; }
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -307,39 +293,38 @@ public class Text :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        bool mirrText = this.Owner == null ? DefaultMirrText : this.Owner.Record.Owner.Owner.DrawingVariables.MirrText;
+        bool mirrText = Owner == null ? DefaultMirrText : Owner.Record.Owner.Owner.DrawingVariables.MirrText;
 
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
 
         List<Vector2> uv = MathHelper.Transform(
-            new[]
-            {
-                this.WidthFactor * this.Height * Vector2.UnitX,
-                new Vector2(this.Height * Math.Tan(this.ObliqueAngle * MathHelper.DegToRad), this.Height)
-            },
-            this.Rotation * MathHelper.DegToRad,
+            [
+                WidthFactor * Height * Vector2.UnitX,
+                new Vector2(Height * Math.Tan(ObliqueAngle * MathHelper.DegToRad), Height)
+            ],
+            Rotation * MathHelper.DegToRad,
             CoordinateSystem.Object, CoordinateSystem.World);
 
         Vector3 v;
         v = transOW * new Vector3(uv[0].X, uv[0].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newUvector = new Vector2(v.X, v.Y);
+        Vector2 newUvector = new(v.X, v.Y);
 
         v = transOW * new Vector3(uv[1].X, uv[1].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newVvector = new Vector2(v.X, v.Y);
+        Vector2 newVvector = new(v.X, v.Y);
 
         double newRotation = Vector2.Angle(newUvector) * MathHelper.RadToDeg;
         double newObliqueAngle = Vector2.Angle(newVvector) * MathHelper.RadToDeg;
@@ -349,8 +334,8 @@ public class Text :
             if (Vector2.CrossProduct(newUvector, newVvector) < 0)
             {
                 newObliqueAngle = 90 - (newRotation - newObliqueAngle);
-                if (!(this.Alignment == TextAlignment.Fit || this.Alignment == TextAlignment.Aligned)) newRotation += 180;
-                this.IsBackward = !this.IsBackward;
+                if (!(Alignment is TextAlignment.Fit or TextAlignment.Aligned)) newRotation += 180;
+                IsBackward = !IsBackward;
             }
             else
             {
@@ -367,57 +352,31 @@ public class Text :
                 {
                     newRotation += 180;
 
-                    switch (this.Alignment)
+                    Alignment = Alignment switch
                     {
-                        case TextAlignment.TopLeft:
-                            this.Alignment = TextAlignment.TopRight;
-                            break;
-                        case TextAlignment.TopRight:
-                            this.Alignment = TextAlignment.TopLeft;
-                            break;
-                        case TextAlignment.MiddleLeft:
-                            this.Alignment = TextAlignment.MiddleRight;
-                            break;
-                        case TextAlignment.MiddleRight:
-                            this.Alignment = TextAlignment.MiddleLeft;
-                            break;
-                        case TextAlignment.BaselineLeft:
-                            this.Alignment = TextAlignment.BaselineRight;
-                            break;
-                        case TextAlignment.BaselineRight:
-                            this.Alignment = TextAlignment.BaselineLeft;
-                            break;
-                        case TextAlignment.BottomLeft:
-                            this.Alignment = TextAlignment.BottomRight;
-                            break;
-                        case TextAlignment.BottomRight:
-                            this.Alignment = TextAlignment.BottomLeft;
-                            break;
-                    }
+                        TextAlignment.TopLeft => TextAlignment.TopRight,
+                        TextAlignment.TopRight => TextAlignment.TopLeft,
+                        TextAlignment.MiddleLeft => TextAlignment.MiddleRight,
+                        TextAlignment.MiddleRight => TextAlignment.MiddleLeft,
+                        TextAlignment.BaselineLeft => TextAlignment.BaselineRight,
+                        TextAlignment.BaselineRight => TextAlignment.BaselineLeft,
+                        TextAlignment.BottomLeft => TextAlignment.BottomRight,
+                        TextAlignment.BottomRight => TextAlignment.BottomLeft,
+                        _ => Alignment
+                    };
                 }
                 else
                 {
-                    switch (this.Alignment)
+                    Alignment = Alignment switch
                     {
-                        case TextAlignment.TopLeft:
-                            this.Alignment = TextAlignment.BottomLeft;
-                            break;
-                        case TextAlignment.TopCenter:
-                            this.Alignment = TextAlignment.BottomCenter;
-                            break;
-                        case TextAlignment.TopRight:
-                            this.Alignment = TextAlignment.BottomRight;
-                            break;
-                        case TextAlignment.BottomLeft:
-                            this.Alignment = TextAlignment.TopLeft;
-                            break;
-                        case TextAlignment.BottomCenter:
-                            this.Alignment = TextAlignment.TopCenter;
-                            break;
-                        case TextAlignment.BottomRight:
-                            this.Alignment = TextAlignment.TopRight;
-                            break;
-                    }
+                        TextAlignment.TopLeft => TextAlignment.BottomLeft,
+                        TextAlignment.TopCenter => TextAlignment.BottomCenter,
+                        TextAlignment.TopRight => TextAlignment.BottomRight,
+                        TextAlignment.BottomLeft => TextAlignment.TopLeft,
+                        TextAlignment.BottomCenter => TextAlignment.TopCenter,
+                        TextAlignment.BottomRight => TextAlignment.TopRight,
+                        _ => Alignment
+                    };
                 }
             }
             else
@@ -458,12 +417,12 @@ public class Text :
             newWidthFactor = 100;
         }
 
-        this.Position = newPosition;
-        this.Normal = newNormal;
-        this.Rotation = newRotation;
-        this.Height = newHeight;
-        this.WidthFactor = newWidthFactor;
-        this.ObliqueAngle = newObliqueAngle;
+        Position = newPosition;
+        Normal = newNormal;
+        Rotation = newRotation;
+        Height = newHeight;
+        WidthFactor = newWidthFactor;
+        ObliqueAngle = newObliqueAngle;
     }
 
     /// <summary>
@@ -472,32 +431,32 @@ public class Text :
     /// <returns>A new Text that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Text entity = new Text
+        Text entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Text properties
-            Position = this.position,
-            Rotation = this.rotation,
-            Height = this.height,
-            Width = this.width,
-            WidthFactor = this.widthFactor,
-            ObliqueAngle = this.obliqueAngle,
-            Alignment = this.alignment,
-            IsBackward = this.isBackward,
-            isUpsideDown = this.isUpsideDown,
-            Style = (TextStyle)this.style.Clone(),
-            Value = this.text
+            Position = Position,
+            Rotation = rotation,
+            Height = height,
+            Width = width,
+            WidthFactor = widthFactor,
+            ObliqueAngle = obliqueAngle,
+            Alignment = Alignment,
+            IsBackward = IsBackward,
+            IsUpsideDown = IsUpsideDown,
+            Style = (TextStyle)style.Clone(),
+            Value = Value
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

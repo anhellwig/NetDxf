@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,46 +37,35 @@ namespace netDxf.Tables;
 public class DimensionStyleAlternateUnits :
     ICloneable
 {
-    private bool dimalt;
-    private LinearUnitType dimaltu;
-    private bool stackedUnits;
     private short dimaltd;
     private double dimaltf;
     private double dimaltrnd;
     private string dimPrefix;
     private string dimSuffix;
-    private bool suppressLinearLeadingZeros;
-    private bool suppressLinearTrailingZeros;
-    private bool suppressZeroFeet;
-    private bool suppressZeroInches;
 
     /// <summary>
     /// Initializes a new instance of the <c>DimensionStyleUnitsFormat</c> class.
     /// </summary>
     public DimensionStyleAlternateUnits()
     {
-        this.dimalt = false;
-        this.dimaltd = 2;
-        this.dimPrefix = string.Empty;
-        this.dimSuffix = string.Empty;
-        this.dimaltf = 25.4;
-        this.dimaltu = LinearUnitType.Decimal;
-        this.stackedUnits = false;
-        this.suppressLinearLeadingZeros = false;
-        this.suppressLinearTrailingZeros = false;
-        this.suppressZeroFeet = true;
-        this.suppressZeroInches = true;
-        this.dimaltrnd = 0.0;
+        Enabled = false;
+        dimaltd = 2;
+        dimPrefix = string.Empty;
+        dimSuffix = string.Empty;
+        dimaltf = 25.4;
+        LengthUnits = LinearUnitType.Decimal;
+        StackUnits = false;
+        SuppressLinearLeadingZeros = false;
+        SuppressLinearTrailingZeros = false;
+        SuppressZeroFeet = true;
+        SuppressZeroInches = true;
+        dimaltrnd = 0.0;
     }
 
     /// <summary>
     /// Gets or sets if the alternate measurement units are added to the dimension text.  (DIMALT)
     /// </summary>
-    public bool Enabled
-    {
-        get { return this.dimalt; }
-        set { this.dimalt = value; }
-    }
+    public bool Enabled { get; set; }
 
     /// <summary>
     /// Sets the number of decimal places displayed for the alternate units of a dimension. (DIMALTD)
@@ -86,14 +77,16 @@ public class DimensionStyleAlternateUnits :
     /// </remarks>
     public short LengthPrecision
     {
-        get { return this.dimaltd; }
+        get => dimaltd;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The length precision must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The length precision must be equals or greater than zero.");
             }
-            this.dimaltd = value;
+
+            dimaltd = value;
         }
     }
 
@@ -102,8 +95,8 @@ public class DimensionStyleAlternateUnits :
     /// </summary>
     public string Prefix
     {
-        get { return this.dimPrefix; }
-        set { this.dimPrefix = value ?? string.Empty; }
+        get => dimPrefix;
+        set => dimPrefix = value ?? string.Empty;
     }
 
     /// <summary>
@@ -111,8 +104,8 @@ public class DimensionStyleAlternateUnits :
     /// </summary>
     public string Suffix
     {
-        get { return this.dimSuffix; }
-        set { this.dimSuffix = value ?? string.Empty; }
+        get => dimSuffix;
+        set => dimSuffix = value ?? string.Empty;
     }
 
     /// <summary>
@@ -124,14 +117,16 @@ public class DimensionStyleAlternateUnits :
     /// </remarks>
     public double Multiplier
     {
-        get { return this.dimaltf; }
+        get => dimaltf;
         set
         {
             if (value <= 0.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The multiplier for alternate units must be greater than zero0.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The multiplier for alternate units must be greater than zero0.");
             }
-            this.dimaltf = value;
+
+            dimaltf = value;
         }
     }
 
@@ -145,11 +140,7 @@ public class DimensionStyleAlternateUnits :
     /// Architectural<br/>
     /// Fractional
     /// </remarks>
-    public LinearUnitType LengthUnits
-    {
-        get { return this.dimaltu; }
-        set { this.dimaltu = value; }
-    }
+    public LinearUnitType LengthUnits { get; set; }
 
     /// <summary>
     /// Gets or set if the Architectural or Fractional linear units will be shown stacked or not. (DIMALTU)
@@ -158,51 +149,31 @@ public class DimensionStyleAlternateUnits :
     /// This value only is applicable if the <c>DimLengthUnits</c> property has been set to Architectural or Fractional,
     /// for any other value this parameter is not applicable.
     /// </remarks>
-    public bool StackUnits
-    {
-        get { return this.stackedUnits; }
-        set { this.stackedUnits = value; }
-    }
+    public bool StackUnits { get; set; }
 
     /// <summary>
     /// Suppresses leading zeros in linear decimal alternate units. (DIMALTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTZ variable.</remarks>
-    public bool SuppressLinearLeadingZeros
-    {
-        get { return this.suppressLinearLeadingZeros; }
-        set { this.suppressLinearLeadingZeros = value; }
-    }
+    public bool SuppressLinearLeadingZeros { get; set; }
 
     /// <summary>
     /// Suppresses trailing zeros in linear decimal alternate units. (DIMALTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTZ variable.</remarks>
-    public bool SuppressLinearTrailingZeros
-    {
-        get { return this.suppressLinearTrailingZeros; }
-        set { this.suppressLinearTrailingZeros = value; }
-    }
+    public bool SuppressLinearTrailingZeros { get; set; }
 
     /// <summary>
     /// Suppresses zero feet in architectural alternate units. (DIMALTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTZ variable.</remarks>
-    public bool SuppressZeroFeet
-    {
-        get { return this.suppressZeroFeet; }
-        set { this.suppressZeroFeet = value; }
-    }
+    public bool SuppressZeroFeet { get; set; }
 
     /// <summary>
     /// Suppresses zero inches in architectural alternate units. (DIMALTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTZ variable.</remarks>
-    public bool SuppressZeroInches
-    {
-        get { return this.suppressZeroInches; }
-        set { this.suppressZeroInches = value; }
-    }
+    public bool SuppressZeroInches { get; set; }
 
     /// <summary>
     /// Gets or sets the value to round all dimensioning distances. (DIMALTRND)
@@ -216,14 +187,16 @@ public class DimensionStyleAlternateUnits :
     /// </remarks>
     public double Roundoff
     {
-        get { return this.dimaltrnd; }
+        get => dimaltrnd;
         set
         {
             if (value < 0.000001 && !MathHelper.IsZero(value, double.Epsilon))
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The nearest value to round all distances must be equal or greater than 0.000001 or zero (no rounding off).");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The nearest value to round all distances must be equal or greater than 0.000001 or zero (no rounding off).");
             }
-            this.dimaltrnd = value;
+
+            dimaltrnd = value;
         }
     }
 
@@ -233,20 +206,20 @@ public class DimensionStyleAlternateUnits :
     /// <returns>A new <c>DimensionStyle.DimensionStyleAlternateUnits</c> that is a copy of this instance.</returns>
     public object Clone()
     {
-        DimensionStyleAlternateUnits copy = new DimensionStyleAlternateUnits()
+        DimensionStyleAlternateUnits copy = new()
         {
-            Enabled = this.dimalt,
-            LengthUnits = this.dimaltu,
-            StackUnits = this.stackedUnits,
-            LengthPrecision = this.dimaltd,
-            Multiplier = this.dimaltf,
-            Roundoff = this.dimaltrnd,
-            Prefix = this.dimPrefix,
-            Suffix = this.dimSuffix,
-            SuppressLinearLeadingZeros = this.suppressLinearLeadingZeros,
-            SuppressLinearTrailingZeros = this.suppressLinearTrailingZeros,
-            SuppressZeroFeet = this.suppressZeroFeet,
-            SuppressZeroInches = this.suppressZeroInches
+            Enabled = Enabled,
+            LengthUnits = LengthUnits,
+            StackUnits = StackUnits,
+            LengthPrecision = dimaltd,
+            Multiplier = dimaltf,
+            Roundoff = dimaltrnd,
+            Prefix = dimPrefix,
+            Suffix = dimSuffix,
+            SuppressLinearLeadingZeros = SuppressLinearLeadingZeros,
+            SuppressLinearTrailingZeros = SuppressLinearTrailingZeros,
+            SuppressZeroFeet = SuppressZeroFeet,
+            SuppressZeroInches = SuppressZeroInches
         };
 
         return copy;

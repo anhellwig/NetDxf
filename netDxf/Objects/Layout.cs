@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -39,20 +41,7 @@ public class Layout :
     TableObject,
     IComparable<Layout>
 {
-    private PlotSettings plot;
-    private Vector2 minLimit;
-    private Vector2 maxLimit;
-    private Vector3 minExtents;
-    private Vector3 maxExtents;
-    private Vector3 basePoint;
-    private double elevation;
-    private Vector3 origin;
-    private Vector3 xAxis;
-    private Vector3 yAxis;
     private short tabOrder;
-    private Viewport viewport;
-    private readonly bool isPaperSpace;
-    private Block associatedBlock;
 
     /// <summary>
     /// Layout ModelSpace name.
@@ -65,10 +54,7 @@ public class Layout :
     /// <remarks>
     /// There can be only one model space layout and it is always called "Model".
     /// </remarks>
-    public static Layout ModelSpace
-    {
-        get { return new Layout(ModelSpaceName, Block.ModelSpace, new PlotSettings()); }
-    }
+    public static Layout ModelSpace => new(ModelSpaceName, Block.ModelSpace, new PlotSettings());
 
     /// <summary>
     /// Initializes a new layout.
@@ -89,16 +75,18 @@ public class Layout :
 
         if (name.Equals(ModelSpaceName, StringComparison.OrdinalIgnoreCase))
         {
-            this.IsReserved = true;
-            this.isPaperSpace = false;
-            this.viewport = null;
-            plotSettings.Flags = PlotFlags.Initializing | PlotFlags.UpdatePaper | PlotFlags.ModelType | PlotFlags.DrawViewportsFirst | PlotFlags.PrintLineweights | PlotFlags.PlotPlotStyles | PlotFlags.UseStandardScale;
+            IsReserved = true;
+            IsPaperSpace = false;
+            Viewport = null;
+            plotSettings.Flags = PlotFlags.Initializing | PlotFlags.UpdatePaper | PlotFlags.ModelType |
+                                 PlotFlags.DrawViewportsFirst | PlotFlags.PrintLineweights | PlotFlags.PlotPlotStyles |
+                                 PlotFlags.UseStandardScale;
         }
         else
         {
-            this.IsReserved = false;
-            this.isPaperSpace = true;
-            this.viewport = new Viewport(1)
+            IsReserved = false;
+            IsPaperSpace = true;
+            Viewport = new Viewport(1)
             {
                 ViewCenter = new Vector2(50.0, 100.0),
                 Status = ViewportStatusFlags.AdaptiveGridDisplay |
@@ -108,18 +96,18 @@ public class Layout :
             };
         }
 
-        this.tabOrder = 0;
-        this.associatedBlock = associatedBlock;
-        this.plot = plotSettings;
-        this.minLimit = new Vector2(-20.0, -7.5);
-        this.maxLimit = new Vector2(277.0, 202.5);
-        this.basePoint = Vector3.Zero;
-        this.minExtents = new Vector3(25.7, 19.5, 0.0);
-        this.maxExtents = new Vector3(231.3, 175.5, 0.0);
-        this.elevation = 0;
-        this.origin = Vector3.Zero;
-        this.xAxis = Vector3.UnitX;
-        this.yAxis = Vector3.UnitY;
+        tabOrder = 0;
+        AssociatedBlock = associatedBlock;
+        PlotSettings = plotSettings;
+        MinLimit = new Vector2(-20.0, -7.5);
+        MaxLimit = new Vector2(277.0, 202.5);
+        BasePoint = Vector3.Zero;
+        MinExtents = new Vector3(25.7, 19.5, 0.0);
+        MaxExtents = new Vector3(231.3, 175.5, 0.0);
+        Elevation = 0;
+        UcsOrigin = Vector3.Zero;
+        UcsXAxis = Vector3.UnitX;
+        UcsYAxis = Vector3.UnitY;
     }
 
     /// <summary>
@@ -132,143 +120,93 @@ public class Layout :
     /// </remarks>
     public short TabOrder
     {
-        get { return this.tabOrder; }
+        get => tabOrder;
         set
         {
             if (value <= 0)
             {
                 throw new ArgumentException("The tab order index must be greater than zero.", nameof(value));
             }
-            this.tabOrder = value;
+
+            tabOrder = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the plot settings
     /// </summary>
-    public PlotSettings PlotSettings
-    {
-        get { return this.plot; }
-        set { this.plot = value; }
-    }
+    public PlotSettings PlotSettings { get; set; }
 
     /// <summary>
     /// Gets or sets the minimum limits for this layout.
     /// </summary>
-    public Vector2 MinLimit
-    {
-        get { return this.minLimit; }
-        set { this.minLimit = value; }
-    }
+    public Vector2 MinLimit { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum limits for this layout.
     /// </summary>
-    public Vector2 MaxLimit
-    {
-        get { return this.maxLimit; }
-        set { this.maxLimit = value; }
-    }
+    public Vector2 MaxLimit { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum extents for this layout.
     /// </summary>
-    public Vector3 MinExtents
-    {
-        get { return this.minExtents; }
-        set { this.minExtents = value; }
-    }
+    public Vector3 MinExtents { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum extents for this layout.
     /// </summary>
-    public Vector3 MaxExtents
-    {
-        get { return this.maxExtents; }
-        set { this.maxExtents = value; }
-    }
+    public Vector3 MaxExtents { get; set; }
 
     /// <summary>
     /// Gets or sets the insertion base point for this layout.
     /// </summary>
-    public Vector3 BasePoint
-    {
-        get { return this.basePoint; }
-        set { this.basePoint = value; }
-    }
+    public Vector3 BasePoint { get; set; }
 
     /// <summary>
     /// Gets or sets the elevation.
     /// </summary>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Gets or sets the UCS origin.
     /// </summary>
-    public Vector3 UcsOrigin
-    {
-        get { return this.origin; }
-        set { this.origin = value; }
-    }
+    public Vector3 UcsOrigin { get; set; }
 
     /// <summary>
     /// Gets or sets the UCS X axis.
     /// </summary>
-    public Vector3 UcsXAxis
-    {
-        get { return this.xAxis; }
-        set { this.xAxis = value; }
-    }
+    public Vector3 UcsXAxis { get; set; }
 
     /// <summary>
     /// Gets or sets the UCS Y axis.
     /// </summary>
-    public Vector3 UcsYAxis
-    {
-        get { return this.yAxis; }
-        set { this.yAxis = value; }
-    }
+    public Vector3 UcsYAxis { get; set; }
 
     /// <summary>
     /// Defines if this layout is a paper space.
     /// </summary>
-    public bool IsPaperSpace
-    {
-        get { return this.isPaperSpace; }
-    }
+    public bool IsPaperSpace { get; }
 
     /// <summary>
     /// Gets the viewport associated with this layout. This is the viewport with Id 1 that represents the paper space itself,
     /// it has no graphical representation, and does not show the model.
     /// </summary>
     /// <remarks>The ModelSpace layout does not require a viewport and it will always return null.</remarks>
-    public Viewport Viewport
-    {
-        get { return this.viewport; }
-        internal set { this.viewport = value; }
-    }
+    public Viewport Viewport { get; internal set; }
 
     /// <summary>
     /// Gets the owner of the actual layout.
     /// </summary>
     public new Layouts Owner
     {
-        get { return (Layouts)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (Layouts)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
     /// Gets the associated ModelSpace or PaperSpace block.
     /// </summary>
-    public Block AssociatedBlock
-    {
-        get { return this.associatedBlock; }
-        internal set { this.associatedBlock = value; }
-    }
+    public Block AssociatedBlock { get; internal set; }
 
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects. 
@@ -282,7 +220,7 @@ public class Layout :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -297,7 +235,7 @@ public class Layout :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -311,7 +249,7 @@ public class Layout :
     /// </remarks>
     public override TableObject Clone(string newName)
     {
-        if (!this.IsPaperSpace)
+        if (!IsPaperSpace)
         {
             throw new NotSupportedException("The Model layout cannot be cloned.");
         }
@@ -321,22 +259,22 @@ public class Layout :
             throw new ArgumentException("The layout name \"Model\" is reserved for the ModelSpace.");
         }
 
-        Layout copy = new Layout(newName, null, (PlotSettings)this.plot.Clone())
+        Layout copy = new(newName, null, (PlotSettings)PlotSettings.Clone())
         {
-            TabOrder = this.tabOrder,
-            MinLimit = this.minLimit,
-            MaxLimit = this.maxLimit,
-            BasePoint = this.basePoint,
-            MinExtents = this.minExtents,
-            MaxExtents = this.maxExtents,
-            Elevation = this.elevation,
-            UcsOrigin = this.origin,
-            UcsXAxis = this.xAxis,
-            UcsYAxis = this.yAxis,
-            Viewport = (Viewport)this.viewport.Clone()
+            TabOrder = tabOrder,
+            MinLimit = MinLimit,
+            MaxLimit = MaxLimit,
+            BasePoint = BasePoint,
+            MinExtents = MinExtents,
+            MaxExtents = MaxExtents,
+            Elevation = Elevation,
+            UcsOrigin = UcsOrigin,
+            UcsXAxis = UcsXAxis,
+            UcsYAxis = UcsYAxis,
+            Viewport = (Viewport)Viewport.Clone()
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -354,7 +292,7 @@ public class Layout :
     /// </remarks>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 
     /// <summary>
@@ -368,11 +306,12 @@ public class Layout :
     /// </remarks>
     internal override long AssignHandle(long entityNumber)
     {
-        entityNumber = this.Owner.AssignHandle(entityNumber);
-        if (this.isPaperSpace)
+        entityNumber = Owner.AssignHandle(entityNumber);
+        if (IsPaperSpace)
         {
-            entityNumber = this.viewport.AssignHandle(entityNumber);
+            entityNumber = Viewport.AssignHandle(entityNumber);
         }
+
         return base.AssignHandle(entityNumber);
     }
 
@@ -392,6 +331,6 @@ public class Layout :
             throw new ArgumentNullException(nameof(other));
         }
 
-        return this.tabOrder.CompareTo(other.tabOrder);
+        return tabOrder.CompareTo(other.tabOrder);
     }
 }

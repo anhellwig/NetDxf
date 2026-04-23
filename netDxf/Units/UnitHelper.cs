@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf.Units;
@@ -32,7 +34,7 @@ public static class UnitHelper
 {
     // conversion factors from the DrawingUnits to meters
     private static readonly double[] UnitFactors =
-    {
+    [
         1.0,
         0.0254,
         0.3048,
@@ -58,7 +60,7 @@ public static class UnitHelper
         0.0254000508,
         0.9144018288,
         1609.3472187
-    };
+    ];
 
     /// <summary>
     /// Converts a value from one drawing unit to another.
@@ -115,40 +117,19 @@ public static class UnitHelper
     private static DrawingUnits ImageToDrawingUnits(ImageUnits units)
     {
         // more on the DXF format none sense, they don't even use the same integers for the drawing and the image units
-        DrawingUnits rasterUnits;
-        switch (units)
+        DrawingUnits rasterUnits = units switch
         {
-            case ImageUnits.Unitless:
-                rasterUnits = DrawingUnits.Unitless;
-                break;
-            case ImageUnits.Millimeters:
-                rasterUnits = DrawingUnits.Millimeters;
-                break;
-            case ImageUnits.Centimeters:
-                rasterUnits = DrawingUnits.Centimeters;
-                break;
-            case ImageUnits.Meters:
-                rasterUnits = DrawingUnits.Meters;
-                break;
-            case ImageUnits.Kilometers:
-                rasterUnits = DrawingUnits.Kilometers;
-                break;
-            case ImageUnits.Inches:
-                rasterUnits = DrawingUnits.Inches;
-                break;
-            case ImageUnits.Feet:
-                rasterUnits = DrawingUnits.Feet;
-                break;
-            case ImageUnits.Yards:
-                rasterUnits = DrawingUnits.Yards;
-                break;
-            case ImageUnits.Miles:
-                rasterUnits = DrawingUnits.Miles;
-                break;
-            default:
-                rasterUnits = DrawingUnits.Unitless;
-                break;
-        }
+            ImageUnits.Unitless => DrawingUnits.Unitless,
+            ImageUnits.Millimeters => DrawingUnits.Millimeters,
+            ImageUnits.Centimeters => DrawingUnits.Centimeters,
+            ImageUnits.Meters => DrawingUnits.Meters,
+            ImageUnits.Kilometers => DrawingUnits.Kilometers,
+            ImageUnits.Inches => DrawingUnits.Inches,
+            ImageUnits.Feet => DrawingUnits.Feet,
+            ImageUnits.Yards => DrawingUnits.Yards,
+            ImageUnits.Miles => DrawingUnits.Miles,
+            _ => DrawingUnits.Unitless
+        };
 
         return rasterUnits;
     }

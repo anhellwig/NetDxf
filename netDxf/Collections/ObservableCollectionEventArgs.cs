@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -34,34 +36,24 @@ namespace netDxf.Collections;
 public class ObservableCollectionEventArgs<T> :
     EventArgs
 {
-    private readonly T item;
-    private bool cancel;
-
     /// <summary>
     /// Initializes a new instance of <c>ObservableCollectionEventArgs</c>.
     /// </summary>
     /// <param name="item">Item that is being added or removed from the collection.</param>
     public ObservableCollectionEventArgs(T item)
     {
-        this.item = item;
-        this.cancel = false;
+        Item = item;
+        Cancel = false;
     }
 
     /// <summary>
     /// Get the item that is being added or removed from the collection.
     /// </summary>
-    public T Item
-    {
-        get { return this.item; }
-    }
+    public T Item { get; }
 
     /// <summary>
     /// Gets or sets if the operation must be canceled.
     /// </summary>
     /// <remarks>This property is used by the OnBeforeAdd and OnBeforeRemove events to cancel the add or remove operation.</remarks>
-    public bool Cancel
-    {
-        get { return this.cancel; }
-        set { this.cancel = value; }
-    }
+    public bool Cancel { get; set; }
 }

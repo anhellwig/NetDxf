@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -33,10 +35,8 @@ namespace netDxf.Entities;
 public class Polyline2DVertex :
     ICloneable
 {
-    private Vector2 position;
     private double startWidth;
     private double endWidth;
-    private double bulge;
 
     /// <summary>
     /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
@@ -83,10 +83,10 @@ public class Polyline2DVertex :
     /// <param name="bulge">Vertex bulge (default: 0.0).</param>
     public Polyline2DVertex(Vector2 position, double bulge)
     {
-        this.position = position;
-        this.bulge = bulge;
-        this.startWidth = 0.0;
-        this.endWidth = 0.0;
+        Position = position;
+        Bulge = bulge;
+        startWidth = 0.0;
+        endWidth = 0.0;
     }
 
     /// <summary>
@@ -95,20 +95,16 @@ public class Polyline2DVertex :
     /// <param name="vertex">A Polyline2D vertex.</param>
     public Polyline2DVertex(Polyline2DVertex vertex)
     {
-        this.position = vertex.Position;
-        this.bulge = vertex.Bulge;
-        this.startWidth = vertex.startWidth;
-        this.endWidth = vertex.EndWidth;
+        Position = vertex.Position;
+        Bulge = vertex.Bulge;
+        startWidth = vertex.startWidth;
+        endWidth = vertex.EndWidth;
     }
 
     /// <summary>
     /// Gets or sets the polyline 2D vertex <see cref="Vector2">position</see>.
     /// </summary>
-    public Vector2 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector2 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the polyline 2D vertex start segment width.
@@ -116,14 +112,16 @@ public class Polyline2DVertex :
     /// <remarks>Widths greater than zero produce wide lines.</remarks>
     public double StartWidth
     {
-        get { return this.startWidth; }
+        get => startWidth;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The vertex start width must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The vertex start width must be equals or greater than zero.");
             }
-            this.startWidth = value;
+
+            startWidth = value;
         }
     }
 
@@ -133,12 +131,13 @@ public class Polyline2DVertex :
     /// <remarks>Widths greater than zero produce wide lines.</remarks>
     public double EndWidth
     {
-        get { return this.endWidth; }
+        get => endWidth;
         set
         {
             if (value < 0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The vertex end width must be equals or greater than zero.");
-            this.endWidth = value;
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The vertex end width must be equals or greater than zero.");
+            endWidth = value;
         }
     }
 
@@ -150,11 +149,7 @@ public class Polyline2DVertex :
     /// made negative if the arc goes clockwise from the start point to the endpoint. 
     /// A bulge of 0 indicates a straight segment, and a bulge of 1 is a semicircle.
     /// </remarks>
-    public double Bulge
-    {
-        get { return this.bulge; }
-        set { this.bulge = value; }
-    }
+    public double Bulge { get; set; }
 
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
@@ -162,7 +157,7 @@ public class Polyline2DVertex :
     /// <returns>The string representation.</returns>
     public override string ToString()
     {
-        return string.Format("{0}: ({1})", "Polyline2DVertex", this.position);
+        return $"{"Polyline2DVertex"}: ({Position})";
     }
 
     /// <summary>

@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -49,12 +51,12 @@ public abstract class ParametricSurface
     //   (vmax-vmin)*(u-umin)+(umax-umin)*(v-vmax) <= 0
     protected ParametricSurface(double umin, double umax, double vmin, double vmax, bool isRectangular)
     {
-        this.uMin = umin;
-        this.uMax = umax;
-        this.vMin = vmin;
-        this.vMax = vmax;
+        uMin = umin;
+        uMax = umax;
+        vMin = vmin;
+        vMax = vmax;
         this.isRectangular = isRectangular;
-        this.isConstructed = false;
+        isConstructed = false;
     }
 
     // Member access.
@@ -62,35 +64,17 @@ public abstract class ParametricSurface
     // To validate construction, create an object as shown:
     //     DerivedClassSurface<Real> surface(parameters);
     //     if (!surface) { <constructor failed, handle accordingly>; }
-    public bool IsConstructed
-    {
-        get { return this.isConstructed; }
-    }
+    public bool IsConstructed => isConstructed;
 
-    public double UMin
-    {
-        get { return this.uMin; }
-    }
+    public double UMin => uMin;
 
-    public double UMax
-    {
-        get { return this.uMax; }
-    }
+    public double UMax => uMax;
 
-    public double VMin
-    {
-        get { return this.vMin; }
-    }
+    public double VMin => vMin;
 
-    public double VMax
-    {
-        get { return this.vMax; }
-    }
+    public double VMax => vMax;
 
-    public bool IsIsRectangular
-    {
-        get { return this.isRectangular; }
-    }
+    public bool IsIsRectangular => isRectangular;
 
     // Evaluation of the surface.  The function supports derivative
     // calculation through order 2; that is, order <= 2 is required.  If
@@ -107,19 +91,19 @@ public abstract class ParametricSurface
     // Differential geometric quantities.
     public Vector3 GetPosition(double u, double v)
     {
-        this.Evaluate(u, v, 0, out Vector3[] jet);
+        Evaluate(u, v, 0, out Vector3[] jet);
         return jet[0];
     }
 
     public Vector3 GetUTangent(double u, double v)
     {
-        this.Evaluate(u, v, 1, out Vector3[] jet);
+        Evaluate(u, v, 1, out Vector3[] jet);
         return Vector3.Normalize(jet[1]);
     }
 
     public Vector3 GetVTangent(double u, double v)
     {
-        this.Evaluate(u, v, 1, out Vector3[] jet);
+        Evaluate(u, v, 1, out Vector3[] jet);
         return Vector3.Normalize(jet[2]);
     }
 }

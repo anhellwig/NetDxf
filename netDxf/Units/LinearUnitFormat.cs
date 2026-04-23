@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -46,7 +48,7 @@ public static class LinearUnitFormat
             throw new ArgumentNullException(nameof(format));
         }
 
-        NumberFormatInfo numberFormat = new NumberFormatInfo
+        NumberFormatInfo numberFormat = new()
         {
             NumberDecimalSeparator = format.DecimalSeparator
         };
@@ -67,7 +69,7 @@ public static class LinearUnitFormat
             throw new ArgumentNullException(nameof(format));
         }
 
-        NumberFormatInfo numberFormat = new NumberFormatInfo
+        NumberFormatInfo numberFormat = new()
         {
             NumberDecimalSeparator = format.DecimalSeparator
         };
@@ -99,23 +101,23 @@ public static class LinearUnitFormat
             {
                 if (format.SuppressZeroFeet)
                 {
-                    return string.Format("0{0}", format.InchesSymbol);
+                    return $"0{format.InchesSymbol}";
                 }
 
                 if (format.SuppressZeroInches)
                 {
-                    return string.Format("0{0}", format.FeetSymbol);
+                    return $"0{format.FeetSymbol}";
                 }
 
-                return string.Format("0{0}{1}0{2}", format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
+                return $"0{format.FeetSymbol}{format.FeetInchesSeparator}0{format.InchesSymbol}";
             }
 
             if (format.SuppressZeroInches)
             {
-                return string.Format("{0}{1}", feet, format.FeetSymbol);
+                return $"{feet}{format.FeetSymbol}";
             }
 
-            return string.Format("{0}{1}{2}0{3}", feet, format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
+            return $"{feet}{format.FeetSymbol}{format.FeetInchesSeparator}0{format.InchesSymbol}";
         }
 
         GetFraction(inchesDec, (short)Math.Pow(2, format.LinearDecimalPlaces), out int numerator, out int denominator);
@@ -128,35 +130,36 @@ public static class LinearUnitFormat
                 {
                     if (format.SuppressZeroFeet)
                     {
-                        return string.Format("0{0}", format.InchesSymbol);
+                        return $"0{format.InchesSymbol}";
                     }
 
                     if (format.SuppressZeroInches)
                     {
-                        return string.Format("0{0}", format.FeetSymbol);
+                        return $"0{format.FeetSymbol}";
                     }
 
-                    return string.Format("0{0}{1}0{2}", format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
+                    return $"0{format.FeetSymbol}{format.FeetInchesSeparator}0{format.InchesSymbol}";
                 }
 
                 if (format.SuppressZeroInches)
                 {
-                    return string.Format("{0}{1}", feet, format.FeetSymbol);
+                    return $"{feet}{format.FeetSymbol}";
                 }
 
-                return string.Format("{0}{1}{2}0{3}", feet, format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
+                return $"{feet}{format.FeetSymbol}{format.FeetInchesSeparator}0{format.InchesSymbol}";
             }
+
             if (feet == 0)
             {
                 if (format.SuppressZeroFeet)
                 {
-                    return string.Format("{0}{1}", inches, format.InchesSymbol);
+                    return $"{inches}{format.InchesSymbol}";
                 }
 
-                return string.Format("0{0}{1}{2}{3}", format.FeetSymbol, format.FeetInchesSeparator, inches, format.InchesSymbol);
+                return $"0{format.FeetSymbol}{format.FeetInchesSeparator}{inches}{format.InchesSymbol}";
             }
 
-            return string.Format("{0}{1}{2}{3}{4}", feet, format.FeetSymbol, format.FeetInchesSeparator, inches, format.InchesSymbol);
+            return $"{feet}{format.FeetSymbol}{format.FeetInchesSeparator}{inches}{format.InchesSymbol}";
         }
 
         string text = string.Empty;
@@ -169,18 +172,17 @@ public static class LinearUnitFormat
         {
             feetStr = feet + format.FeetSymbol + format.FeetInchesSeparator;
         }
-        switch (format.FractionType)
+
+        text = format.FractionType switch
         {
-            case FractionFormatType.Diagonal:
-                text = "\\A1;" + feetStr + inches + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator + "#" + denominator + ";}" + format.InchesSymbol;
-                break;
-            case FractionFormatType.Horizontal:
-                text = "\\A1;" + feetStr + inches + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator + "/" + denominator + ";}" + format.InchesSymbol;
-                break;
-            case FractionFormatType.NotStacked:
-                text = feetStr + inches + " " + numerator + "/" + denominator + format.InchesSymbol;
-                break;
-        }
+            FractionFormatType.Diagonal => "\\A1;" + feetStr + inches + "{\\H" + format.FractionHeightScale + "x;\\S" +
+                                           numerator + "#" + denominator + ";}" + format.InchesSymbol,
+            FractionFormatType.Horizontal => "\\A1;" + feetStr + inches + "{\\H" + format.FractionHeightScale +
+                                             "x;\\S" + numerator + "/" + denominator + ";}" + format.InchesSymbol,
+            FractionFormatType.NotStacked => feetStr + inches + " " + numerator + "/" + denominator +
+                                             format.InchesSymbol,
+            _ => text
+        };
         return text;
     }
 
@@ -198,7 +200,7 @@ public static class LinearUnitFormat
             throw new ArgumentNullException(nameof(format));
         }
 
-        NumberFormatInfo numberFormat = new NumberFormatInfo
+        NumberFormatInfo numberFormat = new()
         {
             NumberDecimalSeparator = format.DecimalSeparator
         };
@@ -211,22 +213,23 @@ public static class LinearUnitFormat
             {
                 if (format.SuppressZeroFeet)
                 {
-                    return string.Format("0{0}", format.InchesSymbol);
+                    return $"0{format.InchesSymbol}";
                 }
 
                 if (format.SuppressZeroInches)
                 {
-                    return string.Format("0{0}", format.FeetSymbol);
+                    return $"0{format.FeetSymbol}";
                 }
-                return string.Format("0{0}{1}0{2}", format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
+
+                return $"0{format.FeetSymbol}{format.FeetInchesSeparator}0{format.InchesSymbol}";
             }
 
             if (format.SuppressZeroInches)
             {
-                return string.Format("{0}{1}", feet, format.FeetSymbol);
+                return $"{feet}{format.FeetSymbol}";
             }
 
-            return string.Format("{0}{1}{2}0{3}", feet, format.FeetSymbol, format.FeetInchesSeparator, format.InchesSymbol);
+            return $"{feet}{format.FeetSymbol}{format.FeetInchesSeparator}0{format.InchesSymbol}";
         }
 
         string inchesDec = inches.ToString(DecimalNumberFormat(format), numberFormat);
@@ -234,12 +237,13 @@ public static class LinearUnitFormat
         {
             if (format.SuppressZeroFeet)
             {
-                return string.Format("{0}{1}", inches, format.InchesSymbol);
+                return $"{inches}{format.InchesSymbol}";
             }
 
-            return string.Format("0{0}{1}{2}{3}", format.FeetSymbol, format.FeetInchesSeparator, inchesDec, format.InchesSymbol);
+            return $"0{format.FeetSymbol}{format.FeetInchesSeparator}{inchesDec}{format.InchesSymbol}";
         }
-        return string.Format("{0}{1}{2}{3}{4}", feet, format.FeetSymbol, format.FeetInchesSeparator, inchesDec, format.InchesSymbol);
+
+        return $"{feet}{format.FeetSymbol}{format.FeetInchesSeparator}{inchesDec}{format.InchesSymbol}";
     }
 
     /// <summary>
@@ -259,22 +263,18 @@ public static class LinearUnitFormat
         GetFraction(length, (short)Math.Pow(2, format.LinearDecimalPlaces), out int numerator, out int denominator);
         if (numerator == 0)
         {
-            return string.Format("{0}", (int)length);
+            return $"{(int)length}";
         }
 
-        string text = string.Empty;
-        switch (format.FractionType)
+        string text = format.FractionType switch
         {
-            case FractionFormatType.Diagonal:
-                text = "\\A1;" + num + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator + "#" + denominator + ";}";
-                break;
-            case FractionFormatType.Horizontal:
-                text = "\\A1;" + num + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator + "/" + denominator + ";}";
-                break;
-            case FractionFormatType.NotStacked:
-                text = num + " " + numerator + "/" + denominator;
-                break;
-        }
+            FractionFormatType.Diagonal => "\\A1;" + num + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator +
+                                           "#" + denominator + ";}",
+            FractionFormatType.Horizontal => "\\A1;" + num + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator +
+                                             "/" + denominator + ";}",
+            FractionFormatType.NotStacked => num + " " + numerator + "/" + denominator,
+            _ => string.Empty
+        };
         return text;
     }
 
@@ -303,6 +303,7 @@ public static class LinearUnitFormat
                 zeroes[i] = '0';
             }
         }
+
         return new string(zeroes);
     }
 
@@ -314,6 +315,7 @@ public static class LinearUnitFormat
         {
             commonFactor = 1;
         }
+
         numerator = numerator / commonFactor;
         denominator = precision / commonFactor;
     }
@@ -328,6 +330,7 @@ public static class LinearUnitFormat
             a = b;
             b = count;
         }
+
         return a;
     }
 }

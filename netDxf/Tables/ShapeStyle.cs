@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -37,11 +39,7 @@ namespace netDxf.Tables;
 public class ShapeStyle :
     TableObject
 {
-
     private string shapeFile;
-    private readonly double size;
-    private readonly double widthFactor;
-    private readonly double obliqueAngle;
 
     /// <summary>
     /// Default text style font.
@@ -52,10 +50,7 @@ public class ShapeStyle :
     /// Gets the default shape style.
     /// </summary>
     /// <remarks>AutoCad stores the shapes for the predefined complex linetypes in the ltypeshp.shx file.</remarks>
-    internal static ShapeStyle Default
-    {
-        get { return new ShapeStyle("ltypeshp", ShapeStyle.DefaultShapeFile); }
-    }
+    internal static ShapeStyle Default => new("ltypeshp", DefaultShapeFile);
 
     /// <summary>
     /// Initializes a new instance of the <c>ShapeStyle</c> class.
@@ -80,10 +75,10 @@ public class ShapeStyle :
             throw new ArgumentException("File path contains invalid characters.", nameof(file));
         }
 
-        this.shapeFile = file;
-        this.size = size;
-        this.widthFactor = widthFactor;
-        this.obliqueAngle = obliqueAngle;
+        shapeFile = file;
+        Size = size;
+        WidthFactor = widthFactor;
+        ObliqueAngle = obliqueAngle;
     }
 
     /// <summary>
@@ -91,7 +86,7 @@ public class ShapeStyle :
     /// </summary>
     public string File
     {
-        get { return this.shapeFile; }
+        get => shapeFile;
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -104,7 +99,7 @@ public class ShapeStyle :
                 throw new ArgumentException("File path contains invalid characters.", nameof(value));
             }
 
-            this.shapeFile = value;
+            shapeFile = value;
         }
     }
 
@@ -112,36 +107,27 @@ public class ShapeStyle :
     /// Gets the shape size.
     /// </summary>
     /// <remarks>This value seems to have no effect on shapes or complex line types with shapes. Default: 0.0.</remarks>
-    public double Size
-    {
-        get { return this.size; }
-    }
+    public double Size { get; }
 
     /// <summary>
     /// Gets the shape width factor.
     /// </summary>
     /// <remarks>This value seems to have no effect on shapes or complex line types with shapes. Default: 1.0.</remarks>
-    public double WidthFactor
-    {
-        get { return this.widthFactor; }
-    }
+    public double WidthFactor { get; }
 
     /// <summary>
     /// Gets the shape oblique angle in degrees.
     /// </summary>
     /// <remarks>This value seems to have no effect on shapes or complex line types with shapes. Default: 0.0.</remarks>
-    public double ObliqueAngle
-    {
-        get { return this.obliqueAngle; }
-    }
+    public double ObliqueAngle { get; }
 
     /// <summary>
     /// Gets the owner of the actual shape style.
     /// </summary>
     public new ShapeStyles Owner
     {
-        get { return (ShapeStyles)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (ShapeStyles)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -151,7 +137,7 @@ public class ShapeStyle :
     /// <returns>List of shape names contained in the specified SHX file.</returns>
     public static List<string> NamesFromFile(string file)
     {
-        List<string> names = new List<string>();
+        List<string> names = [];
 
         if (string.IsNullOrEmpty(file))
         {
@@ -163,40 +149,38 @@ public class ShapeStyle :
             throw new ArgumentException("The shape file must have the extension SHX.", nameof(file));
         }
 
-        using (BinaryReader reader = new BinaryReader(System.IO.File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)))
+        using BinaryReader reader = new(System.IO.File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
+        Encoding encoding = new ASCIIEncoding();
+
+        byte[] sentinel = reader.ReadBytes(24);
+        StringBuilder sb = new(21);
+        for (int i = 0; i < 21; i++)
         {
-            Encoding encoding = new ASCIIEncoding();
+            sb.Append((char)sentinel[i]);
+        }
 
-            byte[] sentinel = reader.ReadBytes(24);
-            StringBuilder sb = new StringBuilder(21);
-            for (int i = 0; i < 21; i++)
-            {
-                sb.Append((char)sentinel[i]);
-            }
+        if (sb.ToString() != "AutoCAD-86 shapes 1.0")
+        {
+            throw new ArgumentException("Not a valid Shape binary file .SHX.", nameof(file));
+        }
 
-            if (sb.ToString() != "AutoCAD-86 shapes 1.0")
-            {
-                throw new ArgumentException("Not a valid Shape binary file .SHX.", nameof(file));
-            }
+        reader.ReadInt16(); // first shape number
+        reader.ReadInt16(); // last shape number
+        short num = reader.ReadInt16(); // number of entries in file
 
-            reader.ReadInt16();   // first shape number
-            reader.ReadInt16();   // last shape number
-            short num = reader.ReadInt16();     // number of entries in file
+        short[] numbers = new short[num];
+        short[] numBytes = new short[num]; // includes the number of bytes of the shape name as a null terminated string
 
-            short[] numbers = new short[num];
-            short[] numBytes = new short[num]; // includes the number of bytes of the shape name as a null terminated string
+        for (int i = 0; i < num; i++)
+        {
+            numbers[i] = reader.ReadInt16();
+            numBytes[i] = reader.ReadInt16();
+        }
 
-            for (int i = 0; i < num; i++)
-            {
-                numbers[i] = reader.ReadInt16();
-                numBytes[i] = reader.ReadInt16();
-            }
-
-            for (int i = 0; i < num; i++)
-            {
-                names.Add(NullTerminatedString(reader, encoding));
-                reader.ReadBytes(numBytes[i] - (names[i].Length + 1)); // these bytes holds the shape geometry
-            }
+        for (int i = 0; i < num; i++)
+        {
+            names.Add(NullTerminatedString(reader, encoding));
+            reader.ReadBytes(numBytes[i] - (names[i].Length + 1)); // these bytes holds the shape geometry
         }
 
         return names;
@@ -231,15 +215,15 @@ public class ShapeStyle :
     /// </remarks>
     public List<string> NamesFromShapeStyle()
     {
-        string f = this.shapeFile;
-        if (this.Owner != null)
+        string f = shapeFile;
+        if (Owner != null)
         {
-            f = this.Owner.Owner.SupportFolders.FindFile(f);
+            f = Owner.Owner.SupportFolders.FindFile(f);
         }
 
         if (string.IsNullOrEmpty(f) || !System.IO.File.Exists(f))
         {
-            return new List<string>();
+            return [];
         }
 
         return NamesFromFile(f);
@@ -253,7 +237,7 @@ public class ShapeStyle :
     /// <remarks>If the actual shape style belongs to a document, it will look for the SHX file also in the document support folders.</remarks>
     public bool ContainsShapeName(string name)
     {
-        List<string> names = this.NamesFromShapeStyle();
+        List<string> names = NamesFromShapeStyle();
         foreach (string s in names)
         {
             if (s.Equals(name, StringComparison.InvariantCultureIgnoreCase))
@@ -278,10 +262,10 @@ public class ShapeStyle :
             return 0;
         }
 
-        string f = this.shapeFile;
-        if (this.Owner != null)
+        string f = shapeFile;
+        if (Owner != null)
         {
-            f = this.Owner.Owner.SupportFolders.FindFile(f);
+            f = Owner.Owner.SupportFolders.FindFile(f);
         }
         else
         {
@@ -296,44 +280,43 @@ public class ShapeStyle :
             return 0;
         }
 
-        using (BinaryReader reader = new BinaryReader(System.IO.File.Open(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)))
+        using BinaryReader reader = new(System.IO.File.Open(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
+        Encoding encoding = new ASCIIEncoding();
+
+        byte[] sentinel = reader.ReadBytes(24); // the use of the last three bytes is unknown, the first 21 hold the file signature
+        StringBuilder sb = new(21);
+        for (int i = 0; i < 21; i++)
         {
-            Encoding encoding = new ASCIIEncoding();
+            sb.Append((char)sentinel[i]);
+        }
 
-            byte[] sentinel = reader.ReadBytes(24); // the use of the last three bytes is unknown, the first 21 hold the file signature
-            StringBuilder sb = new StringBuilder(21);
-            for (int i = 0; i < 21; i++)
+        if (sb.ToString() != "AutoCAD-86 shapes 1.0")
+        {
+            throw new ArgumentException("Not a valid Shape binary file .SHX.", nameof(f));
+        }
+
+        reader.ReadInt16(); // first shape number
+        reader.ReadInt16(); // last shape number
+        short num = reader.ReadInt16(); // number of entries in file
+
+        short[] numbers = new short[num];
+        short[] numBytes = new short[num]; // includes the number of bytes of the shape name as a null terminated string
+
+        for (int i = 0; i < num; i++)
+        {
+            numbers[i] = reader.ReadInt16();
+            numBytes[i] = reader.ReadInt16();
+        }
+
+        for (int i = 0; i < num; i++)
+        {
+            string n = NullTerminatedString(reader, encoding);
+            if (name.Equals(n, StringComparison.InvariantCultureIgnoreCase))
             {
-                sb.Append((char)sentinel[i]);
+                return numbers[i];
             }
 
-            if (sb.ToString() != "AutoCAD-86 shapes 1.0")
-            {
-                throw new ArgumentException("Not a valid Shape binary file .SHX.", nameof(f));
-            }
-
-            reader.ReadInt16();   // first shape number
-            reader.ReadInt16();   // last shape number
-            short num = reader.ReadInt16();     // number of entries in file
-
-            short[] numbers = new short[num];
-            short[] numBytes = new short[num]; // includes the number of bytes of the shape name as a null terminated string
-
-            for (int i = 0; i < num; i++)
-            {
-                numbers[i] = reader.ReadInt16();
-                numBytes[i] = reader.ReadInt16();
-            }
-
-            for (int i = 0; i < num; i++)
-            {
-                string n = NullTerminatedString(reader, encoding);
-                if (name.Equals(n, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    return numbers[i];
-                }
-                reader.ReadBytes(numBytes[i] - (n.Length + 1)); // these bytes holds the shape geometry
-            }
+            reader.ReadBytes(numBytes[i] - (n.Length + 1)); // these bytes holds the shape geometry
         }
 
         return 0;
@@ -347,10 +330,10 @@ public class ShapeStyle :
     /// <remarks>If the actual shape style belongs to a document, it will look for the SHX file also in the document support folders.</remarks>
     public string ShapeName(short number)
     {
-        string f = this.shapeFile;
-        if (this.Owner != null)
+        string f = shapeFile;
+        if (Owner != null)
         {
-            f = this.Owner.Owner.SupportFolders.FindFile(f);
+            f = Owner.Owner.SupportFolders.FindFile(f);
         }
         else
         {
@@ -365,51 +348,51 @@ public class ShapeStyle :
             return string.Empty;
         }
 
-        using (BinaryReader reader = new BinaryReader(System.IO.File.Open(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)))
+        using BinaryReader reader = new(System.IO.File.Open(f, FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
+        Encoding encoding = new ASCIIEncoding();
+
+        byte[] sentinel = reader.ReadBytes(24); // the use of the last three bytes is unknown, the first 21 hold the file signature
+        StringBuilder sb = new(21);
+        for (int i = 0; i < 21; i++)
         {
-            Encoding encoding = new ASCIIEncoding();
+            sb.Append((char)sentinel[i]);
+        }
 
-            byte[] sentinel = reader.ReadBytes(24); // the use of the last three bytes is unknown, the first 21 hold the file signature
-            StringBuilder sb = new StringBuilder(21);
-            for (int i = 0; i < 21; i++)
+        if (sb.ToString() != "AutoCAD-86 shapes 1.0")
+        {
+            throw new ArgumentException("Not a valid Shape binary file .SHX.", nameof(f));
+        }
+
+        reader.ReadInt16(); // first shape number
+        reader.ReadInt16(); // last shape number
+        short num = reader.ReadInt16(); // number of entries in file
+
+        short[] numbers = new short[num];
+        short[] numBytes = new short[num]; // includes the number of bytes of the shape name as a null terminated string
+
+        int index = -1;
+        for (int i = 0; i < num; i++)
+        {
+            short n = reader.ReadInt16();
+            if (n == number)
             {
-                sb.Append((char)sentinel[i]);
+                index = i;
             }
 
-            if (sb.ToString() != "AutoCAD-86 shapes 1.0")
+            numbers[i] = n;
+
+            numBytes[i] = reader.ReadInt16();
+        }
+
+        for (int i = 0; i < num; i++)
+        {
+            string name = NullTerminatedString(reader, encoding);
+            if (index == i)
             {
-                throw new ArgumentException("Not a valid Shape binary file .SHX.", nameof(f));
+                return name;
             }
 
-            reader.ReadInt16();   // first shape number
-            reader.ReadInt16();   // last shape number
-            short num = reader.ReadInt16();     // number of entries in file
-
-            short[] numbers = new short[num];
-            short[] numBytes = new short[num]; // includes the number of bytes of the shape name as a null terminated string
-
-            int index = -1;
-            for (int i = 0; i < num; i++)
-            {
-                short n = reader.ReadInt16();
-                if (n == number)
-                {
-                    index = i;
-                }
-                numbers[i] = n;
-
-                numBytes[i] = reader.ReadInt16();
-            }
-
-            for (int i = 0; i < num; i++)
-            {
-                string name = NullTerminatedString(reader, encoding);
-                if (index == i)
-                {
-                    return name;
-                }
-                reader.ReadBytes(numBytes[i] - (name.Length + 1)); // these bytes holds the shape geometry
-            }
+            reader.ReadBytes(numBytes[i] - (name.Length + 1)); // these bytes holds the shape geometry
         }
 
         return string.Empty;
@@ -418,12 +401,13 @@ public class ShapeStyle :
     private static string NullTerminatedString(BinaryReader reader, Encoding encoding)
     {
         byte c = reader.ReadByte();
-        List<byte> bytes = new List<byte>();
+        List<byte> bytes = [];
         while (c != 0) // strings always end with a 0 byte (char NULL)
         {
             bytes.Add(c);
             c = reader.ReadByte();
         }
+
         return encoding.GetString(bytes.ToArray(), 0, bytes.Count);
     }
     ///// <summary>
@@ -549,7 +533,7 @@ public class ShapeStyle :
     //        if(!System.IO.File.Exists(f)) f = string.Empty;
     //    }
 
-    //    // we will look for the shape name in the SHP file         
+    //    // we will look for the shape name in the SHP file
     //    if (string.IsNullOrEmpty(f))
     //    {
     //        return new List<string>();
@@ -581,7 +565,7 @@ public class ShapeStyle :
     //        if(!System.IO.File.Exists(f)) f = string.Empty;
     //    }
 
-    //    // we will look for the shape name in the SHP file         
+    //    // we will look for the shape name in the SHP file
     //    if (string.IsNullOrEmpty(f))
     //    {
     //        return false;
@@ -709,7 +693,7 @@ public class ShapeStyle :
     //    return string.Empty;
     //}
     /// <summary>
-    /// Checks if this instance has been referenced by other DxfObjects. 
+    /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.
@@ -720,7 +704,7 @@ public class ShapeStyle :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -735,7 +719,7 @@ public class ShapeStyle :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -745,9 +729,9 @@ public class ShapeStyle :
     /// <returns>A new TextStyle that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        ShapeStyle copy = new ShapeStyle(newName, this.shapeFile, this.size, this.widthFactor, this.obliqueAngle);
+        ShapeStyle copy = new(newName, shapeFile, Size, WidthFactor, ObliqueAngle);
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -761,6 +745,6 @@ public class ShapeStyle :
     /// <returns>A new TextStyle that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

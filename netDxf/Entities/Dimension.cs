@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -39,71 +41,70 @@ namespace netDxf.Entities;
 public abstract class Dimension :
     EntityObject
 {
-    public delegate void DimensionStyleChangedEventHandler(Dimension sender, TableObjectChangedEventArgs<DimensionStyle> e);
+    public delegate void DimensionStyleChangedEventHandler(Dimension sender,
+        TableObjectChangedEventArgs<DimensionStyle> e);
+
     public event DimensionStyleChangedEventHandler DimensionStyleChanged;
 
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
-        DimensionStyleChangedEventHandler ae = this.DimensionStyleChanged;
+        DimensionStyleChangedEventHandler ae = DimensionStyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<DimensionStyle> eventArgs = new TableObjectChangedEventArgs<DimensionStyle>(oldStyle, newStyle);
+            TableObjectChangedEventArgs<DimensionStyle> eventArgs = new(oldStyle, newStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newStyle;
     }
 
     public delegate void DimensionBlockChangedEventHandler(Dimension sender, TableObjectChangedEventArgs<Block> e);
+
     public event DimensionBlockChangedEventHandler DimensionBlockChanged;
 
     protected virtual Block OnDimensionBlockChangedEvent(Block oldBlock, Block newBlock)
     {
-        DimensionBlockChangedEventHandler ae = this.DimensionBlockChanged;
+        DimensionBlockChangedEventHandler ae = DimensionBlockChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Block> eventArgs = new TableObjectChangedEventArgs<Block>(oldBlock, newBlock);
+            TableObjectChangedEventArgs<Block> eventArgs = new(oldBlock, newBlock);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newBlock;
     }
 
-    public delegate void DimensionStyleOverrideAddedEventHandler(Dimension sender, DimensionStyleOverrideChangeEventArgs e);
+    public delegate void DimensionStyleOverrideAddedEventHandler(Dimension sender,
+        DimensionStyleOverrideChangeEventArgs e);
+
     public event DimensionStyleOverrideAddedEventHandler DimensionStyleOverrideAdded;
+
     protected virtual void OnDimensionStyleOverrideAddedEvent(DimensionStyleOverride item)
     {
-        DimensionStyleOverrideAddedEventHandler ae = this.DimensionStyleOverrideAdded;
-        if (ae != null)
-        {
-            ae(this, new DimensionStyleOverrideChangeEventArgs(item));
-        }
+        DimensionStyleOverrideAddedEventHandler ae = DimensionStyleOverrideAdded;
+        ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
-    public delegate void DimensionStyleOverrideRemovedEventHandler(Dimension sender, DimensionStyleOverrideChangeEventArgs e);
+    public delegate void DimensionStyleOverrideRemovedEventHandler(Dimension sender,
+        DimensionStyleOverrideChangeEventArgs e);
+
     public event DimensionStyleOverrideRemovedEventHandler DimensionStyleOverrideRemoved;
+
     protected virtual void OnDimensionStyleOverrideRemovedEvent(DimensionStyleOverride item)
     {
-        DimensionStyleOverrideRemovedEventHandler ae = this.DimensionStyleOverrideRemoved;
-        if (ae != null)
-        {
-            ae(this, new DimensionStyleOverrideChangeEventArgs(item));
-        }
+        DimensionStyleOverrideRemovedEventHandler ae = DimensionStyleOverrideRemoved;
+        ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
     protected Vector2 defPoint;
     protected Vector2 textRefPoint;
     private DimensionStyle style;
-    private readonly DimensionType dimensionType;
-    private MTextAttachmentPoint attachmentPoint;
-    private MTextLineSpacingStyle lineSpacingStyle;
     private Block block;
     private double textRotation;
     private string userText;
     private double lineSpacing;
-    private double elevation;
-    private readonly DimensionStyleOverrideDictionary styleOverrides;
-    private bool userTextPosition;
 
     /// <summary>
     /// Initializes a new instance of the <c>Dimension</c> class.
@@ -111,22 +112,22 @@ public abstract class Dimension :
     protected Dimension(DimensionType type)
         : base(EntityType.Dimension, DxfObjectCode.Dimension)
     {
-        this.defPoint = Vector2.Zero;
-        this.textRefPoint = Vector2.Zero;
-        this.dimensionType = type;
-        this.attachmentPoint = MTextAttachmentPoint.MiddleCenter;
-        this.lineSpacingStyle = MTextLineSpacingStyle.AtLeast;
-        this.lineSpacing = 1.0;
-        this.block = null;
-        this.style = DimensionStyle.Default;
-        this.textRotation = 0.0;
-        this.userText = string.Empty;
-        this.elevation = 0.0;
-        this.styleOverrides = new DimensionStyleOverrideDictionary();
-        this.styleOverrides.BeforeAddItem += this.StyleOverrides_BeforeAddItem;
-        this.styleOverrides.AddItem += this.StyleOverrides_AddItem;
-        this.styleOverrides.BeforeRemoveItem += this.StyleOverrides_BeforeRemoveItem;
-        this.styleOverrides.RemoveItem += this.StyleOverrides_RemoveItem;
+        defPoint = Vector2.Zero;
+        textRefPoint = Vector2.Zero;
+        DimensionType = type;
+        AttachmentPoint = MTextAttachmentPoint.MiddleCenter;
+        LineSpacingStyle = MTextLineSpacingStyle.AtLeast;
+        lineSpacing = 1.0;
+        block = null;
+        style = DimensionStyle.Default;
+        textRotation = 0.0;
+        userText = string.Empty;
+        Elevation = 0.0;
+        StyleOverrides = new DimensionStyleOverrideDictionary();
+        StyleOverrides.BeforeAddItem += StyleOverrides_BeforeAddItem;
+        StyleOverrides.AddItem += StyleOverrides_AddItem;
+        StyleOverrides.BeforeRemoveItem += StyleOverrides_BeforeRemoveItem;
+        StyleOverrides.RemoveItem += StyleOverrides_RemoveItem;
     }
 
     /// <summary>
@@ -134,18 +135,14 @@ public abstract class Dimension :
     /// </summary>
     internal Vector2 DefinitionPoint
     {
-        get { return this.defPoint; }
-        set { this.defPoint = value; }
+        get => defPoint;
+        set => defPoint = value;
     }
 
     /// <summary>
     /// Gets or sets if the text reference point has been set by the user. Set to false to reset the dimension text to its original position.
     /// </summary>
-    public bool TextPositionManuallySet
-    {
-        get { return this.userTextPosition; }
-        set { this.userTextPosition = value; }
-    }
+    public bool TextPositionManuallySet { get; set; }
 
     /// <summary>
     /// Gets or sets the text reference <see cref="Vector2">position</see>, the middle point of dimension text in local coordinates.
@@ -158,11 +155,11 @@ public abstract class Dimension :
     /// </remarks>
     public Vector2 TextReferencePoint
     {
-        get { return this.textRefPoint; }
+        get => textRefPoint;
         set
         {
-            this.userTextPosition = true;
-            this.textRefPoint = value;
+            TextPositionManuallySet = true;
+            textRefPoint = value;
         }
     }
 
@@ -171,14 +168,15 @@ public abstract class Dimension :
     /// </summary>
     public DimensionStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnDimensionStyleChangedEvent(this.style, value);
+
+            style = OnDimensionStyleChangedEvent(style, value);
         }
     }
 
@@ -186,18 +184,12 @@ public abstract class Dimension :
     /// Gets the dimension style overrides list.
     /// </summary>
     /// <remarks>Any dimension style value stored in this list will override its corresponding value in the assigned style to the dimension.</remarks>
-    public DimensionStyleOverrideDictionary StyleOverrides
-    {
-        get { return this.styleOverrides; }
-    }
+    public DimensionStyleOverrideDictionary StyleOverrides { get; }
 
     /// <summary>
     /// Gets the dimension type.
     /// </summary>
-    public DimensionType DimensionType
-    {
-        get { return this.dimensionType; }
-    }
+    public DimensionType DimensionType { get; }
 
     /// <summary>
     /// Gets the actual measurement.
@@ -207,20 +199,12 @@ public abstract class Dimension :
     /// <summary>
     /// Gets or sets the dimension text attachment point.
     /// </summary>
-    public MTextAttachmentPoint AttachmentPoint
-    {
-        get { return this.attachmentPoint; }
-        set { this.attachmentPoint = value; }
-    }
+    public MTextAttachmentPoint AttachmentPoint { get; set; }
 
     /// <summary>
     /// Get or sets the dimension text <see cref="MTextLineSpacingStyle">line spacing style</see>.
     /// </summary>
-    public MTextLineSpacingStyle LineSpacingStyle
-    {
-        get { return this.lineSpacingStyle; }
-        set { this.lineSpacingStyle = value; }
-    }
+    public MTextLineSpacingStyle LineSpacingStyle { get; set; }
 
     /// <summary>
     /// Gets or sets the dimension text line spacing factor.
@@ -230,14 +214,16 @@ public abstract class Dimension :
     /// </remarks>
     public double LineSpacingFactor
     {
-        get { return this.lineSpacing; }
+        get => lineSpacing;
         set
         {
-            if (value < 0.25 || value > 4.0)
+            if (value is < 0.25 or > 4.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The line spacing factor valid values range from 0.25 to 4.00");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The line spacing factor valid values range from 0.25 to 4.00");
             }
-            this.lineSpacing = value;
+
+            lineSpacing = value;
         }
     }
 
@@ -253,8 +239,8 @@ public abstract class Dimension :
     /// </remarks>
     public Block Block
     {
-        get { return this.block; }
-        set { this.block = this.OnDimensionBlockChangedEvent(this.block, value); }
+        get => block;
+        set => block = OnDimensionBlockChangedEvent(block, value);
     }
 
     /// <summary>
@@ -262,8 +248,8 @@ public abstract class Dimension :
     /// </summary>
     public double TextRotation
     {
-        get { return this.textRotation; }
-        set { this.textRotation = MathHelper.NormalizeAngle(value); }
+        get => textRotation;
+        set => textRotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -276,18 +262,14 @@ public abstract class Dimension :
     /// </remarks>
     public string UserText
     {
-        get { return this.userText; }
-        set { this.userText = string.IsNullOrEmpty(value) ? string.Empty : value; }
+        get => userText;
+        set => userText = string.IsNullOrEmpty(value) ? string.Empty : value;
     }
 
     /// <summary>
     /// Gets or sets the dimension elevation, its position along its normal.
     /// </summary>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Calculate the dimension reference points.
@@ -309,16 +291,17 @@ public abstract class Dimension :
     /// </remarks>
     public void Update()
     {
-        this.CalculateReferencePoints();
+        CalculateReferencePoints();
 
-        if (this.block != null)
+        if (block != null)
         {
-            Block newBlock = this.BuildBlock(this.block.Name);
-            this.block = this.OnDimensionBlockChangedEvent(this.block, newBlock);
+            Block newBlock = BuildBlock(block.Name);
+            block = OnDimensionBlockChangedEvent(block, newBlock);
         }
     }
 
-    private void StyleOverrides_BeforeAddItem(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e)
+    private void StyleOverrides_BeforeAddItem(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e)
     {
         if (sender.TryGetValue(e.Item.Type, out DimensionStyleOverride old))
         {
@@ -329,17 +312,20 @@ public abstract class Dimension :
         }
     }
 
-    private void StyleOverrides_AddItem(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e)
+    private void StyleOverrides_AddItem(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e)
     {
-        this.OnDimensionStyleOverrideAddedEvent(e.Item);
+        OnDimensionStyleOverrideAddedEvent(e.Item);
     }
 
-    private void StyleOverrides_BeforeRemoveItem(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e)
+    private void StyleOverrides_BeforeRemoveItem(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e)
     {
     }
 
-    private void StyleOverrides_RemoveItem(DimensionStyleOverrideDictionary sender, DimensionStyleOverrideDictionaryEventArgs e)
+    private void StyleOverrides_RemoveItem(DimensionStyleOverrideDictionary sender,
+        DimensionStyleOverrideDictionaryEventArgs e)
     {
-        this.OnDimensionStyleOverrideRemovedEvent(e.Item);
+        OnDimensionStyleOverrideRemovedEvent(e.Item);
     }
 }

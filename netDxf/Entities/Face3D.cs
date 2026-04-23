@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using netDxf.Tables;
@@ -33,12 +35,6 @@ namespace netDxf.Entities;
 public class Face3D :
     EntityObject
 {
-    private Vector3 firstVertex;
-    private Vector3 secondVertex;
-    private Vector3 thirdVertex;
-    private Vector3 fourthVertex;
-    private Face3DEdgeFlags edgeFlags;
-
     /// <summary>
     /// Initializes a new instance of the <c>Face3D</c> class.
     /// </summary>
@@ -97,57 +93,37 @@ public class Face3D :
     public Face3D(Vector3 firstVertex, Vector3 secondVertex, Vector3 thirdVertex, Vector3 fourthVertex)
         : base(EntityType.Face3D, DxfObjectCode.Face3d)
     {
-        this.firstVertex = firstVertex;
-        this.secondVertex = secondVertex;
-        this.thirdVertex = thirdVertex;
-        this.fourthVertex = fourthVertex;
-        this.edgeFlags = Face3DEdgeFlags.None;
+        FirstVertex = firstVertex;
+        SecondVertex = secondVertex;
+        ThirdVertex = thirdVertex;
+        FourthVertex = fourthVertex;
+        EdgeFlags = Face3DEdgeFlags.None;
     }
 
     /// <summary>
     /// Gets or sets the first Face3D <see cref="Vector3">vertex</see>.
     /// </summary>
-    public Vector3 FirstVertex
-    {
-        get { return this.firstVertex; }
-        set { this.firstVertex = value; }
-    }
+    public Vector3 FirstVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the second Face3D <see cref="Vector3">vertex</see>.
     /// </summary>
-    public Vector3 SecondVertex
-    {
-        get { return this.secondVertex; }
-        set { this.secondVertex = value; }
-    }
+    public Vector3 SecondVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the third Face3D <see cref="Vector3">vertex</see>.
     /// </summary>
-    public Vector3 ThirdVertex
-    {
-        get { return this.thirdVertex; }
-        set { this.thirdVertex = value; }
-    }
+    public Vector3 ThirdVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the fourth Face3D <see cref="Vector3">vertex</see>.
     /// </summary>
-    public Vector3 FourthVertex
-    {
-        get { return this.fourthVertex; }
-        set { this.fourthVertex = value; }
-    }
+    public Vector3 FourthVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the Face3D edge visibility.
     /// </summary>
-    public Face3DEdgeFlags EdgeFlags
-    {
-        get { return this.edgeFlags; }
-        set { this.edgeFlags = value; }
-    }
+    public Face3DEdgeFlags EdgeFlags { get; set; }
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -157,17 +133,18 @@ public class Face3D :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        this.firstVertex = transformation * this.firstVertex + translation;
-        this.secondVertex = transformation * this.secondVertex + translation;
-        this.thirdVertex = transformation * this.thirdVertex + translation;
-        this.fourthVertex = transformation * this.fourthVertex + translation;
+        FirstVertex = transformation * FirstVertex + translation;
+        SecondVertex = transformation * SecondVertex + translation;
+        ThirdVertex = transformation * ThirdVertex + translation;
+        FourthVertex = transformation * FourthVertex + translation;
 
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
-        this.Normal = newNormal;
+
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -176,26 +153,26 @@ public class Face3D :
     /// <returns>A new Face3D that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Face3D entity = new Face3D
+        Face3D entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Face3d properties
-            FirstVertex = this.firstVertex,
-            SecondVertex = this.secondVertex,
-            ThirdVertex = this.thirdVertex,
-            FourthVertex = this.fourthVertex,
-            EdgeFlags = this.edgeFlags
+            FirstVertex = FirstVertex,
+            SecondVertex = SecondVertex,
+            ThirdVertex = ThirdVertex,
+            FourthVertex = FourthVertex,
+            EdgeFlags = EdgeFlags
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

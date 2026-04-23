@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -32,10 +34,6 @@ namespace netDxf.Header;
 /// </summary>
 public class HeaderVariable
 {
-    private readonly string name;
-    private readonly short groupCode;
-    private object variable;
-
     /// <summary>
     /// Initializes a new instance of the <c>HeaderVariable</c> class.
     /// </summary>
@@ -53,27 +51,21 @@ public class HeaderVariable
     {
         if (!name.StartsWith("$", StringComparison.InvariantCultureIgnoreCase))
             throw new ArgumentException("Header variable names always starts with '$'", nameof(name));
-        this.name = name;
-        this.groupCode = groupCode;
-        this.variable = value;
+        Name = name;
+        GroupCode = groupCode;
+        Value = value;
     }
 
     /// <summary>
     /// Gets the header variable name.
     /// </summary>
     /// <remarks>The header variable name is case insensitive.</remarks>
-    public string Name
-    {
-        get { return this.name; }
-    }
+    public string Name { get; }
 
     /// <summary>
     /// Gets the header variable group code.
     /// </summary>
-    public short GroupCode
-    {
-        get { return this.groupCode; }
-    }
+    public short GroupCode { get; }
 
     /// <summary>
     /// Gets the header variable stored value.
@@ -85,11 +77,7 @@ public class HeaderVariable
     /// If the header value is a Vector3 use the group code 30, if it is a Vector2 use group code 20,
     /// when the variable is written to the DXF the codes 10, 20, and 30 will be added as necessary.
     /// </remarks>
-    public object Value
-    {
-        get { return this.variable; }
-        set { this.variable = value; }
-    }
+    public object Value { get; set; }
 
     /// <summary>
     /// Obtains a string that represents the header variable.
@@ -97,6 +85,6 @@ public class HeaderVariable
     /// <returns>A string text.</returns>
     public override string ToString()
     {
-        return string.Format("{0}:{1}", this.name, this.variable);
+        return $"{Name}:{Value}";
     }
 }

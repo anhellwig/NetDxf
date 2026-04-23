@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -37,53 +39,57 @@ public class EntityCollection :
     IList<EntityObject>
 {
     public delegate void BeforeAddItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
+
     public event BeforeAddItemEventHandler BeforeAddItem;
+
     protected virtual bool OnBeforeAddItemEvent(EntityObject item)
     {
-        BeforeAddItemEventHandler ae = this.BeforeAddItem;
+        BeforeAddItemEventHandler ae = BeforeAddItem;
         if (ae != null)
         {
-            EntityCollectionEventArgs e = new EntityCollectionEventArgs(item);
+            EntityCollectionEventArgs e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
     public delegate void AddItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
+
     public event AddItemEventHandler AddItem;
+
     protected virtual void OnAddItemEvent(EntityObject item)
     {
-        AddItemEventHandler ae = this.AddItem;
-        if (ae != null)
-        {
-            ae(this, new EntityCollectionEventArgs(item));
-        }
+        AddItemEventHandler ae = AddItem;
+        ae?.Invoke(this, new EntityCollectionEventArgs(item));
     }
 
     public delegate void RemoveItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
+
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
+
     protected virtual bool OnBeforeRemoveItemEvent(EntityObject item)
     {
-        BeforeRemoveItemEventHandler ae = this.BeforeRemoveItem;
+        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
         if (ae != null)
         {
-            EntityCollectionEventArgs e = new EntityCollectionEventArgs(item);
+            EntityCollectionEventArgs e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
     public delegate void BeforeRemoveItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
+
     public event RemoveItemEventHandler RemoveItem;
+
     protected virtual void OnRemoveItemEvent(EntityObject item)
     {
-        RemoveItemEventHandler ae = this.RemoveItem;
-        if (ae != null)
-        {
-            ae(this, new EntityCollectionEventArgs(item));
-        }
+        RemoveItemEventHandler ae = RemoveItem;
+        ae?.Invoke(this, new EntityCollectionEventArgs(item));
     }
 
     private readonly List<EntityObject> innerArray;
@@ -93,7 +99,7 @@ public class EntityCollection :
     /// </summary>
     public EntityCollection()
     {
-        this.innerArray = new List<EntityObject>();
+        innerArray = [];
     }
 
     /// <summary>
@@ -106,7 +112,8 @@ public class EntityCollection :
         {
             throw new ArgumentOutOfRangeException(nameof(capacity), "The collection capacity cannot be negative.");
         }
-        this.innerArray = new List<EntityObject>(capacity);
+
+        innerArray = new List<EntityObject>(capacity);
     }
 
     /// <summary>
@@ -116,7 +123,7 @@ public class EntityCollection :
     /// <returns>The <see cref="EntityObject">entity</see> at the specified index.</returns>
     public EntityObject this[int index]
     {
-        get { return this.innerArray[index]; }
+        get => innerArray[index];
         set
         {
             if (value == null)
@@ -124,39 +131,33 @@ public class EntityCollection :
                 throw new ArgumentNullException(nameof(value));
             }
 
-            EntityObject remove = this.innerArray[index];
+            EntityObject remove = innerArray[index];
 
-            if (this.OnBeforeRemoveItemEvent(remove))
+            if (OnBeforeRemoveItemEvent(remove))
             {
                 return;
             }
 
-            if (this.OnBeforeAddItemEvent(value))
+            if (OnBeforeAddItemEvent(value))
             {
                 return;
             }
 
-            this.innerArray[index] = value;
-            this.OnAddItemEvent(value);
-            this.OnRemoveItemEvent(remove);
+            innerArray[index] = value;
+            OnAddItemEvent(value);
+            OnRemoveItemEvent(remove);
         }
     }
 
     /// <summary>
     /// Gets the number of <see cref="EntityObject">entities</see> contained in the collection.
     /// </summary>
-    public int Count
-    {
-        get { return this.innerArray.Count; }
-    }
+    public int Count => innerArray.Count;
 
     /// <summary>
     /// Gets a value indicating whether the collection is read-only.
     /// </summary>
-    public virtual bool IsReadOnly
-    {
-        get { return false; }
-    }
+    public virtual bool IsReadOnly => false;
 
     /// <summary>
     /// Adds an <see cref="EntityObject">entity</see> to the collection.
@@ -165,12 +166,13 @@ public class EntityCollection :
     /// <returns>True if the <see cref="EntityObject">entity</see> has been added to the collection, or false otherwise.</returns>
     public void Add(EntityObject item)
     {
-        if (this.OnBeforeAddItemEvent(item))
+        if (OnBeforeAddItemEvent(item))
         {
             throw new ArgumentException("The entity cannot be added to the collection.", nameof(item));
         }
-        this.innerArray.Add(item);
-        this.OnAddItemEvent(item);
+
+        innerArray.Add(item);
+        OnAddItemEvent(item);
     }
 
     /// <summary>
@@ -186,7 +188,7 @@ public class EntityCollection :
 
         foreach (EntityObject item in collection)
         {
-            this.Add(item);
+            Add(item);
         }
     }
 
@@ -197,24 +199,25 @@ public class EntityCollection :
     /// <param name="item">The <see cref="EntityObject">entity</see> to insert. The value can not be null.</param>
     public void Insert(int index, EntityObject item)
     {
-        if (index < 0 || index >= this.innerArray.Count)
+        if (index < 0 || index >= innerArray.Count)
         {
-            throw new ArgumentOutOfRangeException(string.Format("The parameter index {0} must be in between {1} and {2}.", index, 0, this.innerArray.Count));
+            throw new ArgumentOutOfRangeException(
+                $"The parameter index {index} must be in between {0} and {innerArray.Count}.");
         }
 
-        if (this.OnBeforeRemoveItemEvent(this.innerArray[index]))
+        if (OnBeforeRemoveItemEvent(innerArray[index]))
         {
             return;
         }
 
-        if (this.OnBeforeAddItemEvent(item))
+        if (OnBeforeAddItemEvent(item))
         {
             throw new ArgumentException("The entity cannot be added to the collection.", nameof(item));
         }
 
-        this.OnRemoveItemEvent(this.innerArray[index]);
-        this.innerArray.Insert(index, item);
-        this.OnAddItemEvent(item);
+        OnRemoveItemEvent(innerArray[index]);
+        innerArray.Insert(index, item);
+        OnAddItemEvent(item);
     }
 
     /// <summary>
@@ -224,15 +227,15 @@ public class EntityCollection :
     /// <returns>True if <see cref="EntityObject">entity</see> is successfully removed; otherwise, false.</returns>
     public bool Remove(EntityObject item)
     {
-        if (this.OnBeforeRemoveItemEvent(item))
+        if (OnBeforeRemoveItemEvent(item))
         {
             return false;
         }
 
-        bool ok = this.innerArray.Remove(item);
+        bool ok = innerArray.Remove(item);
         if (ok)
         {
-            this.OnRemoveItemEvent(item);
+            OnRemoveItemEvent(item);
         }
 
         return ok;
@@ -252,7 +255,7 @@ public class EntityCollection :
 
         foreach (EntityObject item in items)
         {
-            this.Remove(item);
+            Remove(item);
         }
     }
 
@@ -262,19 +265,20 @@ public class EntityCollection :
     /// <param name="index">The zero-based index of the <see cref="EntityObject">entity</see> to remove.</param>
     public void RemoveAt(int index)
     {
-        if (index < 0 || index >= this.innerArray.Count)
+        if (index < 0 || index >= innerArray.Count)
         {
-            throw new ArgumentOutOfRangeException(string.Format("The parameter index {0} must be in between {1} and {2}.", index, 0, this.innerArray.Count));
+            throw new ArgumentOutOfRangeException(
+                $"The parameter index {index} must be in between {0} and {innerArray.Count}.");
         }
 
-        EntityObject remove = this.innerArray[index];
-        if (this.OnBeforeRemoveItemEvent(remove))
+        EntityObject remove = innerArray[index];
+        if (OnBeforeRemoveItemEvent(remove))
         {
             return;
         }
 
-        this.innerArray.RemoveAt(index);
-        this.OnRemoveItemEvent(remove);
+        innerArray.RemoveAt(index);
+        OnRemoveItemEvent(remove);
     }
 
     /// <summary>
@@ -282,11 +286,11 @@ public class EntityCollection :
     /// </summary>
     public void Clear()
     {
-        EntityObject[] entities = new EntityObject[this.innerArray.Count];
-        this.innerArray.CopyTo(entities, 0);
+        EntityObject[] entities = new EntityObject[innerArray.Count];
+        innerArray.CopyTo(entities, 0);
         foreach (EntityObject item in entities)
         {
-            this.Remove(item);
+            Remove(item);
         }
     }
 
@@ -297,7 +301,7 @@ public class EntityCollection :
     /// <returns>The zero-based index of the first occurrence of item within the entire collection, if found; otherwise, –1.</returns>
     public int IndexOf(EntityObject item)
     {
-        return this.innerArray.IndexOf(item);
+        return innerArray.IndexOf(item);
     }
 
     /// <summary>
@@ -307,7 +311,7 @@ public class EntityCollection :
     /// <returns>True if item is found in the collection; otherwise, false.</returns>
     public bool Contains(EntityObject item)
     {
-        return this.innerArray.Contains(item);
+        return innerArray.Contains(item);
     }
 
     /// <summary>
@@ -317,7 +321,7 @@ public class EntityCollection :
     /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
     public void CopyTo(EntityObject[] array, int arrayIndex)
     {
-        this.innerArray.CopyTo(array, arrayIndex);
+        innerArray.CopyTo(array, arrayIndex);
     }
 
     /// <summary>
@@ -326,21 +330,21 @@ public class EntityCollection :
     /// <returns>An enumerator that can be used to iterate through the collection.</returns>
     public IEnumerator<EntityObject> GetEnumerator()
     {
-        return this.innerArray.GetEnumerator();
+        return innerArray.GetEnumerator();
     }
 
     void ICollection<EntityObject>.Add(EntityObject item)
     {
-        this.Add(item);
+        Add(item);
     }
 
     void IList<EntityObject>.Insert(int index, EntityObject item)
     {
-        this.Insert(index, item);
+        Insert(index, item);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.GetEnumerator();
+        return GetEnumerator();
     }
 }

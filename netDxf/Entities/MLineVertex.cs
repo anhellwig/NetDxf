@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -32,17 +34,12 @@ namespace netDxf.Entities;
 /// </summary>
 public class MLineVertex
 {
-    private Vector2 position;
-    private readonly Vector2 direction;
-    private readonly Vector2 miter;
-    private readonly List<double>[] distances;
-
     internal MLineVertex(Vector2 location, Vector2 direction, Vector2 miter, List<double>[] distances)
     {
-        this.position = location;
-        this.direction = direction;
-        this.miter = miter;
-        this.distances = distances;
+        Position = location;
+        Direction = direction;
+        Miter = miter;
+        Distances = distances;
     }
 
     /// <summary>
@@ -51,27 +48,17 @@ public class MLineVertex
     /// <remarks>
     /// If this property is modified the function MLine.Update() will need to be called manually to update the internal information.
     /// </remarks>
-    public Vector2 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector2 Position { get; set; }
 
     /// <summary>
     /// Gets the MLine vertex direction.
     /// </summary>
-    public Vector2 Direction
-    {
-        get { return this.direction; }
-    }
+    public Vector2 Direction { get; }
 
     /// <summary>
     /// Gets the MLine vertex miter.
     /// </summary>
-    public Vector2 Miter
-    {
-        get { return this.miter; }
-    }
+    public Vector2 Miter { get; }
 
     /// <summary>
     /// Gets the <see cref="MLine">multiline</see> vertex distances lists.
@@ -89,10 +76,7 @@ public class MLineVertex
     /// The successive values list the start and stop points of the line element breaks or cuts in this segment of the multiline.
     /// </para>
     /// </remarks>
-    public List<double>[] Distances
-    {
-        get { return this.distances; }
-    }
+    public List<double>[] Distances { get; }
 
     /// <summary>
     /// Converts the value of this instance to its equivalent string representation.
@@ -100,7 +84,7 @@ public class MLineVertex
     /// <returns>The string representation.</returns>
     public override string ToString()
     {
-        return string.Format("{0}: ({1})", "MLineVertex", this.position);
+        return $"{"MLineVertex"}: ({Position})";
     }
 
     /// <summary>
@@ -109,12 +93,13 @@ public class MLineVertex
     /// <returns>A new MLineVertex that is a copy of this instance.</returns>
     public object Clone()
     {
-        List<double>[] copyDistances = new List<double>[this.distances.Length];
-        for (int i = 0; i < this.distances.Length; i++)
+        List<double>[] copyDistances = new List<double>[Distances.Length];
+        for (int i = 0; i < Distances.Length; i++)
         {
-            copyDistances[i] = new List<double>();
-            copyDistances[i].AddRange(this.distances[i]);
+            copyDistances[i] = [];
+            copyDistances[i].AddRange(Distances[i]);
         }
-        return new MLineVertex(this.position, this.direction, this.miter, copyDistances);
+
+        return new MLineVertex(Position, Direction, Miter, copyDistances);
     }
 }

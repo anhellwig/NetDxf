@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -59,7 +61,7 @@ public class BezierCurveCubic :
     /// <param name="secondControlPoint">Second control point.</param>
     /// <param name="endPoint">End anchor point.</param>
     public BezierCurveCubic(Vector3 startPoint, Vector3 firstControlPoint, Vector3 secondControlPoint, Vector3 endPoint)
-        : base(new[] { startPoint, firstControlPoint, secondControlPoint, endPoint }, 3)
+        : base([startPoint, firstControlPoint, secondControlPoint, endPoint], 3)
     {
     }
 
@@ -68,8 +70,8 @@ public class BezierCurveCubic :
     /// </summary>
     public Vector3 StartPoint
     {
-        get { return this.controlPoints[0]; }
-        set { this.controlPoints[0] = value; }
+        get => controlPoints[0];
+        set => controlPoints[0] = value;
     }
 
     /// <summary>
@@ -77,8 +79,8 @@ public class BezierCurveCubic :
     /// </summary>
     public Vector3 FirstControlPoint
     {
-        get { return this.controlPoints[1]; }
-        set { this.controlPoints[1] = value; }
+        get => controlPoints[1];
+        set => controlPoints[1] = value;
     }
 
     /// <summary>
@@ -86,8 +88,8 @@ public class BezierCurveCubic :
     /// </summary>
     public Vector3 SecondControlPoint
     {
-        get { return this.controlPoints[2]; }
-        set { this.controlPoints[2] = value; }
+        get => controlPoints[2];
+        set => controlPoints[2] = value;
     }
 
     /// <summary>
@@ -95,8 +97,8 @@ public class BezierCurveCubic :
     /// </summary>
     public Vector3 EndPoint
     {
-        get { return this.controlPoints[3]; }
-        set { this.controlPoints[3] = value; }
+        get => controlPoints[3];
+        set => controlPoints[3] = value;
     }
 
     /// <summary>
@@ -106,13 +108,14 @@ public class BezierCurveCubic :
     /// <returns>A point along the curve.</returns>
     public override Vector3 CalculatePoint(double t)
     {
-        if (t < 0.0 || t > 1.0)
+        if (t is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(t), t, "The parameter t must be between 0.0 and 1.0.");
         }
 
         double c = 1.0 - t;
-        return c * c * c * this.StartPoint + 3 * t * c * c * this.FirstControlPoint + 3 * c * t * t * this.SecondControlPoint + t * t * t * this.EndPoint;
+        return c * c * c * StartPoint + 3 * t * c * c * FirstControlPoint + 3 * c * t * t * SecondControlPoint +
+               t * t * t * EndPoint;
     }
 
     /// <summary>
@@ -122,85 +125,87 @@ public class BezierCurveCubic :
     /// <returns>A normalized tangent vector.</returns>
     public override Vector3 CalculateTangent(double t)
     {
-        if (t < 0.0 || t > 1.0)
+        if (t is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(t), t, "The parameter t must be between 0.0 and 1.0.");
         }
 
         double c = 1.0 - t;
         return Vector3.Normalize(
-            -c * c * this.StartPoint + (c * c - 2 * c * t) * this.FirstControlPoint + (2 * c * t - t * t) * this.SecondControlPoint + t * t * this.EndPoint
+            -c * c * StartPoint + (c * c - 2 * c * t) * FirstControlPoint + (2 * c * t - t * t) * SecondControlPoint +
+            t * t * EndPoint
         );
     }
 
     /// <summary>
-    /// Splits the actual bezier curve in two at parameter t.
+    /// Splits the actual Bézier curve in two at parameter t.
     /// </summary>
     /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
     /// <returns>The two curves result of dividing the actual curve at parameter t.</returns>
     public BezierCurveCubic[] Split(double t)
     {
-        if (t < 0.0 || t > 1.0)
+        if (t is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(t), t, "The parameter t must be between 0.0 and 1.0.");
         }
 
-        Vector3 p12 = (this.FirstControlPoint - this.StartPoint) * t + this.StartPoint;
-        Vector3 p23 = (this.SecondControlPoint - this.FirstControlPoint) * t + this.FirstControlPoint;
+        Vector3 p12 = (FirstControlPoint - StartPoint) * t + StartPoint;
+        Vector3 p23 = (SecondControlPoint - FirstControlPoint) * t + FirstControlPoint;
         Vector3 p123 = (p23 - p12) * t + p12;
-        Vector3 p34 = (this.EndPoint - this.SecondControlPoint) * t + this.SecondControlPoint;
+        Vector3 p34 = (EndPoint - SecondControlPoint) * t + SecondControlPoint;
         Vector3 p234 = (p34 - p23) * t + p23;
         Vector3 breakPoint = (p234 - p123) * t + p123;
 
-        return new[]
-        {
-            new BezierCurveCubic(this.StartPoint, p12, p123, breakPoint),
-            new BezierCurveCubic(breakPoint, p234, p34, this.EndPoint)
-        };
+        return
+        [
+            new BezierCurveCubic(StartPoint, p12, p123, breakPoint),
+            new BezierCurveCubic(breakPoint, p234, p34, EndPoint)
+        ];
     }
 
     /// <summary>
-    /// Switch the bezier curve direction.
+    /// Switch the Bézier curve direction.
     /// </summary>
     public void Reverse()
     {
-        Array.Reverse(this.controlPoints);
+        Array.Reverse(controlPoints);
     }
 
     /// <summary>
-    /// Converts the bezier curve in a list of vertexes.
+    /// Converts the Bézier curve in a list of vertexes.
     /// </summary>
     /// <param name="precision">Number of vertexes generated.</param>
-    /// <returns>A list vertexes that represents the bezier curve.</returns>
+    /// <returns>A list vertexes that represents the Bézier curve.</returns>
     public List<Vector3> PolygonalVertexes(int precision)
     {
         if (precision < 2)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The precision must be equal or greater than two.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The precision must be equal or greater than two.");
         }
 
-        List<Vector3> vertexes = new List<Vector3>();
+        List<Vector3> vertexes = [];
         double delta = 1.0 / (precision - 1);
 
         for (int i = 0; i < precision; i++)
         {
             double t = delta * i;
-            vertexes.Add(this.CalculatePoint(t));
+            vertexes.Add(CalculatePoint(t));
         }
 
         return vertexes;
     }
 
     /// <summary>
-    /// Generate a list of continuous cubic bezier curves that passes through a set of points.
+    /// Generate a list of continuous cubic Bézier curves that passes through a set of points.
     /// </summary>
     /// <param name="fitPoints">List of points.</param>
-    /// <returns>A list of cubic bezier curves.</returns>
+    /// <returns>A list of cubic Bézier curves.</returns>
     /// <returns>
     /// Original code: https://www.codeproject.com/Articles/31859/Draw-a-Smooth-Curve-through-a-Set-of-2D-Points-wit by Oleg V. Polikarpotchkin and Peter Lee.<br />
     /// Modified to allow the use of 3D points, and other minor changes to accomodate the existing classes of this library.<br />
     /// The total number of curves returned will be equal to the number of fit points minus 1, therefore this method is not suitable to use over large number of fit points,
-    /// where other, more computational heavy methods, like the least-squares bezier curve fitting would return a less amount of curves.
+    /// where other, more computational heavy methods, like the least-squares Bézier curve fitting would return a less amount of curves.
     /// In such cases, it is advisable to perform some method to reduce the number of points and to avoid duplicates or very close points.
     /// </returns>
     public static List<BezierCurveCubic> CreateFromFitPoints(IEnumerable<Vector3> fitPoints)
@@ -219,7 +224,7 @@ public class BezierCurveCubic :
 
         int n = numFitPoints - 1;
 
-        List<BezierCurveCubic> curves = new List<BezierCurveCubic>();
+        List<BezierCurveCubic> curves = [];
         Vector3 firstControlPoint;
         Vector3 secondControlPoint;
 
@@ -241,8 +246,8 @@ public class BezierCurveCubic :
         for (int i = 1; i < n - 1; i++)
         {
             rhs[i] = 4.0 * points[i].X + 2.0 * points[i + 1].X;
-
         }
+
         rhs[0] = points[0].X + 2.0 * points[1].X;
         rhs[n - 1] = (8.0 * points[n - 1].X + points[n].X) / 2.0;
         // Get first control points X-values
@@ -253,6 +258,7 @@ public class BezierCurveCubic :
         {
             rhs[i] = 4.0 * points[i].Y + 2.0 * points[i + 1].Y;
         }
+
         rhs[0] = points[0].Y + 2.0 * points[1].Y;
         rhs[n - 1] = (8.0 * points[n - 1].Y + points[n].Y) / 2.0;
         // Get first control points Y-values
@@ -263,6 +269,7 @@ public class BezierCurveCubic :
         {
             rhs[i] = 4.0 * points[i].Z + 2.0 * points[i + 1].Z;
         }
+
         rhs[0] = points[0].Z + 2.0 * points[1].Z;
         rhs[n - 1] = (8.0 * points[n - 1].Z + points[n].Z) / 2.0;
         // Get first control points Z-values

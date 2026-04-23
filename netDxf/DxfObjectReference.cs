@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf;
@@ -30,9 +32,6 @@ namespace netDxf;
 /// </summary>
 public class DxfObjectReference
 {
-    private readonly DxfObject reference;
-    private readonly int uses;
-
     /// <summary>
     /// Initializes a new instance of the <c>DxfObjectReference</c> class.
     /// </summary>
@@ -40,23 +39,17 @@ public class DxfObjectReference
     /// <param name="uses">Number of times the specified reference uses the table object.</param>
     public DxfObjectReference(DxfObject reference, int uses)
     {
-        this.reference = reference;
-        this.uses = uses;
+        Reference = reference;
+        Uses = uses;
     }
 
     /// <summary>
     /// Gets the DxfObject that references the table object.
     /// </summary>
-    public DxfObject Reference
-    {
-        get { return this.reference; }
-    }
+    public DxfObject Reference { get; }
 
     /// <summary>
     /// Gets the number of times this reference uses the table object.
     /// </summary>
-    public int Uses
-    {
-        get { return this.uses; }
-    }
+    public int Uses { get; }
 }

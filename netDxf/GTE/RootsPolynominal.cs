@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -98,7 +100,7 @@ public static class RootsPolynomial
         double q1half = q1 / rat2;
         double c0 = q0 - q1half * q1half;
 
-        SortedDictionary<double, int> rmLocalMap = new SortedDictionary<double, int>();
+        SortedDictionary<double, int> rmLocalMap = new();
         SolveDepressedQuadratic(c0, ref rmLocalMap);
 
         rmMap = new SortedDictionary<double, int>();
@@ -119,7 +121,7 @@ public static class RootsPolynomial
         double c0 = q0 - q2third * (q1 - rat2 * q2third * q2third);
         double c1 = q1 - q2 * q2third;
 
-        SortedDictionary<double, int> rmLocalMap = new SortedDictionary<double, int>();
+        SortedDictionary<double, int> rmLocalMap = new();
         SolveDepressedCubic(c0, c1, ref rmLocalMap);
 
         rmMap = new SortedDictionary<double, int>();
@@ -130,7 +132,8 @@ public static class RootsPolynomial
         }
     }
 
-    public static void SolveQuartic(double p0, double p1, double p2, double p3, double p4, out SortedDictionary<double, int> rmMap)
+    public static void SolveQuartic(double p0, double p1, double p2, double p3, double p4,
+        out SortedDictionary<double, int> rmMap)
     {
         const double rat2 = 2.0, rat3 = 3.0, rat4 = 4.0, rat6 = 6.0;
         double q0 = p0 / p4;
@@ -143,7 +146,7 @@ public static class RootsPolynomial
         double c1 = q1 - rat2 * q3fourth * (q2 - rat4 * q3fourthSqr);
         double c2 = q2 - rat6 * q3fourthSqr;
 
-        SortedDictionary<double, int> rmLocalMap = new SortedDictionary<double, int>();
+        SortedDictionary<double, int> rmLocalMap = new();
         SolveDepressedQuartic(c0, c1, c2, ref rmLocalMap);
 
         rmMap = new SortedDictionary<double, int>();
@@ -231,6 +234,7 @@ public static class RootsPolynomial
                         maxValue = value;
                     }
                 }
+
                 double bound = one + maxValue;
 
                 return FindRecursive(degree, c, -bound, bound, maxIterations, ref roots);
@@ -264,6 +268,7 @@ public static class RootsPolynomial
             root = tmin;
             return true;
         }
+
         double pmax = Evaluate(degree, c, tmax);
         if (Math.Abs(pmax - zero) < double.Epsilon)
         {
@@ -335,7 +340,7 @@ public static class RootsPolynomial
             rmMap.Add(zero, 2);
             //GTE_ROOTS_LOW_DEGREE_BLOCK(1);
         }
-        else  // c0 > 0
+        else // c0 > 0
         {
             // A complex-conjugate pair of roots.
             // Complex z0 = -q1/2 - i*sqrt(c0);
@@ -366,6 +371,7 @@ public static class RootsPolynomial
                 rmMap.Add(zero, 1);
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(4);
             }
+
             return;
         }
 
@@ -385,6 +391,7 @@ public static class RootsPolynomial
                 root0 = Math.Pow(-c0, oneThird);
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(6);
             }
+
             rmMap.Add(root0, 1);
 
             // One complex conjugate pair.
@@ -437,6 +444,7 @@ public static class RootsPolynomial
                 temp2 = -Math.Pow(-temp2, oneThird);
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(9);
             }
+
             if (temp3 >= zero)
             {
                 temp3 = Math.Pow(temp3, oneThird);
@@ -447,6 +455,7 @@ public static class RootsPolynomial
                 temp3 = -Math.Pow(-temp3, oneThird);
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(11);
             }
+
             double root0 = temp2 + temp3;
             rmMap.Add(root0, 1);
 
@@ -454,7 +463,7 @@ public static class RootsPolynomial
             // Complex z0 = (-root0 - i*sqrt(3*root0*root0+4*c1))/2;
             // Complex z0conj = (-root0 + i*sqrt(3*root0*root0+4*c1))/2;
         }
-        else  // delta = 0
+        else // delta = 0
         {
             // One simple root and one double root.
             double root0 = -rat3 * c0 / (rat2 * c1);
@@ -479,7 +488,6 @@ public static class RootsPolynomial
                 // be increased.
                 rmMap[zero] += 1;
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(13);
-
             }
             else
             {
@@ -488,6 +496,7 @@ public static class RootsPolynomial
                 rmMap.Add(zero, 1);
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(14);
             }
+
             return;
         }
 
@@ -506,7 +515,8 @@ public static class RootsPolynomial
         const double rat2 = 2, rat4 = 4, rat8 = 8, rat12 = 12, rat16 = 16;
         const double rat27 = 27, rat36 = 36;
         double c0sqr = c0 * c0, c1sqr = c1 * c1, c2sqr = c2 * c2;
-        double delta = c1sqr * (-rat27 * c1sqr + rat4 * c2 * (rat36 * c0 - c2sqr)) + rat16 * c0 * (c2sqr * (c2sqr - rat8 * c0) + rat16 * c0sqr);
+        double delta = c1sqr * (-rat27 * c1sqr + rat4 * c2 * (rat36 * c0 - c2sqr)) +
+                       rat16 * c0 * (c2sqr * (c2sqr - rat8 * c0) + rat16 * c0sqr);
         double a0 = rat12 * c0 + c2sqr;
         double a1 = rat4 * c0 - c2sqr;
 
@@ -515,7 +525,8 @@ public static class RootsPolynomial
             if (c2 < zero && a1 < zero)
             {
                 // Four simple real roots.
-                SolveCubic(c1sqr - rat4 * c0 * c2, rat8 * c0, rat4 * c2, -rat8, out SortedDictionary<double, int> rmCubicMap);
+                SolveCubic(c1sqr - rat4 * c0 * c2, rat8 * c0, rat4 * c2, -rat8,
+                    out SortedDictionary<double, int> rmCubicMap);
                 double t = rmCubicMap.First().Key;
                 double alphaSqr = rat2 * t - c2;
                 double alpha = Math.Sqrt(alphaSqr);
@@ -530,6 +541,7 @@ public static class RootsPolynomial
                     sgnC1 = -1.0;
                     //GTE_ROOTS_LOW_DEGREE_BLOCK(16);
                 }
+
                 double arg = t * t - c0;
                 double beta = sgnC1 * Math.Sqrt(Math.Max(arg, 0.0));
                 double D0 = alphaSqr - rat4 * (t + beta);
@@ -559,19 +571,21 @@ public static class RootsPolynomial
         else if (delta < zero)
         {
             // Two simple real roots, one complex-conjugate pair.
-            SolveCubic(c1sqr - rat4 * c0 * c2, rat8 * c0, rat4 * c2, -rat8, out SortedDictionary<double, int> rmCubicMap);
+            SolveCubic(c1sqr - rat4 * c0 * c2, rat8 * c0, rat4 * c2, -rat8,
+                out SortedDictionary<double, int> rmCubicMap);
             double t = rmCubicMap.First().Key;
             double alphaSqr = rat2 * t - c2;
             double alpha = Math.Sqrt(Math.Max(alphaSqr, 0.0));
             double sgnC1;
             if (c1 > zero)
             {
-                sgnC1 = 1.0;  // Leads to BLOCK(18)
+                sgnC1 = 1.0; // Leads to BLOCK(18)
             }
             else
             {
-                sgnC1 = -1.0;  // Leads to BLOCK(19)
+                sgnC1 = -1.0; // Leads to BLOCK(19)
             }
+
             double arg = t * t - c0;
             double beta = (sgnC1 * Math.Sqrt(Math.Max(arg, 0.0)));
             double root0, root1;
@@ -599,12 +613,14 @@ public static class RootsPolynomial
                 // Complex z0conj = (-alpha + i*sqrt(-D1))/2;
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(19);
             }
+
             rmMap.Add(root0, 1);
             rmMap.Add(root1, 1);
         }
-        else  // delta = 0
+        else // delta = 0
         {
-            if (a1 > zero || (c2 > zero && (Math.Abs(a1 - zero) > double.Epsilon || Math.Abs(c1 - zero) > double.Epsilon)))
+            if (a1 > zero ||
+                (c2 > zero && (Math.Abs(a1 - zero) > double.Epsilon || Math.Abs(c1 - zero) > double.Epsilon)))
             {
                 // One double real root, one complex-conjugate pair.
                 const double rat9 = 9;
@@ -679,7 +695,7 @@ public static class RootsPolynomial
                     rmMap.Add(root3, 1);
                     //GTE_ROOTS_LOW_DEGREE_BLOCK(23);
                 }
-                else  // a1 > 0
+                else // a1 > 0
                 {
                     // Two simple complex conjugate pairs.
                     // double thetaDiv2 = atan2(sqrt(a1), -c2/2) / 2.0;
@@ -692,7 +708,7 @@ public static class RootsPolynomial
                     //GTE_ROOTS_LOW_DEGREE_BLOCK(24);
                 }
             }
-            else  // c2 >= 0
+            else // c2 >= 0
             {
                 // Two simple complex conjugate pairs.
                 // Complex z0 = -i*sqrt(c2/2 - sqrt(-a1));
@@ -717,7 +733,7 @@ public static class RootsPolynomial
             // Complex z0conj = +i*sqrt(c2/2 + sqrt(-a1));
             //GTE_ROOTS_LOW_DEGREE_BLOCK(26);
         }
-        else  // delta = 0
+        else // delta = 0
         {
             if (c2 < zero)
             {
@@ -728,7 +744,7 @@ public static class RootsPolynomial
                 rmMap.Add(root1, 2);
                 //GTE_ROOTS_LOW_DEGREE_BLOCK(27);
             }
-            else  // c2 > 0
+            else // c2 > 0
             {
                 // Two double complex conjugate pairs.
                 // Complex z0 = -i*sqrt(c2/2);  // multiplicity 2
@@ -751,9 +767,9 @@ public static class RootsPolynomial
         else if (Math.Abs(c0 - zero) < double.Epsilon)
         {
             // One double root.
-            info.Add(2);  // root is zero
+            info.Add(2); // root is zero
         }
-        else  // c0 > 0
+        else // c0 > 0
         {
             // A complex-conjugate pair of roots.
         }
@@ -768,13 +784,14 @@ public static class RootsPolynomial
         {
             if (Math.Abs(c1 - zero) < double.Epsilon)
             {
-                info.Add(3);  // triple root of zero
+                info.Add(3); // triple root of zero
             }
             else
             {
-                info.Add(1);  // simple root of zero
+                info.Add(1); // simple root of zero
                 GetRootInfoDepressedQuadratic(c1, ref info);
             }
+
             return;
         }
 
@@ -792,7 +809,7 @@ public static class RootsPolynomial
             // One simple real root.
             info.Add(1);
         }
-        else  // delta = 0
+        else // delta = 0
         {
             // One simple real root and one double real root.
             info.Add(1);
@@ -811,19 +828,20 @@ public static class RootsPolynomial
             {
                 if (Math.Abs(c2 - zero) < double.Epsilon)
                 {
-                    info.Add(4);  // quadruple root of zero
+                    info.Add(4); // quadruple root of zero
                 }
                 else
                 {
-                    info.Add(2);  // double root of zero
+                    info.Add(2); // double root of zero
                     GetRootInfoDepressedQuadratic(c2, ref info);
                 }
             }
             else
             {
-                info.Add(1);  // simple root of zero
+                info.Add(1); // simple root of zero
                 GetRootInfoDepressedCubic(c1, c2, ref info);
             }
+
             return;
         }
 
@@ -842,7 +860,8 @@ public static class RootsPolynomial
         const double rat4 = 4, rat8 = 8, rat12 = 12, rat16 = 16;
         const double rat27 = 27, rat36 = 36;
         double c0sqr = c0 * c0, c1sqr = c1 * c1, c2sqr = c2 * c2;
-        double delta = c1sqr * (-rat27 * c1sqr + rat4 * c2 * (rat36 * c0 - c2sqr)) + rat16 * c0 * (c2sqr * (c2sqr - rat8 * c0) + rat16 * c0sqr);
+        double delta = c1sqr * (-rat27 * c1sqr + rat4 * c2 * (rat36 * c0 - c2sqr)) +
+                       rat16 * c0 * (c2sqr * (c2sqr - rat8 * c0) + rat16 * c0sqr);
         double a0 = rat12 * c0 + c2sqr;
         double a1 = rat4 * c0 - c2sqr;
 
@@ -867,9 +886,10 @@ public static class RootsPolynomial
             info.Add(1);
             info.Add(1);
         }
-        else  // delta = 0
+        else // delta = 0
         {
-            if (a1 > zero || (c2 > zero && (Math.Abs(a1 - zero) > double.Epsilon || Math.Abs(c1 - zero) > double.Epsilon)))
+            if (a1 > zero ||
+                (c2 > zero && (Math.Abs(a1 - zero) > double.Epsilon || Math.Abs(c1 - zero) > double.Epsilon)))
             {
                 // One double real root, one complex-conjugate pair.
                 info.Add(2);
@@ -916,12 +936,12 @@ public static class RootsPolynomial
                     info.Add(1);
                     info.Add(1);
                 }
-                else  // a1 > 0
+                else // a1 > 0
                 {
                     // Two simple complex conjugate pairs.
                 }
             }
-            else  // c2 >= 0
+            else // c2 >= 0
             {
                 // Two simple complex conjugate pairs.
             }
@@ -932,7 +952,7 @@ public static class RootsPolynomial
             info.Add(1);
             info.Add(1);
         }
-        else  // delta = 0
+        else // delta = 0
         {
             if (c2 < zero)
             {
@@ -940,7 +960,7 @@ public static class RootsPolynomial
                 info.Add(2);
                 info.Add(2);
             }
-            else  // c2 > 0
+            else // c2 > 0
             {
                 // Two double complex conjugate pairs.
             }
@@ -948,7 +968,8 @@ public static class RootsPolynomial
     }
 
     // Support for the Find functions.
-    private static int FindRecursive(int degree, double[] c, double tmin, double tmax, int maxIterations, ref double[] roots)
+    private static int FindRecursive(int degree, double[] c, double tmin, double tmax, int maxIterations,
+        ref double[] roots)
     {
         // The base of the recursion.
         double zero = 0.0;
@@ -977,6 +998,7 @@ public static class RootsPolynomial
                 roots[0] = root;
                 return 1;
             }
+
             return 0;
         }
 
@@ -993,6 +1015,7 @@ public static class RootsPolynomial
         {
             derivCoeff[i] = c[ip1] * ip1 / degree;
         }
+
         int numDerivRoots = FindRecursive(degree - 1, derivCoeff, tmin, tmax, maxIterations, ref derivRoots);
 
         numRoots = 0;
@@ -1027,6 +1050,7 @@ public static class RootsPolynomial
                 roots[numRoots++] = root;
             }
         }
+
         return numRoots;
     }
 
@@ -1038,6 +1062,7 @@ public static class RootsPolynomial
         {
             result = t * result + c[i];
         }
+
         return result;
     }
 }

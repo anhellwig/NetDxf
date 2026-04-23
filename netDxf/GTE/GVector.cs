@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -40,8 +42,6 @@ namespace netDxf.GTE;
 public class GVector :
     IEquatable<GVector>
 {
-    private readonly double[] vector;
-
     //// The tuple is length zero (uninitialized).
     //public GVector()
     //{
@@ -51,7 +51,7 @@ public class GVector :
     // The tuple is length 'size' and the elements are uninitialized.
     public GVector(int size)
     {
-        this.vector = new double[size];
+        Vector = new double[size];
     }
 
     // For 0 <= d <= size, element d is 1 and all others are zero.  If d
@@ -60,14 +60,14 @@ public class GVector :
     // MakeUnit(int,int) and Unit(int,int).
     public GVector(int size, int d)
     {
-        this.vector = new double[size];
-        this.MakeUnit(d);
+        Vector = new double[size];
+        MakeUnit(d);
     }
 
     public GVector(double[] elements)
     {
-        this.vector = new double[elements.Length];
-        elements.CopyTo(this.vector, 0);
+        Vector = new double[elements.Length];
+        elements.CopyTo(Vector, 0);
     }
 
     // The copy constructor, destructor, and assignment operator are
@@ -83,21 +83,15 @@ public class GVector :
     //    this.vector = new double[size];
     //}
 
-    public int Size
-    {
-        get { return this.vector.Length; }
-    }
+    public int Size => Vector.Length;
 
     public double this[int i]
     {
-        get { return this.vector[i]; }
-        set { this.vector[i] = value; }
+        get => Vector[i];
+        set => Vector[i] = value;
     }
 
-    public double[] Vector
-    {
-        get { return this.vector; }
-    }
+    public double[] Vector { get; }
 
     // Comparison (for use by STL containers).
     public static bool operator ==(GVector vec1, GVector vec2)
@@ -106,6 +100,7 @@ public class GVector :
         {
             return false;
         }
+
         return vec1.Equals(vec2);
     }
 
@@ -115,6 +110,7 @@ public class GVector :
         {
             return false;
         }
+
         return !vec1.Equals(vec2);
     }
 
@@ -199,24 +195,24 @@ public class GVector :
     // All components are 0.
     public void MakeZero()
     {
-        for (int i = 0; i < this.vector.Length; i++)
+        for (int i = 0; i < Vector.Length; i++)
         {
-            this.vector[i] = 0.0;
+            Vector[i] = 0.0;
         }
     }
 
     // Component d is 1, all others are zero.
     public void MakeUnit(int d)
     {
-        for (int i = 0; i < this.vector.Length; i++)
+        for (int i = 0; i < Vector.Length; i++)
         {
             if (i == d)
             {
-                this.vector[i] = 1.0;
+                Vector[i] = 1.0;
             }
             else
             {
-                this.vector[i] = 0.0;
+                Vector[i] = 0.0;
             }
         }
     }
@@ -245,7 +241,7 @@ public class GVector :
         if (vec1.Size == vec2.Size)
         {
             int size = vec1.Size;
-            GVector vector = new GVector(size);
+            GVector vector = new(size);
             for (int i = 0; i < size; i++)
             {
                 vector[i] = vec1[i] + vec2[i];
@@ -268,7 +264,7 @@ public class GVector :
         if (vec1.Size == vec2.Size)
         {
             int size = vec1.Size;
-            GVector vector = new GVector(size);
+            GVector vector = new(size);
             for (int i = 0; i < size; i++)
             {
                 vector[i] = vec1[i] - vec2[i];
@@ -289,7 +285,7 @@ public class GVector :
         }
 
         int size = vec.Size;
-        GVector vector = new GVector(size);
+        GVector vector = new(size);
         for (int i = 0; i < size; i++)
         {
             vector[i] = scalar * vec[i];
@@ -524,7 +520,7 @@ public class GVector :
         }
 
         int size = v.Size;
-        GVector result = new GVector(size + 1);
+        GVector result = new(size + 1);
         for (int i = 0; i < size; i++)
         {
             result[i] = v[i];
@@ -545,7 +541,7 @@ public class GVector :
         int size = v.Size;
         if (size > 1)
         {
-            GVector result = new GVector(size - 1);
+            GVector result = new(size - 1);
             for (int i = 0; i < size - 1; i++)
             {
                 result[i] = v[i];
@@ -564,7 +560,7 @@ public class GVector :
     public GVector Lift(GVector v, int inject, double value)
     {
         int size = v.Size;
-        GVector result = new GVector(size + 1);
+        GVector result = new(size + 1);
         int i;
         for (i = 0; i < inject; ++i)
         {
@@ -589,7 +585,7 @@ public class GVector :
         int size = v.Size;
         if (size > 1)
         {
-            GVector result = new GVector(size - 1);
+            GVector result = new(size - 1);
             for (int i = 0, j = 0; i < size - 1; ++i, ++j)
             {
                 if (j == reject)
@@ -613,12 +609,12 @@ public class GVector :
             return false;
         }
 
-        if (this.Size != other.Size)
+        if (Size != other.Size)
         {
             return false;
         }
 
-        int size = this.Size;
+        int size = Size;
         for (int i = 0; i < size; i++)
         {
             if (Math.Abs(this[i] - other[i]) > double.Epsilon)
@@ -637,11 +633,11 @@ public class GVector :
             return false;
         }
 
-        return obj.GetType() == this.GetType() && this.Equals((GVector)obj);
+        return obj.GetType() == GetType() && Equals((GVector)obj);
     }
 
     public override int GetHashCode()
     {
-        return this.vector.GetHashCode();
+        return Vector.GetHashCode();
     }
 }

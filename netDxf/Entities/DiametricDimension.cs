@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,9 +38,6 @@ namespace netDxf.Entities;
 public class DiametricDimension :
     Dimension
 {
-    private Vector2 center;
-    private Vector2 refPoint;
-
     /// <summary>
     /// Initializes a new instance of the <c>DiametricDimension</c> class.
     /// </summary>
@@ -71,14 +70,15 @@ public class DiametricDimension :
         if (arc == null)
             throw new ArgumentNullException(nameof(arc));
 
-        Vector3 ocsCenter = MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
-        this.center = new Vector2(ocsCenter.X, ocsCenter.Y);
-        this.refPoint = Vector2.Polar(this.center, arc.Radius, rotation * MathHelper.DegToRad);
+        Vector3 ocsCenter =
+            MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
+        CenterPoint = new Vector2(ocsCenter.X, ocsCenter.Y);
+        ReferencePoint = Vector2.Polar(CenterPoint, arc.Radius, rotation * MathHelper.DegToRad);
 
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Normal = arc.Normal;
-        this.Elevation = ocsCenter.Z;
-        this.Update();
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Normal = arc.Normal;
+        Elevation = ocsCenter.Z;
+        Update();
     }
 
     /// <summary>
@@ -105,14 +105,15 @@ public class DiametricDimension :
         if (circle == null)
             throw new ArgumentNullException(nameof(circle));
 
-        Vector3 ocsCenter = MathHelper.Transform(circle.Center, circle.Normal, CoordinateSystem.World, CoordinateSystem.Object);
-        this.center = new Vector2(ocsCenter.X, ocsCenter.Y);
-        this.refPoint = Vector2.Polar(this.center, circle.Radius, rotation * MathHelper.DegToRad);
+        Vector3 ocsCenter =
+            MathHelper.Transform(circle.Center, circle.Normal, CoordinateSystem.World, CoordinateSystem.Object);
+        CenterPoint = new Vector2(ocsCenter.X, ocsCenter.Y);
+        ReferencePoint = Vector2.Polar(CenterPoint, circle.Radius, rotation * MathHelper.DegToRad);
 
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Normal = circle.Normal;
-        this.Elevation = ocsCenter.Z;
-        this.Update();
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Normal = circle.Normal;
+        Elevation = ocsCenter.Z;
+        Update();
     }
 
     /// <summary>
@@ -138,39 +139,28 @@ public class DiametricDimension :
     {
         if (Vector2.Equals(centerPoint, referencePoint))
             throw new ArgumentException("The center and the reference point cannot be the same");
-        this.center = centerPoint;
-        this.refPoint = referencePoint;
+        CenterPoint = centerPoint;
+        ReferencePoint = referencePoint;
 
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
+        Style = style ?? throw new ArgumentNullException(nameof(style));
 
-        this.Update();
+        Update();
     }
 
     /// <summary>
     /// Gets or sets the center <see cref="Vector2">point</see> of the circumference in OCS (object coordinate system).
     /// </summary>
-    public Vector2 CenterPoint
-    {
-        get { return this.center; }
-        set { this.center = value; }
-    }
+    public Vector2 CenterPoint { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="Vector2">point</see> on circumference or arc in OCS (object coordinate system).
     /// </summary>
-    public Vector2 ReferencePoint
-    {
-        get { return this.refPoint; }
-        set { this.refPoint = value; }
-    }
+    public Vector2 ReferencePoint { get; set; }
 
     /// <summary>
     /// Actual measurement.
     /// </summary>
-    public override double Measurement
-    {
-        get { return 2 * Vector2.Distance(this.center, this.refPoint); }
-    }
+    public override double Measurement => 2 * Vector2.Distance(CenterPoint, ReferencePoint);
 
     /// <summary>
     /// Calculates the reference point and dimension offset from a point along the dimension line.
@@ -178,34 +168,36 @@ public class DiametricDimension :
     /// <param name="point">Point along the dimension line.</param>
     public void SetDimensionLinePosition(Vector2 point)
     {
-        double radius = Vector2.Distance(this.center, this.refPoint);
-        double rotation = Vector2.Angle(this.center, point);
+        double radius = Vector2.Distance(CenterPoint, ReferencePoint);
+        double rotation = Vector2.Angle(CenterPoint, point);
 
-        this.defPoint = Vector2.Polar(this.center, -radius, rotation);
-        this.refPoint = Vector2.Polar(this.center, radius, rotation);
+        defPoint = Vector2.Polar(CenterPoint, -radius, rotation);
+        ReferencePoint = Vector2.Polar(CenterPoint, radius, rotation);
 
-        if (!this.TextPositionManuallySet)
+        if (!TextPositionManuallySet)
         {
             DimensionStyleOverride styleOverride;
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
-            double arrowSize = this.Style.ArrowSize;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.ArrowSize, out styleOverride))
+
+            double arrowSize = Style.ArrowSize;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.ArrowSize, out styleOverride))
             {
                 arrowSize = (double)styleOverride.Value;
             }
 
-            Vector2 vec = Vector2.Normalize(this.refPoint - this.center);
+            Vector2 vec = Vector2.Normalize(ReferencePoint - CenterPoint);
             double minOffset = (2 * arrowSize + textGap) * scale;
-            this.textRefPoint = this.refPoint + minOffset * vec;
+            textRefPoint = ReferencePoint + minOffset * vec;
         }
     }
 
@@ -221,46 +213,47 @@ public class DiametricDimension :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        Vector3 v = transOW * new Vector3(this.CenterPoint.X, this.CenterPoint.Y, this.Elevation);
+        Vector3 v = transOW * new Vector3(CenterPoint.X, CenterPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newCenter = new Vector2(v.X, v.Y);
+        Vector2 newCenter = new(v.X, v.Y);
         double newElevation = v.Z;
 
-        v = transOW * new Vector3(this.ReferencePoint.X, this.ReferencePoint.Y, this.Elevation);
+        v = transOW * new Vector3(ReferencePoint.X, ReferencePoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newRefPoint = new Vector2(v.X, v.Y);
+        Vector2 newRefPoint = new(v.X, v.Y);
 
         if (Vector2.Equals(newCenter, newRefPoint))
         {
-            Debug.Assert(false, "The transformation cannot be applied, the resulting center and reference points are the same.");
+            Debug.Assert(false,
+                "The transformation cannot be applied, the resulting center and reference points are the same.");
             return;
         }
 
-        v = transOW * new Vector3(this.textRefPoint.X, this.textRefPoint.Y, this.Elevation);
+        v = transOW * new Vector3(textRefPoint.X, textRefPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.textRefPoint = new Vector2(v.X, v.Y);
+        textRefPoint = new Vector2(v.X, v.Y);
 
-        v = transOW * new Vector3(this.defPoint.X, this.defPoint.Y, this.Elevation);
+        v = transOW * new Vector3(defPoint.X, defPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.defPoint = new Vector2(v.X, v.Y);
+        defPoint = new Vector2(v.X, v.Y);
 
-        this.CenterPoint = newCenter;
-        this.ReferencePoint = newRefPoint;
-        this.Elevation = newElevation;
-        this.Normal = newNormal;
+        CenterPoint = newCenter;
+        ReferencePoint = newRefPoint;
+        Elevation = newElevation;
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -268,46 +261,48 @@ public class DiametricDimension :
     /// </summary>
     protected override void CalculateReferencePoints()
     {
-        if (Vector2.Equals(this.center, this.refPoint))
+        if (Vector2.Equals(CenterPoint, ReferencePoint))
         {
             throw new ArgumentException("The center and the reference point cannot be the same");
         }
 
-        double measure = this.Measurement;
-        Vector2 centerRef = this.center;
-        Vector2 ref1 = this.refPoint;
+        double measure = Measurement;
+        Vector2 centerRef = CenterPoint;
+        Vector2 ref1 = ReferencePoint;
 
         double angleRef = Vector2.Angle(centerRef, ref1);
 
-        this.defPoint = Vector2.Polar(ref1, -measure, angleRef);
+        defPoint = Vector2.Polar(ref1, -measure, angleRef);
 
-        if (this.TextPositionManuallySet)
+        if (TextPositionManuallySet)
         {
-            this.SetDimensionLinePosition(this.textRefPoint);
+            SetDimensionLinePosition(textRefPoint);
         }
         else
         {
             DimensionStyleOverride styleOverride;
 
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
-            double arrowSize = this.Style.ArrowSize;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.ArrowSize, out styleOverride))
+
+            double arrowSize = Style.ArrowSize;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.ArrowSize, out styleOverride))
             {
                 arrowSize = (double)styleOverride.Value;
             }
 
-            Vector2 vec = Vector2.Normalize(this.refPoint - this.center);
+            Vector2 vec = Vector2.Normalize(ReferencePoint - CenterPoint);
             double minOffset = (2 * arrowSize + textGap) * scale;
-            this.textRefPoint = this.refPoint + minOffset * vec;
+            textRefPoint = ReferencePoint + minOffset * vec;
         }
     }
 
@@ -327,40 +322,40 @@ public class DiametricDimension :
     /// <returns>A new DiametricDimension that is a copy of this instance.</returns>
     public override object Clone()
     {
-        DiametricDimension entity = new DiametricDimension
+        DiametricDimension entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Dimension properties
-            Style = (DimensionStyle)this.Style.Clone(),
-            DefinitionPoint = this.DefinitionPoint,
-            TextReferencePoint = this.TextReferencePoint,
-            TextPositionManuallySet = this.TextPositionManuallySet,
-            TextRotation = this.TextRotation,
-            AttachmentPoint = this.AttachmentPoint,
-            LineSpacingStyle = this.LineSpacingStyle,
-            LineSpacingFactor = this.LineSpacingFactor,
-            UserText = this.UserText,
-            Elevation = this.Elevation,
+            Style = (DimensionStyle)Style.Clone(),
+            DefinitionPoint = DefinitionPoint,
+            TextReferencePoint = TextReferencePoint,
+            TextPositionManuallySet = TextPositionManuallySet,
+            TextRotation = TextRotation,
+            AttachmentPoint = AttachmentPoint,
+            LineSpacingStyle = LineSpacingStyle,
+            LineSpacingFactor = LineSpacingFactor,
+            UserText = UserText,
+            Elevation = Elevation,
             //DiametricDimension properties
-            CenterPoint = this.center,
-            ReferencePoint = this.refPoint
+            CenterPoint = CenterPoint,
+            ReferencePoint = ReferencePoint
         };
 
-        foreach (DimensionStyleOverride styleOverride in this.StyleOverrides.Values)
+        foreach (DimensionStyleOverride styleOverride in StyleOverrides.Values)
         {
             object copy = styleOverride.Value is ICloneable value ? value.Clone() : styleOverride.Value;
             entity.StyleOverrides.Add(new DimensionStyleOverride(styleOverride.Type, copy));
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

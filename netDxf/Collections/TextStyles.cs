@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -61,24 +63,24 @@ public sealed class TextStyles :
             throw new ArgumentNullException(nameof(style));
         }
 
-        if (this.List.TryGetValue(style.Name, out TextStyle add))
+        if (List.TryGetValue(style.Name, out TextStyle add))
         {
             return add;
         }
 
         if (assignHandle || string.IsNullOrEmpty(style.Handle))
         {
-            this.Owner.NumHandles = style.AssignHandle(this.Owner.NumHandles);
+            Owner.NumHandles = style.AssignHandle(Owner.NumHandles);
         }
 
-        this.List.Add(style.Name, style);
-        this.References.Add(style.Name, new DxfObjectReferences());
+        List.Add(style.Name, style);
+        References.Add(style.Name, new DxfObjectReferences());
 
         style.Owner = this;
 
-        style.NameChanged += this.Item_NameChanged;
+        style.NameChanged += Item_NameChanged;
 
-        this.Owner.AddedObjects.Add(style.Handle, style);
+        Owner.AddedObjects.Add(style.Handle, style);
 
         return style;
     }
@@ -91,7 +93,7 @@ public sealed class TextStyles :
     /// <remarks>Reserved text styles or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
     {
-        return this.Remove(this[name]);
+        return Remove(this[name]);
     }
 
     /// <summary>
@@ -107,7 +109,7 @@ public sealed class TextStyles :
             return false;
         }
 
-        if (!this.Contains(item))
+        if (!Contains(item))
         {
             return false;
         }
@@ -117,36 +119,36 @@ public sealed class TextStyles :
             return false;
         }
 
-        if (this.HasReferences(item))
+        if (HasReferences(item))
         {
             return false;
         }
 
-        this.Owner.AddedObjects.Remove(item.Handle);
-        this.References.Remove(item.Name);
-        this.List.Remove(item.Name);
+        Owner.AddedObjects.Remove(item.Handle);
+        References.Remove(item.Name);
+        List.Remove(item.Name);
 
         item.Handle = null;
         item.Owner = null;
 
-        item.NameChanged -= this.Item_NameChanged;
+        item.NameChanged -= Item_NameChanged;
 
         return true;
     }
 
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
-        if (this.Contains(e.NewValue))
+        if (Contains(e.NewValue))
         {
             throw new ArgumentException("There is already another text style with the same name.");
         }
 
-        this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (TextStyle)sender);
+        List.Remove(sender.Name);
+        List.Add(e.NewValue, (TextStyle)sender);
 
-        List<DxfObjectReference> refs = this.GetReferences(sender.Name);
-        this.References.Remove(sender.Name);
-        this.References.Add(e.NewValue, new DxfObjectReferences());
-        this.References[e.NewValue].Add(refs);
+        List<DxfObjectReference> refs = GetReferences(sender.Name);
+        References.Remove(sender.Name);
+        References.Add(e.NewValue, new DxfObjectReferences());
+        References[e.NewValue].Add(refs);
     }
 }

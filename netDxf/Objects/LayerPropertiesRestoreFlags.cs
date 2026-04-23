@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -103,5 +105,6 @@ public enum LayerPropertiesRestoreFlags
     /// <summary>
     /// All flags, restore all layer properties.
     /// </summary>
-    All = Hidden | Frozen | Locked | Plot | NewVpFrozen | VpFrozen | Color | Linetype | Lineweight | Transparency | PlotStyle
+    All = Hidden | Frozen | Locked | Plot | NewVpFrozen | VpFrozen | Color | Linetype | Lineweight | Transparency |
+          PlotStyle
 }

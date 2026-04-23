@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using netDxf.Tables;
@@ -33,13 +35,6 @@ namespace netDxf.Entities;
 public class Solid :
     EntityObject
 {
-    private Vector2 firstVertex;
-    private Vector2 secondVertex;
-    private Vector2 thirdVertex;
-    private Vector2 fourthVertex;
-    private double elevation;
-    private double thickness;
-
     /// <summary>
     /// Initializes a new instance of the <c>Solid</c> class.
     /// </summary>
@@ -72,68 +67,44 @@ public class Solid :
     public Solid(Vector2 firstVertex, Vector2 secondVertex, Vector2 thirdVertex, Vector2 fourthVertex)
         : base(EntityType.Solid, DxfObjectCode.Solid)
     {
-        this.firstVertex = firstVertex;
-        this.secondVertex = secondVertex;
-        this.thirdVertex = thirdVertex;
-        this.fourthVertex = fourthVertex;
-        this.elevation = 0.0;
-        this.thickness = 0.0;
+        FirstVertex = firstVertex;
+        SecondVertex = secondVertex;
+        ThirdVertex = thirdVertex;
+        FourthVertex = fourthVertex;
+        Elevation = 0.0;
+        Thickness = 0.0;
     }
 
     /// <summary>
     /// Gets or sets the first solid <see cref="Vector2">vertex in OCS (object coordinate system).</see>.
     /// </summary>
-    public Vector2 FirstVertex
-    {
-        get { return this.firstVertex; }
-        set { this.firstVertex = value; }
-    }
+    public Vector2 FirstVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the second solid <see cref="Vector2">vertex in OCS (object coordinate system).</see>.
     /// </summary>
-    public Vector2 SecondVertex
-    {
-        get { return this.secondVertex; }
-        set { this.secondVertex = value; }
-    }
+    public Vector2 SecondVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the third solid <see cref="Vector2">vertex in OCS (object coordinate system).</see>.
     /// </summary>
-    public Vector2 ThirdVertex
-    {
-        get { return this.thirdVertex; }
-        set { this.thirdVertex = value; }
-    }
+    public Vector2 ThirdVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the fourth solid <see cref="Vector2">vertex in OCS (object coordinate system).</see>.
     /// </summary>
-    public Vector2 FourthVertex
-    {
-        get { return this.fourthVertex; }
-        set { this.fourthVertex = value; }
-    }
+    public Vector2 FourthVertex { get; set; }
 
     /// <summary>
     /// Gets or sets the solid elevation.
     /// </summary>
     /// <remarks>This is the distance from the origin to the plane of the solid.</remarks>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Gets or sets the thickness of the solid.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Moves, scales, and/or rotates the current entity given a 3x3 transformation matrix and a translation vector.
@@ -143,39 +114,39 @@ public class Solid :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
         Vector3 v;
 
-        v = transOW * new Vector3(this.FirstVertex.X, this.FirstVertex.Y, this.Elevation);
+        v = transOW * new Vector3(FirstVertex.X, FirstVertex.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.FirstVertex = new Vector2(v.X, v.Y);
+        FirstVertex = new Vector2(v.X, v.Y);
 
-        v = transOW * new Vector3(this.SecondVertex.X, this.SecondVertex.Y, this.Elevation);
+        v = transOW * new Vector3(SecondVertex.X, SecondVertex.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.SecondVertex = new Vector2(v.X, v.Y);
+        SecondVertex = new Vector2(v.X, v.Y);
 
-        v = transOW * new Vector3(this.ThirdVertex.X, this.ThirdVertex.Y, this.Elevation);
+        v = transOW * new Vector3(ThirdVertex.X, ThirdVertex.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.ThirdVertex = new Vector2(v.X, v.Y);
+        ThirdVertex = new Vector2(v.X, v.Y);
 
-        v = transOW * new Vector3(this.FourthVertex.X, this.FourthVertex.Y, this.Elevation);
+        v = transOW * new Vector3(FourthVertex.X, FourthVertex.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.FourthVertex = new Vector2(v.X, v.Y);
+        FourthVertex = new Vector2(v.X, v.Y);
 
-        this.Normal = newNormal;
-        this.Elevation = v.Z;
+        Normal = newNormal;
+        Elevation = v.Z;
     }
 
     /// <summary>
@@ -184,26 +155,26 @@ public class Solid :
     /// <returns>A new Solid that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Solid entity = new Solid
+        Solid entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Solid properties
-            FirstVertex = this.firstVertex,
-            SecondVertex = this.secondVertex,
-            ThirdVertex = this.thirdVertex,
-            FourthVertex = this.fourthVertex,
-            Thickness = this.thickness
+            FirstVertex = FirstVertex,
+            SecondVertex = SecondVertex,
+            ThirdVertex = ThirdVertex,
+            FourthVertex = FourthVertex,
+            Thickness = Thickness
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,16 +37,8 @@ namespace netDxf.Tables;
 public class VPort :
     TableObject
 {
-    private Vector2 center;
-    private Vector2 snapBasePoint;
-    private Vector2 snapSpacing;
-    private Vector2 gridSpacing;
     private Vector3 direction;
-    private Vector3 target;
-    private double height;
     private double aspectRatio;
-    private bool showGrid;
-    private bool snapMode;
 
     /// <summary>
     /// Default VPort name.
@@ -54,10 +48,7 @@ public class VPort :
     /// <summary>
     /// Gets the active viewport.
     /// </summary>
-    public static VPort Active
-    {
-        get { return new VPort(DefaultName, false); }
-    }
+    public static VPort Active => new(DefaultName, false);
 
     /// <summary>
     /// Initializes a new instance of the <c>VPort</c> class.
@@ -75,65 +66,49 @@ public class VPort :
             throw new ArgumentNullException(nameof(name), "The viewport name should be at least one character long.");
         }
 
-        this.IsReserved = name.Equals("*Active", StringComparison.OrdinalIgnoreCase);
-        this.center = Vector2.Zero;
-        this.snapBasePoint = Vector2.Zero;
-        this.snapSpacing = new Vector2(0.5);
-        this.gridSpacing = new Vector2(10.0);
-        this.target = Vector3.Zero;
-        this.direction = Vector3.UnitZ;
-        this.height = 10;
-        this.aspectRatio = 1.0;
-        this.showGrid = true;
-        this.snapMode = false;
+        IsReserved = name.Equals("*Active", StringComparison.OrdinalIgnoreCase);
+        ViewCenter = Vector2.Zero;
+        SnapBasePoint = Vector2.Zero;
+        SnapSpacing = new Vector2(0.5);
+        GridSpacing = new Vector2(10.0);
+        ViewTarget = Vector3.Zero;
+        direction = Vector3.UnitZ;
+        ViewHeight = 10;
+        aspectRatio = 1.0;
+        ShowGrid = true;
+        SnapMode = false;
     }
 
     /// <summary>
     /// Gets or sets the view center point in DCS (Display Coordinate System)
     /// </summary>
-    public Vector2 ViewCenter
-    {
-        get { return this.center; }
-        set { this.center = value; }
-    }
+    public Vector2 ViewCenter { get; set; }
 
     /// <summary>
     /// Gets or sets the snap base point in DCS (Display Coordinate System)
     /// </summary>
-    public Vector2 SnapBasePoint
-    {
-        get { return this.snapBasePoint; }
-        set { this.snapBasePoint = value; }
-    }
+    public Vector2 SnapBasePoint { get; set; }
 
     /// <summary>
     /// Gets or sets the snap spacing X and Y.
     /// </summary>
-    public Vector2 SnapSpacing
-    {
-        get { return this.snapSpacing; }
-        set { this.snapSpacing = value; }
-    }
+    public Vector2 SnapSpacing { get; set; }
 
     /// <summary>
     /// Gets or sets the grid spacing X and Y.
     /// </summary>
-    public Vector2 GridSpacing
-    {
-        get { return this.gridSpacing; }
-        set { this.gridSpacing = value; }
-    }
+    public Vector2 GridSpacing { get; set; }
 
     /// <summary>
     /// Gets or sets the view direction from target point in WCS (World Coordinate System).
     /// </summary>
     public Vector3 ViewDirection
     {
-        get { return this.direction; }
+        get => direction;
         set
         {
-            this.direction = Vector3.Normalize(value);
-            if (Vector3.IsZero(this.direction))
+            direction = Vector3.Normalize(value);
+            if (Vector3.IsZero(direction))
             {
                 throw new ArgumentException("The direction can not be the zero vector.", nameof(value));
             }
@@ -143,62 +118,48 @@ public class VPort :
     /// <summary>
     /// Gets or sets the view target point in WCS (World Coordinate System).
     /// </summary>
-    public Vector3 ViewTarget
-    {
-        get { return this.target; }
-        set { this.target = value; }
-    }
+    public Vector3 ViewTarget { get; set; }
 
     /// <summary>
     /// Gets or sets the view height.
     /// </summary>
-    public double ViewHeight
-    {
-        get { return this.height; }
-        set { this.height = value; }
-    }
+    public double ViewHeight { get; set; }
 
     /// <summary>
     /// Gets or sets the view aspect ratio (view width/view height).
     /// </summary>
     public double ViewAspectRatio
     {
-        get { return this.aspectRatio; }
+        get => aspectRatio;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The VPort aspect ratio must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The VPort aspect ratio must be greater than zero.");
             }
-            this.aspectRatio = value;
+
+            aspectRatio = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the grid on/off.
     /// </summary>
-    public bool ShowGrid
-    {
-        get { return this.showGrid; }
-        set { this.showGrid = value; }
-    }
+    public bool ShowGrid { get; set; }
 
     /// <summary>
     /// Gets or sets the snap mode on/off.
     /// </summary>
-    public bool SnapMode
-    {
-        get { return this.snapMode; }
-        set { this.snapMode = value; }
-    }
+    public bool SnapMode { get; set; }
 
     /// <summary>
     /// Gets the owner of the actual viewport.
     /// </summary>
     public new VPorts Owner
     {
-        get { return (VPorts)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (VPorts)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -213,7 +174,7 @@ public class VPort :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -228,7 +189,7 @@ public class VPort :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -238,20 +199,20 @@ public class VPort :
     /// <returns>A new VPort that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        VPort copy = new VPort(newName)
+        VPort copy = new(newName)
         {
-            ViewCenter = this.center,
-            SnapBasePoint = this.snapBasePoint,
-            SnapSpacing = this.snapSpacing,
-            GridSpacing = this.gridSpacing,
-            ViewTarget = this.target,
-            ViewDirection = this.direction,
-            ViewHeight = this.height,
-            ViewAspectRatio = this.aspectRatio,
-            ShowGrid = this.showGrid
+            ViewCenter = ViewCenter,
+            SnapBasePoint = SnapBasePoint,
+            SnapSpacing = SnapSpacing,
+            GridSpacing = GridSpacing,
+            ViewTarget = ViewTarget,
+            ViewDirection = direction,
+            ViewHeight = ViewHeight,
+            ViewAspectRatio = aspectRatio,
+            ShowGrid = ShowGrid
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -265,6 +226,6 @@ public class VPort :
     /// <returns>A new VPort that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

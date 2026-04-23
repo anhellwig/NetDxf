@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -40,44 +42,37 @@ namespace netDxf.GTE;
 // The array dimensions are known only at run time.
 public class LexicoArray2
 {
-    private readonly int numRows, numCols;
     private readonly double[] matrix;
 
     public LexicoArray2(int numRows, int numCols, double[] matrix)
     {
-        this.numRows = numRows;
-        this.numCols = numCols;
+        NumRows = numRows;
+        NumCols = numCols;
         this.matrix = matrix;
     }
 
-    public int NumRows
-    {
-        get { return this.numRows; }
-    }
+    public int NumRows { get; }
 
-    public int NumCols
-    {
-        get { return this.numCols; }
-    }
+    public int NumCols { get; }
 
     public double this[int r, int c]
     {
-        get { return GTE.UseRowMajor ? this.matrix[c + this.numCols * r] : this.matrix[r + this.numRows * c]; }
+        get => GTE.UseRowMajor ? matrix[c + NumCols * r] : matrix[r + NumRows * c];
         set
         {
             if (GTE.UseRowMajor)
             {
-                this.matrix[c + this.numCols * r] = value;
+                matrix[c + NumCols * r] = value;
             }
             else
             {
-                this.matrix[r + this.numRows * c] = value;
+                matrix[r + NumRows * c] = value;
             }
         }
     }
 
     public void CopyTo(double[] array, int index)
     {
-        this.matrix.CopyTo(array, 0);
+        matrix.CopyTo(array, 0);
     }
 }

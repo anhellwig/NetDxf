@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,7 +37,6 @@ namespace netDxf.Tables;
 public class UCS :
     TableObject
 {
-    private Vector3 origin;
     private Vector3 xAxis;
     private Vector3 yAxis;
     private Vector3 zAxis;
@@ -57,10 +58,10 @@ public class UCS :
             throw new ArgumentNullException(nameof(name), "The UCS name should be at least one character long.");
         }
 
-        this.origin = Vector3.Zero;
-        this.xAxis = Vector3.UnitX;
-        this.yAxis = Vector3.UnitY;
-        this.zAxis = Vector3.UnitZ;
+        Origin = Vector3.Zero;
+        xAxis = Vector3.UnitX;
+        yAxis = Vector3.UnitY;
+        zAxis = Vector3.UnitZ;
     }
 
     /// <summary>
@@ -86,54 +87,41 @@ public class UCS :
             throw new ArgumentException("X-axis direction and Y-axis direction must be perpendicular.");
         }
 
-        this.origin = origin;
-        this.xAxis = xDirection;
-        this.xAxis.Normalize();
-        this.yAxis = yDirection;
-        this.yAxis.Normalize();
-        this.zAxis = Vector3.CrossProduct(this.xAxis, this.yAxis);
+        Origin = origin;
+        xAxis = xDirection;
+        xAxis.Normalize();
+        yAxis = yDirection;
+        yAxis.Normalize();
+        zAxis = Vector3.CrossProduct(xAxis, yAxis);
     }
 
     /// <summary>
     /// Gets or sets the user coordinate system origin in WCS.
     /// </summary>
-    public Vector3 Origin
-    {
-        get { return this.origin; }
-        set { this.origin = value; }
-    }
+    public Vector3 Origin { get; set; }
 
     /// <summary>
     /// Gets the user coordinate system x-axis direction in WCS.
     /// </summary>
-    public Vector3 XAxis
-    {
-        get { return this.xAxis; }
-    }
+    public Vector3 XAxis => xAxis;
 
     /// <summary>
     /// Gets the user coordinate system y-axis direction in WCS.
     /// </summary>
-    public Vector3 YAxis
-    {
-        get { return this.yAxis; }
-    }
+    public Vector3 YAxis => yAxis;
 
     /// <summary>
     /// Gets the user coordinate system z-axis direction in WCS.
     /// </summary>
-    public Vector3 ZAxis
-    {
-        get { return this.zAxis; }
-    }
+    public Vector3 ZAxis => zAxis;
 
     /// <summary>
     /// Gets the owner of the actual user coordinate system.
     /// </summary>
     public new UCSs Owner
     {
-        get { return (UCSs)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (UCSs)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -147,11 +135,12 @@ public class UCS :
         {
             throw new ArgumentException("X-axis direction and Y-axis direction must be perpendicular.");
         }
-        this.xAxis = xDirection;
-        this.xAxis.Normalize();
-        this.yAxis = yDirection;
-        this.yAxis.Normalize();
-        this.zAxis = Vector3.CrossProduct(this.xAxis, this.yAxis);
+
+        xAxis = xDirection;
+        xAxis.Normalize();
+        yAxis = yDirection;
+        yAxis.Normalize();
+        zAxis = Vector3.CrossProduct(xAxis, yAxis);
     }
 
     /// <summary>
@@ -162,10 +151,11 @@ public class UCS :
     /// <param name="xDirection">X-axis direction in WCS.</param>
     /// <param name="pointOnPlaneXY">Point on the XY plane.</param>
     /// <returns>A new user coordinate system.</returns>
-    public static UCS FromXAxisAndPointOnXYplane(string name, Vector3 origin, Vector3 xDirection, Vector3 pointOnPlaneXY)
+    public static UCS FromXAxisAndPointOnXYplane(string name, Vector3 origin, Vector3 xDirection,
+        Vector3 pointOnPlaneXY)
     {
-        UCS ucs = new UCS(name);
-        ucs.origin = origin;
+        UCS ucs = new(name);
+        ucs.Origin = origin;
         ucs.xAxis = xDirection;
         ucs.xAxis.Normalize();
         ucs.zAxis = Vector3.CrossProduct(xDirection, pointOnPlaneXY);
@@ -185,8 +175,8 @@ public class UCS :
     public static UCS FromNormal(string name, Vector3 origin, Vector3 normal)
     {
         Matrix3 mat = MathHelper.ArbitraryAxis(normal);
-        UCS ucs = new UCS(name);
-        ucs.origin = origin;
+        UCS ucs = new(name);
+        ucs.Origin = origin;
         ucs.xAxis = new Vector3(mat.M11, mat.M21, mat.M31);
         ucs.yAxis = new Vector3(mat.M12, mat.M22, mat.M32);
         ucs.zAxis = new Vector3(mat.M13, mat.M23, mat.M33);
@@ -207,8 +197,8 @@ public class UCS :
         Matrix3 mat = MathHelper.ArbitraryAxis(normal);
         Matrix3 rot = Matrix3.RotationZ(rotation);
         mat *= rot;
-        UCS ucs = new UCS(name);
-        ucs.origin = origin;
+        UCS ucs = new(name);
+        ucs.Origin = origin;
         ucs.xAxis = new Vector3(mat.M11, mat.M21, mat.M31);
         ucs.yAxis = new Vector3(mat.M12, mat.M22, mat.M32);
         ucs.zAxis = new Vector3(mat.M13, mat.M23, mat.M33);
@@ -221,9 +211,9 @@ public class UCS :
     /// <returns>A Matrix3.</returns>
     public Matrix3 GetTransformation()
     {
-        return new Matrix3(this.xAxis.X, this.yAxis.X, this.zAxis.X,
-                           this.xAxis.Y, this.yAxis.Y, this.zAxis.Y,
-                           this.xAxis.Z, this.yAxis.Z, this.zAxis.Z);
+        return new Matrix3(xAxis.X, yAxis.X, zAxis.X,
+            xAxis.Y, yAxis.Y, zAxis.Y,
+            xAxis.Z, yAxis.Z, zAxis.Z);
     }
 
     /// <summary>
@@ -235,20 +225,20 @@ public class UCS :
     /// <returns>Transformed point list.</returns>
     public Vector3 Transform(Vector3 point, CoordinateSystem from, CoordinateSystem to)
     {
-        Matrix3 transformation = this.GetTransformation();
-        Vector3 translation = this.origin;
+        Matrix3 transformation = GetTransformation();
+        Vector3 translation = Origin;
 
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
-                {
-                    transformation = transformation.Transpose();
-                    return transformation * (point - translation);
-                }
+            {
+                transformation = transformation.Transpose();
+                return transformation * (point - translation);
+            }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
-                {
-                    return transformation * point + translation;
-                }
+            {
+                return transformation * point + translation;
+            }
             default:
                 return point;
         }
@@ -268,34 +258,35 @@ public class UCS :
             throw new ArgumentNullException(nameof(points));
         }
 
-        Matrix3 transformation = this.GetTransformation();
-        Vector3 translation = this.origin;
+        Matrix3 transformation = GetTransformation();
+        Vector3 translation = Origin;
         List<Vector3> transPoints;
 
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
+            {
+                transPoints = [];
+                transformation = transformation.Transpose();
+                foreach (Vector3 p in points)
                 {
-                    transPoints = new List<Vector3>();
-                    transformation = transformation.Transpose();
-                    foreach (Vector3 p in points)
-                    {
-                        transPoints.Add(transformation * (p - translation));
-                    }
+                    transPoints.Add(transformation * (p - translation));
+                }
 
-                    return transPoints;
-                }
+                return transPoints;
+            }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
+            {
+                transPoints = [];
+                foreach (Vector3 p in points)
                 {
-                    transPoints = new List<Vector3>();
-                    foreach (Vector3 p in points)
-                    {
-                        transPoints.Add(transformation * p + translation);
-                    }
-                    return transPoints;
+                    transPoints.Add(transformation * p + translation);
                 }
+
+                return transPoints;
+            }
             default:
-                return new List<Vector3>(points);
+                return [..points];
         }
     }
 
@@ -311,7 +302,7 @@ public class UCS :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -326,7 +317,7 @@ public class UCS :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -336,15 +327,15 @@ public class UCS :
     /// <returns>A new UCS that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        UCS copy = new UCS(newName)
+        UCS copy = new(newName)
         {
-            Origin = this.origin,
-            xAxis = this.xAxis,
-            yAxis = this.yAxis,
-            zAxis = this.zAxis,
+            Origin = Origin,
+            xAxis = xAxis,
+            yAxis = yAxis,
+            zAxis = zAxis,
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -358,6 +349,6 @@ public class UCS :
     /// <returns>A new UCS that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

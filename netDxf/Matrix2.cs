@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -50,7 +52,7 @@ public struct Matrix2 :
     /// <param name="m21">Element [1,0].</param>
     /// <param name="m22">Element [1,1].</param>
     public Matrix2(double m11, double m12,
-                   double m21, double m22)
+        double m21, double m22)
     {
         this.m11 = m11;
         this.m12 = m12;
@@ -58,46 +60,36 @@ public struct Matrix2 :
         this.m21 = m21;
         this.m22 = m22;
 
-        this.dirty = true;
-        this.isIdentity = false;
+        dirty = true;
+        isIdentity = false;
     }
 
     /// <summary>
     /// Gets the zero matrix.
     /// </summary>
-    public static Matrix2 Zero
-    {
-        get
-        {
-            return new Matrix2(0.0, 0.0,
-                               0.0, 0.0)
+    public static Matrix2 Zero =>
+        new(0.0, 0.0,
+                0.0, 0.0)
             { dirty = false, isIdentity = false };
-        }
-    }
 
     /// <summary>
     /// Gets the identity matrix.
     /// </summary>
-    public static Matrix2 Identity
-    {
-        get
-        {
-            return new Matrix2(1.0, 0.0,
-                               0.0, 1.0)
+    public static Matrix2 Identity =>
+        new(1.0, 0.0,
+                0.0, 1.0)
             { dirty = false, isIdentity = true };
-        }
-    }
 
     /// <summary>
     /// Gets or sets the matrix element [0,0].
     /// </summary>
     public double M11
     {
-        get { return this.m11; }
+        get => m11;
         set
         {
-            this.m11 = value;
-            this.dirty = true;
+            m11 = value;
+            dirty = true;
         }
     }
 
@@ -106,11 +98,11 @@ public struct Matrix2 :
     /// </summary>
     public double M12
     {
-        get { return this.m12; }
+        get => m12;
         set
         {
-            this.m12 = value;
-            this.dirty = true;
+            m12 = value;
+            dirty = true;
         }
     }
 
@@ -119,11 +111,11 @@ public struct Matrix2 :
     /// </summary>
     public double M21
     {
-        get { return this.m21; }
+        get => m21;
         set
         {
-            this.m21 = value;
-            this.dirty = true;
+            m21 = value;
+            dirty = true;
         }
     }
 
@@ -132,11 +124,11 @@ public struct Matrix2 :
     /// </summary>
     public double M22
     {
-        get { return this.m22; }
+        get => m22;
         set
         {
-            this.m22 = value;
-            this.dirty = true;
+            m22 = value;
+            dirty = true;
         }
     }
 
@@ -148,32 +140,22 @@ public struct Matrix2 :
     {
         get
         {
-            switch (row)
+            return row switch
             {
-                case 0:
-                    switch (column)
-                    {
-                        case 0:
-                            return this.m11;
-                        case 1:
-                            return this.m12;
-                        default:
-                            throw new ArgumentOutOfRangeException(nameof(column));
-                    }
-                case 1:
-                    switch (column)
-                    {
-                        case 0:
-                            return this.m21;
-                        case 1:
-                            return this.m22;
-                        default:
-                            throw new ArgumentOutOfRangeException(nameof(column));
-                    }
-
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(row));
-            }
+                0 => column switch
+                {
+                    0 => m11,
+                    1 => m12,
+                    _ => throw new ArgumentOutOfRangeException(nameof(column))
+                },
+                1 => column switch
+                {
+                    0 => m21,
+                    1 => m22,
+                    _ => throw new ArgumentOutOfRangeException(nameof(column))
+                },
+                _ => throw new ArgumentOutOfRangeException(nameof(row))
+            };
         }
         set
         {
@@ -183,34 +165,37 @@ public struct Matrix2 :
                     switch (column)
                     {
                         case 0:
-                            this.m11 = value;
+                            m11 = value;
                             break;
                         case 1:
-                            this.m12 = value;
+                            m12 = value;
                             break;
                         default:
                             throw new ArgumentOutOfRangeException(nameof(column));
                     }
+
                     break;
 
                 case 1:
                     switch (column)
                     {
                         case 0:
-                            this.m21 = value;
+                            m21 = value;
                             break;
                         case 1:
-                            this.m22 = value;
+                            m22 = value;
                             break;
                         default:
                             throw new ArgumentOutOfRangeException(nameof(column));
                     }
+
                     break;
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(row));
             }
-            this.dirty = true;
+
+            dirty = true;
         }
     }
 
@@ -218,42 +203,45 @@ public struct Matrix2 :
     /// Gets if the actual matrix is the identity.
     /// </summary>
     /// <remarks>
-    /// The checks to see if the matrix is the identity uses the MathHelper.Epsilon as a the threshold for testing values close to one and zero.
+    /// The checks to see if the matrix is the identity uses the MathHelper.Epsilon as the threshold for testing values close to one and zero.
     /// </remarks>
     public bool IsIdentity
     {
         get
         {
-            if (this.dirty)
+            if (dirty)
             {
-                this.dirty = false;
+                dirty = false;
 
-                if (!MathHelper.IsOne(this.M11))
+                if (!MathHelper.IsOne(M11))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
-                }
-                if (!MathHelper.IsZero(this.M12))
-                {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
 
-                if (!MathHelper.IsZero(this.M21))
+                if (!MathHelper.IsZero(M12))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
-                }
-                if (!MathHelper.IsOne(this.M22))
-                {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
 
-                this.isIdentity = true;
-                return this.isIdentity;
+                if (!MathHelper.IsZero(M21))
+                {
+                    isIdentity = false;
+                    return isIdentity;
+                }
+
+                if (!MathHelper.IsOne(M22))
+                {
+                    isIdentity = false;
+                    return isIdentity;
+                }
+
+                isIdentity = true;
+                return isIdentity;
             }
-            return this.isIdentity;
+
+            return isIdentity;
         }
     }
 
@@ -266,7 +254,7 @@ public struct Matrix2 :
     public static Matrix2 operator +(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 + b.M11, a.M12 + b.M12,
-                           a.M21 + b.M21, a.M22 + b.M22);
+            a.M21 + b.M21, a.M22 + b.M22);
     }
 
     /// <summary>
@@ -278,7 +266,7 @@ public struct Matrix2 :
     public static Matrix2 Add(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 + b.M11, a.M12 + b.M12,
-                           a.M21 + b.M21, a.M22 + b.M22);
+            a.M21 + b.M21, a.M22 + b.M22);
     }
 
     /// <summary>
@@ -290,7 +278,7 @@ public struct Matrix2 :
     public static Matrix2 operator -(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 - b.M11, a.M12 - b.M12,
-                           a.M21 - b.M21, a.M22 - b.M22);
+            a.M21 - b.M21, a.M22 - b.M22);
     }
 
     /// <summary>
@@ -302,7 +290,7 @@ public struct Matrix2 :
     public static Matrix2 Subtract(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 - b.M11, a.M12 - b.M12,
-                           a.M21 - b.M21, a.M22 - b.M22);
+            a.M21 - b.M21, a.M22 - b.M22);
     }
 
     /// <summary>
@@ -324,7 +312,7 @@ public struct Matrix2 :
         }
 
         return new Matrix2(a.M11 * b.M11 + a.M12 * b.M21, a.M11 * b.M12 + a.M12 * b.M22,
-                           a.M21 * b.M11 + a.M22 * b.M21, a.M21 * b.M12 + a.M22 * b.M22);
+            a.M21 * b.M11 + a.M22 * b.M21, a.M21 * b.M12 + a.M22 * b.M22);
     }
 
     /// <summary>
@@ -346,7 +334,7 @@ public struct Matrix2 :
         }
 
         return new Matrix2(a.M11 * b.M11 + a.M12 * b.M21, a.M11 * b.M12 + a.M12 * b.M22,
-                           a.M21 * b.M11 + a.M22 * b.M21, a.M21 * b.M12 + a.M22 * b.M22);
+            a.M21 * b.M11 + a.M22 * b.M21, a.M21 * b.M12 + a.M22 * b.M22);
     }
 
     /// <summary>
@@ -358,8 +346,10 @@ public struct Matrix2 :
     /// <remarks>Matrix2 adopts the convention of using column vectors.</remarks>
     public static Vector2 operator *(Matrix2 a, Vector2 u)
     {
-        return a.IsIdentity ? u : new Vector2(a.M11 * u.X + a.M12 * u.Y,
-                                              a.M21 * u.X + a.M22 * u.Y);
+        return a.IsIdentity
+            ? u
+            : new Vector2(a.M11 * u.X + a.M12 * u.Y,
+                a.M21 * u.X + a.M22 * u.Y);
     }
 
     /// <summary>
@@ -371,8 +361,10 @@ public struct Matrix2 :
     /// <remarks>Matrix2 adopts the convention of using column vectors.</remarks>
     public static Vector2 Multiply(Matrix2 a, Vector2 u)
     {
-        return a.IsIdentity ? u : new Vector2(a.M11 * u.X + a.M12 * u.Y,
-                                              a.M21 * u.X + a.M22 * u.Y);
+        return a.IsIdentity
+            ? u
+            : new Vector2(a.M11 * u.X + a.M12 * u.Y,
+                a.M21 * u.X + a.M22 * u.Y);
     }
 
     /// <summary>
@@ -384,7 +376,7 @@ public struct Matrix2 :
     public static Matrix2 operator *(Matrix2 m, double a)
     {
         return new Matrix2(m.M11 * a, m.M12 * a,
-                           m.M21 * a, m.M22 * a);
+            m.M21 * a, m.M22 * a);
     }
 
     /// <summary>
@@ -396,7 +388,7 @@ public struct Matrix2 :
     public static Matrix2 Multiply(Matrix2 m, double a)
     {
         return new Matrix2(m.M11 * a, m.M12 * a,
-                           m.M21 * a, m.M22 * a);
+            m.M21 * a, m.M22 * a);
     }
 
     /// <summary>
@@ -427,7 +419,7 @@ public struct Matrix2 :
     /// <returns>Determinant.</returns>
     public double Determinant()
     {
-        return this.IsIdentity ? 1.0 : this.m11 * this.m22 - this.m12 * this.m21;
+        return IsIdentity ? 1.0 : m11 * m22 - m12 * m21;
     }
 
     /// <summary>
@@ -436,12 +428,12 @@ public struct Matrix2 :
     /// <returns>Inverse Matrix2.</returns>
     public Matrix2 Inverse()
     {
-        if (this.IsIdentity)
+        if (IsIdentity)
         {
             return Identity;
         }
 
-        double det = this.Determinant();
+        double det = Determinant();
         if (MathHelper.IsZero(det))
         {
             throw new ArithmeticException("The matrix is not invertible.");
@@ -449,8 +441,8 @@ public struct Matrix2 :
 
         det = 1 / det;
 
-        return new Matrix2(det * this.m22, -det * this.m12,
-                           -det * this.m21, det * this.m11);
+        return new Matrix2(det * m22, -det * m12,
+            -det * m21, det * m11);
     }
 
     /// <summary>
@@ -459,8 +451,10 @@ public struct Matrix2 :
     /// <returns>Transpose matrix.</returns>
     public Matrix2 Transpose()
     {
-        return this.IsIdentity ? Identity : new Matrix2(this.m11, this.m21,
-                                                        this.m12, this.m22);
+        return IsIdentity
+            ? Identity
+            : new Matrix2(m11, m21,
+                m12, m22);
     }
 
     /// <summary>
@@ -505,7 +499,7 @@ public struct Matrix2 :
     public static Matrix2 Scale(double x, double y)
     {
         return new Matrix2(x, 0.0,
-                           0.0, y);
+            0.0, y);
     }
 
     /// <summary>
@@ -538,7 +532,7 @@ public struct Matrix2 :
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix2 other)
     {
-        return this.Equals(other, MathHelper.Epsilon);
+        return Equals(other, MathHelper.Epsilon);
     }
 
     /// <summary>
@@ -550,10 +544,10 @@ public struct Matrix2 :
     public bool Equals(Matrix2 obj, double threshold)
     {
         return
-            MathHelper.IsEqual(obj.M11, this.M11, threshold) &&
-            MathHelper.IsEqual(obj.M12, this.M12, threshold) &&
-            MathHelper.IsEqual(obj.M21, this.M21, threshold) &&
-            MathHelper.IsEqual(obj.M22, this.M22, threshold);
+            MathHelper.IsEqual(obj.M11, M11, threshold) &&
+            MathHelper.IsEqual(obj.M12, M12, threshold) &&
+            MathHelper.IsEqual(obj.M21, M21, threshold) &&
+            MathHelper.IsEqual(obj.M22, M22, threshold);
     }
 
     /// <summary>
@@ -565,7 +559,7 @@ public struct Matrix2 :
     {
         if (obj is Matrix2 matrix)
         {
-            return this.Equals(matrix);
+            return Equals(matrix);
         }
 
         return false;
@@ -577,7 +571,7 @@ public struct Matrix2 :
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
     public override int GetHashCode()
     {
-        return this.M11.GetHashCode() ^ this.M12.GetHashCode() ^ this.M21.GetHashCode() ^ this.M22.GetHashCode();
+        return M11.GetHashCode() ^ M12.GetHashCode() ^ M21.GetHashCode() ^ M22.GetHashCode();
     }
 
     /// <summary>
@@ -587,9 +581,9 @@ public struct Matrix2 :
     public override string ToString()
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
-        StringBuilder s = new StringBuilder();
-        s.Append(string.Format("|{0}{2} {1}|" + Environment.NewLine, this.m11, this.m12, separator));
-        s.Append(string.Format("|{0}{2} {1}|", this.m21, this.m22, separator));
+        StringBuilder s = new();
+        s.Append(string.Format("|{0}{2} {1}|" + Environment.NewLine, m11, m12, separator));
+        s.Append(string.Format("|{0}{2} {1}|", m21, m22, separator));
         return s.ToString();
     }
 
@@ -601,9 +595,10 @@ public struct Matrix2 :
     public string ToString(IFormatProvider provider)
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
-        StringBuilder s = new StringBuilder();
-        s.Append(string.Format("|{0}{2} {1}|" + Environment.NewLine, this.m11.ToString(provider), this.m12.ToString(provider), separator));
-        s.Append(string.Format("|{0}{2} {1}|", this.m21.ToString(provider), this.m22.ToString(provider), separator));
+        StringBuilder s = new();
+        s.Append(string.Format("|{0}{2} {1}|" + Environment.NewLine, m11.ToString(provider), m12.ToString(provider),
+            separator));
+        s.Append(string.Format("|{0}{2} {1}|", m21.ToString(provider), m22.ToString(provider), separator));
         return s.ToString();
     }
 }

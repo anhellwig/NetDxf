@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,58 +38,62 @@ namespace netDxf.Collections;
 public sealed class AttributeDefinitionDictionary :
     IDictionary<string, AttributeDefinition>
 {
-    public delegate void BeforeAddItemEventHandler(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e);
+    public delegate void BeforeAddItemEventHandler(AttributeDefinitionDictionary sender,
+        AttributeDefinitionDictionaryEventArgs e);
 
     public event BeforeAddItemEventHandler BeforeAddItem;
 
     private bool OnBeforeAddItemEvent(AttributeDefinition item)
     {
-        BeforeAddItemEventHandler ae = this.BeforeAddItem;
+        BeforeAddItemEventHandler ae = BeforeAddItem;
         if (ae != null)
         {
-            AttributeDefinitionDictionaryEventArgs e = new AttributeDefinitionDictionaryEventArgs(item);
+            AttributeDefinitionDictionaryEventArgs e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
-    public delegate void AddItemEventHandler(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e);
+    public delegate void AddItemEventHandler(AttributeDefinitionDictionary sender,
+        AttributeDefinitionDictionaryEventArgs e);
 
     public event AddItemEventHandler AddItem;
 
     private void OnAddItemEvent(AttributeDefinition item)
     {
-        AddItemEventHandler ae = this.AddItem;
-        if (ae != null)
-            ae(this, new AttributeDefinitionDictionaryEventArgs(item));
+        AddItemEventHandler ae = AddItem;
+        ae?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
     }
 
-    public delegate void BeforeRemoveItemEventHandler(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e);
+    public delegate void BeforeRemoveItemEventHandler(AttributeDefinitionDictionary sender,
+        AttributeDefinitionDictionaryEventArgs e);
 
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
 
     private bool OnBeforeRemoveItemEvent(AttributeDefinition item)
     {
-        BeforeRemoveItemEventHandler ae = this.BeforeRemoveItem;
+        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
         if (ae != null)
         {
-            AttributeDefinitionDictionaryEventArgs e = new AttributeDefinitionDictionaryEventArgs(item);
+            AttributeDefinitionDictionaryEventArgs e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
-    public delegate void RemoveItemEventHandler(AttributeDefinitionDictionary sender, AttributeDefinitionDictionaryEventArgs e);
+    public delegate void RemoveItemEventHandler(AttributeDefinitionDictionary sender,
+        AttributeDefinitionDictionaryEventArgs e);
 
     public event RemoveItemEventHandler RemoveItem;
 
     private void OnRemoveItemEvent(AttributeDefinition item)
     {
-        RemoveItemEventHandler ae = this.RemoveItem;
-        if (ae != null)
-            ae(this, new AttributeDefinitionDictionaryEventArgs(item));
+        RemoveItemEventHandler ae = RemoveItem;
+        ae?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
     }
 
     private readonly Dictionary<string, AttributeDefinition> innerDictionary;
@@ -97,7 +103,7 @@ public sealed class AttributeDefinitionDictionary :
     /// </summary>
     public AttributeDefinitionDictionary()
     {
-        this.innerDictionary = new Dictionary<string, AttributeDefinition>(StringComparer.OrdinalIgnoreCase);
+        innerDictionary = new Dictionary<string, AttributeDefinition>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -106,7 +112,7 @@ public sealed class AttributeDefinitionDictionary :
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public AttributeDefinitionDictionary(int capacity)
     {
-        this.innerDictionary = new Dictionary<string, AttributeDefinition>(capacity, StringComparer.OrdinalIgnoreCase);
+        innerDictionary = new Dictionary<string, AttributeDefinition>(capacity, StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -116,7 +122,7 @@ public sealed class AttributeDefinitionDictionary :
     /// <returns>The <see cref="AttributeDefinition">attribute definition</see> with the specified tag.</returns>
     public AttributeDefinition this[string tag]
     {
-        get { return this.innerDictionary[tag]; }
+        get => innerDictionary[tag];
         set
         {
             if (value == null)
@@ -126,62 +132,52 @@ public sealed class AttributeDefinitionDictionary :
 
             if (!string.Equals(tag, value.Tag, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ArgumentException(string.Format("The dictionary tag: {0}, and the attribute definition tag: {1}, must be the same", tag, value.Tag));
+                throw new ArgumentException(
+                    $"The dictionary tag: {tag}, and the attribute definition tag: {value.Tag}, must be the same");
             }
 
             // there is no need to add the same object, it might cause overflow issues
-            if (ReferenceEquals(this.innerDictionary[tag], value))
+            if (ReferenceEquals(innerDictionary[tag], value))
             {
                 return;
             }
 
-            AttributeDefinition remove = this.innerDictionary[tag];
-            if (this.OnBeforeRemoveItemEvent(remove))
+            AttributeDefinition remove = innerDictionary[tag];
+            if (OnBeforeRemoveItemEvent(remove))
             {
                 return;
             }
 
-            if (this.OnBeforeAddItemEvent(value))
+            if (OnBeforeAddItemEvent(value))
             {
                 return;
             }
-            this.innerDictionary[tag] = value;
-            this.OnAddItemEvent(value);
-            this.OnRemoveItemEvent(remove);
+
+            innerDictionary[tag] = value;
+            OnAddItemEvent(value);
+            OnRemoveItemEvent(remove);
         }
     }
 
     /// <summary>
     /// Gets an ICollection containing the tags of the current dictionary.
     /// </summary>
-    public ICollection<string> Tags
-    {
-        get { return this.innerDictionary.Keys; }
-    }
+    public ICollection<string> Tags => innerDictionary.Keys;
 
     /// <summary>
     /// Gets an ICollection containing the <see cref="AttributeDefinition">attribute definition</see> list of the current dictionary.
     /// </summary>
-    public ICollection<AttributeDefinition> Values
-    {
-        get { return this.innerDictionary.Values; }
-    }
+    public ICollection<AttributeDefinition> Values => innerDictionary.Values;
 
     /// <summary>
     /// Gets the number of <see cref="AttributeDefinition">attribute definition</see> contained in the current dictionary.
     /// </summary>
-    public int Count
-    {
-        get { return this.innerDictionary.Count; }
-    }
+    public int Count => innerDictionary.Count;
 
     /// <summary>
     /// Gets a value indicating whether the actual dictionary is read-only.
     /// </summary>
-    public bool IsReadOnly
-    {
-        get { return false; }
-    }
+    public bool IsReadOnly => false;
 
     /// <summary>
     /// Adds an <see cref="AttributeDefinition">attribute definition</see> to the dictionary.
@@ -194,13 +190,13 @@ public sealed class AttributeDefinitionDictionary :
             throw new ArgumentNullException(nameof(item));
         }
 
-        if (this.OnBeforeAddItemEvent(item))
+        if (OnBeforeAddItemEvent(item))
         {
             throw new ArgumentException("The attribute definition cannot be added to the collection.", nameof(item));
         }
 
-        this.innerDictionary.Add(item.Tag, item);
-        this.OnAddItemEvent(item);
+        innerDictionary.Add(item.Tag, item);
+        OnAddItemEvent(item);
     }
 
     /// <summary>
@@ -217,7 +213,7 @@ public sealed class AttributeDefinitionDictionary :
         // we will make room for so the collection will fit without having to resize the internal array during the Add method
         foreach (AttributeDefinition item in collection)
         {
-            this.Add(item);
+            Add(item);
         }
     }
 
@@ -228,18 +224,18 @@ public sealed class AttributeDefinitionDictionary :
     /// <returns>True if the <see cref="AttributeDefinition">attribute definition</see> is successfully removed; otherwise, false.</returns>
     public bool Remove(string tag)
     {
-        if (!this.innerDictionary.TryGetValue(tag, out AttributeDefinition remove))
+        if (!innerDictionary.TryGetValue(tag, out AttributeDefinition remove))
         {
             return false;
         }
 
-        if (this.OnBeforeRemoveItemEvent(remove))
+        if (OnBeforeRemoveItemEvent(remove))
         {
             return false;
         }
 
-        this.innerDictionary.Remove(tag);
-        this.OnRemoveItemEvent(remove);
+        innerDictionary.Remove(tag);
+        OnRemoveItemEvent(remove);
         return true;
     }
 
@@ -248,11 +244,11 @@ public sealed class AttributeDefinitionDictionary :
     /// </summary>
     public void Clear()
     {
-        string[] tags = new string[this.innerDictionary.Count];
-        this.innerDictionary.Keys.CopyTo(tags, 0);
+        string[] tags = new string[innerDictionary.Count];
+        innerDictionary.Keys.CopyTo(tags, 0);
         foreach (string tag in tags)
         {
-            this.Remove(tag);
+            Remove(tag);
         }
     }
 
@@ -263,7 +259,7 @@ public sealed class AttributeDefinitionDictionary :
     /// <returns>True if the current dictionary contains an <see cref="AttributeDefinition">attribute definition</see> with the tag; otherwise, false.</returns>
     public bool ContainsTag(string tag)
     {
-        return this.innerDictionary.ContainsKey(tag);
+        return innerDictionary.ContainsKey(tag);
     }
 
     /// <summary>
@@ -273,7 +269,7 @@ public sealed class AttributeDefinitionDictionary :
     /// <returns>True if the current dictionary contains the <see cref="AttributeDefinition">attribute definition</see>; otherwise, false.</returns>
     public bool ContainsValue(AttributeDefinition value)
     {
-        return this.innerDictionary.ContainsValue(value);
+        return innerDictionary.ContainsValue(value);
     }
 
     /// <summary>
@@ -285,7 +281,7 @@ public sealed class AttributeDefinitionDictionary :
     /// <returns>True if the current dictionary contains an <see cref="AttributeDefinition">attribute definition</see> with the specified tag; otherwise, false.</returns>
     public bool TryGetValue(string tag, out AttributeDefinition value)
     {
-        return this.innerDictionary.TryGetValue(tag, out value);
+        return innerDictionary.TryGetValue(tag, out value);
     }
 
     /// <summary>
@@ -294,50 +290,49 @@ public sealed class AttributeDefinitionDictionary :
     /// <returns>An enumerator that can be used to iterate through the dictionary.</returns>
     public IEnumerator<KeyValuePair<string, AttributeDefinition>> GetEnumerator()
     {
-        return this.innerDictionary.GetEnumerator();
+        return innerDictionary.GetEnumerator();
     }
 
-    ICollection<string> IDictionary<string, AttributeDefinition>.Keys
-    {
-        get { return this.innerDictionary.Keys; }
-    }
+    ICollection<string> IDictionary<string, AttributeDefinition>.Keys => innerDictionary.Keys;
 
     bool IDictionary<string, AttributeDefinition>.ContainsKey(string tag)
     {
-        return this.innerDictionary.ContainsKey(tag);
+        return innerDictionary.ContainsKey(tag);
     }
 
     void IDictionary<string, AttributeDefinition>.Add(string key, AttributeDefinition value)
     {
-        this.Add(value);
+        Add(value);
     }
 
     void ICollection<KeyValuePair<string, AttributeDefinition>>.Add(KeyValuePair<string, AttributeDefinition> item)
     {
-        this.Add(item.Value);
+        Add(item.Value);
     }
 
     bool ICollection<KeyValuePair<string, AttributeDefinition>>.Remove(KeyValuePair<string, AttributeDefinition> item)
     {
-        if (!ReferenceEquals(item.Value, this.innerDictionary[item.Key]))
+        if (!ReferenceEquals(item.Value, innerDictionary[item.Key]))
         {
             return false;
         }
-        return this.Remove(item.Key);
+
+        return Remove(item.Key);
     }
 
     bool ICollection<KeyValuePair<string, AttributeDefinition>>.Contains(KeyValuePair<string, AttributeDefinition> item)
     {
-        return ((IDictionary<string, AttributeDefinition>)this.innerDictionary).Contains(item);
+        return ((IDictionary<string, AttributeDefinition>)innerDictionary).Contains(item);
     }
 
-    void ICollection<KeyValuePair<string, AttributeDefinition>>.CopyTo(KeyValuePair<string, AttributeDefinition>[] array, int arrayIndex)
+    void ICollection<KeyValuePair<string, AttributeDefinition>>.CopyTo(
+        KeyValuePair<string, AttributeDefinition>[] array, int arrayIndex)
     {
-        ((IDictionary<string, AttributeDefinition>)this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<string, AttributeDefinition>)innerDictionary).CopyTo(array, arrayIndex);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.GetEnumerator();
+        return GetEnumerator();
     }
 }

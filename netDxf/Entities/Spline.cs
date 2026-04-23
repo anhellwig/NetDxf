@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -39,16 +41,8 @@ public class Spline :
     public const short MaxDegree = 10;
 
     private readonly Vector3[] fitPoints;
-    private readonly SplineCreationMethod creationMethod;
-    private Vector3? startTangent;
-    private Vector3? endTangent;
-    private readonly Vector3[] controlPoints;
-    private readonly double[] weights;
-    private double[] knots;
-    private readonly short degree;
     private bool isClosedPeriodic;
 
-    private SplineKnotParameterization knotParameterization = SplineKnotParameterization.FitChord;
     private double knotTolerance = 0.0000001;
     private double ctrlPointTolerance = 0.0000001;
     private double fitTolerance = 0.0000000001;
@@ -63,7 +57,7 @@ public class Spline :
     public Spline(IEnumerable<Vector3> fitPoints)
         : this(BezierCurveCubic.CreateFromFitPoints(fitPoints))
     {
-        this.creationMethod = SplineCreationMethod.FitPoints;
+        CreationMethod = SplineCreationMethod.FitPoints;
         this.fitPoints = fitPoints.ToArray();
     }
 
@@ -89,8 +83,8 @@ public class Spline :
         : base(EntityType.Spline, DxfObjectCode.Spline)
     {
         // control points and fit points
-        List<Vector3> ctrList = new List<Vector3>();
-        List<double> wList = new List<double>();
+        List<Vector3> ctrList = [];
+        List<double> wList = [];
 
         foreach (BezierCurve curve in curves)
         {
@@ -101,13 +95,13 @@ public class Spline :
             }
         }
 
-        this.controlPoints = ctrList.ToArray();
-        this.weights = wList.ToArray();
-        this.degree = degree;
-        this.isClosedPeriodic = false;
-        this.fitPoints = new Vector3[0];
-        this.creationMethod = SplineCreationMethod.ControlPoints;
-        this.knots = ÇreateBezierKnotVector(this.controlPoints.Length, this.degree);
+        ControlPoints = ctrList.ToArray();
+        Weights = wList.ToArray();
+        Degree = degree;
+        isClosedPeriodic = false;
+        fitPoints = [];
+        CreationMethod = SplineCreationMethod.ControlPoints;
+        Knots = ÇreateBezierKnotVector(ControlPoints.Length, Degree);
     }
 
     /// <summary>
@@ -143,6 +137,7 @@ public class Spline :
         : this(controlPoints, weights, 3, closedPeriodic)
     {
     }
+
     /// <summary>
     /// Initializes a new instance of the <c>Spline</c> class.
     /// </summary>
@@ -154,11 +149,13 @@ public class Spline :
         : base(EntityType.Spline, DxfObjectCode.Spline)
     {
         // spline degree
-        if (degree < 1 || degree > MaxDegree)
+        if (degree is < 1 or > MaxDegree)
         {
-            throw new ArgumentOutOfRangeException(nameof(degree), degree, "The spline degree valid values range from 1 to 10.");
+            throw new ArgumentOutOfRangeException(nameof(degree), degree,
+                "The spline degree valid values range from 1 to 10.");
         }
-        this.degree = degree;
+
+        Degree = degree;
 
         // control points
         if (controlPoints == null)
@@ -167,39 +164,41 @@ public class Spline :
         }
 
         // create control points
-        this.controlPoints = controlPoints.ToArray();
-        if (this.controlPoints.Length < 2)
+        ControlPoints = controlPoints.ToArray();
+        if (ControlPoints.Length < 2)
         {
             throw new ArgumentException("The number of control points must be equal or greater than 2.");
         }
 
-        if (this.controlPoints.Length < degree + 1)
+        if (ControlPoints.Length < degree + 1)
         {
-            throw new ArgumentException("The number of control points must be equal or greater than the spline degree + 1.");
+            throw new ArgumentException(
+                "The number of control points must be equal or greater than the spline degree + 1.");
         }
 
         // create weights
         if (weights == null)
         {
-            this.weights = new double[this.controlPoints.Length];
-            for (int i = 0; i < this.controlPoints.Length; i++)
+            Weights = new double[ControlPoints.Length];
+            for (int i = 0; i < ControlPoints.Length; i++)
             {
-                this.weights[i] = 1.0;
+                Weights[i] = 1.0;
             }
         }
         else
         {
-            this.weights = weights.ToArray();
-            if (this.weights.Length != this.controlPoints.Length)
+            Weights = weights.ToArray();
+            if (Weights.Length != ControlPoints.Length)
             {
-                throw new ArgumentException("The number of control points must be the same as the number of weights.", nameof(weights));
+                throw new ArgumentException("The number of control points must be the same as the number of weights.",
+                    nameof(weights));
             }
         }
 
-        this.isClosedPeriodic = closedPeriodic;
-        this.creationMethod = SplineCreationMethod.ControlPoints;
-        this.fitPoints = new Vector3[0];
-        this.knots = CreateKnotVector(this.controlPoints.Length, this.degree, this.isClosedPeriodic);
+        isClosedPeriodic = closedPeriodic;
+        CreationMethod = SplineCreationMethod.ControlPoints;
+        fitPoints = [];
+        Knots = CreateKnotVector(ControlPoints.Length, Degree, isClosedPeriodic);
     }
 
     /// <summary>
@@ -210,7 +209,8 @@ public class Spline :
     /// <param name="knots">Spline knot vector.</param>
     /// <param name="degree">Degree of the spline curve. Valid values are 1 (linear), degree 2 (quadratic), degree 3 (cubic), and so on up to degree 10.</param>
     /// <param name="closedPeriodic">Sets if the spline as periodic closed (default false).</param>
-    public Spline(IEnumerable<Vector3> controlPoints, IEnumerable<double> weigths, IEnumerable<double> knots, short degree, bool closedPeriodic)
+    public Spline(IEnumerable<Vector3> controlPoints, IEnumerable<double> weigths, IEnumerable<double> knots,
+        short degree, bool closedPeriodic)
         : this(controlPoints, weigths, knots, degree, null, SplineCreationMethod.ControlPoints, closedPeriodic)
     {
     }
@@ -225,57 +225,63 @@ public class Spline :
     /// <param name="fitPoints">Spine fit points.</param>
     /// <param name="method">Spline creation method.</param>
     /// <param name="closedPeriodic">Sets if the spline as periodic closed (default false).</param>
-    internal Spline(IEnumerable<Vector3> controlPoints, IEnumerable<double> weights, IEnumerable<double> knots, short degree, IEnumerable<Vector3> fitPoints, SplineCreationMethod method, bool closedPeriodic)
+    internal Spline(IEnumerable<Vector3> controlPoints, IEnumerable<double> weights, IEnumerable<double> knots,
+        short degree, IEnumerable<Vector3> fitPoints, SplineCreationMethod method, bool closedPeriodic)
         : base(EntityType.Spline, DxfObjectCode.Spline)
     {
         // spline degree
-        if (degree < 1 || degree > MaxDegree)
+        if (degree is < 1 or > MaxDegree)
         {
-            throw new ArgumentOutOfRangeException(nameof(degree), degree, "The spline degree valid values range from 1 to 10.");
+            throw new ArgumentOutOfRangeException(nameof(degree), degree,
+                "The spline degree valid values range from 1 to 10.");
         }
 
-        this.degree = degree;
+        Degree = degree;
 
         // control points
         if (controlPoints == null)
         {
             if (method == SplineCreationMethod.ControlPoints)
             {
-                throw new ArgumentNullException(nameof(controlPoints), "Cannot create a spline without control points if its creation method is with control points.");
+                throw new ArgumentNullException(nameof(controlPoints),
+                    "Cannot create a spline without control points if its creation method is with control points.");
             }
 
-            this.controlPoints = new Vector3[0];
+            ControlPoints = [];
         }
         else
         {
-            this.controlPoints = controlPoints.ToArray();
-            int numControlPoints = this.controlPoints.Length;
+            ControlPoints = controlPoints.ToArray();
+            int numControlPoints = ControlPoints.Length;
             if (numControlPoints < 2)
             {
-                throw new ArgumentOutOfRangeException(nameof(controlPoints), numControlPoints, "The number of control points must be equal or greater than 2.");
+                throw new ArgumentOutOfRangeException(nameof(controlPoints), numControlPoints,
+                    "The number of control points must be equal or greater than 2.");
             }
 
             if (numControlPoints < degree + 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(controlPoints), numControlPoints, "The number of control points must be equal or greater than the spline degree + 1.");
+                throw new ArgumentOutOfRangeException(nameof(controlPoints), numControlPoints,
+                    "The number of control points must be equal or greater than the spline degree + 1.");
             }
 
             // create weights
             if (weights == null)
             {
-                this.weights = new double[numControlPoints];
+                Weights = new double[numControlPoints];
                 for (int i = 0; i < numControlPoints; i++)
                 {
-                    this.weights[i] = 1.0;
+                    Weights[i] = 1.0;
                 }
             }
             else
             {
-                this.weights = weights.ToArray();
-                int numWeights = this.weights.Length;
+                Weights = weights.ToArray();
+                int numWeights = Weights.Length;
                 if (numWeights != numControlPoints)
                 {
-                    throw new ArgumentException("The number of control points must be the same as the number of weights.", nameof(weights));
+                    throw new ArgumentException(
+                        "The number of control points must be the same as the number of weights.", nameof(weights));
                 }
             }
 
@@ -285,7 +291,7 @@ public class Spline :
                 throw new ArgumentNullException(nameof(knots));
             }
 
-            this.knots = knots.ToArray();
+            Knots = knots.ToArray();
             int numKnots;
             if (closedPeriodic)
             {
@@ -295,7 +301,8 @@ public class Spline :
             {
                 numKnots = numControlPoints + degree + 1;
             }
-            if (this.knots.Length != numKnots)
+
+            if (Knots.Length != numKnots)
             {
                 throw new ArgumentException("Invalid number of knots.");
             }
@@ -306,46 +313,37 @@ public class Spline :
         {
             if (method == SplineCreationMethod.FitPoints)
             {
-                throw new ArgumentNullException(nameof(fitPoints), "Cannot create a spline without fit points if its creation method is with fit points.");
+                throw new ArgumentNullException(nameof(fitPoints),
+                    "Cannot create a spline without fit points if its creation method is with fit points.");
             }
-            this.fitPoints = new Vector3[0];
+
+            this.fitPoints = [];
         }
         else
         {
             this.fitPoints = fitPoints.ToArray();
         }
 
-        this.creationMethod = method;
-        this.isClosedPeriodic = closedPeriodic;
+        CreationMethod = method;
+        isClosedPeriodic = closedPeriodic;
     }
 
     /// <summary>
     /// Gets the spline <see cref="Vector3">fit points</see> list.
     /// </summary>
-    public IReadOnlyList<Vector3> FitPoints
-    {
-        get { return this.fitPoints; }
-    }
+    public IReadOnlyList<Vector3> FitPoints => fitPoints;
 
     /// <summary>
     /// Gets or sets the spline curve start tangent.
     /// </summary>
     /// <remarks>Only applicable to splines created with fit points.</remarks>
-    public Vector3? StartTangent
-    {
-        get { return this.startTangent; }
-        set { this.startTangent = value; }
-    }
+    public Vector3? StartTangent { get; set; }
 
     /// <summary>
     /// Gets or sets the spline curve end tangent.
     /// </summary>
     /// <remarks>Only applicable to splines created with fit points.</remarks>
-    public Vector3? EndTangent
-    {
-        get { return this.endTangent; }
-        set { this.endTangent = value; }
-    }
+    public Vector3? EndTangent { get; set; }
 
     /// <summary>
     /// Gets or set the knot parameterization computational method.
@@ -354,34 +352,28 @@ public class Spline :
     /// Not usable. When initializing a Spline through a set of fit points, the resulting spline is approximated creating a list of cubic bezier curves.
     /// It is only informative for splines that has been loaded from a DXF file.
     /// </remarks>
-    public SplineKnotParameterization KnotParameterization
-    {
-        get { return this.knotParameterization; }
-        set { this.knotParameterization = value; }
-    }
+    public SplineKnotParameterization KnotParameterization { get; set; } = SplineKnotParameterization.FitChord;
 
     /// <summary>
     /// Gets the spline creation method.
     /// </summary>
-    public SplineCreationMethod CreationMethod
-    {
-        get { return this.creationMethod; }
-    }
+    public SplineCreationMethod CreationMethod { get; }
 
     /// <summary>
     /// Gets or sets the knot tolerance.
     /// </summary>
     public double KnotTolerance
     {
-        get { return this.knotTolerance; }
+        get => knotTolerance;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The knot tolerance must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The knot tolerance must be greater than zero.");
             }
 
-            this.knotTolerance = value;
+            knotTolerance = value;
         }
     }
 
@@ -390,15 +382,16 @@ public class Spline :
     /// </summary>
     public double CtrlPointTolerance
     {
-        get { return this.ctrlPointTolerance; }
+        get => ctrlPointTolerance;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The control point tolerance must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The control point tolerance must be greater than zero.");
             }
 
-            this.ctrlPointTolerance = value;
+            ctrlPointTolerance = value;
         }
     }
 
@@ -407,15 +400,16 @@ public class Spline :
     /// </summary>
     public double FitTolerance
     {
-        get { return this.fitTolerance; }
+        get => fitTolerance;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The fit tolerance must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The fit tolerance must be greater than zero.");
             }
 
-            this.fitTolerance = value;
+            fitTolerance = value;
         }
     }
 
@@ -425,10 +419,7 @@ public class Spline :
     /// <remarks>
     /// Valid values are 1 (linear), degree 2 (quadratic), degree 3 (cubic), and so on up to degree 10.
     /// </remarks>
-    public short Degree
-    {
-        get { return this.degree; }
-    }
+    public short Degree { get; }
 
     /// <summary>
     /// Gets if the spline is closed.
@@ -436,13 +427,7 @@ public class Spline :
     /// <remarks>
     /// An Spline is closed when the start and end control points are the same.
     /// </remarks>
-    public bool IsClosed
-    {
-        get
-        {
-            return this.controlPoints[0].Equals(this.controlPoints[this.controlPoints.Length - 1]);
-        }
-    }
+    public bool IsClosed => ControlPoints[0].Equals(ControlPoints[ControlPoints.Length - 1]);
 
     /// <summary>
     /// Gets or sets if the spline is closed and periodic.
@@ -453,50 +438,41 @@ public class Spline :
     /// </remarks>
     public bool IsClosedPeriodic
     {
-        get { return this.isClosedPeriodic; }
+        get => isClosedPeriodic;
         set
         {
-            this.knots = CreateKnotVector(this.controlPoints.Length, this.degree, value);
-            this.isClosedPeriodic = value;
+            Knots = CreateKnotVector(ControlPoints.Length, Degree, value);
+            isClosedPeriodic = value;
         }
     }
 
     /// <summary>
     /// Gets the spline <see cref="Vector3">control points</see> list.
     /// </summary>
-    public Vector3[] ControlPoints
-    {
-        get { return this.controlPoints; }
-    }
+    public Vector3[] ControlPoints { get; }
 
     /// <summary>
     /// Gets the spline control points weights list.
     /// </summary>
-    public double[] Weights
-    {
-        get { return this.weights; }
-    }
+    public double[] Weights { get; }
 
     /// <summary>
     /// Gets the spline knot vector.
     /// </summary>
     /// <remarks>By default a uniform knot vector is created.</remarks>
-    public double[] Knots
-    {
-        get { return this.knots; }
-    }
+    public double[] Knots { get; private set; }
 
     /// <summary>
     /// Switch the spline direction.
     /// </summary>
     public void Reverse()
     {
-        Array.Reverse(this.fitPoints);
-        Array.Reverse(this.controlPoints);
-        Array.Reverse(this.weights);
-        Vector3? tmp = this.startTangent;
-        this.startTangent = -this.endTangent;
-        this.endTangent = -tmp;
+        Array.Reverse(fitPoints);
+        Array.Reverse(ControlPoints);
+        Array.Reverse(Weights);
+        Vector3? tmp = StartTangent;
+        StartTangent = -EndTangent;
+        EndTangent = -tmp;
     }
 
     /// <summary>
@@ -505,9 +481,9 @@ public class Spline :
     /// <param name="weight">Control point weight.</param>
     public void SetUniformWeights(double weight)
     {
-        for (int i = 0; i < this.weights.Length; i++)
+        for (int i = 0; i < Weights.Length; i++)
         {
-            this.weights[i] = weight;
+            Weights[i] = weight;
         }
     }
 
@@ -518,7 +494,8 @@ public class Spline :
     /// <returns>A list vertexes that represents the spline.</returns>
     public List<Vector3> PolygonalVertexes(int precision)
     {
-        return NurbsEvaluator(this.controlPoints.ToArray(), this.weights.ToArray(), this.knots, this.degree, this.IsClosed, this.isClosedPeriodic, precision);
+        return NurbsEvaluator(ControlPoints.ToArray(), Weights.ToArray(), Knots, Degree, IsClosed, isClosedPeriodic,
+            precision);
     }
 
     /// <summary>
@@ -528,17 +505,17 @@ public class Spline :
     /// <returns>A new instance of <see cref="Polyline3D">Polyline3D</see> that represents the spline.</returns>
     public Polyline3D ToPolyline3D(int precision)
     {
-        IEnumerable<Vector3> vertexes = this.PolygonalVertexes(precision);
-        bool closed = this.IsClosed || this.IsClosedPeriodic;
-        Polyline3D poly = new Polyline3D(vertexes)
+        IEnumerable<Vector3> vertexes = PolygonalVertexes(precision);
+        bool closed = IsClosed || IsClosedPeriodic;
+        Polyline3D poly = new(vertexes)
         {
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
             IsClosed = closed
         };
 
@@ -555,18 +532,18 @@ public class Spline :
     /// </remarks>
     public Polyline2D ToPolyline2D(int precision)
     {
-        List<Vector3> vertexes3D = this.PolygonalVertexes(precision);
-        List<Vector2> vertexes2D = MathHelper.Transform(vertexes3D, this.Normal, out double _);
-        bool closed = this.IsClosed || this.IsClosedPeriodic;
-        Polyline2D polyline2D = new Polyline2D(vertexes2D)
+        List<Vector3> vertexes3D = PolygonalVertexes(precision);
+        List<Vector2> vertexes2D = MathHelper.Transform(vertexes3D, Normal, out double _);
+        bool closed = IsClosed || IsClosedPeriodic;
+        Polyline2D polyline2D = new(vertexes2D)
         {
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
             IsClosed = closed
         };
 
@@ -588,11 +565,13 @@ public class Spline :
     /// NURBS evaluator provided by mikau16 based on Michael V. implementation, roughly follows the notation of http://cs.mtu.edu/~shene/PUBLICATIONS/2004/NURBS.pdf
     /// Added a few modifications to make it work for open, closed, and periodic closed splines.
     /// </remarks>
-    public static List<Vector3> NurbsEvaluator(Vector3[] controls, double[] weights, double[] knots, int degree, bool isClosed, bool isClosedPeriodic, int precision)
+    public static List<Vector3> NurbsEvaluator(Vector3[] controls, double[] weights, double[] knots, int degree,
+        bool isClosed, bool isClosedPeriodic, int precision)
     {
         if (precision < 2)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The precision must be equal or greater than two.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The precision must be equal or greater than two.");
         }
 
         // control points
@@ -620,7 +599,8 @@ public class Spline :
         }
         else if (weights.Length != numCtrlPoints)
         {
-            throw new ArgumentException("The number of control points must be the same as the number of weights.", nameof(weights));
+            throw new ArgumentException("The number of control points must be the same as the number of weights.",
+                nameof(weights));
         }
 
         // knots
@@ -639,6 +619,7 @@ public class Spline :
             {
                 numKnots = numCtrlPoints + degree + 1;
             }
+
             if (knots.Length != numKnots)
             {
                 throw new ArgumentException("Invalid number of knots.");
@@ -669,7 +650,7 @@ public class Spline :
 
         double uStart;
         double uEnd;
-        List<Vector3> vertexes = new List<Vector3>();
+        List<Vector3> vertexes = [];
 
         if (isClosed)
         {
@@ -842,22 +823,23 @@ public class Spline :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        for (int i = 0; i < this.controlPoints.Length; i++)
+        for (int i = 0; i < ControlPoints.Length; i++)
         {
-            this.controlPoints[i] = transformation * this.controlPoints[i] + translation;
+            ControlPoints[i] = transformation * ControlPoints[i] + translation;
         }
 
-        for (int i = 0; i < this.fitPoints.Length; i++)
+        for (int i = 0; i < fitPoints.Length; i++)
         {
-            this.fitPoints[i] = transformation * this.fitPoints[i] + translation;
+            fitPoints[i] = transformation * fitPoints[i] + translation;
         }
 
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
-        this.Normal = newNormal;
+
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -867,45 +849,45 @@ public class Spline :
     public override object Clone()
     {
         Spline entity;
-        if (this.creationMethod == SplineCreationMethod.FitPoints)
+        if (CreationMethod == SplineCreationMethod.FitPoints)
         {
-            entity = new Spline(new List<Vector3>(this.fitPoints))
+            entity = new Spline(new List<Vector3>(fitPoints))
             {
                 //EntityObject properties
-                Layer = (Layer)this.Layer.Clone(),
-                Linetype = (Linetype)this.Linetype.Clone(),
-                Color = (AciColor)this.Color.Clone(),
-                Lineweight = this.Lineweight,
-                Transparency = (Transparency)this.Transparency.Clone(),
-                LinetypeScale = this.LinetypeScale,
-                Normal = this.Normal,
-                IsVisible = this.IsVisible,
+                Layer = (Layer)Layer.Clone(),
+                Linetype = (Linetype)Linetype.Clone(),
+                Color = (AciColor)Color.Clone(),
+                Lineweight = Lineweight,
+                Transparency = (Transparency)Transparency.Clone(),
+                LinetypeScale = LinetypeScale,
+                Normal = Normal,
+                IsVisible = IsVisible,
                 //Spline properties
-                KnotParameterization = this.KnotParameterization,
-                StartTangent = this.startTangent,
-                EndTangent = this.endTangent
+                KnotParameterization = KnotParameterization,
+                StartTangent = StartTangent,
+                EndTangent = EndTangent
             };
         }
         else
         {
-            entity = new Spline(this.controlPoints, this.weights, this.knots, this.degree, this.fitPoints, this.creationMethod, this.isClosedPeriodic)
+            entity = new Spline(ControlPoints, Weights, Knots, Degree, fitPoints, CreationMethod, isClosedPeriodic)
             {
                 //EntityObject properties
-                Layer = (Layer)this.Layer.Clone(),
-                Linetype = (Linetype)this.Linetype.Clone(),
-                Color = (AciColor)this.Color.Clone(),
-                Lineweight = this.Lineweight,
-                Transparency = (Transparency)this.Transparency.Clone(),
-                LinetypeScale = this.LinetypeScale,
-                Normal = this.Normal,
+                Layer = (Layer)Layer.Clone(),
+                Linetype = (Linetype)Linetype.Clone(),
+                Color = (AciColor)Color.Clone(),
+                Lineweight = Lineweight,
+                Transparency = (Transparency)Transparency.Clone(),
+                LinetypeScale = LinetypeScale,
+                Normal = Normal,
                 //Spline properties
-                KnotParameterization = this.KnotParameterization,
-                StartTangent = this.startTangent,
-                EndTangent = this.endTangent
+                KnotParameterization = KnotParameterization,
+                StartTangent = StartTangent,
+                EndTangent = EndTangent
             };
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

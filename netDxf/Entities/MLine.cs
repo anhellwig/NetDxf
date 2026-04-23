@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -37,25 +39,23 @@ public class MLine :
     EntityObject
 {
     public delegate void MLineStyleChangedEventHandler(MLine sender, TableObjectChangedEventArgs<MLineStyle> e);
+
     public event MLineStyleChangedEventHandler MLineStyleChanged;
+
     protected virtual MLineStyle OnMLineStyleChangedEvent(MLineStyle oldMLineStyle, MLineStyle newMLineStyle)
     {
-        MLineStyleChangedEventHandler ae = this.MLineStyleChanged;
+        MLineStyleChangedEventHandler ae = MLineStyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<MLineStyle> eventArgs = new TableObjectChangedEventArgs<MLineStyle>(oldMLineStyle, newMLineStyle);
+            TableObjectChangedEventArgs<MLineStyle> eventArgs = new(oldMLineStyle, newMLineStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newMLineStyle;
     }
 
-    private double scale;
     private MLineStyle style;
-    private MLineJustification justification;
-    private double elevation;
-    private MLineFlags flags;
-    private readonly List<MLineVertex> vertexes;
 
     /// <summary>
     /// Initializes a new instance of the <c>MLine</c> class.
@@ -126,7 +126,7 @@ public class MLine :
     public MLine(IEnumerable<Vector2> vertexes, MLineStyle style, double scale, bool isClosed)
         : base(EntityType.MLine, DxfObjectCode.MLine)
     {
-        this.scale = scale;
+        Scale = scale;
         if (style == null)
         {
             throw new ArgumentNullException(nameof(style));
@@ -134,69 +134,60 @@ public class MLine :
 
         if (isClosed)
         {
-            this.flags = MLineFlags.Has | MLineFlags.Closed;
+            Flags = MLineFlags.Has | MLineFlags.Closed;
         }
         else
         {
-            this.flags = MLineFlags.Has;
+            Flags = MLineFlags.Has;
         }
 
         this.style = style;
-        this.justification = MLineJustification.Zero;
-        this.elevation = 0.0;
+        Justification = MLineJustification.Zero;
+        Elevation = 0.0;
         if (vertexes == null)
         {
             throw new ArgumentNullException(nameof(vertexes));
         }
-        this.vertexes = new List<MLineVertex>();
+
+        Vertexes = [];
         foreach (Vector2 point in vertexes)
         {
-            this.vertexes.Add(new MLineVertex(point, Vector2.Zero, Vector2.Zero, null));
+            Vertexes.Add(new MLineVertex(point, Vector2.Zero, Vector2.Zero, null));
         }
-        this.Update();
+
+        Update();
     }
 
     /// <summary>
     /// Gets the multiline <see cref="MLineVertex">vertexes</see> list.
     /// </summary>
-    public List<MLineVertex> Vertexes
-    {
-        get { return this.vertexes; }
-    }
+    public List<MLineVertex> Vertexes { get; }
 
     /// <summary>
     /// Gets or sets the multiline elevation.
     /// </summary>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Gets or sets the multiline scale.
     /// </summary>
-    public double Scale
-    {
-        get { return this.scale; }
-        set { this.scale = value; }
-    }
+    public double Scale { get; set; }
 
     /// <summary>
     /// Gets or sets if the multiline is closed.
     /// </summary>
     public bool IsClosed
     {
-        get { return this.flags.HasFlag(MLineFlags.Closed); }
+        get => Flags.HasFlag(MLineFlags.Closed);
         set
         {
             if (value)
             {
-                this.flags |= MLineFlags.Closed;
+                Flags |= MLineFlags.Closed;
             }
             else
             {
-                this.flags &= ~MLineFlags.Closed;
+                Flags &= ~MLineFlags.Closed;
             }
         }
     }
@@ -206,16 +197,16 @@ public class MLine :
     /// </summary>
     public bool NoStartCaps
     {
-        get { return this.flags.HasFlag(MLineFlags.NoStartCaps); }
+        get => Flags.HasFlag(MLineFlags.NoStartCaps);
         set
         {
             if (value)
             {
-                this.flags |= MLineFlags.NoStartCaps;
+                Flags |= MLineFlags.NoStartCaps;
             }
             else
             {
-                this.flags &= ~MLineFlags.NoStartCaps;
+                Flags &= ~MLineFlags.NoStartCaps;
             }
         }
     }
@@ -225,16 +216,16 @@ public class MLine :
     /// </summary>
     public bool NoEndCaps
     {
-        get { return this.flags.HasFlag(MLineFlags.NoEndCaps); }
+        get => Flags.HasFlag(MLineFlags.NoEndCaps);
         set
         {
             if (value)
             {
-                this.flags |= MLineFlags.NoEndCaps;
+                Flags |= MLineFlags.NoEndCaps;
             }
             else
             {
-                this.flags &= ~MLineFlags.NoEndCaps;
+                Flags &= ~MLineFlags.NoEndCaps;
             }
         }
     }
@@ -242,40 +233,34 @@ public class MLine :
     /// <summary>
     /// Gets or sets the multiline justification.
     /// </summary>
-    public MLineJustification Justification
-    {
-        get { return this.justification; }
-        set { this.justification = value; }
-    }
+    public MLineJustification Justification { get; set; }
 
     /// <summary>
     /// Gets or set the multiline style.
     /// </summary>
     public MLineStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnMLineStyleChangedEvent(this.style, value);
+
+            style = OnMLineStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// MLine flags.
     /// </summary>
-    internal MLineFlags Flags
-    {
-        get { return this.flags; }
-        set { this.flags = value; }
-    }
+    internal MLineFlags Flags { get; set; }
 
-    private List<EntityObject> CreateRoundCap(Vector2 start, Vector2 end, Matrix3 transformation, AciColor color1, Linetype linetype1, AciColor color2, Linetype linetype2)
+    private List<EntityObject> CreateRoundCap(Vector2 start, Vector2 end, Matrix3 transformation, AciColor color1,
+        Linetype linetype1, AciColor color2, Linetype linetype2)
     {
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 center = Vector2.MidPoint(start, end);
         double startAngle = Vector2.Angle(start - center) * MathHelper.RadToDeg;
@@ -287,16 +272,16 @@ public class MLine :
             if (!color1.Equals(color2) || !linetype1.Equals(linetype2))
             {
                 double midAngle = startAngle + 90.0;
-                Arc arc1 = this.CreateArc(center, radius, startAngle, midAngle, color1, linetype1);
+                Arc arc1 = CreateArc(center, radius, startAngle, midAngle, color1, linetype1);
                 arc1.TransformBy(transformation, Vector3.Zero);
                 entities.Add(arc1);
-                Arc arc2 = this.CreateArc(center, radius, midAngle, endAngle, color2, linetype2);
+                Arc arc2 = CreateArc(center, radius, midAngle, endAngle, color2, linetype2);
                 arc2.TransformBy(transformation, Vector3.Zero);
                 entities.Add(arc2);
             }
             else
             {
-                Arc arc = this.CreateArc(center, radius, startAngle, endAngle, color1, linetype1);
+                Arc arc = CreateArc(center, radius, startAngle, endAngle, color1, linetype1);
                 arc.TransformBy(transformation, Vector3.Zero);
                 entities.Add(arc);
             }
@@ -305,24 +290,25 @@ public class MLine :
         return entities;
     }
 
-    private List<EntityObject> CreateSquareCap(Vector2 start, Vector2 end, Matrix3 transformation, AciColor color1, Linetype linetype1, AciColor color2, Linetype linetype2)
+    private List<EntityObject> CreateSquareCap(Vector2 start, Vector2 end, Matrix3 transformation, AciColor color1,
+        Linetype linetype1, AciColor color2, Linetype linetype2)
     {
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 midPoint = Vector2.MidPoint(start, end);
 
         if (!color1.Equals(color2) || !linetype1.Equals(linetype2))
         {
-            Line line1 = this.CreateLine(start, midPoint, color1, linetype1);
+            Line line1 = CreateLine(start, midPoint, color1, linetype1);
             line1.TransformBy(transformation, Vector3.Zero);
             entities.Add(line1);
-            Line line2 = this.CreateLine(midPoint, end, color2, linetype2);
+            Line line2 = CreateLine(midPoint, end, color2, linetype2);
             line2.TransformBy(transformation, Vector3.Zero);
             entities.Add(line2);
         }
         else
         {
-            Line line = this.CreateLine(start, end, color1, linetype1);
+            Line line = CreateLine(start, end, color1, linetype1);
             line.TransformBy(transformation, Vector3.Zero);
             entities.Add(line);
         }
@@ -334,28 +320,29 @@ public class MLine :
     {
         return new Line(start, end)
         {
-            Layer = (Layer)this.Layer.Clone(),
+            Layer = (Layer)Layer.Clone(),
             Linetype = (Linetype)linetype.Clone(),
             Color = (AciColor)color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal
         };
     }
 
-    private Arc CreateArc(Vector2 center, double radius, double startAngle, double endAngle, AciColor color, Linetype linetype)
+    private Arc CreateArc(Vector2 center, double radius, double startAngle, double endAngle, AciColor color,
+        Linetype linetype)
     {
         return new Arc(center, radius, startAngle, endAngle)
         {
-            Layer = (Layer)this.Layer.Clone(),
+            Layer = (Layer)Layer.Clone(),
             Linetype = (Linetype)linetype.Clone(),
             Color = (AciColor)color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
         };
     }
 
@@ -373,118 +360,117 @@ public class MLine :
     /// </remarks>
     public void Update()
     {
-        if (this.vertexes.Count == 0)
+        if (Vertexes.Count == 0)
         {
             return;
         }
 
-        double reference = 0.0;
-        switch (this.justification)
+        double reference = Justification switch
         {
-            case MLineJustification.Top:
-                reference = -this.style.Elements[0].Offset;
-                break;
-            case MLineJustification.Zero:
-                reference = 0.0;
-                break;
-            case MLineJustification.Bottom:
-                reference = -this.style.Elements[this.style.Elements.Count - 1].Offset;
-                break;
-        }
+            MLineJustification.Top => -style.Elements[0].Offset,
+            MLineJustification.Zero => 0.0,
+            MLineJustification.Bottom => -style.Elements[style.Elements.Count - 1].Offset,
+            _ => 0.0
+        };
 
         Vector2 prevDir;
-        if (this.vertexes[0].Position.Equals(this.vertexes[this.vertexes.Count - 1].Position))
+        if (Vertexes[0].Position.Equals(Vertexes[Vertexes.Count - 1].Position))
         {
             prevDir = Vector2.UnitY;
         }
         else
         {
-            prevDir = this.vertexes[0].Position - this.vertexes[this.vertexes.Count - 1].Position;
+            prevDir = Vertexes[0].Position - Vertexes[Vertexes.Count - 1].Position;
             prevDir.Normalize();
         }
 
-        for (int i = 0; i < this.vertexes.Count; i++)
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            Vector2 position = this.vertexes[i].Position;
+            Vector2 position = Vertexes[i].Position;
             Vector2 miter;
             Vector2 dir;
             if (i == 0)
             {
-                if (this.vertexes[i + 1].Position.Equals(position))
+                if (Vertexes[i + 1].Position.Equals(position))
                 {
                     dir = Vector2.UnitY;
                 }
                 else
                 {
-                    dir = this.vertexes[i + 1].Position - position;
+                    dir = Vertexes[i + 1].Position - position;
                     dir.Normalize();
                 }
-                if (this.IsClosed)
+
+                if (IsClosed)
                 {
                     miter = dir - prevDir;
                     miter.Normalize();
                 }
                 else
                 {
-                    miter = -MathHelper.Transform(dir, this.style.StartAngle * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
+                    miter = -MathHelper.Transform(dir, style.StartAngle * MathHelper.DegToRad, CoordinateSystem.Object,
+                        CoordinateSystem.World);
                     miter.Normalize();
                 }
             }
-            else if (i + 1 == this.vertexes.Count)
+            else if (i + 1 == Vertexes.Count)
             {
-                if (this.IsClosed)
+                if (IsClosed)
                 {
-                    if (this.vertexes[0].Position.Equals(position))
+                    if (Vertexes[0].Position.Equals(position))
                     {
                         dir = Vector2.UnitY;
                     }
                     else
                     {
-                        dir = this.vertexes[0].Position - position;
+                        dir = Vertexes[0].Position - position;
                         dir.Normalize();
                     }
+
                     miter = dir - prevDir;
                     miter.Normalize();
                 }
                 else
                 {
                     dir = prevDir;
-                    miter = -MathHelper.Transform(dir, this.style.EndAngle * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
+                    miter = -MathHelper.Transform(dir, style.EndAngle * MathHelper.DegToRad, CoordinateSystem.Object,
+                        CoordinateSystem.World);
                     miter.Normalize();
                 }
             }
             else
             {
-                if (this.vertexes[i + 1].Position.Equals(position))
+                if (Vertexes[i + 1].Position.Equals(position))
                 {
                     dir = Vector2.UnitY;
                 }
                 else
                 {
-                    dir = this.vertexes[i + 1].Position - position;
+                    dir = Vertexes[i + 1].Position - position;
                     dir.Normalize();
                 }
 
                 miter = dir - prevDir;
                 miter.Normalize();
             }
+
             prevDir = dir;
 
-            List<double>[] distances = new List<double>[this.style.Elements.Count];
+            List<double>[] distances = new List<double>[style.Elements.Count];
             double angleMiter = Vector2.Angle(miter);
             double angleDir = Vector2.Angle(dir);
             double cos = Math.Cos(angleMiter - (MathHelper.HalfPI + angleDir));
-            for (int j = 0; j < this.style.Elements.Count; j++)
+            for (int j = 0; j < style.Elements.Count; j++)
             {
-                double distance = (this.style.Elements[j].Offset + reference) / cos;
-                distances[j] = new List<double>
-                {
-                    distance * this.scale,
+                double distance = (style.Elements[j].Offset + reference) / cos;
+                distances[j] =
+                [
+                    distance * Scale,
                     0.0
-                };
+                ];
             }
 
-            this.vertexes[i] = new MLineVertex(position, dir, miter, distances);
+            Vertexes[i] = new MLineVertex(position, dir, miter, distances);
         }
     }
 
@@ -494,35 +480,35 @@ public class MLine :
     /// <returns>A list of <see cref="Line">lines</see> and <see cref="Arc">arcs</see> that made up the multiline.</returns>
     public List<EntityObject> Explode()
     {
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
-        Matrix3 transformation = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transformation = MathHelper.ArbitraryAxis(Normal);
 
         // precomputed points at multiline vertexes for start and end caps calculations
-        Vector2[][] cornerVertexes = new Vector2[this.vertexes.Count][];
+        Vector2[][] cornerVertexes = new Vector2[Vertexes.Count][];
 
-        for (int i = 0; i < this.vertexes.Count; i++)
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            MLineVertex vertex = this.vertexes[i];
+            MLineVertex vertex = Vertexes[i];
             MLineVertex nextVertex;
 
-            if (this.IsClosed && i == this.vertexes.Count - 1)
+            if (IsClosed && i == Vertexes.Count - 1)
             {
-                nextVertex = this.vertexes[0];
+                nextVertex = Vertexes[0];
             }
-            else if (!this.IsClosed && i == this.vertexes.Count - 1)
+            else if (!IsClosed && i == Vertexes.Count - 1)
             {
                 continue;
             }
             else
             {
-                nextVertex = this.vertexes[i + 1];
-                cornerVertexes[i + 1] = new Vector2[this.style.Elements.Count];
+                nextVertex = Vertexes[i + 1];
+                cornerVertexes[i + 1] = new Vector2[style.Elements.Count];
             }
 
-            cornerVertexes[i] = new Vector2[this.style.Elements.Count];
+            cornerVertexes[i] = new Vector2[style.Elements.Count];
 
-            for (int j = 0; j < this.style.Elements.Count; j++)
+            for (int j = 0; j < style.Elements.Count; j++)
             {
                 if (vertex.Distances[j].Count == 0)
                 {
@@ -538,7 +524,7 @@ public class MLine :
                     if (k >= vertex.Distances[j].Count - 1)
                     {
                         end = nextVertex.Position + nextVertex.Miter * nextVertex.Distances[j][0];
-                        if (!this.IsClosed) cornerVertexes[i + 1][j] = end;
+                        if (!IsClosed) cornerVertexes[i + 1][j] = end;
                     }
                     else
                     {
@@ -546,23 +532,23 @@ public class MLine :
                         k++; // skip next segment it is a blank space
                     }
 
-                    Line line = this.CreateLine(start, end, this.style.Elements[j].Color, this.style.Elements[j].Linetype);
+                    Line line = CreateLine(start, end, style.Elements[j].Color, style.Elements[j].Linetype);
                     line.TransformBy(transformation, Vector3.Zero);
                     entities.Add(line);
                 }
             }
         }
 
-        if (this.style.Flags.HasFlag(MLineStyleFlags.DisplayJoints))
+        if (style.Flags.HasFlag(MLineStyleFlags.DisplayJoints))
         {
-            AciColor color1 = this.style.Elements[0].Color;
-            AciColor color2 = this.style.Elements[this.style.Elements.Count - 1].Color;
-            Linetype linetype1 = this.style.Elements[0].Linetype;
-            Linetype linetype2 = this.style.Elements[this.style.Elements.Count - 1].Linetype;
+            AciColor color1 = style.Elements[0].Color;
+            AciColor color2 = style.Elements[style.Elements.Count - 1].Color;
+            Linetype linetype1 = style.Elements[0].Linetype;
+            Linetype linetype2 = style.Elements[style.Elements.Count - 1].Linetype;
 
             for (int i = 0; i < cornerVertexes.Length; i++)
             {
-                if (!this.IsClosed && (i == 0 || i == cornerVertexes.Length - 1))
+                if (!IsClosed && (i == 0 || i == cornerVertexes.Length - 1))
                 {
                     continue;
                 }
@@ -570,112 +556,112 @@ public class MLine :
                 Vector2 start = cornerVertexes[i][0];
                 Vector2 end = cornerVertexes[i][cornerVertexes[0].Length - 1];
 
-                entities.AddRange(this.CreateSquareCap(start, end, transformation, color1, linetype1, color2, linetype2));
+                entities.AddRange(CreateSquareCap(start, end, transformation, color1, linetype1, color2, linetype2));
             }
         }
 
         // when the multiline is closed there are no caps
-        if (this.IsClosed) return entities;
+        if (IsClosed) return entities;
 
-        if (!this.NoStartCaps)
+        if (!NoStartCaps)
         {
-            if (this.style.Flags.HasFlag(MLineStyleFlags.StartRoundCap))
+            if (style.Flags.HasFlag(MLineStyleFlags.StartRoundCap))
             {
-                AciColor color1 = this.style.Elements[0].Color;
-                AciColor color2 = this.style.Elements[this.style.Elements.Count - 1].Color;
-                Linetype linetype1 = this.style.Elements[0].Linetype;
-                Linetype linetype2 = this.style.Elements[this.style.Elements.Count - 1].Linetype;
+                AciColor color1 = style.Elements[0].Color;
+                AciColor color2 = style.Elements[style.Elements.Count - 1].Color;
+                Linetype linetype1 = style.Elements[0].Linetype;
+                Linetype linetype2 = style.Elements[style.Elements.Count - 1].Linetype;
 
                 Vector2 start = cornerVertexes[0][0];
                 Vector2 end = cornerVertexes[0][cornerVertexes[0].Length - 1];
 
-                entities.AddRange(this.scale >= 0 ?
-                    this.CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2) :
-                    this.CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
+                entities.AddRange(Scale >= 0
+                    ? CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2)
+                    : CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
             }
 
-            if (this.style.Flags.HasFlag(MLineStyleFlags.StartInnerArcsCap))
+            if (style.Flags.HasFlag(MLineStyleFlags.StartInnerArcsCap))
             {
-                int j = (int)(this.style.Elements.Count * 0.5); // Math.Floor
+                int j = (int)(style.Elements.Count * 0.5); // Math.Floor
 
                 for (int i = 1; i < j; i++)
                 {
-                    AciColor color1 = this.style.Elements[i].Color;
-                    AciColor color2 = this.style.Elements[this.style.Elements.Count - 1 - i].Color;
-                    Linetype linetype1 = this.style.Elements[i].Linetype;
-                    Linetype linetype2 = this.style.Elements[this.style.Elements.Count - 1 - i].Linetype;
+                    AciColor color1 = style.Elements[i].Color;
+                    AciColor color2 = style.Elements[style.Elements.Count - 1 - i].Color;
+                    Linetype linetype1 = style.Elements[i].Linetype;
+                    Linetype linetype2 = style.Elements[style.Elements.Count - 1 - i].Linetype;
 
                     Vector2 start = cornerVertexes[0][i];
                     Vector2 end = cornerVertexes[0][cornerVertexes[0].Length - 1 - i];
 
-                    entities.AddRange(this.scale >= 0 ?
-                        this.CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2) :
-                        this.CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
+                    entities.AddRange(Scale >= 0
+                        ? CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2)
+                        : CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
                 }
             }
 
-            if (this.style.Flags.HasFlag(MLineStyleFlags.StartSquareCap))
+            if (style.Flags.HasFlag(MLineStyleFlags.StartSquareCap))
             {
-                AciColor color1 = this.style.Elements[0].Color;
-                AciColor color2 = this.style.Elements[this.style.Elements.Count - 1].Color;
-                Linetype linetype1 = this.style.Elements[0].Linetype;
-                Linetype linetype2 = this.style.Elements[this.style.Elements.Count - 1].Linetype;
+                AciColor color1 = style.Elements[0].Color;
+                AciColor color2 = style.Elements[style.Elements.Count - 1].Color;
+                Linetype linetype1 = style.Elements[0].Linetype;
+                Linetype linetype2 = style.Elements[style.Elements.Count - 1].Linetype;
 
                 Vector2 start = cornerVertexes[0][0];
                 Vector2 end = cornerVertexes[0][cornerVertexes[0].Length - 1];
 
-                entities.AddRange(this.CreateSquareCap(start, end, transformation, color1, linetype1, color2, linetype2));
+                entities.AddRange(CreateSquareCap(start, end, transformation, color1, linetype1, color2, linetype2));
             }
         }
 
-        if (!this.NoEndCaps)
+        if (!NoEndCaps)
         {
-            if (this.style.Flags.HasFlag(MLineStyleFlags.EndRoundCap))
+            if (style.Flags.HasFlag(MLineStyleFlags.EndRoundCap))
             {
-                AciColor color1 = this.style.Elements[this.style.Elements.Count - 1].Color;
-                AciColor color2 = this.style.Elements[0].Color;
-                Linetype linetype1 = this.style.Elements[this.style.Elements.Count - 1].Linetype;
-                Linetype linetype2 = this.style.Elements[0].Linetype;
+                AciColor color1 = style.Elements[style.Elements.Count - 1].Color;
+                AciColor color2 = style.Elements[0].Color;
+                Linetype linetype1 = style.Elements[style.Elements.Count - 1].Linetype;
+                Linetype linetype2 = style.Elements[0].Linetype;
 
-                Vector2 start = cornerVertexes[this.vertexes.Count - 1][cornerVertexes[0].Length - 1];
-                Vector2 end = cornerVertexes[this.vertexes.Count - 1][0];
+                Vector2 start = cornerVertexes[Vertexes.Count - 1][cornerVertexes[0].Length - 1];
+                Vector2 end = cornerVertexes[Vertexes.Count - 1][0];
 
-                entities.AddRange(this.scale >= 0 ?
-                    this.CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2) :
-                    this.CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
+                entities.AddRange(Scale >= 0
+                    ? CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2)
+                    : CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
             }
 
-            if (this.style.Flags.HasFlag(MLineStyleFlags.EndInnerArcsCap))
+            if (style.Flags.HasFlag(MLineStyleFlags.EndInnerArcsCap))
             {
-                int j = (int)(this.style.Elements.Count * 0.5); // Math.Floor
+                int j = (int)(style.Elements.Count * 0.5); // Math.Floor
 
                 for (int i = 1; i < j; i++)
                 {
-                    AciColor color1 = this.style.Elements[this.style.Elements.Count - 1 - i].Color;
-                    AciColor color2 = this.style.Elements[i].Color;
-                    Linetype linetype1 = this.style.Elements[this.style.Elements.Count - 1 - i].Linetype;
-                    Linetype linetype2 = this.style.Elements[i].Linetype;
+                    AciColor color1 = style.Elements[style.Elements.Count - 1 - i].Color;
+                    AciColor color2 = style.Elements[i].Color;
+                    Linetype linetype1 = style.Elements[style.Elements.Count - 1 - i].Linetype;
+                    Linetype linetype2 = style.Elements[i].Linetype;
 
-                    Vector2 start = cornerVertexes[this.vertexes.Count - 1][cornerVertexes[0].Length - 1 - i];
-                    Vector2 end = cornerVertexes[this.vertexes.Count - 1][i];
+                    Vector2 start = cornerVertexes[Vertexes.Count - 1][cornerVertexes[0].Length - 1 - i];
+                    Vector2 end = cornerVertexes[Vertexes.Count - 1][i];
 
-                    entities.AddRange(this.scale >= 0 ?
-                        this.CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2) :
-                        this.CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
+                    entities.AddRange(Scale >= 0
+                        ? CreateRoundCap(start, end, transformation, color1, linetype1, color2, linetype2)
+                        : CreateRoundCap(end, start, transformation, color2, linetype2, color1, linetype1));
                 }
             }
 
-            if (this.style.Flags.HasFlag(MLineStyleFlags.EndSquareCap))
+            if (style.Flags.HasFlag(MLineStyleFlags.EndSquareCap))
             {
-                AciColor color1 = this.style.Elements[this.style.Elements.Count - 1].Color;
-                AciColor color2 = this.style.Elements[0].Color;
-                Linetype linetype1 = this.style.Elements[this.style.Elements.Count - 1].Linetype;
-                Linetype linetype2 = this.style.Elements[0].Linetype;
+                AciColor color1 = style.Elements[style.Elements.Count - 1].Color;
+                AciColor color2 = style.Elements[0].Color;
+                Linetype linetype1 = style.Elements[style.Elements.Count - 1].Linetype;
+                Linetype linetype2 = style.Elements[0].Linetype;
 
-                Vector2 start = cornerVertexes[this.vertexes.Count - 1][cornerVertexes[0].Length - 1];
-                Vector2 end = cornerVertexes[this.vertexes.Count - 1][0];
+                Vector2 start = cornerVertexes[Vertexes.Count - 1][cornerVertexes[0].Length - 1];
+                Vector2 end = cornerVertexes[Vertexes.Count - 1][0];
 
-                entities.AddRange(this.CreateSquareCap(start, end, transformation, color1, linetype1, color2, linetype2));
+                entities.AddRange(CreateSquareCap(start, end, transformation, color1, linetype1, color2, linetype2));
             }
         }
 
@@ -694,61 +680,62 @@ public class MLine :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        double newElevation = this.Elevation;
+        double newElevation = Elevation;
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
         Vector3 axis = transOW * Vector3.UnitX;
         axis = transformation * axis;
         axis = transWO * axis;
-        Vector2 axisPoint = new Vector2(axis.X, axis.Y);
+        Vector2 axisPoint = new(axis.X, axis.Y);
         double newScale = axisPoint.Modulus();
 
-        for (int i = 0; i < this.Vertexes.Count; i++)
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            Vector2 p = this.Vertexes[i].Position;
-            Vector3 v = transOW * new Vector3(p.X, p.Y, this.Elevation);
+            Vector2 p = Vertexes[i].Position;
+            Vector3 v = transOW * new Vector3(p.X, p.Y, Elevation);
             v = transformation * v + translation;
             v = transWO * v;
-            Vector2 position = new Vector2(v.X, v.Y);
+            Vector2 position = new(v.X, v.Y);
             newElevation = v.Z;
 
-            Vector2 d = this.Vertexes[i].Direction;
+            Vector2 d = Vertexes[i].Direction;
             v = transOW * new Vector3(d.X, d.Y, 0.0);
             v = transformation * v;
             v = transWO * v;
-            Vector2 direction = new Vector2(v.X, v.Y);
+            Vector2 direction = new(v.X, v.Y);
 
-            Vector2 m = this.Vertexes[i].Miter;
+            Vector2 m = Vertexes[i].Miter;
             v = transOW * new Vector3(m.X, m.Y, 0.0);
             v = transformation * v;
             v = transWO * v;
-            Vector2 miter = new Vector2(v.X, v.Y);
+            Vector2 miter = new(v.X, v.Y);
 
-            List<double>[] newDistances = new List<double>[this.style.Elements.Count];
-            for (int j = 0; j < this.style.Elements.Count; j++)
+            List<double>[] newDistances = new List<double>[style.Elements.Count];
+            for (int j = 0; j < style.Elements.Count; j++)
             {
-                newDistances[j] = new List<double>();
-                for (int k = 0; k < this.Vertexes[i].Distances[j].Count; k++)
+                newDistances[j] = [];
+                for (int k = 0; k < Vertexes[i].Distances[j].Count; k++)
                 {
-                    newDistances[j].Add(this.Vertexes[i].Distances[j][k] * newScale);
+                    newDistances[j].Add(Vertexes[i].Distances[j][k] * newScale);
                 }
             }
-            this.vertexes[i] = new MLineVertex(position, direction, miter, newDistances);
+
+            Vertexes[i] = new MLineVertex(position, direction, miter, newDistances);
         }
 
-        if (Vector2.CrossProduct(this.Vertexes[0].Miter, this.Vertexes[0].Direction) < 0) newScale = -newScale;
+        if (Vector2.CrossProduct(Vertexes[0].Miter, Vertexes[0].Direction) < 0) newScale = -newScale;
 
-        this.Elevation = newElevation;
-        this.Normal = newNormal;
-        this.Scale *= newScale;
+        Elevation = newElevation;
+        Normal = newNormal;
+        Scale *= newScale;
     }
 
     /// <summary>
@@ -757,31 +744,31 @@ public class MLine :
     /// <returns>A new MLine that is a copy of this instance.</returns>
     public override object Clone()
     {
-        MLine entity = new MLine
+        MLine entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //MLine properties
-            Elevation = this.elevation,
-            Scale = this.scale,
-            Justification = this.justification,
-            Style = (MLineStyle)this.style.Clone(),
-            Flags = this.flags
+            Elevation = Elevation,
+            Scale = Scale,
+            Justification = Justification,
+            Style = (MLineStyle)style.Clone(),
+            Flags = Flags
         };
 
-        foreach (MLineVertex vertex in this.vertexes)
+        foreach (MLineVertex vertex in Vertexes)
         {
-            entity.vertexes.Add((MLineVertex)vertex.Clone());
+            entity.Vertexes.Add((MLineVertex)vertex.Clone());
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -33,9 +35,6 @@ namespace netDxf.Tables;
 public abstract class LinetypeSegment :
     ICloneable
 {
-    private readonly LinetypeSegmentType type;
-    private double length;
-
     /// <summary>
     /// Initializes a new instance of the <c>LinetypeSegment</c> class.
     /// </summary>
@@ -43,17 +42,14 @@ public abstract class LinetypeSegment :
     /// <param name="length">Dash or space length of the segment.</param>
     protected LinetypeSegment(LinetypeSegmentType type, double length)
     {
-        this.type = type;
-        this.length = length;
+        Type = type;
+        Length = length;
     }
 
     /// <summary>
     /// Gets the linetype segment simple, text, or shape.
     /// </summary>
-    public LinetypeSegmentType Type
-    {
-        get { return this.type; }
-    }
+    public LinetypeSegmentType Type { get; }
 
     /// <summary>
     /// Gets or sets the dash, dot or space length.
@@ -63,11 +59,7 @@ public abstract class LinetypeSegment :
     /// A negative decimal number denotes a pen-up (space) segment of that length. 
     /// A dash length of 0 draws a dot. 
     /// </remarks>
-    public double Length
-    {
-        get { return this.length; }
-        set { this.length = value; }
-    }
+    public double Length { get; set; }
 
     /// <summary>
     /// Creates a new <c>LinetypeSegment</c> that is a copy of the current instance.

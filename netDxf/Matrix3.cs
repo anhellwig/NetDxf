@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -60,8 +62,8 @@ public struct Matrix3 :
     /// <param name="m32">Element [2,1].</param>
     /// <param name="m33">Element [2,2].</param>
     public Matrix3(double m11, double m12, double m13,
-                   double m21, double m22, double m23,
-                   double m31, double m32, double m33)
+        double m21, double m22, double m23,
+        double m31, double m32, double m33)
     {
         this.m11 = m11;
         this.m12 = m12;
@@ -75,48 +77,38 @@ public struct Matrix3 :
         this.m32 = m32;
         this.m33 = m33;
 
-        this.dirty = true;
-        this.isIdentity = false;
+        dirty = true;
+        isIdentity = false;
     }
 
     /// <summary>
     /// Gets the zero matrix.
     /// </summary>
-    public static Matrix3 Zero
-    {
-        get
-        {
-            return new Matrix3(0.0, 0.0, 0.0,
-                               0.0, 0.0, 0.0,
-                               0.0, 0.0, 0.0)
+    public static Matrix3 Zero =>
+        new(0.0, 0.0, 0.0,
+                0.0, 0.0, 0.0,
+                0.0, 0.0, 0.0)
             { dirty = false, isIdentity = false };
-        }
-    }
 
     /// <summary>
     /// Gets the identity matrix.
     /// </summary>
-    public static Matrix3 Identity
-    {
-        get
-        {
-            return new Matrix3(1.0, 0.0, 0.0,
-                               0.0, 1.0, 0.0,
-                               0.0, 0.0, 1.0)
+    public static Matrix3 Identity =>
+        new(1.0, 0.0, 0.0,
+                0.0, 1.0, 0.0,
+                0.0, 0.0, 1.0)
             { dirty = false, isIdentity = true };
-        }
-    }
 
     /// <summary>
     /// Gets or sets the matrix element [0,0].
     /// </summary>
     public double M11
     {
-        get { return this.m11; }
+        get => m11;
         set
         {
-            this.m11 = value;
-            this.dirty = true;
+            m11 = value;
+            dirty = true;
         }
     }
 
@@ -125,11 +117,11 @@ public struct Matrix3 :
     /// </summary>
     public double M12
     {
-        get { return this.m12; }
+        get => m12;
         set
         {
-            this.m12 = value;
-            this.dirty = true;
+            m12 = value;
+            dirty = true;
         }
     }
 
@@ -138,11 +130,11 @@ public struct Matrix3 :
     /// </summary>
     public double M13
     {
-        get { return this.m13; }
+        get => m13;
         set
         {
-            this.m13 = value;
-            this.dirty = true;
+            m13 = value;
+            dirty = true;
         }
     }
 
@@ -151,11 +143,11 @@ public struct Matrix3 :
     /// </summary>
     public double M21
     {
-        get { return this.m21; }
+        get => m21;
         set
         {
-            this.m21 = value;
-            this.dirty = true;
+            m21 = value;
+            dirty = true;
         }
     }
 
@@ -164,11 +156,11 @@ public struct Matrix3 :
     /// </summary>
     public double M22
     {
-        get { return this.m22; }
+        get => m22;
         set
         {
-            this.m22 = value;
-            this.dirty = true;
+            m22 = value;
+            dirty = true;
         }
     }
 
@@ -177,11 +169,11 @@ public struct Matrix3 :
     /// </summary>
     public double M23
     {
-        get { return this.m23; }
+        get => m23;
         set
         {
-            this.m23 = value;
-            this.dirty = true;
+            m23 = value;
+            dirty = true;
         }
     }
 
@@ -190,11 +182,11 @@ public struct Matrix3 :
     /// </summary>
     public double M31
     {
-        get { return this.m31; }
+        get => m31;
         set
         {
-            this.m31 = value;
-            this.dirty = true;
+            m31 = value;
+            dirty = true;
         }
     }
 
@@ -203,11 +195,11 @@ public struct Matrix3 :
     /// </summary>
     public double M32
     {
-        get { return this.m32; }
+        get => m32;
         set
         {
-            this.m32 = value;
-            this.dirty = true;
+            m32 = value;
+            dirty = true;
         }
     }
 
@@ -216,11 +208,11 @@ public struct Matrix3 :
     /// </summary>
     public double M33
     {
-        get { return this.m33; }
+        get => m33;
         set
         {
-            this.m33 = value;
-            this.dirty = true;
+            m33 = value;
+            dirty = true;
         }
     }
 
@@ -232,49 +224,31 @@ public struct Matrix3 :
     {
         get
         {
-            switch (row)
+            return row switch
             {
-                case 0:
-                    switch (column)
-                    {
-                        case 0:
-                            return this.m11;
-                        case 1:
-                            return this.m12;
-                        case 2:
-                            return this.m13;
-                        default:
-                            throw new ArgumentOutOfRangeException(nameof(column));
-                    }
-                case 1:
-                    switch (column)
-                    {
-                        case 0:
-                            return this.m21;
-                        case 1:
-                            return this.m22;
-                        case 2:
-                            return this.m23;
-                        default:
-                            throw new ArgumentOutOfRangeException(nameof(column));
-                    }
-
-                case 2:
-                    switch (column)
-                    {
-                        case 0:
-                            return this.m31;
-                        case 1:
-                            return this.m32;
-                        case 2:
-                            return this.m33;
-                        default:
-                            throw new ArgumentOutOfRangeException(nameof(column));
-                    }
-
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(row));
-            }
+                0 => column switch
+                {
+                    0 => m11,
+                    1 => m12,
+                    2 => m13,
+                    _ => throw new ArgumentOutOfRangeException(nameof(column))
+                },
+                1 => column switch
+                {
+                    0 => m21,
+                    1 => m22,
+                    2 => m23,
+                    _ => throw new ArgumentOutOfRangeException(nameof(column))
+                },
+                2 => column switch
+                {
+                    0 => m31,
+                    1 => m32,
+                    2 => m33,
+                    _ => throw new ArgumentOutOfRangeException(nameof(column))
+                },
+                _ => throw new ArgumentOutOfRangeException(nameof(row))
+            };
         }
         set
         {
@@ -284,57 +258,61 @@ public struct Matrix3 :
                     switch (column)
                     {
                         case 0:
-                            this.m11 = value;
+                            m11 = value;
                             break;
                         case 1:
-                            this.m12 = value;
+                            m12 = value;
                             break;
                         case 2:
-                            this.m13 = value;
+                            m13 = value;
                             break;
                         default:
                             throw new ArgumentOutOfRangeException(nameof(column));
                     }
+
                     break;
 
                 case 1:
                     switch (column)
                     {
                         case 0:
-                            this.m21 = value;
+                            m21 = value;
                             break;
                         case 1:
-                            this.m22 = value;
+                            m22 = value;
                             break;
                         case 2:
-                            this.m23 = value;
+                            m23 = value;
                             break;
                         default:
                             throw new ArgumentOutOfRangeException(nameof(column));
                     }
+
                     break;
 
                 case 2:
                     switch (column)
                     {
                         case 0:
-                            this.m31 = value;
+                            m31 = value;
                             break;
                         case 1:
-                            this.m32 = value;
+                            m32 = value;
                             break;
                         case 2:
-                            this.m33 = value;
+                            m33 = value;
                             break;
                         default:
                             throw new ArgumentOutOfRangeException(nameof(column));
                     }
+
                     break;
 
                 default:
                     throw new ArgumentOutOfRangeException(nameof(row));
             }
-            this.dirty = true;
+
+            dirty = true;
         }
     }
 
@@ -342,72 +320,78 @@ public struct Matrix3 :
     /// Gets if the actual matrix is the identity.
     /// </summary>
     /// <remarks>
-    /// The checks to see if the matrix is the identity uses the MathHelper.Epsilon as a the threshold for testing values close to one and zero.
+    /// The checks to see if the matrix is the identity uses the MathHelper.Epsilon as the threshold for testing values close to one and zero.
     /// </remarks>
     public bool IsIdentity
     {
         get
         {
-            if (this.dirty)
+            if (dirty)
             {
-                this.dirty = false;
+                dirty = false;
 
                 // row 1
-                if (!MathHelper.IsOne(this.M11))
+                if (!MathHelper.IsOne(M11))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
-                if (!MathHelper.IsZero(this.M12))
+
+                if (!MathHelper.IsZero(M12))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
-                if (!MathHelper.IsZero(this.M13))
+
+                if (!MathHelper.IsZero(M13))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
 
                 // row 2
-                if (!MathHelper.IsZero(this.M21))
+                if (!MathHelper.IsZero(M21))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
-                if (!MathHelper.IsOne(this.M22))
+
+                if (!MathHelper.IsOne(M22))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
-                if (!MathHelper.IsZero(this.M23))
+
+                if (!MathHelper.IsZero(M23))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
 
                 // row 3
-                if (!MathHelper.IsZero(this.M31))
+                if (!MathHelper.IsZero(M31))
                 {
-                    this.isIdentity = false;
-                    return this.isIdentity;
-                }
-                if (!MathHelper.IsZero(this.M32))
-                {
-                    this.isIdentity = false;
-                    return this.isIdentity;
-                }
-                if (!MathHelper.IsOne(this.M33))
-                {
-                    this.isIdentity = false;
-                    return this.isIdentity;
+                    isIdentity = false;
+                    return isIdentity;
                 }
 
-                this.isIdentity = true;
-                return this.isIdentity;
+                if (!MathHelper.IsZero(M32))
+                {
+                    isIdentity = false;
+                    return isIdentity;
+                }
+
+                if (!MathHelper.IsOne(M33))
+                {
+                    isIdentity = false;
+                    return isIdentity;
+                }
+
+                isIdentity = true;
+                return isIdentity;
             }
 
-            return this.isIdentity;
+            return isIdentity;
 
             //if (this.dirty)
             //{
@@ -437,8 +421,8 @@ public struct Matrix3 :
     public static Matrix3 operator +(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13,
-                           a.M21 + b.M21, a.M22 + b.M22, a.M23 + b.M23,
-                           a.M31 + b.M31, a.M32 + b.M32, a.M33 + b.M33);
+            a.M21 + b.M21, a.M22 + b.M22, a.M23 + b.M23,
+            a.M31 + b.M31, a.M32 + b.M32, a.M33 + b.M33);
     }
 
     /// <summary>
@@ -450,8 +434,8 @@ public struct Matrix3 :
     public static Matrix3 Add(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13,
-                           a.M21 + b.M21, a.M22 + b.M22, a.M23 + b.M23,
-                           a.M31 + b.M31, a.M32 + b.M32, a.M33 + b.M33);
+            a.M21 + b.M21, a.M22 + b.M22, a.M23 + b.M23,
+            a.M31 + b.M31, a.M32 + b.M32, a.M33 + b.M33);
     }
 
     /// <summary>
@@ -463,8 +447,8 @@ public struct Matrix3 :
     public static Matrix3 operator -(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13,
-                           a.M21 - b.M21, a.M22 - b.M22, a.M23 - b.M23,
-                           a.M31 - b.M31, a.M32 - b.M32, a.M33 - b.M33);
+            a.M21 - b.M21, a.M22 - b.M22, a.M23 - b.M23,
+            a.M31 - b.M31, a.M32 - b.M32, a.M33 - b.M33);
     }
 
     /// <summary>
@@ -476,8 +460,8 @@ public struct Matrix3 :
     public static Matrix3 Subtract(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13,
-                           a.M21 - b.M21, a.M22 - b.M22, a.M23 - b.M23,
-                           a.M31 - b.M31, a.M32 - b.M32, a.M33 - b.M33);
+            a.M21 - b.M21, a.M22 - b.M22, a.M23 - b.M23,
+            a.M31 - b.M31, a.M32 - b.M32, a.M33 - b.M33);
     }
 
     /// <summary>
@@ -498,9 +482,12 @@ public struct Matrix3 :
             return a;
         }
 
-        return new Matrix3(a.M11 * b.M11 + a.M12 * b.M21 + a.M13 * b.M31, a.M11 * b.M12 + a.M12 * b.M22 + a.M13 * b.M32, a.M11 * b.M13 + a.M12 * b.M23 + a.M13 * b.M33,
-                           a.M21 * b.M11 + a.M22 * b.M21 + a.M23 * b.M31, a.M21 * b.M12 + a.M22 * b.M22 + a.M23 * b.M32, a.M21 * b.M13 + a.M22 * b.M23 + a.M23 * b.M33,
-                           a.M31 * b.M11 + a.M32 * b.M21 + a.M33 * b.M31, a.M31 * b.M12 + a.M32 * b.M22 + a.M33 * b.M32, a.M31 * b.M13 + a.M32 * b.M23 + a.M33 * b.M33);
+        return new Matrix3(a.M11 * b.M11 + a.M12 * b.M21 + a.M13 * b.M31, a.M11 * b.M12 + a.M12 * b.M22 + a.M13 * b.M32,
+            a.M11 * b.M13 + a.M12 * b.M23 + a.M13 * b.M33,
+            a.M21 * b.M11 + a.M22 * b.M21 + a.M23 * b.M31, a.M21 * b.M12 + a.M22 * b.M22 + a.M23 * b.M32,
+            a.M21 * b.M13 + a.M22 * b.M23 + a.M23 * b.M33,
+            a.M31 * b.M11 + a.M32 * b.M21 + a.M33 * b.M31, a.M31 * b.M12 + a.M32 * b.M22 + a.M33 * b.M32,
+            a.M31 * b.M13 + a.M32 * b.M23 + a.M33 * b.M33);
     }
 
     /// <summary>
@@ -521,9 +508,12 @@ public struct Matrix3 :
             return a;
         }
 
-        return new Matrix3(a.M11 * b.M11 + a.M12 * b.M21 + a.M13 * b.M31, a.M11 * b.M12 + a.M12 * b.M22 + a.M13 * b.M32, a.M11 * b.M13 + a.M12 * b.M23 + a.M13 * b.M33,
-                           a.M21 * b.M11 + a.M22 * b.M21 + a.M23 * b.M31, a.M21 * b.M12 + a.M22 * b.M22 + a.M23 * b.M32, a.M21 * b.M13 + a.M22 * b.M23 + a.M23 * b.M33,
-                           a.M31 * b.M11 + a.M32 * b.M21 + a.M33 * b.M31, a.M31 * b.M12 + a.M32 * b.M22 + a.M33 * b.M32, a.M31 * b.M13 + a.M32 * b.M23 + a.M33 * b.M33);
+        return new Matrix3(a.M11 * b.M11 + a.M12 * b.M21 + a.M13 * b.M31, a.M11 * b.M12 + a.M12 * b.M22 + a.M13 * b.M32,
+            a.M11 * b.M13 + a.M12 * b.M23 + a.M13 * b.M33,
+            a.M21 * b.M11 + a.M22 * b.M21 + a.M23 * b.M31, a.M21 * b.M12 + a.M22 * b.M22 + a.M23 * b.M32,
+            a.M21 * b.M13 + a.M22 * b.M23 + a.M23 * b.M33,
+            a.M31 * b.M11 + a.M32 * b.M21 + a.M33 * b.M31, a.M31 * b.M12 + a.M32 * b.M22 + a.M33 * b.M32,
+            a.M31 * b.M13 + a.M32 * b.M23 + a.M33 * b.M33);
     }
 
     /// <summary>
@@ -535,9 +525,11 @@ public struct Matrix3 :
     /// <remarks>Matrix3 adopts the convention of using column vectors.</remarks>
     public static Vector3 operator *(Matrix3 a, Vector3 u)
     {
-        return a.IsIdentity ? u : new Vector3(a.M11 * u.X + a.M12 * u.Y + a.M13 * u.Z,
-                                              a.M21 * u.X + a.M22 * u.Y + a.M23 * u.Z,
-                                              a.M31 * u.X + a.M32 * u.Y + a.M33 * u.Z);
+        return a.IsIdentity
+            ? u
+            : new Vector3(a.M11 * u.X + a.M12 * u.Y + a.M13 * u.Z,
+                a.M21 * u.X + a.M22 * u.Y + a.M23 * u.Z,
+                a.M31 * u.X + a.M32 * u.Y + a.M33 * u.Z);
     }
 
     /// <summary>
@@ -549,9 +541,11 @@ public struct Matrix3 :
     /// <remarks>Matrix3 adopts the convention of using column vectors.</remarks>
     public static Vector3 Multiply(Matrix3 a, Vector3 u)
     {
-        return a.IsIdentity ? u : new Vector3(a.M11 * u.X + a.M12 * u.Y + a.M13 * u.Z,
-                                              a.M21 * u.X + a.M22 * u.Y + a.M23 * u.Z,
-                                              a.M31 * u.X + a.M32 * u.Y + a.M33 * u.Z);
+        return a.IsIdentity
+            ? u
+            : new Vector3(a.M11 * u.X + a.M12 * u.Y + a.M13 * u.Z,
+                a.M21 * u.X + a.M22 * u.Y + a.M23 * u.Z,
+                a.M31 * u.X + a.M32 * u.Y + a.M33 * u.Z);
     }
 
     /// <summary>
@@ -563,8 +557,8 @@ public struct Matrix3 :
     public static Matrix3 operator *(Matrix3 m, double a)
     {
         return new Matrix3(m.M11 * a, m.M12 * a, m.M13 * a,
-                           m.M21 * a, m.M22 * a, m.M23 * a,
-                           m.M31 * a, m.M32 * a, m.M33 * a);
+            m.M21 * a, m.M22 * a, m.M23 * a,
+            m.M31 * a, m.M32 * a, m.M33 * a);
     }
 
     /// <summary>
@@ -576,8 +570,8 @@ public struct Matrix3 :
     public static Matrix3 Multiply(Matrix3 m, double a)
     {
         return new Matrix3(m.M11 * a, m.M12 * a, m.M13 * a,
-                           m.M21 * a, m.M22 * a, m.M23 * a,
-                           m.M31 * a, m.M32 * a, m.M33 * a);
+            m.M21 * a, m.M22 * a, m.M23 * a,
+            m.M31 * a, m.M32 * a, m.M33 * a);
     }
 
     /// <summary>
@@ -608,17 +602,17 @@ public struct Matrix3 :
     /// <returns>Determinant.</returns>
     public double Determinant()
     {
-        if (this.IsIdentity)
+        if (IsIdentity)
         {
             return 1.0;
         }
 
-        return this.m11 * this.m22 * this.m33 +
-               this.m12 * this.m23 * this.m31 +
-               this.m13 * this.m21 * this.m32 -
-               this.m13 * this.m22 * this.m31 -
-               this.m11 * this.m23 * this.m32 -
-               this.m12 * this.m21 * this.m33;
+        return m11 * m22 * m33 +
+               m12 * m23 * m31 +
+               m13 * m21 * m32 -
+               m13 * m22 * m31 -
+               m11 * m23 * m32 -
+               m12 * m21 * m33;
     }
 
     /// <summary>
@@ -627,12 +621,12 @@ public struct Matrix3 :
     /// <returns>Inverse Matrix3.</returns>
     public Matrix3 Inverse()
     {
-        if (this.IsIdentity)
+        if (IsIdentity)
         {
             return Identity;
         }
 
-        double det = this.Determinant();
+        double det = Determinant();
         if (MathHelper.IsZero(det))
         {
             throw new ArithmeticException("The matrix is not invertible.");
@@ -641,15 +635,15 @@ public struct Matrix3 :
         det = 1 / det;
 
         return new Matrix3(
-            det * (this.m22 * this.m33 - this.m23 * this.m32),
-            det * (this.m13 * this.m32 - this.m12 * this.m33),
-            det * (this.m12 * this.m23 - this.m13 * this.m22),
-            det * (this.m23 * this.m31 - this.m21 * this.m33),
-            det * (this.m11 * this.m33 - this.m13 * this.m31),
-            det * (this.m13 * this.m21 - this.m11 * this.m23),
-            det * (this.m21 * this.m32 - this.m22 * this.m31),
-            det * (this.m12 * this.m31 - this.m11 * this.m32),
-            det * (this.m11 * this.m22 - this.m12 * this.m21));
+            det * (m22 * m33 - m23 * m32),
+            det * (m13 * m32 - m12 * m33),
+            det * (m12 * m23 - m13 * m22),
+            det * (m23 * m31 - m21 * m33),
+            det * (m11 * m33 - m13 * m31),
+            det * (m13 * m21 - m11 * m23),
+            det * (m21 * m32 - m22 * m31),
+            det * (m12 * m31 - m11 * m32),
+            det * (m11 * m22 - m12 * m21));
     }
 
     /// <summary>
@@ -658,9 +652,11 @@ public struct Matrix3 :
     /// <returns>Transpose matrix.</returns>
     public Matrix3 Transpose()
     {
-        return this.IsIdentity ? Identity : new Matrix3(this.m11, this.m21, this.m31,
-                                                        this.m12, this.m22, this.m32,
-                                                        this.m13, this.m23, this.m33);
+        return IsIdentity
+            ? Identity
+            : new Matrix3(m11, m21, m31,
+                m12, m22, m32,
+                m13, m23, m33);
     }
 
     /// <summary>
@@ -674,8 +670,8 @@ public struct Matrix3 :
         double cos = Math.Cos(angle);
         double sin = Math.Sin(angle);
         return new Matrix3(1.0, 0.0, 0.0,
-                           0.0, cos, -sin,
-                           0.0, sin, cos);
+            0.0, cos, -sin,
+            0.0, sin, cos);
     }
 
     /// <summary>
@@ -689,8 +685,8 @@ public struct Matrix3 :
         double cos = Math.Cos(angle);
         double sin = Math.Sin(angle);
         return new Matrix3(cos, 0.0, sin,
-                           0.0, 1.0, 0.0,
-                           -sin, 0.0, cos);
+            0.0, 1.0, 0.0,
+            -sin, 0.0, cos);
     }
 
     /// <summary>
@@ -704,8 +700,8 @@ public struct Matrix3 :
         double cos = Math.Cos(angle);
         double sin = Math.Sin(angle);
         return new Matrix3(cos, -sin, 0.0,
-                           sin, cos, 0.0,
-                           0.0, 0.0, 1.0);
+            sin, cos, 0.0,
+            0.0, 0.0, 1.0);
     }
 
     /// <summary>
@@ -738,8 +734,8 @@ public struct Matrix3 :
     public static Matrix3 Scale(double x, double y, double z)
     {
         return new Matrix3(x, 0.0, 0.0,
-                           0.0, y, 0.0,
-                           0.0, 0.0, z);
+            0.0, y, 0.0,
+            0.0, 0.0, z);
     }
 
     /// <summary>
@@ -755,8 +751,8 @@ public struct Matrix3 :
         double b = n.Y;
         double c = n.Z;
         return new Matrix3(1.0 - 2.0 * a * a, -2.0 * a * b, -2.0 * a * c,
-                           -2.0 * a * b, 1.0 - 2.0 * b * b, -2.0 * b * c,
-                           -2.0 * a * c, -2.0 * b * c, 1.0 - 2.0 * c * c);
+            -2.0 * a * b, 1.0 - 2.0 * b * b, -2.0 * b * c,
+            -2.0 * a * c, -2.0 * b * c, 1.0 - 2.0 * c * c);
     }
 
     /// <summary>
@@ -789,7 +785,7 @@ public struct Matrix3 :
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix3 other)
     {
-        return this.Equals(other, MathHelper.Epsilon);
+        return Equals(other, MathHelper.Epsilon);
     }
 
     /// <summary>
@@ -801,15 +797,15 @@ public struct Matrix3 :
     public bool Equals(Matrix3 obj, double threshold)
     {
         return
-            MathHelper.IsEqual(obj.M11, this.M11, threshold) &&
-            MathHelper.IsEqual(obj.M12, this.M12, threshold) &&
-            MathHelper.IsEqual(obj.M13, this.M13, threshold) &&
-            MathHelper.IsEqual(obj.M21, this.M21, threshold) &&
-            MathHelper.IsEqual(obj.M22, this.M22, threshold) &&
-            MathHelper.IsEqual(obj.M23, this.M23, threshold) &&
-            MathHelper.IsEqual(obj.M31, this.M31, threshold) &&
-            MathHelper.IsEqual(obj.M32, this.M32, threshold) &&
-            MathHelper.IsEqual(obj.M33, this.M33, threshold);
+            MathHelper.IsEqual(obj.M11, M11, threshold) &&
+            MathHelper.IsEqual(obj.M12, M12, threshold) &&
+            MathHelper.IsEqual(obj.M13, M13, threshold) &&
+            MathHelper.IsEqual(obj.M21, M21, threshold) &&
+            MathHelper.IsEqual(obj.M22, M22, threshold) &&
+            MathHelper.IsEqual(obj.M23, M23, threshold) &&
+            MathHelper.IsEqual(obj.M31, M31, threshold) &&
+            MathHelper.IsEqual(obj.M32, M32, threshold) &&
+            MathHelper.IsEqual(obj.M33, M33, threshold);
     }
 
     /// <summary>
@@ -821,8 +817,9 @@ public struct Matrix3 :
     {
         if (obj is Matrix3 matrix)
         {
-            return this.Equals(matrix);
+            return Equals(matrix);
         }
+
         return false;
     }
 
@@ -833,9 +830,9 @@ public struct Matrix3 :
     public override int GetHashCode()
     {
         return
-            this.M11.GetHashCode() ^ this.M12.GetHashCode() ^ this.M13.GetHashCode() ^
-            this.M21.GetHashCode() ^ this.M22.GetHashCode() ^ this.M23.GetHashCode() ^
-            this.M31.GetHashCode() ^ this.M32.GetHashCode() ^ this.M33.GetHashCode();
+            M11.GetHashCode() ^ M12.GetHashCode() ^ M13.GetHashCode() ^
+            M21.GetHashCode() ^ M22.GetHashCode() ^ M23.GetHashCode() ^
+            M31.GetHashCode() ^ M32.GetHashCode() ^ M33.GetHashCode();
     }
 
     /// <summary>
@@ -845,10 +842,10 @@ public struct Matrix3 :
     public override string ToString()
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
-        StringBuilder s = new StringBuilder();
-        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, this.m11, this.m12, this.m13, separator));
-        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, this.m21, this.m22, this.m23, separator));
-        s.Append(string.Format("|{0}{3} {1}{3} {2}|", this.m31, this.m32, this.m33, separator));
+        StringBuilder s = new();
+        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, m11, m12, m13, separator));
+        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, m21, m22, m23, separator));
+        s.Append(string.Format("|{0}{3} {1}{3} {2}|", m31, m32, m33, separator));
         return s.ToString();
     }
 
@@ -860,10 +857,13 @@ public struct Matrix3 :
     public string ToString(IFormatProvider provider)
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
-        StringBuilder s = new StringBuilder();
-        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, this.m11.ToString(provider), this.m12.ToString(provider), this.m13.ToString(provider), separator));
-        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, this.m21.ToString(provider), this.m22.ToString(provider), this.m23.ToString(provider), separator));
-        s.Append(string.Format("|{0}{3} {1}{3} {2}|", this.m31.ToString(provider), this.m32.ToString(provider), this.m33.ToString(provider), separator));
+        StringBuilder s = new();
+        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, m11.ToString(provider),
+            m12.ToString(provider), m13.ToString(provider), separator));
+        s.Append(string.Format("|{0}{3} {1}{3} {2}|" + Environment.NewLine, m21.ToString(provider),
+            m22.ToString(provider), m23.ToString(provider), separator));
+        s.Append(string.Format("|{0}{3} {1}{3} {2}|", m31.ToString(provider), m32.ToString(provider),
+            m33.ToString(provider), separator));
         return s.ToString();
     }
 }

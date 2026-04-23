@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -44,8 +46,6 @@ public class LayerState :
 
     private string description;
     private string currentLayer;
-    private bool paperSpace;
-    private readonly ObservableDictionary<string, LayerStateProperties> properties;
 
     /// <summary>
     /// Initializes a new instance of the <c>LayerState</c> class.
@@ -64,12 +64,12 @@ public class LayerState :
     public LayerState(string name, IEnumerable<Layer> layers)
         : base(name, DxfObjectCode.LayerStates, true)
     {
-        this.description = string.Empty;
-        this.currentLayer = Layer.DefaultName;
-        this.paperSpace = false;
+        description = string.Empty;
+        currentLayer = Layer.DefaultName;
+        PaperSpace = false;
 
-        this.properties = new ObservableDictionary<string, LayerStateProperties>();
-        this.properties.BeforeAddItem += this.Properties_BeforeAddItem;
+        Properties = new ObservableDictionary<string, LayerStateProperties>();
+        Properties.BeforeAddItem += Properties_BeforeAddItem;
 
         if (layers == null)
         {
@@ -78,8 +78,8 @@ public class LayerState :
 
         foreach (Layer layer in layers)
         {
-            LayerStateProperties prop = new LayerStateProperties(layer);
-            this.properties.Add(prop.Name, prop);
+            LayerStateProperties prop = new(layer);
+            Properties.Add(prop.Name, prop);
         }
     }
 
@@ -88,8 +88,8 @@ public class LayerState :
     /// </summary>
     public string Description
     {
-        get { return this.description; }
-        set { this.description = string.IsNullOrEmpty(value) ? string.Empty : value; }
+        get => description;
+        set => description = string.IsNullOrEmpty(value) ? string.Empty : value;
     }
 
     /// <summary>
@@ -97,7 +97,7 @@ public class LayerState :
     /// </summary>
     public string CurrentLayer
     {
-        get { return this.currentLayer; }
+        get => currentLayer;
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -105,41 +105,37 @@ public class LayerState :
                 throw new ArgumentNullException(nameof(value));
             }
 
-            if (this.Owner != null)
+            if (Owner != null)
             {
-                if (!this.Owner.Owner.Layers.Contains(value))
+                if (!Owner.Owner.Layers.Contains(value))
                 {
-                    throw new ArgumentException("The value cannot be set as the current layer. It does not exist in the document owner of this layer state.", nameof(value));
+                    throw new ArgumentException(
+                        "The value cannot be set as the current layer. It does not exist in the document owner of this layer state.",
+                        nameof(value));
                 }
             }
-            this.currentLayer = value;
+
+            currentLayer = value;
         }
     }
 
     /// <summary>
     /// Gets or sets if the layer state belongs to a paper space layout.
     /// </summary>
-    public bool PaperSpace
-    {
-        get { return this.paperSpace; }
-        set { this.paperSpace = value; }
-    }
+    public bool PaperSpace { get; set; }
 
     /// <summary>
     /// Gets the list of layer state properties.
     /// </summary>
-    public ObservableDictionary<string, LayerStateProperties> Properties
-    {
-        get { return this.properties; }
-    }
+    public ObservableDictionary<string, LayerStateProperties> Properties { get; }
 
     /// <summary>
     /// Gets the owner of the actual layer state.
     /// </summary>
     public new LayerStateManager Owner
     {
-        get { return (LayerStateManager)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (LayerStateManager)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -200,7 +196,7 @@ public class LayerState :
             throw new ArgumentNullException(nameof(ls));
         }
 
-        TextCodeValueWriter chunk = new TextCodeValueWriter(new StreamWriter(stream));
+        TextCodeValueWriter chunk = new(new StreamWriter(stream));
 
         chunk.Write(0, LayerStateDictionary);
         chunk.Write(0, LayerStateName);
@@ -225,6 +221,7 @@ public class LayerState :
                 chunk.Write(92, AciColor.ToTrueColor(lp.Color));
             }
         }
+
         chunk.Flush();
     }
 
@@ -235,7 +232,7 @@ public class LayerState :
             throw new ArgumentNullException(nameof(stream));
         }
 
-        TextCodeValueReader chunk = new TextCodeValueReader(new StreamReader(stream, Encoding.UTF8, true));
+        TextCodeValueReader chunk = new(new StreamReader(stream, Encoding.UTF8, true));
 
         chunk.Next();
         if (chunk.Code == 0)
@@ -249,6 +246,7 @@ public class LayerState :
         {
             throw new Exception("File not valid.");
         }
+
         chunk.Next();
         return ReadLayerState(chunk);
     }
@@ -259,7 +257,7 @@ public class LayerState :
         string description = string.Empty;
         string currentLayer = Layer.DefaultName;
         bool paperSpace = false;
-        List<LayerStateProperties> layerProperties = new List<LayerStateProperties>();
+        List<LayerStateProperties> layerProperties = [];
 
         if (chunk.Code == 0)
         {
@@ -272,6 +270,7 @@ public class LayerState :
         {
             throw new Exception("File not valid.");
         }
+
         chunk.Next();
 
         while (chunk.Code != 0)
@@ -306,7 +305,7 @@ public class LayerState :
             }
         }
 
-        LayerState states = new LayerState(name)
+        LayerState states = new(name)
         {
             Description = description,
             CurrentLayer = currentLayer,
@@ -331,7 +330,7 @@ public class LayerState :
         //string plotStyle = string.Empty;
         AciColor color = AciColor.Default;
         Lineweight lineweight = Lineweight.Default;
-        Transparency transparency = new Transparency(0);
+        Transparency transparency = new(0);
 
         string name = chunk.ReadString();
         chunk.Next();
@@ -380,7 +379,7 @@ public class LayerState :
             return null;
         }
 
-        LayerStateProperties properties = new LayerStateProperties(name)
+        LayerStateProperties properties = new(name)
         {
             Flags = flags,
             Color = color,
@@ -405,7 +404,7 @@ public class LayerState :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -420,12 +419,12 @@ public class LayerState :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        if (this.Owner == null)
+        if (Owner == null)
         {
             return null;
         }
 
-        return this.Owner.GetReferences(this.Name);
+        return Owner.GetReferences(Name);
     } // TODO: Check this
 
     /// <summary>
@@ -435,13 +434,13 @@ public class LayerState :
     /// <returns>A new LayerState that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        LayerState ls = new LayerState(newName)
+        LayerState ls = new(newName)
         {
-            Description = this.description,
-            CurrentLayer = this.currentLayer
+            Description = description,
+            CurrentLayer = currentLayer
         };
 
-        foreach (LayerStateProperties item in this.properties.Values)
+        foreach (LayerStateProperties item in Properties.Values)
         {
             LayerStateProperties lp = (LayerStateProperties)item.Clone();
             ls.Properties.Add(lp.Name, lp);
@@ -456,18 +455,19 @@ public class LayerState :
     /// <returns>A new LayerState that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 
-    private void Properties_BeforeAddItem(ObservableDictionary<string, LayerStateProperties> sender, ObservableDictionaryEventArgs<string, LayerStateProperties> e)
+    private void Properties_BeforeAddItem(ObservableDictionary<string, LayerStateProperties> sender,
+        ObservableDictionaryEventArgs<string, LayerStateProperties> e)
     {
         if (e.Item.Value == null)
         {
             e.Cancel = true;
         }
-        else if (this.Owner != null)
+        else if (Owner != null)
         {
-            DxfDocument doc = this.Owner.Owner;
+            DxfDocument doc = Owner.Owner;
             if (!doc.Layers.Contains(e.Item.Key))
             {
                 e.Cancel = true;

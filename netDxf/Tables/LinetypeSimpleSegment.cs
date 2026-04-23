@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf.Tables;
@@ -52,6 +54,6 @@ public class LinetypeSimpleSegment :
     /// <returns>A new <c>LinetypeSimpleSegment</c> that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return new LinetypeSimpleSegment(this.Length);
+        return new LinetypeSimpleSegment(Length);
     }
 }

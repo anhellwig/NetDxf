@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,19 +38,16 @@ public class HatchPatternLineDefinition :
     ICloneable
 {
     private double angle;
-    private Vector2 origin;
-    private Vector2 delta;
-    private readonly List<double> dashPattern;
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchPatternLineDefinition</c> class.
     /// </summary>
     public HatchPatternLineDefinition()
     {
-        this.angle = 0.0;
-        this.origin = Vector2.Zero;
-        this.delta = Vector2.Zero;
-        this.dashPattern = new List<double>();
+        angle = 0.0;
+        Origin = Vector2.Zero;
+        Delta = Vector2.Zero;
+        DashPattern = [];
     }
 
     /// <summary>
@@ -56,18 +55,14 @@ public class HatchPatternLineDefinition :
     /// </summary>
     public double Angle
     {
-        get { return this.angle; }
-        set { this.angle = MathHelper.NormalizeAngle(value); }
+        get => angle;
+        set => angle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
     /// Gets or sets the origin of the line.
     /// </summary>
-    public Vector2 Origin
-    {
-        get { return this.origin; }
-        set { this.origin = value; }
-    }
+    public Vector2 Origin { get; set; }
 
     /// <summary>
     /// Gets or sets the local displacements between lines of the same family.
@@ -76,11 +71,7 @@ public class HatchPatternLineDefinition :
     /// The Delta.X value indicates the displacement between members of the family in the direction of the line. It is used only for dashed lines.
     /// The Delta.Y value indicates the spacing between members of the family; that is, it is measured perpendicular to the lines. 
     /// </remarks>
-    public Vector2 Delta
-    {
-        get { return this.delta; }
-        set { this.delta = value; }
-    }
+    public Vector2 Delta { get; set; }
 
     /// <summary>
     /// Gets he dash pattern of the line it is equivalent as the segments of a <see cref="Linetype">Linetype</see>.
@@ -88,10 +79,7 @@ public class HatchPatternLineDefinition :
     /// <remarks>
     /// Positive values means solid segments and negative values means spaces (one entry per element).
     /// </remarks>
-    public List<double> DashPattern
-    {
-        get { return this.dashPattern; }
-    }
+    public List<double> DashPattern { get; }
 
     /// <summary>
     /// Creates a new HatchPatternLineDefinition that is a copy of the current instance.
@@ -99,14 +87,14 @@ public class HatchPatternLineDefinition :
     /// <returns>A new HatchPatternLineDefinition that is a copy of this instance.</returns>
     public object Clone()
     {
-        HatchPatternLineDefinition copy = new HatchPatternLineDefinition
+        HatchPatternLineDefinition copy = new()
         {
-            Angle = this.angle,
-            Origin = this.origin,
-            Delta = this.delta,
+            Angle = angle,
+            Origin = Origin,
+            Delta = Delta,
         };
 
-        foreach (double dash in this.dashPattern)
+        foreach (double dash in DashPattern)
             copy.DashPattern.Add(dash);
 
         return copy;

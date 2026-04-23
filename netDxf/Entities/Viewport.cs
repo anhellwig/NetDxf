@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -45,9 +47,8 @@ public class Viewport :
 
     protected virtual void OnClippingBoundaryAddedEvent(EntityObject item)
     {
-        ClippingBoundaryAddedEventHandler ae = this.ClippingBoundaryAdded;
-        if (ae != null)
-            ae(this, new EntityChangeEventArgs(item));
+        ClippingBoundaryAddedEventHandler ae = ClippingBoundaryAdded;
+        ae?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
     public delegate void ClippingBoundaryRemovedEventHandler(Viewport sender, EntityChangeEventArgs e);
@@ -56,35 +57,12 @@ public class Viewport :
 
     protected virtual void OnClippingBoundaryRemovedEvent(EntityObject item)
     {
-        ClippingBoundaryRemovedEventHandler ae = this.ClippingBoundaryRemoved;
-        if (ae != null)
-            ae(this, new EntityChangeEventArgs(item));
+        ClippingBoundaryRemovedEventHandler ae = ClippingBoundaryRemoved;
+        ae?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
     private Vector3 center;
-    private double width;
-    private double height;
     private short stacking;
-    private short id;
-    private Vector2 viewCenter;
-    private Vector2 snapBase;
-    private Vector2 snapSpacing;
-    private Vector2 gridSpacing;
-    private Vector3 viewDirection;
-    private Vector3 viewTarget;
-    private double lensLength;
-    private double frontClipPlane;
-    private double backClipPlane;
-    private double viewHeight;
-    private double snapAngle;
-    private double twistAngle;
-    private short circleZoomPercent;
-    private ViewportStatusFlags status;
-    private readonly ObservableCollection<Layer> frozenLayers;
-    private Vector3 ucsOrigin;
-    private Vector3 ucsXAxis;
-    private Vector3 ucsYAxis;
-    private double elevation;
     private EntityObject boundary;
 
     /// <summary>
@@ -93,64 +71,65 @@ public class Viewport :
     public Viewport()
         : this(2)
     {
-        this.status |= ViewportStatusFlags.GridMode;
+        Status |= ViewportStatusFlags.GridMode;
     }
 
     public Viewport(Vector2 bottomLeftCorner, Vector2 topRightCorner)
         : this(2)
     {
-        this.center = new Vector3((topRightCorner.X + bottomLeftCorner.X) * 0.5, (topRightCorner.Y + bottomLeftCorner.Y) * 0.5, 0);
-        this.width = (topRightCorner.X - bottomLeftCorner.X) * 0.5;
-        this.height = (topRightCorner.Y - bottomLeftCorner.Y) * 0.5;
+        center = new Vector3((topRightCorner.X + bottomLeftCorner.X) * 0.5,
+            (topRightCorner.Y + bottomLeftCorner.Y) * 0.5, 0);
+        Width = (topRightCorner.X - bottomLeftCorner.X) * 0.5;
+        Height = (topRightCorner.Y - bottomLeftCorner.Y) * 0.5;
     }
 
     public Viewport(Vector2 center, double width, double height)
         : this(2)
     {
         this.center = new Vector3(center.X, center.Y, 0.0);
-        this.width = width;
-        this.height = height;
+        Width = width;
+        Height = height;
     }
 
     public Viewport(EntityObject clippingBoundary)
         : this(2)
     {
-        this.ClippingBoundary = clippingBoundary;
+        ClippingBoundary = clippingBoundary;
     }
 
     internal Viewport(short id)
         : base(EntityType.Viewport, DxfObjectCode.Viewport)
     {
-        this.center = Vector3.Zero;
-        this.width = 297;
-        this.height = 210;
-        this.stacking = id;
-        this.id = id;
-        this.viewCenter = Vector2.Zero;
-        this.snapBase = Vector2.Zero;
-        this.snapSpacing = new Vector2(10.0);
-        this.gridSpacing = new Vector2(10.0);
-        this.viewDirection = Vector3.UnitZ;
-        this.viewTarget = Vector3.Zero;
-        this.lensLength = 50.0;
-        this.frontClipPlane = 0.0;
-        this.backClipPlane = 0.0;
-        this.viewHeight = 250;
-        this.snapAngle = 0.0;
-        this.twistAngle = 0.0;
-        this.circleZoomPercent = 1000;
-        this.status = ViewportStatusFlags.AdaptiveGridDisplay |
-                      ViewportStatusFlags.DisplayGridBeyondDrawingLimits |
-                      ViewportStatusFlags.CurrentlyAlwaysEnabled |
-                      ViewportStatusFlags.UcsIconVisibility |
-                      ViewportStatusFlags.GridMode;
-        this.frozenLayers = new ObservableCollection<Layer>();
-        this.frozenLayers.BeforeAddItem += this.FrozenLayers_BeforeAddItem;
-        this.ucsOrigin = Vector3.Zero;
-        this.ucsXAxis = Vector3.UnitX;
-        this.ucsYAxis = Vector3.UnitY;
-        this.elevation = 0.0;
-        this.boundary = null;
+        center = Vector3.Zero;
+        Width = 297;
+        Height = 210;
+        stacking = id;
+        Id = id;
+        ViewCenter = Vector2.Zero;
+        SnapBase = Vector2.Zero;
+        SnapSpacing = new Vector2(10.0);
+        GridSpacing = new Vector2(10.0);
+        ViewDirection = Vector3.UnitZ;
+        ViewTarget = Vector3.Zero;
+        LensLength = 50.0;
+        FrontClipPlane = 0.0;
+        BackClipPlane = 0.0;
+        ViewHeight = 250;
+        SnapAngle = 0.0;
+        TwistAngle = 0.0;
+        CircleZoomPercent = 1000;
+        Status = ViewportStatusFlags.AdaptiveGridDisplay |
+                 ViewportStatusFlags.DisplayGridBeyondDrawingLimits |
+                 ViewportStatusFlags.CurrentlyAlwaysEnabled |
+                 ViewportStatusFlags.UcsIconVisibility |
+                 ViewportStatusFlags.GridMode;
+        FrozenLayers = [];
+        FrozenLayers.BeforeAddItem += FrozenLayers_BeforeAddItem;
+        UcsOrigin = Vector3.Zero;
+        UcsXAxis = Vector3.UnitX;
+        UcsYAxis = Vector3.UnitY;
+        Elevation = 0.0;
+        boundary = null;
     }
 
     /// <summary>
@@ -158,27 +137,19 @@ public class Viewport :
     /// </summary>
     public Vector3 Center
     {
-        get { return this.center; }
-        set { this.center = value; }
+        get => center;
+        set => center = value;
     }
 
     /// <summary>
     /// Gets or sets the width in paper space units.
     /// </summary>
-    public double Width
-    {
-        get { return this.width; }
-        set { this.width = value; }
-    }
+    public double Width { get; set; }
 
     /// <summary>
     /// Gets or sets the height in paper space units.
     /// </summary>
-    public double Height
-    {
-        get { return this.height; }
-        set { this.height = value; }
-    }
+    public double Height { get; set; }
 
     /// <summary>
     /// Viewport status field:<br />
@@ -189,142 +160,87 @@ public class Viewport :
     /// </summary>
     public short Stacking
     {
-        get { return this.stacking; }
+        get => stacking;
         set
         {
             if (value < -1)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), "The stacking value must be greater than -1.");
             }
-            this.stacking = value;
+
+            stacking = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the viewport ID.
     /// </summary>
-    internal short Id
-    {
-        get { return this.id; }
-        set { this.id = value; }
-    }
+    internal short Id { get; set; }
 
     /// <summary>
     /// Gets or sets the view center point (in DCS).
     /// </summary>
-    public Vector2 ViewCenter
-    {
-        get { return this.viewCenter; }
-        set { this.viewCenter = value; }
-    }
+    public Vector2 ViewCenter { get; set; }
 
     /// <summary>
     /// Gets or sets the snap base point.
     /// </summary>
-    public Vector2 SnapBase
-    {
-        get { return this.snapBase; }
-        set { this.snapBase = value; }
-    }
+    public Vector2 SnapBase { get; set; }
 
     /// <summary>
     /// Gets or sets the snap spacing.
     /// </summary>
-    public Vector2 SnapSpacing
-    {
-        get { return this.snapSpacing; }
-        set { this.snapSpacing = value; }
-    }
+    public Vector2 SnapSpacing { get; set; }
 
     /// <summary>
     /// Gets or sets the grid spacing.
     /// </summary>
-    public Vector2 GridSpacing
-    {
-        get { return this.gridSpacing; }
-        set { this.gridSpacing = value; }
-    }
+    public Vector2 GridSpacing { get; set; }
 
     /// <summary>
     /// Gets or sets the view direction vector (in WCS).
     /// </summary>
-    public Vector3 ViewDirection
-    {
-        get { return this.viewDirection; }
-        set { this.viewDirection = value; }
-    }
+    public Vector3 ViewDirection { get; set; }
 
     /// <summary>
     /// Gets or sets the view target point (in WCS).
     /// </summary>
-    public Vector3 ViewTarget
-    {
-        get { return this.viewTarget; }
-        set { this.viewTarget = value; }
-    }
+    public Vector3 ViewTarget { get; set; }
 
     /// <summary>
     /// Gets or sets the perspective lens length.
     /// </summary>
-    public double LensLength
-    {
-        get { return this.lensLength; }
-        set { this.lensLength = value; }
-    }
+    public double LensLength { get; set; }
 
     /// <summary>
     /// Gets or sets the front clip plane Z value.
     /// </summary>
-    public double FrontClipPlane
-    {
-        get { return this.frontClipPlane; }
-        set { this.frontClipPlane = value; }
-    }
+    public double FrontClipPlane { get; set; }
 
     /// <summary>
     /// Gets or sets the back clip plane Z value.
     /// </summary>
-    public double BackClipPlane
-    {
-        get { return this.backClipPlane; }
-        set { this.backClipPlane = value; }
-    }
+    public double BackClipPlane { get; set; }
 
     /// <summary>
     /// Gets or sets the view height (in model space units).
     /// </summary>
-    public double ViewHeight
-    {
-        get { return this.viewHeight; }
-        set { this.viewHeight = value; }
-    }
+    public double ViewHeight { get; set; }
 
     /// <summary>
     /// Gets or sets the snap angle.
     /// </summary>
-    public double SnapAngle
-    {
-        get { return this.snapAngle; }
-        set { this.snapAngle = value; }
-    }
+    public double SnapAngle { get; set; }
 
     /// <summary>
     /// Gets or sets the view twist angle.
     /// </summary>
-    public double TwistAngle
-    {
-        get { return this.twistAngle; }
-        set { this.twistAngle = value; }
-    }
+    public double TwistAngle { get; set; }
 
     /// <summary>
     /// Gets or sets the circle zoom percent.
     /// </summary>
-    public short CircleZoomPercent
-    {
-        get { return this.circleZoomPercent; }
-        set { this.circleZoomPercent = value; }
-    }
+    public short CircleZoomPercent { get; set; }
 
     /// <summary>
     /// Gets the list of layers that are frozen in this viewport.
@@ -333,55 +249,32 @@ public class Viewport :
     /// The FrozenLayers list cannot contain null items and layers that belong to different documents.
     /// Even if duplicate items should not cause any problems, it is not allowed to have two layers with the same name in the list.
     /// </remarks>
-    public ObservableCollection<Layer> FrozenLayers
-    {
-        get { return this.frozenLayers; }
-    }
+    public ObservableCollection<Layer> FrozenLayers { get; }
 
     /// <summary>
     /// Gets or sets the <see cref="ViewportStatusFlags">viewport status flags</see>:
     /// </summary>
-    public ViewportStatusFlags Status
-    {
-        get { return this.status; }
-        set { this.status = value; }
-    }
+    public ViewportStatusFlags Status { get; set; }
 
     /// <summary>
     /// Gets or sets the UCS origin.
     /// </summary>
-    public Vector3 UcsOrigin
-    {
-        get { return this.ucsOrigin; }
-        set { this.ucsOrigin = value; }
-    }
+    public Vector3 UcsOrigin { get; set; }
 
     /// <summary>
     /// Gets or sets the UCS X axis.
     /// </summary>
-    public Vector3 UcsXAxis
-    {
-        get { return this.ucsXAxis; }
-        set { this.ucsXAxis = value; }
-    }
+    public Vector3 UcsXAxis { get; set; }
 
     /// <summary>
     /// Gets or sets the UCS Y axis.
     /// </summary>
-    public Vector3 UcsYAxis
-    {
-        get { return this.ucsYAxis; }
-        set { this.ucsYAxis = value; }
-    }
+    public Vector3 UcsYAxis { get; set; }
 
     /// <summary>
     /// Gets or sets the elevation.
     /// </summary>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Entity that serves as the viewport clipping boundary (only present if viewport is non-rectangular).
@@ -396,7 +289,7 @@ public class Viewport :
     /// </remarks>
     public EntityObject ClippingBoundary
     {
-        get { return this.boundary; }
+        get => boundary;
         set
         {
             if (value != null)
@@ -410,63 +303,68 @@ public class Viewport :
                         break;
                     case EntityType.Ellipse:
                         Ellipse ellipse = (Ellipse)value;
-                        abbr = new BoundingRectangle(new Vector2(ellipse.Center.X, ellipse.Center.Y), ellipse.MajorAxis, ellipse.MinorAxis, ellipse.Rotation);
+                        abbr = new BoundingRectangle(new Vector2(ellipse.Center.X, ellipse.Center.Y), ellipse.MajorAxis,
+                            ellipse.MinorAxis, ellipse.Rotation);
                         break;
                     case EntityType.Polyline2D:
                         Polyline2D poly2D = (Polyline2D)value;
-                        abbr = new BoundingRectangle(poly2D.PolygonalVertexes(6, MathHelper.Epsilon, MathHelper.Epsilon));
+                        abbr = new BoundingRectangle(
+                            poly2D.PolygonalVertexes(6, MathHelper.Epsilon, MathHelper.Epsilon));
                         break;
                     case EntityType.Polyline3D:
                         Polyline3D poly3D = (Polyline3D)value;
-                        List<Vector2> pPoints = new List<Vector2>();
+                        List<Vector2> pPoints = [];
                         foreach (Vector3 point in poly3D.Vertexes)
                         {
                             pPoints.Add(new Vector2(point.X, point.Y));
                         }
+
                         abbr = new BoundingRectangle(pPoints);
                         break;
                     case EntityType.Spline:
                         Spline spline = (Spline)value;
-                        List<Vector2> sPoints = new List<Vector2>();
+                        List<Vector2> sPoints = [];
                         foreach (Vector3 point in spline.ControlPoints)
                         {
                             sPoints.Add(new Vector2(point.X, point.Y));
                         }
+
                         abbr = new BoundingRectangle(sPoints);
                         break;
                     default:
-                        throw new ArgumentException("Only lightweight polylines, polylines, circles, ellipses and splines are allowed as a viewport clipping boundary.");
+                        throw new ArgumentException(
+                            "Only lightweight polylines, polylines, circles, ellipses and splines are allowed as a viewport clipping boundary.");
                 }
 
-                this.width = abbr.Width;
-                this.height = abbr.Height;
-                this.center = new Vector3(abbr.Center.X, abbr.Center.Y, 0.0);
-                this.status |= ViewportStatusFlags.NonRectangularClipping;
+                Width = abbr.Width;
+                Height = abbr.Height;
+                center = new Vector3(abbr.Center.X, abbr.Center.Y, 0.0);
+                Status |= ViewportStatusFlags.NonRectangularClipping;
             }
             else
             {
-                this.status &= ~ViewportStatusFlags.NonRectangularClipping;
+                Status &= ~ViewportStatusFlags.NonRectangularClipping;
             }
 
             // nothing else to do if it is the same
-            if (ReferenceEquals(this.boundary, value))
+            if (ReferenceEquals(boundary, value))
                 return;
 
             // remove the previous clipping boundary
-            if (this.boundary != null)
+            if (boundary != null)
             {
-                this.boundary.RemoveReactor(this);
-                this.OnClippingBoundaryRemovedEvent(this.boundary);
+                boundary.RemoveReactor(this);
+                OnClippingBoundaryRemovedEvent(boundary);
             }
 
             // add the new clipping boundary
             if (value != null)
             {
                 value.AddReactor(this);
-                this.OnClippingBoundaryAddedEvent(value);
+                OnClippingBoundaryAddedEvent(value);
             }
 
-            this.boundary = value;
+            boundary = value;
         }
     }
 
@@ -478,35 +376,36 @@ public class Viewport :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
-        this.Normal = newNormal;
 
-        EntityObject clippingEntity = this.ClippingBoundary;
+        Normal = newNormal;
+
+        EntityObject clippingEntity = ClippingBoundary;
         if (clippingEntity == null)
         {
             if (transformation.IsIdentity)
             {
-                this.center += translation;
+                center += translation;
                 return;
             }
 
             // when a view port is transformed a Polyline2D will be generated
-            List<Polyline2DVertex> vertexes = new List<Polyline2DVertex>
-            {
-                new Polyline2DVertex(this.center.X - this.width * 0.5, this.center.Y - this.height * 0.5),
-                new Polyline2DVertex(this.center.X + this.width * 0.5, this.center.Y - this.height * 0.5),
-                new Polyline2DVertex(this.center.X + this.width * 0.5, this.center.Y + this.height * 0.5),
-                new Polyline2DVertex(this.center.X - this.width * 0.5, this.center.Y + this.height * 0.5)
-            };
+            List<Polyline2DVertex> vertexes =
+            [
+                new(center.X - Width * 0.5, center.Y - Height * 0.5),
+                new(center.X + Width * 0.5, center.Y - Height * 0.5),
+                new(center.X + Width * 0.5, center.Y + Height * 0.5),
+                new(center.X - Width * 0.5, center.Y + Height * 0.5)
+            ];
             clippingEntity = new Polyline2D(vertexes, true);
         }
 
         clippingEntity.TransformBy(transformation, translation);
-        this.ClippingBoundary = clippingEntity;
+        ClippingBoundary = clippingEntity;
     }
 
     /// <summary>
@@ -515,48 +414,48 @@ public class Viewport :
     /// <returns>A new viewport that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Viewport viewport = new Viewport
+        Viewport viewport = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //viewport properties
-            ClippingBoundary = (EntityObject)this.boundary?.Clone(),
-            Center = this.center,
-            Width = this.width,
-            Height = this.height,
-            Stacking = this.stacking,
-            Id = this.id,
-            ViewCenter = this.viewCenter,
-            SnapBase = this.snapBase,
-            SnapSpacing = this.snapSpacing,
-            GridSpacing = this.gridSpacing,
-            ViewDirection = this.viewDirection,
-            ViewTarget = this.viewTarget,
-            LensLength = this.lensLength,
-            FrontClipPlane = this.frontClipPlane,
-            BackClipPlane = this.backClipPlane,
-            ViewHeight = this.viewHeight,
-            SnapAngle = this.snapAngle,
-            TwistAngle = this.twistAngle,
-            CircleZoomPercent = this.circleZoomPercent,
-            Status = this.status,
-            UcsOrigin = this.ucsOrigin,
-            UcsXAxis = this.ucsXAxis,
-            UcsYAxis = this.ucsYAxis,
-            Elevation = this.elevation
+            ClippingBoundary = (EntityObject)boundary?.Clone(),
+            Center = center,
+            Width = Width,
+            Height = Height,
+            Stacking = stacking,
+            Id = Id,
+            ViewCenter = ViewCenter,
+            SnapBase = SnapBase,
+            SnapSpacing = SnapSpacing,
+            GridSpacing = GridSpacing,
+            ViewDirection = ViewDirection,
+            ViewTarget = ViewTarget,
+            LensLength = LensLength,
+            FrontClipPlane = FrontClipPlane,
+            BackClipPlane = BackClipPlane,
+            ViewHeight = ViewHeight,
+            SnapAngle = SnapAngle,
+            TwistAngle = TwistAngle,
+            CircleZoomPercent = CircleZoomPercent,
+            Status = Status,
+            UcsOrigin = UcsOrigin,
+            UcsXAxis = UcsXAxis,
+            UcsYAxis = UcsYAxis,
+            Elevation = Elevation
         };
 
-        foreach (Layer layer in this.frozenLayers)
-            viewport.frozenLayers.Add((Layer)layer.Clone());
+        foreach (Layer layer in FrozenLayers)
+            viewport.FrozenLayers.Add((Layer)layer.Clone());
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
             viewport.XData.Add((XData)data.Clone());
 
         return viewport;
@@ -569,25 +468,25 @@ public class Viewport :
             // the frozen layer list cannot contain null items
             e.Cancel = true;
         }
-        else if (this.Owner != null && e.Item.Owner == null)
+        else if (Owner != null && e.Item.Owner == null)
         {
             // the frozen layer and the viewport must belong to the same document
             e.Cancel = true;
         }
-        else if (this.Owner == null && e.Item.Owner != null)
+        else if (Owner == null && e.Item.Owner != null)
         {
             // the frozen layer and the viewport must belong to the same document
             e.Cancel = true;
         }
-        else if (this.Owner != null && e.Item.Owner != null)
+        else if (Owner != null && e.Item.Owner != null)
         {
             // the frozen layer and the viewport must belong to the same document
-            if (!ReferenceEquals(this.Owner.Owner.Owner.Owner, e.Item.Owner.Owner))
+            if (!ReferenceEquals(Owner.Owner.Owner.Owner, e.Item.Owner.Owner))
             {
                 e.Cancel = true;
             }
         }
-        else if (this.frozenLayers.Contains(e.Item))
+        else if (FrozenLayers.Contains(e.Item))
         {
             // the frozen layer list cannot contain duplicates
             e.Cancel = true;

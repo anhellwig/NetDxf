@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -42,7 +44,8 @@ public class ObservableCollection<T> :
 
     public delegate void RemoveItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
-    public delegate void BeforeRemoveItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
+    public delegate void BeforeRemoveItemEventHandler(ObservableCollection<T> sender,
+        ObservableCollectionEventArgs<T> e);
 
     public event BeforeAddItemEventHandler BeforeAddItem;
     public event AddItemEventHandler AddItem;
@@ -51,44 +54,40 @@ public class ObservableCollection<T> :
 
     protected virtual void OnAddItemEvent(T item)
     {
-        AddItemEventHandler ae = this.AddItem;
-        if (ae != null)
-        {
-            ae(this, new ObservableCollectionEventArgs<T>(item));
-        }
+        AddItemEventHandler ae = AddItem;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
     }
 
     protected virtual bool OnBeforeAddItemEvent(T item)
     {
-        BeforeAddItemEventHandler ae = this.BeforeAddItem;
+        BeforeAddItemEventHandler ae = BeforeAddItem;
         if (ae != null)
         {
-            ObservableCollectionEventArgs<T> e = new ObservableCollectionEventArgs<T>(item);
+            ObservableCollectionEventArgs<T> e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
     protected virtual bool OnBeforeRemoveItemEvent(T item)
     {
-        BeforeRemoveItemEventHandler ae = this.BeforeRemoveItem;
+        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
         if (ae != null)
         {
-            ObservableCollectionEventArgs<T> e = new ObservableCollectionEventArgs<T>(item);
+            ObservableCollectionEventArgs<T> e = new(item);
             ae(this, e);
             return e.Cancel;
         }
+
         return false;
     }
 
     protected virtual void OnRemoveItemEvent(T item)
     {
-        RemoveItemEventHandler ae = this.RemoveItem;
-        if (ae != null)
-        {
-            ae(this, new ObservableCollectionEventArgs<T>(item));
-        }
+        RemoveItemEventHandler ae = RemoveItem;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
     }
 
     private readonly List<T> innerArray;
@@ -98,7 +97,7 @@ public class ObservableCollection<T> :
     /// </summary>
     public ObservableCollection()
     {
-        this.innerArray = new List<T>();
+        innerArray = [];
     }
 
     /// <summary>
@@ -111,7 +110,8 @@ public class ObservableCollection<T> :
         {
             throw new ArgumentOutOfRangeException(nameof(capacity), "The collection capacity cannot be negative.");
         }
-        this.innerArray = new List<T>(capacity);
+
+        innerArray = new List<T>(capacity);
     }
 
     /// <summary>
@@ -121,50 +121,44 @@ public class ObservableCollection<T> :
     /// <returns>The object at the specified index.</returns>
     public T this[int index]
     {
-        get { return this.innerArray[index]; }
+        get => innerArray[index];
         set
         {
-            T remove = this.innerArray[index];
+            T remove = innerArray[index];
             T add = value;
 
-            if (this.OnBeforeRemoveItemEvent(remove))
+            if (OnBeforeRemoveItemEvent(remove))
             {
                 return;
             }
 
-            if (this.OnBeforeAddItemEvent(add))
+            if (OnBeforeAddItemEvent(add))
             {
                 return;
             }
 
-            this.innerArray[index] = value;
-            this.OnAddItemEvent(add);
-            this.OnRemoveItemEvent(remove);
+            innerArray[index] = value;
+            OnAddItemEvent(add);
+            OnRemoveItemEvent(remove);
         }
     }
 
     /// <summary>
     /// Gets the number of object contained in the collection.
     /// </summary>
-    public int Count
-    {
-        get { return this.innerArray.Count; }
-    }
+    public int Count => innerArray.Count;
 
     /// <summary>
     /// Gets a value indicating whether the collection is read-only.
     /// </summary>
-    public virtual bool IsReadOnly
-    {
-        get { return false; }
-    }
+    public virtual bool IsReadOnly => false;
 
     /// <summary>
     /// Reverses the order of the elements in the entire list.
     /// </summary>
     public void Reverse()
     {
-        this.innerArray.Reverse();
+        innerArray.Reverse();
     }
 
     /// <summary>
@@ -173,7 +167,7 @@ public class ObservableCollection<T> :
     /// <param name="comparision">The System.Comparison&lt;T&gt; to use when comparing elements.</param>
     public void Sort(Comparison<T> comparision)
     {
-        this.innerArray.Sort(comparision);
+        innerArray.Sort(comparision);
     }
 
     /// <summary>
@@ -184,7 +178,7 @@ public class ObservableCollection<T> :
     /// <param name="comparer">The System.Collections.Generic.IComparer&lt;T&gt; implementation to use when comparing elements, or null to use the default comparer System.Collections.Generic.Comparer&lt;T&gt;.Default.</param>
     public void Sort(int index, int count, IComparer<T> comparer)
     {
-        this.innerArray.Sort(index, count, comparer);
+        innerArray.Sort(index, count, comparer);
     }
 
     /// <summary>
@@ -193,7 +187,7 @@ public class ObservableCollection<T> :
     /// <param name="comparer">The System.Collections.Generic.IComparer&lt;T&gt; implementation to use when comparing elements, or null to use the default comparer System.Collections.Generic.Comparer&lt;T&gt;.Default.</param>
     public void Sort(IComparer<T> comparer)
     {
-        this.innerArray.Sort(comparer);
+        innerArray.Sort(comparer);
     }
 
     /// <summary>
@@ -201,7 +195,7 @@ public class ObservableCollection<T> :
     /// </summary>
     public void Sort()
     {
-        this.innerArray.Sort();
+        innerArray.Sort();
     }
 
     /// <summary>
@@ -211,12 +205,13 @@ public class ObservableCollection<T> :
     /// <returns>True if the object has been added to the collection, or false otherwise.</returns>
     public void Add(T item)
     {
-        if (this.OnBeforeAddItemEvent(item))
+        if (OnBeforeAddItemEvent(item))
         {
             throw new ArgumentException("The item cannot be added to the collection.", nameof(item));
         }
-        this.innerArray.Add(item);
-        this.OnAddItemEvent(item);
+
+        innerArray.Add(item);
+        OnAddItemEvent(item);
     }
 
     /// <summary>
@@ -232,7 +227,7 @@ public class ObservableCollection<T> :
 
         foreach (T item in collection)
         {
-            this.Add(item);
+            Add(item);
         }
     }
 
@@ -244,24 +239,25 @@ public class ObservableCollection<T> :
     /// <returns>True if the object has been inserted to the collection; otherwise, false.</returns>
     public void Insert(int index, T item)
     {
-        if (index < 0 || index >= this.innerArray.Count)
+        if (index < 0 || index >= innerArray.Count)
         {
-            throw new ArgumentOutOfRangeException(string.Format("The parameter index {0} must be in between {1} and {2}.", index, 0, this.innerArray.Count));
+            throw new ArgumentOutOfRangeException(
+                $"The parameter index {index} must be in between {0} and {innerArray.Count}.");
         }
 
-        if (this.OnBeforeRemoveItemEvent(this.innerArray[index]))
+        if (OnBeforeRemoveItemEvent(innerArray[index]))
         {
             return;
         }
 
-        if (this.OnBeforeAddItemEvent(item))
+        if (OnBeforeAddItemEvent(item))
         {
             throw new ArgumentException("The item cannot be added to the collection.", nameof(item));
         }
 
-        this.OnRemoveItemEvent(this.innerArray[index]);
-        this.innerArray.Insert(index, item);
-        this.OnAddItemEvent(item);
+        OnRemoveItemEvent(innerArray[index]);
+        innerArray.Insert(index, item);
+        OnAddItemEvent(item);
     }
 
     /// <summary>
@@ -271,18 +267,18 @@ public class ObservableCollection<T> :
     /// <returns>True if object is successfully removed; otherwise, false.</returns>
     public bool Remove(T item)
     {
-        if (!this.innerArray.Contains(item))
+        if (!innerArray.Contains(item))
         {
             return false;
         }
 
-        if (this.OnBeforeRemoveItemEvent(item))
+        if (OnBeforeRemoveItemEvent(item))
         {
             return false;
         }
 
-        this.innerArray.Remove(item);
-        this.OnRemoveItemEvent(item);
+        innerArray.Remove(item);
+        OnRemoveItemEvent(item);
         return true;
     }
 
@@ -299,7 +295,7 @@ public class ObservableCollection<T> :
 
         foreach (T item in items)
         {
-            this.Remove(item);
+            Remove(item);
         }
     }
 
@@ -309,19 +305,20 @@ public class ObservableCollection<T> :
     /// <param name="index">The zero-based index of the object to remove.</param>
     public void RemoveAt(int index)
     {
-        if (index < 0 || index >= this.innerArray.Count)
+        if (index < 0 || index >= innerArray.Count)
         {
-            throw new ArgumentOutOfRangeException(string.Format("The parameter index {0} must be in between {1} and {2}.", index, 0, this.innerArray.Count));
+            throw new ArgumentOutOfRangeException(
+                $"The parameter index {index} must be in between {0} and {innerArray.Count}.");
         }
 
-        T remove = this.innerArray[index];
-        if (this.OnBeforeRemoveItemEvent(remove))
+        T remove = innerArray[index];
+        if (OnBeforeRemoveItemEvent(remove))
         {
             return;
         }
 
-        this.innerArray.RemoveAt(index);
-        this.OnRemoveItemEvent(remove);
+        innerArray.RemoveAt(index);
+        OnRemoveItemEvent(remove);
     }
 
     /// <summary>
@@ -329,11 +326,11 @@ public class ObservableCollection<T> :
     /// </summary>
     public void Clear()
     {
-        T[] items = new T[this.innerArray.Count];
-        this.innerArray.CopyTo(items, 0);
+        T[] items = new T[innerArray.Count];
+        innerArray.CopyTo(items, 0);
         foreach (T item in items)
         {
-            this.Remove(item);
+            Remove(item);
         }
     }
 
@@ -344,7 +341,7 @@ public class ObservableCollection<T> :
     /// <returns>The zero-based index of the first occurrence of item within the entire collection, if found; otherwise, –1.</returns>
     public int IndexOf(T item)
     {
-        return this.innerArray.IndexOf(item);
+        return innerArray.IndexOf(item);
     }
 
     /// <summary>
@@ -354,7 +351,7 @@ public class ObservableCollection<T> :
     /// <returns>True if item is found in the collection; otherwise, false.</returns>
     public bool Contains(T item)
     {
-        return this.innerArray.Contains(item);
+        return innerArray.Contains(item);
     }
 
     /// <summary>
@@ -364,7 +361,7 @@ public class ObservableCollection<T> :
     /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
     public void CopyTo(T[] array, int arrayIndex)
     {
-        this.innerArray.CopyTo(array, arrayIndex);
+        innerArray.CopyTo(array, arrayIndex);
     }
 
     /// <summary>
@@ -373,21 +370,21 @@ public class ObservableCollection<T> :
     /// <returns>An enumerator that can be used to iterate through the collection.</returns>
     public IEnumerator<T> GetEnumerator()
     {
-        return this.innerArray.GetEnumerator();
+        return innerArray.GetEnumerator();
     }
 
     void ICollection<T>.Add(T item)
     {
-        this.Add(item);
+        Add(item);
     }
 
     void IList<T>.Insert(int index, T item)
     {
-        this.Insert(index, item);
+        Insert(index, item);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.GetEnumerator();
+        return GetEnumerator();
     }
 }

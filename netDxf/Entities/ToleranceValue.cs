@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -33,18 +35,16 @@ namespace netDxf.Entities;
 public class ToleranceValue :
     ICloneable
 {
-    private bool showDiameterSymbol;
     private string tolerance;
-    private ToleranceMaterialCondition materialCondition;
 
     /// <summary>
     /// Initializes a new instance of the <c>ToleranceValue</c> class.
     /// </summary>
     public ToleranceValue()
     {
-        this.showDiameterSymbol = false;
-        this.tolerance = string.Empty;
-        this.materialCondition = ToleranceMaterialCondition.None;
+        ShowDiameterSymbol = false;
+        tolerance = string.Empty;
+        MaterialCondition = ToleranceMaterialCondition.None;
     }
 
     /// <summary>
@@ -55,37 +55,29 @@ public class ToleranceValue :
     /// <param name="materialCondition">Tolerance material condition.</param>
     public ToleranceValue(bool showDiameterSymbol, string value, ToleranceMaterialCondition materialCondition)
     {
-        this.showDiameterSymbol = showDiameterSymbol;
-        this.tolerance = string.IsNullOrEmpty(value) ? string.Empty : value;
-        this.materialCondition = materialCondition;
+        ShowDiameterSymbol = showDiameterSymbol;
+        tolerance = string.IsNullOrEmpty(value) ? string.Empty : value;
+        MaterialCondition = materialCondition;
     }
 
     /// <summary>
     /// Gets or sets if the tolerance diameter symbol will be shown.
     /// </summary>
-    public bool ShowDiameterSymbol
-    {
-        get { return this.showDiameterSymbol; }
-        set { this.showDiameterSymbol = value; }
-    }
+    public bool ShowDiameterSymbol { get; set; }
 
     /// <summary>
     /// Gets or sets the tolerance value.
     /// </summary>
     public string Value
     {
-        get { return this.tolerance; }
-        set { this.tolerance = string.IsNullOrEmpty(value) ? string.Empty : value; }
+        get => tolerance;
+        set => tolerance = string.IsNullOrEmpty(value) ? string.Empty : value;
     }
 
     /// <summary>
     /// Gets or sets the tolerance material condition.
     /// </summary>
-    public ToleranceMaterialCondition MaterialCondition
-    {
-        get { return this.materialCondition; }
-        set { this.materialCondition = value; }
-    }
+    public ToleranceMaterialCondition MaterialCondition { get; set; }
 
     /// <summary>
     /// Creates a new ToleranceValue that is a copy of the current instance.
@@ -95,9 +87,9 @@ public class ToleranceValue :
     {
         return new ToleranceValue
         {
-            ShowDiameterSymbol = this.showDiameterSymbol,
-            Value = this.tolerance,
-            MaterialCondition = this.materialCondition
+            ShowDiameterSymbol = ShowDiameterSymbol,
+            Value = tolerance,
+            MaterialCondition = MaterialCondition
         };
     }
 }

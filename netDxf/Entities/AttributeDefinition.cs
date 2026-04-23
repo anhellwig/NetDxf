@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -42,72 +44,72 @@ public class AttributeDefinition :
     ICloneable
 {
     public delegate void LayerChangedEventHandler(AttributeDefinition sender, TableObjectChangedEventArgs<Layer> e);
+
     public event LayerChangedEventHandler LayerChanged;
 
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        LayerChangedEventHandler ae = this.LayerChanged;
+        LayerChangedEventHandler ae = LayerChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Layer> eventArgs = new TableObjectChangedEventArgs<Layer>(oldLayer, newLayer);
+            TableObjectChangedEventArgs<Layer> eventArgs = new(oldLayer, newLayer);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newLayer;
     }
 
-    public delegate void LinetypeChangedEventHandler(AttributeDefinition sender, TableObjectChangedEventArgs<Linetype> e);
+    public delegate void LinetypeChangedEventHandler(AttributeDefinition sender,
+        TableObjectChangedEventArgs<Linetype> e);
+
     public event LinetypeChangedEventHandler LinetypeChanged;
 
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
-        LinetypeChangedEventHandler ae = this.LinetypeChanged;
+        LinetypeChangedEventHandler ae = LinetypeChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Linetype> eventArgs = new TableObjectChangedEventArgs<Linetype>(oldLinetype, newLinetype);
+            TableObjectChangedEventArgs<Linetype> eventArgs = new(oldLinetype, newLinetype);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newLinetype;
     }
 
-    public delegate void TextStyleChangedEventHandler(AttributeDefinition sender, TableObjectChangedEventArgs<TextStyle> e);
+    public delegate void TextStyleChangedEventHandler(AttributeDefinition sender,
+        TableObjectChangedEventArgs<TextStyle> e);
+
     public event TextStyleChangedEventHandler TextStyleChange;
+
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        TextStyleChangedEventHandler ae = this.TextStyleChange;
+        TextStyleChangedEventHandler ae = TextStyleChange;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<TextStyle> eventArgs = new TableObjectChangedEventArgs<TextStyle>(oldTextStyle, newTextStyle);
+            TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newTextStyle;
     }
 
     private AciColor color;
     private Layer layer;
     private Linetype linetype;
-    private Lineweight lineweight;
     private Transparency transparency;
     private double linetypeScale;
-    private bool isVisible;
     private Vector3 normal;
 
-    private readonly string tag;
-    private string prompt;
     private string attValue;
     private TextStyle style;
-    private Vector3 position;
-    private AttributeFlags flags;
     private double height;
     private double width;
     private double widthFactor;
     private double obliqueAngle;
     private double rotation;
-    private TextAlignment alignment;
-    private bool isBackward;
-    private bool isUpsideDown;
 
     /// <summary>
     /// Initializes a new instance of the <c>AttributeDefinition</c> class.
@@ -142,33 +144,34 @@ public class AttributeDefinition :
             throw new ArgumentNullException(nameof(tag));
         }
 
-        this.tag = tag;
-        this.flags = AttributeFlags.None;
-        this.prompt = string.Empty;
-        this.attValue = null;
-        this.position = Vector3.Zero;
+        Tag = tag;
+        Flags = AttributeFlags.None;
+        Prompt = string.Empty;
+        attValue = null;
+        Position = Vector3.Zero;
         this.style = style ?? throw new ArgumentNullException(nameof(style));
         if (textHeight <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(nameof(textHeight), this.attValue, "The attribute definition text height must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(textHeight), attValue,
+                "The attribute definition text height must be greater than zero.");
         }
-        this.height = textHeight;
-        this.width = 1.0;
-        this.widthFactor = style.WidthFactor;
-        this.obliqueAngle = style.ObliqueAngle;
-        this.rotation = 0.0;
-        this.alignment = TextAlignment.BaselineLeft;
-        this.isBackward = false;
-        this.isUpsideDown = false;
-        this.color = AciColor.ByLayer;
-        this.layer = Layer.Default;
-        this.linetype = Linetype.ByLayer;
-        this.lineweight = Lineweight.ByLayer;
-        this.transparency = Transparency.ByLayer;
-        this.linetypeScale = 1.0;
-        this.isVisible = true;
-        this.normal = Vector3.UnitZ;
 
+        height = textHeight;
+        width = 1.0;
+        widthFactor = style.WidthFactor;
+        obliqueAngle = style.ObliqueAngle;
+        rotation = 0.0;
+        Alignment = TextAlignment.BaselineLeft;
+        IsBackward = false;
+        IsUpsideDown = false;
+        color = AciColor.ByLayer;
+        layer = Layer.Default;
+        linetype = Linetype.ByLayer;
+        Lineweight = Lineweight.ByLayer;
+        transparency = Transparency.ByLayer;
+        linetypeScale = 1.0;
+        IsVisible = true;
+        normal = Vector3.UnitZ;
     }
 
     /// <summary>
@@ -176,11 +179,8 @@ public class AttributeDefinition :
     /// </summary>
     public AciColor Color
     {
-        get { return this.color; }
-        set
-        {
-            this.color = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => color;
+        set => color = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -188,14 +188,15 @@ public class AttributeDefinition :
     /// </summary>
     public Layer Layer
     {
-        get { return this.layer; }
+        get => layer;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.layer = this.OnLayerChangedEvent(this.layer, value);
+
+            layer = OnLayerChangedEvent(layer, value);
         }
     }
 
@@ -204,36 +205,30 @@ public class AttributeDefinition :
     /// </summary>
     public Linetype Linetype
     {
-        get { return this.linetype; }
+        get => linetype;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.linetype = this.OnLinetypeChangedEvent(this.linetype, value);
+
+            linetype = OnLinetypeChangedEvent(linetype, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the entity line weight, one unit is always 1/100 mm (default = ByLayer).
     /// </summary>
-    public Lineweight Lineweight
-    {
-        get { return this.lineweight; }
-        set { this.lineweight = value; }
-    }
+    public Lineweight Lineweight { get; set; }
 
     /// <summary>
     /// Gets or sets layer transparency (default: ByLayer).
     /// </summary>
     public Transparency Transparency
     {
-        get { return this.transparency; }
-        set
-        {
-            this.transparency = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => transparency;
+        set => transparency = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -241,36 +236,34 @@ public class AttributeDefinition :
     /// </summary>
     public double LinetypeScale
     {
-        get { return this.linetypeScale; }
+        get => linetypeScale;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The line type scale must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The line type scale must be greater than zero.");
             }
-            this.linetypeScale = value;
+
+            linetypeScale = value;
         }
     }
 
     /// <summary>
     /// Gets or set the entity visibility.
     /// </summary>
-    public bool IsVisible
-    {
-        get { return this.isVisible; }
-        set { this.isVisible = value; }
-    }
+    public bool IsVisible { get; set; }
 
     /// <summary>
     /// Gets or sets the entity <see cref="Vector3">normal</see>.
     /// </summary>
     public Vector3 Normal
     {
-        get { return this.normal; }
+        get => normal;
         set
         {
-            this.normal = Vector3.Normalize(value);
-            if (Vector3.IsZero(this.normal))
+            normal = Vector3.Normalize(value);
+            if (Vector3.IsZero(normal))
             {
                 throw new ArgumentException("The normal can not be the zero vector.", nameof(value));
             }
@@ -284,20 +277,13 @@ public class AttributeDefinition :
     /// Even thought the official DXF documentation clearly says that the attribute definition tag cannot contain spaces,
     /// most programs seems to allow them, but I cannot guarantee that all will behave this way.
     /// </remarks>
-    public string Tag
-    {
-        get { return this.tag; }
-    }
+    public string Tag { get; }
 
     /// <summary>
     /// Gets or sets the attribute information text.
     /// </summary>
     /// <remarks>This is the text prompt shown to introduce the attribute value when new Insert entities are inserted into the drawing.</remarks>
-    public string Prompt
-    {
-        get { return this.prompt; }
-        set { this.prompt = value; }
-    }
+    public string Prompt { get; set; }
 
     /// <summary>
     /// Gets or sets the text height.
@@ -308,14 +294,15 @@ public class AttributeDefinition :
     /// </remarks>
     public double Height
     {
-        get { return this.height; }
+        get => height;
         set
         {
             if (value <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "The height should be greater than zero.");
             }
-            this.height = value;
+
+            height = value;
         }
     }
 
@@ -325,14 +312,16 @@ public class AttributeDefinition :
     /// <remarks>Valid values must be greater than zero. Default: 1.0.</remarks>
     public double Width
     {
-        get { return this.width; }
+        get => width;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Text width must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Text width must be greater than zero.");
             }
-            this.width = value;
+
+            width = value;
         }
     }
 
@@ -345,14 +334,16 @@ public class AttributeDefinition :
     /// </remarks>
     public double WidthFactor
     {
-        get { return this.widthFactor; }
+        get => widthFactor;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The width factor should be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The width factor should be greater than zero.");
             }
-            this.widthFactor = value;
+
+            widthFactor = value;
         }
     }
 
@@ -362,14 +353,16 @@ public class AttributeDefinition :
     /// <remarks>Valid values range from -85 to 85. Default: 0.0.</remarks>
     public double ObliqueAngle
     {
-        get { return this.obliqueAngle; }
+        get => obliqueAngle;
         set
         {
-            if (value < -85.0 || value > 85.0)
+            if (value is < -85.0 or > 85.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The oblique angle valid values range from -85 to 85.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The oblique angle valid values range from -85 to 85.");
             }
-            this.obliqueAngle = value;
+
+            obliqueAngle = value;
         }
     }
 
@@ -378,8 +371,8 @@ public class AttributeDefinition :
     /// </summary>
     public string Value
     {
-        get { return this.attValue; }
-        set { this.attValue = string.IsNullOrEmpty(value) ? string.Empty : value; }
+        get => attValue;
+        set => attValue = string.IsNullOrEmpty(value) ? string.Empty : value;
     }
 
     /// <summary>
@@ -390,78 +383,59 @@ public class AttributeDefinition :
     /// </remarks>
     public TextStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnTextStyleChangedEvent(this.style, value);
+
+            style = OnTextStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the attribute <see cref="Vector3">position</see> in object coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the attribute flags.
     /// </summary>
-    public AttributeFlags Flags
-    {
-        get { return this.flags; }
-        set { this.flags = value; }
-    }
+    public AttributeFlags Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the attribute text rotation in degrees.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
     /// Gets or sets the text alignment.
     /// </summary>
-    public TextAlignment Alignment
-    {
-        get { return this.alignment; }
-        set { this.alignment = value; }
-    }
+    public TextAlignment Alignment { get; set; }
 
     /// <summary>
     /// Gets or sets if the attribute definition text is backward (mirrored in X).
     /// </summary>
-    public bool IsBackward
-    {
-        get { return this.isBackward; }
-        set { this.isBackward = value; }
-    }
+    public bool IsBackward { get; set; }
 
     /// <summary>
     /// Gets or sets if the attribute definition text is upside down (mirrored in Y).
     /// </summary>
-    public bool IsUpsideDown
-    {
-        get { return this.isUpsideDown; }
-        set { this.isUpsideDown = value; }
-    }
+    public bool IsUpsideDown { get; set; }
 
     /// <summary>
     /// Gets the owner of the actual DXF object.
     /// </summary>
     public new Block Owner
     {
-        get { return (Block)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (Block)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -472,39 +446,38 @@ public class AttributeDefinition :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        bool mirrText = this.Owner == null ? Text.DefaultMirrText : this.Owner.Record.Owner.Owner.DrawingVariables.MirrText;
+        bool mirrText = Owner == null ? Text.DefaultMirrText : Owner.Record.Owner.Owner.DrawingVariables.MirrText;
 
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
 
         List<Vector2> uv = MathHelper.Transform(
-            new[]
-            {
-                this.WidthFactor * this.Height * Vector2.UnitX,
-                new Vector2(this.Height * Math.Tan(this.ObliqueAngle * MathHelper.DegToRad), this.Height)
-            },
-            this.Rotation * MathHelper.DegToRad,
+            [
+                WidthFactor * Height * Vector2.UnitX,
+                new Vector2(Height * Math.Tan(ObliqueAngle * MathHelper.DegToRad), Height)
+            ],
+            Rotation * MathHelper.DegToRad,
             CoordinateSystem.Object, CoordinateSystem.World);
 
         Vector3 v;
         v = transOW * new Vector3(uv[0].X, uv[0].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newUvector = new Vector2(v.X, v.Y);
+        Vector2 newUvector = new(v.X, v.Y);
 
         v = transOW * new Vector3(uv[1].X, uv[1].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newVvector = new Vector2(v.X, v.Y);
+        Vector2 newVvector = new(v.X, v.Y);
 
         double newRotation = Vector2.Angle(newUvector) * MathHelper.RadToDeg;
         double newObliqueAngle = Vector2.Angle(newVvector) * MathHelper.RadToDeg;
@@ -514,11 +487,12 @@ public class AttributeDefinition :
             if (Vector2.CrossProduct(newUvector, newVvector) < 0)
             {
                 newObliqueAngle = 90 - (newRotation - newObliqueAngle);
-                if (!(this.Alignment == TextAlignment.Fit || this.Alignment == TextAlignment.Aligned))
+                if (!(Alignment is TextAlignment.Fit or TextAlignment.Aligned))
                 {
                     newRotation += 180;
                 }
-                this.IsBackward = !this.IsBackward;
+
+                IsBackward = !IsBackward;
             }
             else
             {
@@ -535,57 +509,31 @@ public class AttributeDefinition :
                 {
                     newRotation += 180;
 
-                    switch (this.Alignment)
+                    Alignment = Alignment switch
                     {
-                        case TextAlignment.TopLeft:
-                            this.Alignment = TextAlignment.TopRight;
-                            break;
-                        case TextAlignment.TopRight:
-                            this.Alignment = TextAlignment.TopLeft;
-                            break;
-                        case TextAlignment.MiddleLeft:
-                            this.Alignment = TextAlignment.MiddleRight;
-                            break;
-                        case TextAlignment.MiddleRight:
-                            this.Alignment = TextAlignment.MiddleLeft;
-                            break;
-                        case TextAlignment.BaselineLeft:
-                            this.Alignment = TextAlignment.BaselineRight;
-                            break;
-                        case TextAlignment.BaselineRight:
-                            this.Alignment = TextAlignment.BaselineLeft;
-                            break;
-                        case TextAlignment.BottomLeft:
-                            this.Alignment = TextAlignment.BottomRight;
-                            break;
-                        case TextAlignment.BottomRight:
-                            this.Alignment = TextAlignment.BottomLeft;
-                            break;
-                    }
+                        TextAlignment.TopLeft => TextAlignment.TopRight,
+                        TextAlignment.TopRight => TextAlignment.TopLeft,
+                        TextAlignment.MiddleLeft => TextAlignment.MiddleRight,
+                        TextAlignment.MiddleRight => TextAlignment.MiddleLeft,
+                        TextAlignment.BaselineLeft => TextAlignment.BaselineRight,
+                        TextAlignment.BaselineRight => TextAlignment.BaselineLeft,
+                        TextAlignment.BottomLeft => TextAlignment.BottomRight,
+                        TextAlignment.BottomRight => TextAlignment.BottomLeft,
+                        _ => Alignment
+                    };
                 }
                 else
                 {
-                    switch (this.Alignment)
+                    Alignment = Alignment switch
                     {
-                        case TextAlignment.TopLeft:
-                            this.Alignment = TextAlignment.BottomLeft;
-                            break;
-                        case TextAlignment.TopCenter:
-                            this.Alignment = TextAlignment.BottomCenter;
-                            break;
-                        case TextAlignment.TopRight:
-                            this.Alignment = TextAlignment.BottomRight;
-                            break;
-                        case TextAlignment.BottomLeft:
-                            this.Alignment = TextAlignment.TopLeft;
-                            break;
-                        case TextAlignment.BottomCenter:
-                            this.Alignment = TextAlignment.TopCenter;
-                            break;
-                        case TextAlignment.BottomRight:
-                            this.Alignment = TextAlignment.TopRight;
-                            break;
-                    }
+                        TextAlignment.TopLeft => TextAlignment.BottomLeft,
+                        TextAlignment.TopCenter => TextAlignment.BottomCenter,
+                        TextAlignment.TopRight => TextAlignment.BottomRight,
+                        TextAlignment.BottomLeft => TextAlignment.TopLeft,
+                        TextAlignment.BottomCenter => TextAlignment.TopCenter,
+                        TextAlignment.BottomRight => TextAlignment.TopRight,
+                        _ => Alignment
+                    };
                 }
             }
             else
@@ -625,12 +573,12 @@ public class AttributeDefinition :
             newWidthFactor = 100;
         }
 
-        this.Position = newPosition;
-        this.Normal = newNormal;
-        this.Rotation = newRotation;
-        this.Height = newHeight;
-        this.WidthFactor = newWidthFactor;
-        this.ObliqueAngle = newObliqueAngle;
+        Position = newPosition;
+        Normal = newNormal;
+        Rotation = newRotation;
+        Height = newHeight;
+        WidthFactor = newWidthFactor;
+        ObliqueAngle = newObliqueAngle;
     }
 
     /// <summary>
@@ -640,12 +588,12 @@ public class AttributeDefinition :
     /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public void TransformBy(Matrix4 transformation)
     {
-        Matrix3 m = new Matrix3(transformation.M11, transformation.M12, transformation.M13,
+        Matrix3 m = new(transformation.M11, transformation.M12, transformation.M13,
             transformation.M21, transformation.M22, transformation.M23,
             transformation.M31, transformation.M32, transformation.M33);
-        Vector3 v = new Vector3(transformation.M14, transformation.M24, transformation.M34);
+        Vector3 v = new(transformation.M14, transformation.M24, transformation.M34);
 
-        this.TransformBy(m, v);
+        TransformBy(m, v);
     }
 
     /// <summary>
@@ -654,33 +602,33 @@ public class AttributeDefinition :
     /// <returns>A new AttributeDefinition that is a copy of this instance.</returns>
     public object Clone()
     {
-        AttributeDefinition entity = new AttributeDefinition(this.tag)
+        AttributeDefinition entity = new(Tag)
         {
             //Attribute definition properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
-            Prompt = this.prompt,
-            Value = this.attValue,
-            Height = this.height,
-            Width = this.width,
-            WidthFactor = this.widthFactor,
-            ObliqueAngle = this.obliqueAngle,
-            Style = (TextStyle)this.style.Clone(),
-            Position = this.position,
-            Flags = this.flags,
-            Rotation = this.rotation,
-            Alignment = this.alignment,
-            IsBackward = this.isBackward,
-            IsUpsideDown = this.isUpsideDown
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
+            Prompt = Prompt,
+            Value = attValue,
+            Height = height,
+            Width = width,
+            WidthFactor = widthFactor,
+            ObliqueAngle = obliqueAngle,
+            Style = (TextStyle)style.Clone(),
+            Position = Position,
+            Flags = Flags,
+            Rotation = rotation,
+            Alignment = Alignment,
+            IsBackward = IsBackward,
+            IsUpsideDown = IsUpsideDown
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

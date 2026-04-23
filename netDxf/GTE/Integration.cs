@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -49,6 +51,7 @@ public static class Integration
         {
             result += integrand(a + i * h);
         }
+
         result *= h;
 
         return result;
@@ -101,8 +104,8 @@ public static class Integration
 
         public Info(int numBits, double[] product)
         {
-            this.NumBits = numBits;
-            this.Product = product;
+            NumBits = numBits;
+            Product = product;
         }
     };
 
@@ -129,9 +132,9 @@ public static class Integration
         const double half = 0.5;
         double[][] poly = new double[degree + 1][];
 
-        poly[0] = new[] { zero };
+        poly[0] = [zero];
 
-        poly[1] = new[] { zero, one };
+        poly[1] = [zero, one];
 
         for (int nm = 2, nm1 = 1, nm2 = 0, np1 = 3; nm <= degree; nm++, nm1++, nm2++, np1++)
         {
@@ -144,6 +147,7 @@ public static class Integration
             {
                 poly[nm][i] = mult1 * poly[nm1][im1] - mult0 * poly[nm2][i];
             }
+
             poly[nm][nm1] = mult1 * poly[nm1][nm2];
             poly[nm][nm] = mult1 * poly[nm1][nm1];
         }
@@ -165,9 +169,9 @@ public static class Integration
                 }
             }
 
-            double[] delta = { -one - subroots.Last(), one - subroots.Last() };
+            double[] delta = [-one - subroots.Last(), one - subroots.Last()];
             double[][] weights = new double[n][];
-            weights[0] = new[] { half * delta[0] * delta[0], half * delta[1] * delta[1] };
+            weights[0] = [half * delta[0] * delta[0], half * delta[1] * delta[1]];
 
             for (int k = 1; k < n; k++)
             {
@@ -181,33 +185,30 @@ public static class Integration
             Info[] info = new Info[numElements];
             info[0] = new Info(
                 0,
-                new[]
-                {
+                [
                     one,
                     one
-                }
+                ]
             );
 
             for (int ipow = 1, r = 0; ipow < numElements; ipow <<= 1, r++)
             {
                 info[ipow] = new Info(
                     1,
-                    new[]
-                    {
+                    [
                         -one - subroots[r],
                         +one - subroots[r]
-                    }
+                    ]
                 );
 
                 for (int m = 1, j = ipow + 1; m < ipow; m++, j++)
                 {
                     info[j] = new Info(
                         info[m].NumBits + 1,
-                        new[]
-                        {
+                        [
                             info[ipow].Product[0] * info[m].Product[0],
                             info[ipow].Product[1] * info[m].Product[1]
-                        }
+                        ]
                     );
                 }
             }
@@ -215,7 +216,7 @@ public static class Integration
             double[][] sum = new double[n][];
             for (int ni = 0; ni < n; ni++)
             {
-                sum[ni] = new[] { zero, zero };
+                sum[ni] = [zero, zero];
             }
 
             for (int k = 0; k < info.Length; ++k)
@@ -224,7 +225,7 @@ public static class Integration
                 sum[info[k].NumBits][1] += info[k].Product[1];
             }
 
-            double[] total = { zero, zero };
+            double[] total = [zero, zero];
             for (int k = 0; k < n; ++k)
             {
                 total[0] += weights[n - 1 - k][0] * sum[k][0];
@@ -235,7 +236,8 @@ public static class Integration
         }
     }
 
-    public static double GaussianQuadrature(double[] roots, double[] coefficients, double a, double b, Func<double, double> integrand)
+    public static double GaussianQuadrature(double[] roots, double[] coefficients, double a, double b,
+        Func<double, double> integrand)
     {
         const double half = 0.5;
         double radius = half * (b - a);
@@ -245,6 +247,7 @@ public static class Integration
         {
             result += coefficients[i] * integrand(radius * roots[i] + center);
         }
+
         result *= radius;
         return result;
     }

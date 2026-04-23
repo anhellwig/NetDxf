@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,21 +38,22 @@ public class MLineStyleElement :
     ICloneable
 {
     public delegate void LinetypeChangedEventHandler(MLineStyleElement sender, TableObjectChangedEventArgs<Linetype> e);
+
     public event LinetypeChangedEventHandler LinetypeChanged;
 
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
-        LinetypeChangedEventHandler ae = this.LinetypeChanged;
+        LinetypeChangedEventHandler ae = LinetypeChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Linetype> eventArgs = new TableObjectChangedEventArgs<Linetype>(oldLinetype, newLinetype);
+            TableObjectChangedEventArgs<Linetype> eventArgs = new(oldLinetype, newLinetype);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newLinetype;
     }
 
-    private double offset;
     private AciColor color;
     private Linetype linetype;
 
@@ -71,7 +74,7 @@ public class MLineStyleElement :
     /// <param name="linetype">Element line type.</param>
     public MLineStyleElement(double offset, AciColor color, Linetype linetype)
     {
-        this.offset = offset;
+        Offset = offset;
         this.color = color;
         this.linetype = linetype;
     }
@@ -79,11 +82,7 @@ public class MLineStyleElement :
     /// <summary>
     /// Gets or sets the element offset.
     /// </summary>
-    public double Offset
-    {
-        get { return this.offset; }
-        set { this.offset = value; }
-    }
+    public double Offset { get; set; }
 
     /// <summary>
     /// Gets or sets the element color.
@@ -93,11 +92,8 @@ public class MLineStyleElement :
     /// </remarks>
     public AciColor Color
     {
-        get { return this.color; }
-        set
-        {
-            this.color = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => color;
+        set => color = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -105,14 +101,15 @@ public class MLineStyleElement :
     /// </summary>
     public Linetype Linetype
     {
-        get { return this.linetype; }
+        get => linetype;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.linetype = this.OnLinetypeChangedEvent(this.linetype, value);
+
+            linetype = OnLinetypeChangedEvent(linetype, value);
         }
     }
 
@@ -133,7 +130,7 @@ public class MLineStyleElement :
             throw new ArgumentNullException(nameof(other));
         }
 
-        return -this.offset.CompareTo(other.offset);
+        return -Offset.CompareTo(other.Offset);
     }
 
     /// <summary>
@@ -151,12 +148,12 @@ public class MLineStyleElement :
             return false;
         }
 
-        if (this.GetType() != other.GetType())
+        if (GetType() != other.GetType())
         {
             return false;
         }
 
-        return this.Equals((MLineStyleElement)other);
+        return Equals((MLineStyleElement)other);
     }
 
     /// <summary>
@@ -174,7 +171,7 @@ public class MLineStyleElement :
             return false;
         }
 
-        return MathHelper.IsEqual(this.offset, other.offset);
+        return MathHelper.IsEqual(Offset, other.Offset);
     }
 
     /// <summary>
@@ -183,7 +180,7 @@ public class MLineStyleElement :
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
     public override int GetHashCode()
     {
-        return this.Offset.GetHashCode();
+        return Offset.GetHashCode();
     }
 
     /// <summary>
@@ -192,10 +189,10 @@ public class MLineStyleElement :
     /// <returns>A new MLineStyleElement is a copy of this instance.</returns>
     public object Clone()
     {
-        return new MLineStyleElement(this.offset)
+        return new MLineStyleElement(Offset)
         {
-            Color = (AciColor)this.Color.Clone(),
-            Linetype = (Linetype)this.linetype.Clone()
+            Color = (AciColor)Color.Clone(),
+            Linetype = (Linetype)linetype.Clone()
         };
     }
 
@@ -205,6 +202,6 @@ public class MLineStyleElement :
     /// <returns>The string representation.</returns>
     public override string ToString()
     {
-        return string.Format("{0}, color:{1}, line type:{2}", this.offset, this.color, this.linetype);
+        return $"{Offset}, color:{color}, line type:{linetype}";
     }
 }

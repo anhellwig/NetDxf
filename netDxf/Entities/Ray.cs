@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,7 +37,6 @@ namespace netDxf.Entities;
 public class Ray :
     EntityObject
 {
-    private Vector3 origin;
     private Vector3 direction;
 
     /// <summary>
@@ -64,34 +65,29 @@ public class Ray :
     public Ray(Vector3 origin, Vector3 direction)
         : base(EntityType.Ray, DxfObjectCode.Ray)
     {
-        this.origin = origin;
+        Origin = origin;
         this.direction = Vector3.Normalize(direction);
         if (Vector3.IsZero(this.direction))
         {
             throw new ArgumentException("The direction can not be the zero vector.", nameof(direction));
         }
-
     }
 
     /// <summary>
     /// Gets or sets the ray <see cref="netDxf.Vector3">origin</see>.
     /// </summary>
-    public Vector3 Origin
-    {
-        get { return this.origin; }
-        set { this.origin = value; }
-    }
+    public Vector3 Origin { get; set; }
 
     /// <summary>
     /// Gets or sets the ray <see cref="netDxf.Vector3">direction</see>.
     /// </summary>
     public Vector3 Direction
     {
-        get { return this.direction; }
+        get => direction;
         set
         {
-            this.direction = Vector3.Normalize(value);
-            if (Vector3.IsZero(this.direction))
+            direction = Vector3.Normalize(value);
+            if (Vector3.IsZero(direction))
             {
                 throw new ArgumentException("The direction can not be the zero vector.", nameof(value));
             }
@@ -106,21 +102,23 @@ public class Ray :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        this.Origin = transformation * this.Origin + translation;
+        Origin = transformation * Origin + translation;
 
-        Vector3 newDirection = transformation * this.Direction;
+        Vector3 newDirection = transformation * Direction;
         if (Vector3.Equals(Vector3.Zero, newDirection))
         {
-            newDirection = this.Direction;
+            newDirection = Direction;
         }
-        this.Direction = newDirection;
 
-        Vector3 newNormal = transformation * this.Normal;
+        Direction = newDirection;
+
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
-        this.Normal = newNormal;
+
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -129,23 +127,23 @@ public class Ray :
     /// <returns>A new Ray that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Ray entity = new Ray
+        Ray entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Ray properties
-            Origin = this.origin,
-            Direction = this.direction,
+            Origin = Origin,
+            Direction = direction,
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

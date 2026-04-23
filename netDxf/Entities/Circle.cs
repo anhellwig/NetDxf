@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,9 +37,7 @@ namespace netDxf.Entities;
 public class Circle :
     EntityObject
 {
-    private Vector3 center;
     private double radius;
-    private double thickness;
 
     /// <summary>
     /// Initializes a new instance of the <c>Circle</c> class.
@@ -55,13 +55,15 @@ public class Circle :
     public Circle(Vector3 center, double radius)
         : base(EntityType.Circle, DxfObjectCode.Circle)
     {
-        this.center = center;
+        Center = center;
         if (radius <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(radius), radius, "The circle radius must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(radius), radius,
+                "The circle radius must be greater than zero.");
         }
+
         this.radius = radius;
-        this.thickness = 0.0;
+        Thickness = 0.0;
     }
 
     /// <summary>
@@ -77,36 +79,30 @@ public class Circle :
     /// <summary>
     /// Gets or sets the circle <see cref="Vector3">center</see> in world coordinates.
     /// </summary>
-    public Vector3 Center
-    {
-        get { return this.center; }
-        set { this.center = value; }
-    }
+    public Vector3 Center { get; set; }
 
     /// <summary>
     /// Gets or set the circle radius.
     /// </summary>
     public double Radius
     {
-        get { return this.radius; }
+        get => radius;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The circle radius must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The circle radius must be greater than zero.");
             }
-            this.radius = value;
+
+            radius = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the circle thickness.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Converts the circle in a list of vertexes.
@@ -117,20 +113,22 @@ public class Circle :
     {
         if (precision < 2)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The precision must be equal or greater than two.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The precision must be equal or greater than two.");
         }
 
-        List<Vector2> ocsVertexes = new List<Vector2>();
+        List<Vector2> ocsVertexes = [];
 
         double delta = MathHelper.TwoPI / precision;
 
         for (int i = 0; i < precision; i++)
         {
             double angle = delta * i;
-            double sine = this.radius * Math.Sin(angle);
-            double cosine = this.radius * Math.Cos(angle);
+            double sine = radius * Math.Sin(angle);
+            double cosine = radius * Math.Cos(angle);
             ocsVertexes.Add(new Vector2(cosine, sine));
         }
+
         return ocsVertexes;
     }
 
@@ -141,26 +139,27 @@ public class Circle :
     /// <returns>A new instance of <see cref="Polyline2D">Polyline2D</see> that represents the circle.</returns>
     public Polyline2D ToPolyline2D(int precision)
     {
-        IEnumerable<Vector2> vertexes = this.PolygonalVertexes(precision);
-        Vector3 ocsCenter = MathHelper.Transform(this.Center, this.Normal, CoordinateSystem.World, CoordinateSystem.Object);
+        IEnumerable<Vector2> vertexes = PolygonalVertexes(precision);
+        Vector3 ocsCenter = MathHelper.Transform(Center, Normal, CoordinateSystem.World, CoordinateSystem.Object);
 
-        Polyline2D poly = new Polyline2D
+        Polyline2D poly = new()
         {
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
             Elevation = ocsCenter.Z,
-            Thickness = this.thickness,
+            Thickness = Thickness,
             IsClosed = true
         };
         foreach (Vector2 v in vertexes)
         {
             poly.Vertexes.Add(new Polyline2DVertex(v.X + ocsCenter.X, v.Y + ocsCenter.Y));
         }
+
         return poly;
     }
 
@@ -175,29 +174,29 @@ public class Circle :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newCenter = transformation * this.Center + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newCenter = transformation * Center + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        Vector3 axis = transOW * new Vector3(this.Radius, 0.0, 0.0);
+        Vector3 axis = transOW * new Vector3(Radius, 0.0, 0.0);
         axis = transformation * axis;
         axis = transWO * axis;
-        Vector2 axisPoint = new Vector2(axis.X, axis.Y);
+        Vector2 axisPoint = new(axis.X, axis.Y);
         double newRadius = axisPoint.Modulus();
         if (MathHelper.IsZero(newRadius))
         {
             newRadius = MathHelper.Epsilon;
         }
 
-        this.Normal = newNormal;
-        this.Center = newCenter;
-        this.Radius = newRadius;
+        Normal = newNormal;
+        Center = newCenter;
+        Radius = newRadius;
     }
 
     /// <summary>
@@ -206,24 +205,24 @@ public class Circle :
     /// <returns>A new Circle that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Circle entity = new Circle
+        Circle entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Circle properties
-            Center = this.center,
-            Radius = this.radius,
-            Thickness = this.thickness
+            Center = Center,
+            Radius = radius,
+            Thickness = Thickness
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

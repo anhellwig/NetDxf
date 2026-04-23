@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,79 +38,48 @@ namespace netDxf.Entities;
 public class ToleranceEntry :
     ICloneable
 {
-    private ToleranceGeometricSymbol geometricSymbol;
-    private ToleranceValue tolerance1;
-    private ToleranceValue tolerance2;
-    private DatumReferenceValue datum1;
-    private DatumReferenceValue datum2;
-    private DatumReferenceValue datum3;
-
     /// <summary>
     /// Initializes a new instance of the <c>ToleranceEntry</c> class.
     /// </summary>
     public ToleranceEntry()
     {
-        this.geometricSymbol = ToleranceGeometricSymbol.None;
-        this.tolerance1 = null;
-        this.tolerance2 = null;
-        this.datum1 = null;
-        this.datum2 = null;
-        this.datum3 = null;
+        GeometricSymbol = ToleranceGeometricSymbol.None;
+        Tolerance1 = null;
+        Tolerance2 = null;
+        Datum1 = null;
+        Datum2 = null;
+        Datum3 = null;
     }
 
     /// <summary>
     /// Gets or sets the geometric characteristics symbol.
     /// </summary>
-    public ToleranceGeometricSymbol GeometricSymbol
-    {
-        get { return this.geometricSymbol; }
-        set { this.geometricSymbol = value; }
-    }
+    public ToleranceGeometricSymbol GeometricSymbol { get; set; }
 
     /// <summary>
     /// Gets or sets the first tolerance value.
     /// </summary>
-    public ToleranceValue Tolerance1
-    {
-        get { return this.tolerance1; }
-        set { this.tolerance1 = value; }
-    }
+    public ToleranceValue Tolerance1 { get; set; }
 
     /// <summary>
     /// Gets or sets the second tolerance value.
     /// </summary>
-    public ToleranceValue Tolerance2
-    {
-        get { return this.tolerance2; }
-        set { this.tolerance2 = value; }
-    }
+    public ToleranceValue Tolerance2 { get; set; }
 
     /// <summary>
     /// Gets or sets the first datum reference value.
     /// </summary>
-    public DatumReferenceValue Datum1
-    {
-        get { return this.datum1; }
-        set { this.datum1 = value; }
-    }
+    public DatumReferenceValue Datum1 { get; set; }
 
     /// <summary>
     /// Gets or sets the second datum reference value.
     /// </summary>
-    public DatumReferenceValue Datum2
-    {
-        get { return this.datum2; }
-        set { this.datum2 = value; }
-    }
+    public DatumReferenceValue Datum2 { get; set; }
 
     /// <summary>
     /// Gets or sets the third datum reference value.
     /// </summary>
-    public DatumReferenceValue Datum3
-    {
-        get { return this.datum3; }
-        set { this.datum3 = value; }
-    }
+    public DatumReferenceValue Datum3 { get; set; }
 
     /// <summary>
     /// Creates a new ToleranceEntry that is a copy of the current instance.
@@ -118,12 +89,12 @@ public class ToleranceEntry :
     {
         return new ToleranceEntry
         {
-            GeometricSymbol = this.geometricSymbol,
-            Tolerance1 = (ToleranceValue)this.tolerance1?.Clone(),
-            Tolerance2 = (ToleranceValue)this.tolerance2?.Clone(),
-            Datum1 = (DatumReferenceValue)this.datum1?.Clone(),
-            Datum2 = (DatumReferenceValue)this.datum2?.Clone(),
-            Datum3 = (DatumReferenceValue)this.datum3?.Clone(),
+            GeometricSymbol = GeometricSymbol,
+            Tolerance1 = (ToleranceValue)Tolerance1?.Clone(),
+            Tolerance2 = (ToleranceValue)Tolerance2?.Clone(),
+            Datum1 = (DatumReferenceValue)Datum1?.Clone(),
+            Datum2 = (DatumReferenceValue)Datum2?.Clone(),
+            Datum3 = (DatumReferenceValue)Datum3?.Clone(),
         };
     }
 }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,12 +38,10 @@ namespace netDxf.Entities;
 public class HatchGradientPattern :
     HatchPattern
 {
-    private HatchGradientPatternType gradientType;
     private AciColor color1;
     private AciColor color2;
     private bool singleColor;
     private double tint;
-    private bool centered;
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a default linear gradient. 
@@ -58,12 +58,12 @@ public class HatchGradientPattern :
     public HatchGradientPattern(string description)
         : base("SOLID", description)
     {
-        this.color1 = AciColor.Blue;
-        this.color2 = AciColor.Yellow;
-        this.singleColor = false;
-        this.gradientType = HatchGradientPatternType.Linear;
-        this.tint = 1.0;
-        this.centered = true;
+        color1 = AciColor.Blue;
+        color2 = AciColor.Yellow;
+        singleColor = false;
+        GradientType = HatchGradientPatternType.Linear;
+        tint = 1.0;
+        Centered = true;
     }
 
     /// <summary>
@@ -87,12 +87,12 @@ public class HatchGradientPattern :
     public HatchGradientPattern(AciColor color, double tint, HatchGradientPatternType type, string description)
         : base("SOLID", description)
     {
-        this.color1 = color ?? throw new ArgumentNullException(nameof(color));
-        this.color2 = this.Color2FromTint(tint);
-        this.singleColor = true;
-        this.gradientType = type;
+        color1 = color ?? throw new ArgumentNullException(nameof(color));
+        color2 = Color2FromTint(tint);
+        singleColor = true;
+        GradientType = type;
         this.tint = tint;
-        this.centered = true;
+        Centered = true;
     }
 
     /// <summary>
@@ -118,31 +118,24 @@ public class HatchGradientPattern :
     {
         this.color1 = color1 ?? throw new ArgumentNullException(nameof(color1));
         this.color2 = color2 ?? throw new ArgumentNullException(nameof(color2));
-        this.singleColor = false;
-        this.gradientType = type;
-        this.tint = 1.0;
-        this.centered = true;
+        singleColor = false;
+        GradientType = type;
+        tint = 1.0;
+        Centered = true;
     }
 
     /// <summary>
     /// Gets or set the gradient pattern <see cref="HatchGradientPatternType">type</see>.
     /// </summary>
-    public HatchGradientPatternType GradientType
-    {
-        get { return this.gradientType; }
-        set { this.gradientType = value; }
-    }
+    public HatchGradientPatternType GradientType { get; set; }
 
     /// <summary>
     /// Gets or sets the gradient <see cref="AciColor">color</see> 1.
     /// </summary>
     public AciColor Color1
     {
-        get { return this.color1; }
-        set
-        {
-            this.color1 = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => color1;
+        set => color1 = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -153,11 +146,11 @@ public class HatchGradientPattern :
     /// </remarks>
     public AciColor Color2
     {
-        get { return this.color2; }
+        get => color2;
         set
         {
-            this.singleColor = false;
-            this.color2 = value ?? throw new ArgumentNullException(nameof(value));
+            singleColor = false;
+            color2 = value ?? throw new ArgumentNullException(nameof(value));
         }
     }
 
@@ -166,12 +159,12 @@ public class HatchGradientPattern :
     /// </summary>
     public bool SingleColor
     {
-        get { return this.singleColor; }
+        get => singleColor;
         set
         {
             if (value)
-                this.Color2 = this.Color2FromTint(this.tint);
-            this.singleColor = value;
+                Color2 = Color2FromTint(tint);
+            singleColor = value;
         }
     }
 
@@ -181,12 +174,12 @@ public class HatchGradientPattern :
     /// <remarks>It only applies to single color gradient patterns.</remarks>
     public double Tint
     {
-        get { return this.tint; }
+        get => tint;
         set
         {
-            if (this.singleColor)
-                this.Color2 = this.Color2FromTint(value);
-            this.tint = value;
+            if (singleColor)
+                Color2 = Color2FromTint(value);
+            tint = value;
         }
     }
 
@@ -197,36 +190,32 @@ public class HatchGradientPattern :
     /// Each gradient has two definitions, shifted and unsifted. A shift value describes the blend of the two definitions that should be used.
     /// A value of 0.0 (false) means only the unsifted version should be used, and a value of 1.0 (true) means that only the shifted version should be used.
     /// </remarks>
-    public bool Centered
-    {
-        get { return this.centered; }
-        set { this.centered = value; }
-    }
+    public bool Centered { get; set; }
 
     private AciColor Color2FromTint(double value)
     {
-        AciColor.ToHsl(this.color1, out double h, out double s, out double _);
+        AciColor.ToHsl(color1, out double h, out double s, out double _);
         return AciColor.FromHsl(h, s, value);
     }
 
     public override object Clone()
     {
-        HatchGradientPattern copy = new HatchGradientPattern
+        HatchGradientPattern copy = new()
         {
             // Pattern
-            Fill = this.Fill,
-            Type = this.Type,
-            Origin = this.Origin,
-            Angle = this.Angle,
-            Scale = this.Scale,
-            Style = this.Style,
+            Fill = Fill,
+            Type = Type,
+            Origin = Origin,
+            Angle = Angle,
+            Scale = Scale,
+            Style = Style,
             // GraientPattern
-            GradientType = this.gradientType,
-            Color1 = (AciColor)this.color1.Clone(),
-            Color2 = (AciColor)this.color2.Clone(),
-            SingleColor = this.singleColor,
-            Tint = this.tint,
-            Centered = this.centered
+            GradientType = GradientType,
+            Color1 = (AciColor)color1.Clone(),
+            Color2 = (AciColor)color2.Clone(),
+            SingleColor = singleColor,
+            Tint = tint,
+            Centered = Centered
         };
 
         return copy;

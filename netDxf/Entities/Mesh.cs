@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -40,10 +42,6 @@ public class Mesh :
     EntityObject
 {
     private const int MaxFaces = 16000000;
-    private readonly List<Vector3> vertexes;
-    private readonly List<int[]> faces;
-    private readonly List<MeshEdge> edges;
-    private byte subdivisionLevel;
 
     /// <summary>
     /// Initializes a new instance of the <c>Mesh</c> class.
@@ -68,43 +66,38 @@ public class Mesh :
         {
             throw new ArgumentNullException(nameof(vertexes));
         }
-        this.vertexes = new List<Vector3>(vertexes);
+
+        Vertexes = new List<Vector3>(vertexes);
         if (faces == null)
         {
             throw new ArgumentNullException(nameof(faces));
         }
-        this.faces = new List<int[]>(faces);
-        if (this.faces.Count > MaxFaces)
+
+        Faces = new List<int[]>(faces);
+        if (Faces.Count > MaxFaces)
         {
-            throw new ArgumentOutOfRangeException(nameof(faces), this.faces.Count, string.Format("The maximum number of faces in a mesh is {0}", MaxFaces));
+            throw new ArgumentOutOfRangeException(nameof(faces), Faces.Count,
+                $"The maximum number of faces in a mesh is {MaxFaces}");
         }
-        this.edges = edges == null ? new List<MeshEdge>() : new List<MeshEdge>(edges);
-        this.subdivisionLevel = 0;
+
+        Edges = edges == null ? [] : [..edges];
+        SubdivisionLevel = 0;
     }
 
     /// <summary>
     /// Gets the mesh vertexes list.
     /// </summary>
-    public List<Vector3> Vertexes
-    {
-        get { return this.vertexes; }
-    }
+    public List<Vector3> Vertexes { get; }
 
     /// <summary>
     /// Gets the mesh faces list.
     /// </summary>
-    public List<int[]> Faces
-    {
-        get { return this.faces; }
-    }
+    public List<int[]> Faces { get; }
 
     /// <summary>
     /// Gets the mesh edges list.
     /// </summary>
-    public List<MeshEdge> Edges
-    {
-        get { return this.edges; }
-    }
+    public List<MeshEdge> Edges { get; }
 
     /// <summary>
     /// Gets or sets the mesh subdivision level.
@@ -112,11 +105,7 @@ public class Mesh :
     /// <remarks>
     /// The valid range is from 0 to 255. The recommended range is 0-5 to prevent creating extremely dense meshes.
     /// </remarks>
-    public byte SubdivisionLevel
-    {
-        get { return this.subdivisionLevel; }
-        set { this.subdivisionLevel = value; }
-    }
+    public byte SubdivisionLevel { get; set; }
 
     ///// <summary>
     ///// Decompose the actual mesh into <see cref="Face3D">faces 3D</see>.
@@ -142,14 +131,14 @@ public class Mesh :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        for (int i = 0; i < this.Vertexes.Count; i++)
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            this.Vertexes[i] = transformation * this.Vertexes[i] + translation;
+            Vertexes[i] = transformation * Vertexes[i] + translation;
         }
 
-        Vector3 newNormal = transformation * this.Normal;
-        if (Vector3.Equals(Vector3.Zero, newNormal)) newNormal = this.Normal;
-        this.Normal = newNormal;
+        Vector3 newNormal = transformation * Normal;
+        if (Vector3.Equals(Vector3.Zero, newNormal)) newNormal = Normal;
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -158,42 +147,43 @@ public class Mesh :
     /// <returns>A new Mesh that is a copy of this instance.</returns>
     public override object Clone()
     {
-        List<Vector3> copyVertexes = new List<Vector3>(this.vertexes.Count);
-        List<int[]> copyFaces = new List<int[]>(this.faces.Count);
+        List<Vector3> copyVertexes = new(Vertexes.Count);
+        List<int[]> copyFaces = new(Faces.Count);
         List<MeshEdge> copyEdges = null;
 
-        copyVertexes.AddRange(this.vertexes);
-        foreach (int[] face in this.faces)
+        copyVertexes.AddRange(Vertexes);
+        foreach (int[] face in Faces)
         {
             int[] copyFace = new int[face.Length];
             face.CopyTo(copyFace, 0);
             copyFaces.Add(copyFace);
         }
-        if (this.edges != null)
+
+        if (Edges != null)
         {
-            copyEdges = new List<MeshEdge>(this.edges.Count);
-            foreach (MeshEdge meshEdge in this.edges)
+            copyEdges = new List<MeshEdge>(Edges.Count);
+            foreach (MeshEdge meshEdge in Edges)
             {
                 copyEdges.Add((MeshEdge)meshEdge.Clone());
             }
         }
 
-        Mesh entity = new Mesh(copyVertexes, copyFaces, copyEdges)
+        Mesh entity = new(copyVertexes, copyFaces, copyEdges)
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Mesh properties
-            SubdivisionLevel = this.subdivisionLevel
+            SubdivisionLevel = SubdivisionLevel
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
             entity.XData.Add((XData)data.Clone());
 
         return entity;

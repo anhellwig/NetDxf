@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,32 +38,33 @@ namespace netDxf.Entities;
 public class Image :
     EntityObject
 {
-    public delegate void ImageDefinitionChangedEventHandler(Image sender, TableObjectChangedEventArgs<ImageDefinition> e);
+    public delegate void ImageDefinitionChangedEventHandler(Image sender,
+        TableObjectChangedEventArgs<ImageDefinition> e);
+
     public event ImageDefinitionChangedEventHandler ImageDefinitionChanged;
 
-    protected virtual ImageDefinition OnImageDefinitionChangedEvent(ImageDefinition oldImageDefinition, ImageDefinition newImageDefinition)
+    protected virtual ImageDefinition OnImageDefinitionChangedEvent(ImageDefinition oldImageDefinition,
+        ImageDefinition newImageDefinition)
     {
-        ImageDefinitionChangedEventHandler ae = this.ImageDefinitionChanged;
+        ImageDefinitionChangedEventHandler ae = ImageDefinitionChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<ImageDefinition> eventArgs = new TableObjectChangedEventArgs<ImageDefinition>(oldImageDefinition, newImageDefinition);
+            TableObjectChangedEventArgs<ImageDefinition> eventArgs = new(oldImageDefinition, newImageDefinition);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newImageDefinition;
     }
 
-    private Vector3 position;
     private Vector2 uvector;
     private Vector2 vvector;
     private double width;
     private double height;
     private ImageDefinition imageDefinition;
-    private bool clipping;
     private short brightness;
     private short contrast;
     private short fade;
-    private ImageDisplayFlags displayOptions;
     private ClippingBoundary clippingBoundary;
 
     internal Image()
@@ -114,42 +117,42 @@ public class Image :
         : base(EntityType.Image, DxfObjectCode.Image)
     {
         this.imageDefinition = imageDefinition ?? throw new ArgumentNullException(nameof(imageDefinition));
-        this.position = position;
-        this.uvector = Vector2.UnitX;
-        this.vvector = Vector2.UnitY;
+        Position = position;
+        uvector = Vector2.UnitX;
+        vvector = Vector2.UnitY;
         if (width <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(width), width, "The Image width must be greater than zero.");
         }
+
         this.width = width;
         if (height <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(height), height, "The Image height must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(height), height,
+                "The Image height must be greater than zero.");
         }
+
         this.height = height;
-        this.clipping = false;
-        this.brightness = 50;
-        this.contrast = 50;
-        this.fade = 0;
-        this.displayOptions = ImageDisplayFlags.ShowImage | ImageDisplayFlags.ShowImageWhenNotAlignedWithScreen | ImageDisplayFlags.UseClippingBoundary;
-        this.clippingBoundary = new ClippingBoundary(0, 0, imageDefinition.Width, imageDefinition.Height);
+        Clipping = false;
+        brightness = 50;
+        contrast = 50;
+        fade = 0;
+        DisplayOptions = ImageDisplayFlags.ShowImage | ImageDisplayFlags.ShowImageWhenNotAlignedWithScreen |
+                         ImageDisplayFlags.UseClippingBoundary;
+        clippingBoundary = new ClippingBoundary(0, 0, imageDefinition.Width, imageDefinition.Height);
     }
 
     /// <summary>
     /// Gets or sets the image <see cref="Vector3">position</see> in world coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the image <see cref="Vector2">U-vector</see>.
     /// </summary>
     public Vector2 Uvector
     {
-        get { return this.uvector; }
+        get => uvector;
         set
         {
             if (Vector2.Equals(Vector2.Zero, value))
@@ -157,7 +160,7 @@ public class Image :
                 throw new ArgumentException("The U vector can not be the zero vector.", nameof(value));
             }
 
-            this.uvector = Vector2.Normalize(value);
+            uvector = Vector2.Normalize(value);
         }
     }
 
@@ -166,7 +169,7 @@ public class Image :
     /// </summary>
     public Vector2 Vvector
     {
-        get { return this.vvector; }
+        get => vvector;
         set
         {
             if (Vector2.Equals(Vector2.Zero, value))
@@ -174,7 +177,7 @@ public class Image :
                 throw new ArgumentException("The V vector can not be the zero vector.", nameof(value));
             }
 
-            this.vvector = Vector2.Normalize(value);
+            vvector = Vector2.Normalize(value);
         }
     }
 
@@ -183,14 +186,16 @@ public class Image :
     /// </summary>
     public double Height
     {
-        get { return this.height; }
+        get => height;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Image height must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Image height must be greater than zero.");
             }
-            this.height = value;
+
+            height = value;
         }
     }
 
@@ -199,14 +204,16 @@ public class Image :
     /// </summary>
     public double Width
     {
-        get { return this.width; }
+        get => width;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Image width must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Image width must be greater than zero.");
             }
-            this.width = value;
+
+            width = value;
         }
     }
 
@@ -216,17 +223,14 @@ public class Image :
     /// <remarks>The image rotation is the angle of the U-vector.</remarks>
     public double Rotation
     {
-        get
-        {
-            return Vector2.Angle(this.uvector) * MathHelper.RadToDeg;
-        }
+        get => Vector2.Angle(uvector) * MathHelper.RadToDeg;
         set
         {
-            List<Vector2> uv = MathHelper.Transform(new List<Vector2> { this.uvector, this.vvector },
+            List<Vector2> uv = MathHelper.Transform(new List<Vector2> { uvector, vvector },
                 MathHelper.NormalizeAngle(value) * MathHelper.DegToRad,
                 CoordinateSystem.Object, CoordinateSystem.World);
-            this.uvector = uv[0];
-            this.vvector = uv[1];
+            uvector = uv[0];
+            vvector = uv[1];
         }
     }
 
@@ -235,39 +239,38 @@ public class Image :
     /// </summary>
     public ImageDefinition Definition
     {
-        get { return this.imageDefinition; }
+        get => imageDefinition;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.imageDefinition = this.OnImageDefinitionChangedEvent(this.imageDefinition, value);
+
+            imageDefinition = OnImageDefinitionChangedEvent(imageDefinition, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the clipping state: false = off, true = on.
     /// </summary>
-    public bool Clipping
-    {
-        get { return this.clipping; }
-        set { this.clipping = value; }
-    }
+    public bool Clipping { get; set; }
 
     /// <summary>
     /// Gets or sets the brightness value (0-100; default = 50)
     /// </summary>
     public short Brightness
     {
-        get { return this.brightness; }
+        get => brightness;
         set
         {
-            if (value < 0 || value > 100)
+            if (value is < 0 or > 100)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted brightness values range from 0 to 100.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "Accepted brightness values range from 0 to 100.");
             }
-            this.brightness = value;
+
+            brightness = value;
         }
     }
 
@@ -276,14 +279,16 @@ public class Image :
     /// </summary>
     public short Contrast
     {
-        get { return this.contrast; }
+        get => contrast;
         set
         {
-            if (value < 0 || value > 100)
+            if (value is < 0 or > 100)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted contrast values range from 0 to 100.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "Accepted contrast values range from 0 to 100.");
             }
-            this.contrast = value;
+
+            contrast = value;
         }
     }
 
@@ -292,25 +297,23 @@ public class Image :
     /// </summary>
     public short Fade
     {
-        get { return this.fade; }
+        get => fade;
         set
         {
-            if (value < 0 || value > 100)
+            if (value is < 0 or > 100)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "Accepted fade values range from 0 to 100.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "Accepted fade values range from 0 to 100.");
             }
-            this.fade = value;
+
+            fade = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the image display options.
     /// </summary>
-    public ImageDisplayFlags DisplayOptions
-    {
-        get { return this.displayOptions; }
-        set { this.displayOptions = value; }
-    }
+    public ImageDisplayFlags DisplayOptions { get; set; }
 
     /// <summary>
     /// Gets or sets the image clipping boundary.
@@ -321,8 +324,8 @@ public class Image :
     /// </remarks>
     public ClippingBoundary ClippingBoundary
     {
-        get { return this.clippingBoundary; }
-        set { this.clippingBoundary = value ?? new ClippingBoundary(0, 0, this.Definition.Width, this.Definition.Height); }
+        get => clippingBoundary;
+        set => clippingBoundary = value ?? new ClippingBoundary(0, 0, Definition.Width, Definition.Height);
     }
 
     /// <summary>
@@ -333,28 +336,28 @@ public class Image :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
 
         Vector3 v;
-        v = transOW * new Vector3(this.Uvector.X * this.Width, this.Uvector.Y * this.Width, 0.0);
+        v = transOW * new Vector3(Uvector.X * Width, Uvector.Y * Width, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newUvector = new Vector2(v.X, v.Y);
+        Vector2 newUvector = new(v.X, v.Y);
 
         double newWidth;
         if (Vector2.Equals(Vector2.Zero, newUvector))
         {
-            newUvector = this.Uvector;
+            newUvector = Uvector;
             newWidth = MathHelper.Epsilon;
         }
         else
@@ -362,15 +365,15 @@ public class Image :
             newWidth = newUvector.Modulus();
         }
 
-        v = transOW * new Vector3(this.Vvector.X * this.Height, this.Vvector.Y * this.Height, 0.0);
+        v = transOW * new Vector3(Vvector.X * Height, Vvector.Y * Height, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newVvector = new Vector2(v.X, v.Y);
+        Vector2 newVvector = new(v.X, v.Y);
 
         double newHeight;
         if (Vector2.Equals(Vector2.Zero, newVvector))
         {
-            newVvector = this.Uvector;
+            newVvector = Uvector;
             newHeight = MathHelper.Epsilon;
         }
         else
@@ -378,12 +381,12 @@ public class Image :
             newHeight = newVvector.Modulus();
         }
 
-        this.Position = newPosition;
-        this.Normal = newNormal;
-        this.Uvector = newUvector;
-        this.Vvector = newVvector;
-        this.Width = newWidth;
-        this.Height = newHeight;
+        Position = newPosition;
+        Normal = newNormal;
+        Uvector = newUvector;
+        Vvector = newVvector;
+        Width = newWidth;
+        Height = newHeight;
     }
 
     /// <summary>
@@ -392,34 +395,34 @@ public class Image :
     /// <returns>A new Image that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Image entity = new Image
+        Image entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Image properties
-            Position = this.position,
-            Height = this.height,
-            Width = this.width,
-            Uvector = this.uvector,
-            Vvector = this.vvector,
+            Position = Position,
+            Height = height,
+            Width = width,
+            Uvector = uvector,
+            Vvector = vvector,
             //Rotation = this.rotation,
-            Definition = (ImageDefinition)this.imageDefinition.Clone(),
-            Clipping = this.clipping,
-            Brightness = this.brightness,
-            Contrast = this.contrast,
-            Fade = this.fade,
-            DisplayOptions = this.displayOptions,
-            ClippingBoundary = (ClippingBoundary)this.clippingBoundary.Clone()
+            Definition = (ImageDefinition)imageDefinition.Clone(),
+            Clipping = Clipping,
+            Brightness = brightness,
+            Contrast = contrast,
+            Fade = fade,
+            DisplayOptions = DisplayOptions,
+            ClippingBoundary = (ClippingBoundary)clippingBoundary.Clone()
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

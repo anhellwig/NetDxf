@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -33,16 +35,13 @@ namespace netDxf.Entities;
 public class DatumReferenceValue :
     ICloneable
 {
-    private string datum;
-    private ToleranceMaterialCondition materialCondition;
-
     /// <summary>
     /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
     /// </summary>
     public DatumReferenceValue()
     {
-        this.datum = string.Empty;
-        this.materialCondition = ToleranceMaterialCondition.None;
+        Value = string.Empty;
+        MaterialCondition = ToleranceMaterialCondition.None;
     }
 
     /// <summary>
@@ -52,27 +51,19 @@ public class DatumReferenceValue :
     /// <param name="materialCondition">Datum material condition.</param>
     public DatumReferenceValue(string value, ToleranceMaterialCondition materialCondition)
     {
-        this.datum = value;
-        this.materialCondition = materialCondition;
+        Value = value;
+        MaterialCondition = materialCondition;
     }
 
     /// <summary>
     /// Gets or sets the datum value.
     /// </summary>
-    public string Value
-    {
-        get { return this.datum; }
-        set { this.datum = value; }
-    }
+    public string Value { get; set; }
 
     /// <summary>
     /// Gets or sets the datum material condition. 
     /// </summary>
-    public ToleranceMaterialCondition MaterialCondition
-    {
-        get { return this.materialCondition; }
-        set { this.materialCondition = value; }
-    }
+    public ToleranceMaterialCondition MaterialCondition { get; set; }
 
     /// <summary>
     /// Creates a new DatumReferenceValue that is a copy of the current instance.
@@ -82,8 +73,8 @@ public class DatumReferenceValue :
     {
         return new DatumReferenceValue
         {
-            Value = this.datum,
-            MaterialCondition = this.materialCondition
+            Value = Value,
+            MaterialCondition = MaterialCondition
         };
     }
 }

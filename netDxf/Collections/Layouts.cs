@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -107,9 +109,10 @@ public sealed class Layouts :
     /// </returns>
     internal override Layout Add(Layout layout, bool assignHandle)
     {
-        if (this.List.Count >= MaxCapacity)
+        if (List.Count >= MaxCapacity)
         {
-            throw new OverflowException(string.Format("Table overflow. The maximum number of elements the table {0} can have is {1}", this.CodeName, MaxCapacity));
+            throw new OverflowException(
+                $"Table overflow. The maximum number of elements the table {CodeName} can have is {MaxCapacity}");
         }
 
         if (layout == null)
@@ -117,7 +120,7 @@ public sealed class Layouts :
             throw new ArgumentNullException(nameof(layout));
         }
 
-        if (this.List.TryGetValue(layout.Name, out Layout add))
+        if (List.TryGetValue(layout.Name, out Layout add))
         {
             return add;
         }
@@ -130,19 +133,21 @@ public sealed class Layouts :
         if (layout.IsPaperSpace && associatedBlock == null)
         {
             // the PaperSpace block names follow the naming Paper_Space, Paper_Space0, Paper_Space1, ...
-            string spaceName = this.List.Count == 1 ? Block.DefaultPaperSpaceName : string.Concat(Block.DefaultPaperSpaceName, this.List.Count - 2);
+            string spaceName = List.Count == 1
+                ? Block.DefaultPaperSpaceName
+                : string.Concat(Block.DefaultPaperSpaceName, List.Count - 2);
             associatedBlock = new Block(spaceName, null, null, false);
             if (layout.TabOrder == 0)
             {
-                layout.TabOrder = (short)this.List.Count;
+                layout.TabOrder = (short)List.Count;
             }
         }
 
-        associatedBlock = this.Owner.Blocks.Add(associatedBlock);
+        associatedBlock = Owner.Blocks.Add(associatedBlock);
 
         layout.AssociatedBlock = associatedBlock;
         associatedBlock.Record.Layout = layout;
-        this.Owner.Blocks.References[associatedBlock.Name].Add(layout);
+        Owner.Blocks.References[associatedBlock.Name].Add(layout);
 
         if (layout.Viewport != null)
         {
@@ -151,16 +156,16 @@ public sealed class Layouts :
 
         if (assignHandle || string.IsNullOrEmpty(layout.Handle))
         {
-            this.Owner.NumHandles = layout.AssignHandle(this.Owner.NumHandles);
+            Owner.NumHandles = layout.AssignHandle(Owner.NumHandles);
         }
 
-        this.List.Add(layout.Name, layout);
-        this.References.Add(layout.Name, new DxfObjectReferences());
-        this.References[layout.Name].Add(associatedBlock);
+        List.Add(layout.Name, layout);
+        References.Add(layout.Name, new DxfObjectReferences());
+        References[layout.Name].Add(associatedBlock);
 
-        layout.NameChanged += this.Item_NameChanged;
+        layout.NameChanged += Item_NameChanged;
 
-        this.Owner.AddedObjects.Add(layout.Handle, layout);
+        Owner.AddedObjects.Add(layout.Handle, layout);
 
         return layout;
     }
@@ -177,7 +182,7 @@ public sealed class Layouts :
     /// </remarks>
     public override bool Remove(string name)
     {
-        return this.Remove(this[name]);
+        return Remove(this[name]);
     }
 
     /// <summary>
@@ -196,7 +201,7 @@ public sealed class Layouts :
             return false;
         }
 
-        if (!this.Contains(item))
+        if (!Contains(item))
         {
             return false;
         }
@@ -207,13 +212,13 @@ public sealed class Layouts :
         }
 
         // remove the entities and attribute definitions from the layout
-        List<EntityObject> entities = new List<EntityObject>(item.AssociatedBlock.Entities);
+        List<EntityObject> entities = new(item.AssociatedBlock.Entities);
         foreach (EntityObject e in entities)
         {
             item.AssociatedBlock.Entities.Remove(e);
         }
 
-        List<AttributeDefinition> attDefs = new List<AttributeDefinition>(item.AssociatedBlock.AttributeDefinitions.Values);
+        List<AttributeDefinition> attDefs = new(item.AssociatedBlock.AttributeDefinitions.Values);
         foreach (AttributeDefinition attDef in attDefs)
         {
             item.AssociatedBlock.AttributeDefinitions.Remove(attDef.Tag);
@@ -231,29 +236,29 @@ public sealed class Layouts :
         //}
 
         // remove the associated block of the Layout that is being removed
-        this.Owner.Blocks.References[item.AssociatedBlock.Name].Remove(item);
-        this.Owner.Blocks.Remove(item.AssociatedBlock);
+        Owner.Blocks.References[item.AssociatedBlock.Name].Remove(item);
+        Owner.Blocks.Remove(item.AssociatedBlock);
         item.AssociatedBlock = null;
 
         // remove the layout
-        this.Owner.AddedObjects.Remove(item.Handle);
-        this.References.Remove(item.Name);
-        this.List.Remove(item.Name);
+        Owner.AddedObjects.Remove(item.Handle);
+        References.Remove(item.Name);
+        List.Remove(item.Name);
 
         item.Handle = null;
         item.Owner = null;
 
-        item.NameChanged -= this.Item_NameChanged;
+        item.NameChanged -= Item_NameChanged;
 
-        this.RenameAssociatedBlocks();
+        RenameAssociatedBlocks();
 
         return true;
     }
 
     internal void RenameAssociatedBlocks()
     {
-        List<int> names = new List<int>();
-        foreach (Layout l in this.List.Values)
+        List<int> names = [];
+        foreach (Layout l in List.Values)
         {
             if (l.IsPaperSpace)
             {
@@ -268,24 +273,26 @@ public sealed class Layouts :
                 }
             }
         }
+
         names.Sort();
 
         for (int i = 0; i < names.Count; i++)
         {
-            string originalName = names[i] == -1 ? Block.PaperSpace.Name : string.Concat(Block.PaperSpace.Name, names[i]);
+            string originalName =
+                names[i] == -1 ? Block.PaperSpace.Name : string.Concat(Block.PaperSpace.Name, names[i]);
             string newName = i == 0 ? Block.PaperSpace.Name : string.Concat(Block.PaperSpace.Name, i - 1);
-            this.Owner.Blocks[originalName].SetName(newName, false);
+            Owner.Blocks[originalName].SetName(newName, false);
         }
     }
 
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
-        if (this.Contains(e.NewValue))
+        if (Contains(e.NewValue))
         {
             throw new ArgumentException("There is already another layout with the same name.");
         }
 
-        this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Layout)sender);
+        List.Remove(sender.Name);
+        List.Add(e.NewValue, (Layout)sender);
     }
 }

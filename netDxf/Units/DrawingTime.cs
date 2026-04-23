@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -77,9 +79,10 @@ public static class DrawingTime
     /// <returns>The <see cref="DateTime">DateTime</see> equivalent to the Julian date.</returns>
     public static DateTime FromJulianCalendar(double date)
     {
-        if (date < 1721426 || date > 5373484)
+        if (date is < 1721426 or > 5373484)
         {
-            throw new ArgumentOutOfRangeException(nameof(date), "The valid values range from 1721426 and 5373484 that correspond to January 1, 1 and December 31, 9999 respectively.");
+            throw new ArgumentOutOfRangeException(nameof(date),
+                "The valid values range from 1721426 and 5373484 that correspond to January 1, 1 and December 31, 9999 respectively.");
         }
 
         double julian = (int)date;

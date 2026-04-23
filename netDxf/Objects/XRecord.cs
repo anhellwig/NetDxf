@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -29,46 +31,22 @@ namespace netDxf.Objects;
 
 internal sealed class XRecord
 {
-    private DictionaryCloningFlags flags;
-    private string handle;
-    private string ownerHandle;
-    private readonly string codename;
-    private readonly List<XRecordEntry> entries;
-
     public XRecord()
     {
-        this.codename = DxfObjectCode.XRecord;
-        this.handle = string.Empty;
-        this.ownerHandle = string.Empty;
-        this.flags = DictionaryCloningFlags.KeepExisting;
-        this.entries = new List<XRecordEntry>();
+        Codename = DxfObjectCode.XRecord;
+        Handle = string.Empty;
+        OwnerHandle = string.Empty;
+        Flags = DictionaryCloningFlags.KeepExisting;
+        Entries = [];
     }
 
-    public string Handle
-    {
-        get { return this.handle; }
-        set { this.handle = value; }
-    }
+    public string Handle { get; set; }
 
-    public string OwnerHandle
-    {
-        get { return this.ownerHandle; }
-        set { this.ownerHandle = value; }
-    }
+    public string OwnerHandle { get; set; }
 
-    public string Codename
-    {
-        get { return this.codename; }
-    }
+    public string Codename { get; }
 
-    public DictionaryCloningFlags Flags
-    {
-        get { return this.flags; }
-        set { this.flags = value; }
-    }
+    public DictionaryCloningFlags Flags { get; set; }
 
-    public List<XRecordEntry> Entries
-    {
-        get { return this.entries; }
-    }
+    public List<XRecordEntry> Entries { get; }
 }

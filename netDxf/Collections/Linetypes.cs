@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -56,7 +58,7 @@ public sealed class Linetypes :
     /// </remarks>
     public List<string> NamesFromFile(string file)
     {
-        string f = this.Owner.SupportFolders.FindFile(file);
+        string f = Owner.SupportFolders.FindFile(file);
         if (string.IsNullOrEmpty(f))
         {
             throw new FileNotFoundException("The file has not been found.", file);
@@ -76,7 +78,7 @@ public sealed class Linetypes :
     /// </remarks>
     public void AddFromFile(string file, bool reload)
     {
-        string f = this.Owner.SupportFolders.FindFile(file);
+        string f = Owner.SupportFolders.FindFile(file);
         if (string.IsNullOrEmpty(f))
         {
             throw new FileNotFoundException("The LIN file has not been found.", file);
@@ -85,7 +87,7 @@ public sealed class Linetypes :
         List<string> names = Linetype.NamesFromFile(f);
         foreach (string name in names)
         {
-            this.AddFromFile(f, name, reload);
+            AddFromFile(f, name, reload);
         }
     }
 
@@ -105,7 +107,7 @@ public sealed class Linetypes :
     /// </remarks>
     public bool AddFromFile(string file, string linetypeName, bool reload)
     {
-        string f = this.Owner.SupportFolders.FindFile(file);
+        string f = Owner.SupportFolders.FindFile(file);
         if (string.IsNullOrEmpty(f))
         {
             throw new FileNotFoundException("The LIN file has not been found.", file);
@@ -118,7 +120,7 @@ public sealed class Linetypes :
             return false;
         }
 
-        if (this.TryGetValue(linetype.Name, out Linetype existing))
+        if (TryGetValue(linetype.Name, out Linetype existing))
         {
             if (!reload)
             {
@@ -131,7 +133,7 @@ public sealed class Linetypes :
             return true;
         }
 
-        this.Add(linetype);
+        Add(linetype);
         return true;
     }
 
@@ -144,7 +146,7 @@ public sealed class Linetypes :
     public void Save(string file, bool overwrite)
     {
         if (overwrite) File.Delete(file);
-        foreach (Linetype lt in this.List.Values)
+        foreach (Linetype lt in List.Values)
         {
             if (!lt.IsReserved)
             {
@@ -169,14 +171,14 @@ public sealed class Linetypes :
             throw new ArgumentNullException(nameof(linetype));
         }
 
-        if (this.List.TryGetValue(linetype.Name, out Linetype add))
+        if (List.TryGetValue(linetype.Name, out Linetype add))
         {
             return add;
         }
 
         if (assignHandle || string.IsNullOrEmpty(linetype.Handle))
         {
-            this.Owner.NumHandles = linetype.AssignHandle(this.Owner.NumHandles);
+            Owner.NumHandles = linetype.AssignHandle(Owner.NumHandles);
         }
 
         foreach (LinetypeSegment segment in linetype.Segments)
@@ -184,14 +186,15 @@ public sealed class Linetypes :
             if (segment.Type == LinetypeSegmentType.Text)
             {
                 LinetypeTextSegment textSegment = (LinetypeTextSegment)segment;
-                textSegment.Style = this.Owner.TextStyles.Add(textSegment.Style);
-                this.Owner.TextStyles.References[textSegment.Style.Name].Add(linetype);
+                textSegment.Style = Owner.TextStyles.Add(textSegment.Style);
+                Owner.TextStyles.References[textSegment.Style.Name].Add(linetype);
             }
+
             if (segment.Type == LinetypeSegmentType.Shape)
             {
                 LinetypeShapeSegment shapeSegment = (LinetypeShapeSegment)segment;
-                shapeSegment.Style = this.Owner.ShapeStyles.Add(shapeSegment.Style);
-                this.Owner.ShapeStyles.References[shapeSegment.Style.Name].Add(linetype);
+                shapeSegment.Style = Owner.ShapeStyles.Add(shapeSegment.Style);
+                Owner.ShapeStyles.References[shapeSegment.Style.Name].Add(linetype);
                 //TODO: shape names and indexes, require check to external SHX file
                 //if (!shapeSegment.Style.ContainsShapeName(shapeSegment.Name))
                 //{
@@ -200,18 +203,18 @@ public sealed class Linetypes :
             }
         }
 
-        this.List.Add(linetype.Name, linetype);
-        this.References.Add(linetype.Name, new DxfObjectReferences());
+        List.Add(linetype.Name, linetype);
+        References.Add(linetype.Name, new DxfObjectReferences());
 
         linetype.Owner = this;
 
-        linetype.NameChanged += this.Item_NameChanged;
-        linetype.LinetypeSegmentAdded += this.Linetype_SegmentAdded;
-        linetype.LinetypeSegmentRemoved += this.Linetype_SegmentRemoved;
-        linetype.LinetypeTextSegmentStyleChanged += this.Linetype_TextSegmentStyleChanged;
-        linetype.LinetypeShapeSegmentStyleChanged += this.Linetype_ShapeSegmentStyleChanged;
+        linetype.NameChanged += Item_NameChanged;
+        linetype.LinetypeSegmentAdded += Linetype_SegmentAdded;
+        linetype.LinetypeSegmentRemoved += Linetype_SegmentRemoved;
+        linetype.LinetypeTextSegmentStyleChanged += Linetype_TextSegmentStyleChanged;
+        linetype.LinetypeShapeSegmentStyleChanged += Linetype_ShapeSegmentStyleChanged;
 
-        this.Owner.AddedObjects.Add(linetype.Handle, linetype);
+        Owner.AddedObjects.Add(linetype.Handle, linetype);
 
         return linetype;
     }
@@ -224,7 +227,7 @@ public sealed class Linetypes :
     /// <remarks>Reserved line types or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
     {
-        return this.Remove(this[name]);
+        return Remove(this[name]);
     }
 
     /// <summary>
@@ -240,7 +243,7 @@ public sealed class Linetypes :
             return false;
         }
 
-        if (!this.Contains(item))
+        if (!Contains(item))
         {
             return false;
         }
@@ -250,7 +253,7 @@ public sealed class Linetypes :
             return false;
         }
 
-        if (this.HasReferences(item))
+        if (HasReferences(item))
         {
             return false;
         }
@@ -259,36 +262,36 @@ public sealed class Linetypes :
         item.Segments.CopyTo(segments, 0);
         item.Segments.Remove(segments);
 
-        this.Owner.AddedObjects.Remove(item.Handle);
-        this.References.Remove(item.Name);
-        this.List.Remove(item.Name);
+        Owner.AddedObjects.Remove(item.Handle);
+        References.Remove(item.Name);
+        List.Remove(item.Name);
 
         item.Handle = null;
         item.Owner = null;
 
-        item.NameChanged -= this.Item_NameChanged;
-        item.LinetypeSegmentAdded -= this.Linetype_SegmentAdded;
-        item.LinetypeSegmentRemoved -= this.Linetype_SegmentRemoved;
-        item.LinetypeTextSegmentStyleChanged -= this.Linetype_TextSegmentStyleChanged;
-        item.LinetypeShapeSegmentStyleChanged -= this.Linetype_ShapeSegmentStyleChanged;
+        item.NameChanged -= Item_NameChanged;
+        item.LinetypeSegmentAdded -= Linetype_SegmentAdded;
+        item.LinetypeSegmentRemoved -= Linetype_SegmentRemoved;
+        item.LinetypeTextSegmentStyleChanged -= Linetype_TextSegmentStyleChanged;
+        item.LinetypeShapeSegmentStyleChanged -= Linetype_ShapeSegmentStyleChanged;
 
         return true;
     }
 
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
-        if (this.Contains(e.NewValue))
+        if (Contains(e.NewValue))
         {
             throw new ArgumentException("There is already another line type with the same name.");
         }
 
-        this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (Linetype)sender);
+        List.Remove(sender.Name);
+        List.Add(e.NewValue, (Linetype)sender);
 
-        List<DxfObjectReference> refs = this.GetReferences(sender.Name);
-        this.References.Remove(sender.Name);
-        this.References.Add(e.NewValue, new DxfObjectReferences());
-        this.References[e.NewValue].Add(refs);
+        List<DxfObjectReference> refs = GetReferences(sender.Name);
+        References.Remove(sender.Name);
+        References.Add(e.NewValue, new DxfObjectReferences());
+        References[e.NewValue].Add(refs);
     }
 
     private void Linetype_SegmentAdded(Linetype sender, LinetypeSegmentChangeEventArgs e)
@@ -296,15 +299,15 @@ public sealed class Linetypes :
         if (e.Item.Type == LinetypeSegmentType.Text)
         {
             LinetypeTextSegment textSegment = (LinetypeTextSegment)e.Item;
-            textSegment.Style = this.Owner.TextStyles.Add(textSegment.Style);
-            this.Owner.TextStyles.References[textSegment.Style.Name].Add(sender);
+            textSegment.Style = Owner.TextStyles.Add(textSegment.Style);
+            Owner.TextStyles.References[textSegment.Style.Name].Add(sender);
         }
 
         if (e.Item.Type == LinetypeSegmentType.Shape)
         {
             LinetypeShapeSegment shapeSegment = (LinetypeShapeSegment)e.Item;
-            shapeSegment.Style = this.Owner.ShapeStyles.Add(shapeSegment.Style);
-            this.Owner.ShapeStyles.References[shapeSegment.Style.Name].Add(sender);
+            shapeSegment.Style = Owner.ShapeStyles.Add(shapeSegment.Style);
+            Owner.ShapeStyles.References[shapeSegment.Style.Name].Add(sender);
         }
     }
 
@@ -312,25 +315,26 @@ public sealed class Linetypes :
     {
         if (e.Item.Type == LinetypeSegmentType.Text)
         {
-            this.Owner.TextStyles.References[((LinetypeTextSegment)e.Item).Style.Name].Remove(sender);
+            Owner.TextStyles.References[((LinetypeTextSegment)e.Item).Style.Name].Remove(sender);
         }
+
         if (e.Item.Type == LinetypeSegmentType.Shape)
         {
-            this.Owner.ShapeStyles.References[((LinetypeShapeSegment)e.Item).Style.Name].Remove(sender);
+            Owner.ShapeStyles.References[((LinetypeShapeSegment)e.Item).Style.Name].Remove(sender);
         }
     }
 
     private void Linetype_TextSegmentStyleChanged(Linetype sender, TableObjectChangedEventArgs<TextStyle> e)
     {
-        this.Owner.TextStyles.References[e.OldValue.Name].Remove(sender);
-        e.NewValue = this.Owner.TextStyles.Add(e.NewValue);
-        this.Owner.TextStyles.References[e.NewValue.Name].Add(sender);
+        Owner.TextStyles.References[e.OldValue.Name].Remove(sender);
+        e.NewValue = Owner.TextStyles.Add(e.NewValue);
+        Owner.TextStyles.References[e.NewValue.Name].Add(sender);
     }
 
     private void Linetype_ShapeSegmentStyleChanged(Linetype sender, TableObjectChangedEventArgs<ShapeStyle> e)
     {
-        this.Owner.ShapeStyles.References[e.OldValue.Name].Remove(sender);
-        e.NewValue = this.Owner.ShapeStyles.Add(e.NewValue);
-        this.Owner.ShapeStyles.References[e.NewValue.Name].Add(sender);
+        Owner.ShapeStyles.References[e.OldValue.Name].Remove(sender);
+        e.NewValue = Owner.ShapeStyles.Add(e.NewValue);
+        Owner.ShapeStyles.References[e.NewValue.Name].Add(sender);
     }
 }

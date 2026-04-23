@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -62,25 +64,25 @@ public sealed class ApplicationRegistries :
             throw new ArgumentNullException(nameof(appReg));
         }
 
-        if (this.List.TryGetValue(appReg.Name, out ApplicationRegistry add))
+        if (List.TryGetValue(appReg.Name, out ApplicationRegistry add))
         {
             return add;
         }
 
         if (assignHandle || string.IsNullOrEmpty(appReg.Handle))
         {
-            this.Owner.NumHandles = appReg.AssignHandle(this.Owner.NumHandles);
+            Owner.NumHandles = appReg.AssignHandle(Owner.NumHandles);
         }
 
-        this.List.Add(appReg.Name, appReg);
-        this.References.Add(appReg.Name, new DxfObjectReferences());
+        List.Add(appReg.Name, appReg);
+        References.Add(appReg.Name, new DxfObjectReferences());
 
         appReg.Owner = this;
 
-        appReg.NameChanged += this.Item_NameChanged;
+        appReg.NameChanged += Item_NameChanged;
 
         Debug.Assert(!string.IsNullOrEmpty(appReg.Handle), "The application registry handle cannot be null or empty.");
-        this.Owner.AddedObjects.Add(appReg.Handle, appReg);
+        Owner.AddedObjects.Add(appReg.Handle, appReg);
 
         return appReg;
     }
@@ -93,7 +95,7 @@ public sealed class ApplicationRegistries :
     /// <remarks>Reserved application registries or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
     {
-        return this.Remove(this[name]);
+        return Remove(this[name]);
     }
 
     /// <summary>
@@ -109,7 +111,7 @@ public sealed class ApplicationRegistries :
             return false;
         }
 
-        if (!this.Contains(item))
+        if (!Contains(item))
         {
             return false;
         }
@@ -119,36 +121,36 @@ public sealed class ApplicationRegistries :
             return false;
         }
 
-        if (this.HasReferences(item))
+        if (HasReferences(item))
         {
             return false;
         }
 
-        this.Owner.AddedObjects.Remove(item.Handle);
-        this.References.Remove(item.Name);
-        this.List.Remove(item.Name);
+        Owner.AddedObjects.Remove(item.Handle);
+        References.Remove(item.Name);
+        List.Remove(item.Name);
 
         item.Handle = null;
         item.Owner = null;
 
-        item.NameChanged -= this.Item_NameChanged;
+        item.NameChanged -= Item_NameChanged;
 
         return true;
     }
 
     private void Item_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
-        if (this.Contains(e.NewValue))
+        if (Contains(e.NewValue))
         {
             throw new ArgumentException("There is already another application registry with the same name.");
         }
 
-        this.List.Remove(sender.Name);
-        this.List.Add(e.NewValue, (ApplicationRegistry)sender);
+        List.Remove(sender.Name);
+        List.Add(e.NewValue, (ApplicationRegistry)sender);
 
-        List<DxfObjectReference> refs = this.References[sender.Name].ToList();
-        this.References.Remove(sender.Name);
-        this.References.Add(e.NewValue, new DxfObjectReferences());
-        this.References[e.NewValue].Add(refs);
+        List<DxfObjectReference> refs = References[sender.Name].ToList();
+        References.Remove(sender.Name);
+        References.Add(e.NewValue, new DxfObjectReferences());
+        References[e.NewValue].Add(refs);
     }
 }

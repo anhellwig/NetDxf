@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf.Objects;
@@ -30,11 +32,6 @@ namespace netDxf.Objects;
 /// </summary>
 public struct PaperMargin
 {
-    private double left;
-    private double bottom;
-    private double right;
-    private double top;
-
     /// <summary>
     /// Initializes a new instance of <c>PaperMargin</c>.
     /// </summary>
@@ -44,45 +41,29 @@ public struct PaperMargin
     /// <param name="top">Margin on top side of paper.</param>
     public PaperMargin(double left, double bottom, double right, double top)
     {
-        this.left = left;
-        this.bottom = bottom;
-        this.right = right;
-        this.top = top;
+        Left = left;
+        Bottom = bottom;
+        Right = right;
+        Top = top;
     }
 
     /// <summary>
     /// Gets or set the size, in millimeters, of unprintable margin on left side of paper.
     /// </summary>
-    public double Left
-    {
-        get { return this.left; }
-        set { this.left = value; }
-    }
+    public double Left { get; set; }
 
     /// <summary>
     /// Gets or set the size, in millimeters, of unprintable margin on bottom side of paper.
     /// </summary>
-    public double Bottom
-    {
-        get { return this.bottom; }
-        set { this.bottom = value; }
-    }
+    public double Bottom { get; set; }
 
     /// <summary>
     /// Gets or set the size, in millimeters, of unprintable margin on right side of paper.
     /// </summary>
-    public double Right
-    {
-        get { return this.right; }
-        set { this.right = value; }
-    }
+    public double Right { get; set; }
 
     /// <summary>
     /// Gets or set the size, in millimeters, of unprintable margin on top side of paper.
     /// </summary>
-    public double Top
-    {
-        get { return this.top; }
-        set { this.top = value; }
-    }
+    public double Top { get; set; }
 }

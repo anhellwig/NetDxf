@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -37,15 +39,8 @@ namespace netDxf.Entities;
 public class HatchPattern :
     ICloneable
 {
-    private readonly string name;
-    private readonly List<HatchPatternLineDefinition> lineDefinitions;
-    private HatchStyle style;
-    private HatchFillType fill;
-    private HatchType type;
-    private Vector2 origin;
     private double angle;
     private double scale;
-    private string description;
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchPattern</c> class.
@@ -84,15 +79,15 @@ public class HatchPattern :
     /// <param name="description">Description of the pattern (optional, this information is not saved in the DXF file). By default it will use the supplied name.</param>
     public HatchPattern(string name, IEnumerable<HatchPatternLineDefinition> lineDefinitions, string description)
     {
-        this.name = string.IsNullOrEmpty(name) ? string.Empty : name;
-        this.description = string.IsNullOrEmpty(description) ? string.Empty : description;
-        this.style = HatchStyle.Normal;
-        this.fill = this.name == "SOLID" ? HatchFillType.SolidFill : HatchFillType.PatternFill;
-        this.type = HatchType.UserDefined;
-        this.origin = Vector2.Zero;
-        this.angle = 0.0;
-        this.scale = 1.0;
-        this.lineDefinitions = lineDefinitions == null ? new List<HatchPatternLineDefinition>() : new List<HatchPatternLineDefinition>(lineDefinitions);
+        Name = string.IsNullOrEmpty(name) ? string.Empty : name;
+        Description = string.IsNullOrEmpty(description) ? string.Empty : description;
+        Style = HatchStyle.Normal;
+        Fill = Name == "SOLID" ? HatchFillType.SolidFill : HatchFillType.PatternFill;
+        Type = HatchType.UserDefined;
+        Origin = Vector2.Zero;
+        angle = 0.0;
+        scale = 1.0;
+        LineDefinitions = lineDefinitions == null ? [] : [..lineDefinitions];
     }
 
     /// <summary>
@@ -103,7 +98,7 @@ public class HatchPattern :
     {
         get
         {
-            HatchPattern pattern = new HatchPattern("SOLID", "Solid fill") { type = HatchType.Predefined };
+            HatchPattern pattern = new("SOLID", "Solid fill") { Type = HatchType.Predefined };
             // this is the pattern line definition for solid fills as defined in the acad.pat, but it is not needed
             //HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
             //                                                {
@@ -124,15 +119,15 @@ public class HatchPattern :
     {
         get
         {
-            HatchPattern pattern = new HatchPattern("LINE", "Parallel horizontal lines");
-            HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
+            HatchPattern pattern = new("LINE", "Parallel horizontal lines");
+            HatchPatternLineDefinition lineDefinition = new()
             {
                 Angle = 0,
                 Origin = Vector2.Zero,
                 Delta = new Vector2(0.0, 0.125)
             };
             pattern.LineDefinitions.Add(lineDefinition);
-            pattern.type = HatchType.Predefined;
+            pattern.Type = HatchType.Predefined;
             return pattern;
         }
     }
@@ -145,9 +140,9 @@ public class HatchPattern :
     {
         get
         {
-            HatchPattern pattern = new HatchPattern("NET", "Horizontal / vertical grid");
+            HatchPattern pattern = new("NET", "Horizontal / vertical grid");
 
-            HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
+            HatchPatternLineDefinition lineDefinition = new()
             {
                 Angle = 0,
                 Origin = Vector2.Zero,
@@ -162,7 +157,7 @@ public class HatchPattern :
                 Delta = new Vector2(0.0, 0.125)
             };
             pattern.LineDefinitions.Add(lineDefinition);
-            pattern.type = HatchType.Predefined;
+            pattern.Type = HatchType.Predefined;
             return pattern;
         }
     }
@@ -175,16 +170,16 @@ public class HatchPattern :
     {
         get
         {
-            HatchPattern pattern = new HatchPattern("DOTS", "A series of dots");
-            HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
+            HatchPattern pattern = new("DOTS", "A series of dots");
+            HatchPatternLineDefinition lineDefinition = new()
             {
                 Angle = 0,
                 Origin = Vector2.Zero,
                 Delta = new Vector2(0.03125, 0.0625),
             };
-            lineDefinition.DashPattern.AddRange(new[] { 0, -0.0625 });
+            lineDefinition.DashPattern.AddRange([0, -0.0625]);
             pattern.LineDefinitions.Add(lineDefinition);
-            pattern.type = HatchType.Predefined;
+            pattern.Type = HatchType.Predefined;
             return pattern;
         }
     }
@@ -192,64 +187,41 @@ public class HatchPattern :
     /// <summary>
     /// Gets or sets the hatch pattern name.
     /// </summary>
-    public string Name
-    {
-        get { return this.name; }
-    }
+    public string Name { get; }
 
     /// <summary>
     /// Gets or sets the hatch description (optional, this information is not saved in the DXF file).
     /// </summary>
-    public string Description
-    {
-        get { return this.description; }
-        set { this.description = value; }
-    }
+    public string Description { get; set; }
 
     /// <summary>
     /// Gets the hatch style.
     /// </summary>
     /// <remarks>Only normal style is implemented.</remarks>
-    public HatchStyle Style
-    {
-        get { return this.style; }
-        internal set { this.style = value; }
-    }
+    public HatchStyle Style { get; internal set; }
 
     /// <summary>
     /// Gets or sets the hatch pattern type.
     /// </summary>
-    public HatchType Type
-    {
-        get { return this.type; }
-        set { this.type = value; }
-    }
+    public HatchType Type { get; set; }
 
     /// <summary>
     /// Gets the solid fill flag.
     /// </summary>
-    public HatchFillType Fill
-    {
-        get { return this.fill; }
-        internal set { this.fill = value; }
-    }
+    public HatchFillType Fill { get; internal set; }
 
     /// <summary>
     /// Gets or sets the pattern origin.
     /// </summary>
-    public Vector2 Origin
-    {
-        get { return this.origin; }
-        set { this.origin = value; }
-    }
+    public Vector2 Origin { get; set; }
 
     /// <summary>
     /// Gets or sets the pattern angle in degrees.
     /// </summary>
     public double Angle
     {
-        get { return this.angle; }
-        set { this.angle = MathHelper.NormalizeAngle(value); }
+        get => angle;
+        set => angle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -257,22 +229,19 @@ public class HatchPattern :
     /// </summary>
     public double Scale
     {
-        get { return this.scale; }
+        get => scale;
         set
         {
             if (value <= 0)
                 throw new ArgumentOutOfRangeException(nameof(value), value, "The scale can not be zero or less.");
-            this.scale = value;
+            scale = value;
         }
     }
 
     /// <summary>
     /// Gets the definition of the lines that make up the pattern (not applicable in Solid fills).
     /// </summary>
-    public List<HatchPatternLineDefinition> LineDefinitions
-    {
-        get { return this.lineDefinitions; }
-    }
+    public List<HatchPatternLineDefinition> LineDefinitions { get; }
 
     /// <summary>
     /// Gets the list of hatch pattern names defined in a PAT file.
@@ -281,25 +250,24 @@ public class HatchPattern :
     /// <returns>List of hatch pattern names contained in the specified PAT file.</returns>
     public static List<string> NamesFromFile(string file)
     {
-        List<string> names = new List<string>();
-        using (StreamReader reader = new StreamReader(File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), true))
+        List<string> names = [];
+        using StreamReader reader = new(File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), true);
+        while (!reader.EndOfStream)
         {
-            while (!reader.EndOfStream)
-            {
-                string line = reader.ReadLine();
-                if (line == null)
-                    throw new FileLoadException("Unknown error reading PAT file.", file);
+            string line = reader.ReadLine();
+            if (line == null)
+                throw new FileLoadException("Unknown error reading PAT file.", file);
 
-                // every line type definition starts with '*'
-                if (!line.StartsWith("*"))
-                    continue;
+            // every line type definition starts with '*'
+            if (!line.StartsWith("*"))
+                continue;
 
-                // reading line type name and description
-                int endName = line.IndexOf(',');
-                // the first semicolon divides the name from the description that might contain more semicolons
-                names.Add(line.Substring(1, endName - 1));
-            }
+            // reading line type name and description
+            int endName = line.IndexOf(',');
+            // the first semicolon divides the name from the description that might contain more semicolons
+            names.Add(line.Substring(1, endName - 1));
         }
+
         return names;
     }
 
@@ -313,36 +281,85 @@ public class HatchPattern :
     {
         HatchPattern pattern = null;
 
-        using (StreamReader reader = new StreamReader(File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), true))
+        using StreamReader reader = new(File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), true);
+        while (!reader.EndOfStream)
         {
-            while (!reader.EndOfStream)
+            string line = reader.ReadLine();
+            if (line == null)
             {
-                string line = reader.ReadLine();
-                if (line == null)
+                throw new FileLoadException("Unknown error reading pat file.", file);
+            }
+
+            line = line.Trim();
+
+            // every pattern definition starts with '*'
+            if (!line.StartsWith("*"))
+            {
+                continue;
+            }
+
+            // reading pattern name and description
+            int endName =
+                line.IndexOf(
+                    ','); // the first semicolon divides the name from the description that might contain more semicolons
+            string name = line.Substring(1, endName - 1);
+            string description = line.Substring(endName + 1, line.Length - endName - 1);
+
+            // remove start and end spaces
+            description = description.Trim();
+            if (!name.Equals(patternName, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            // we have found the pattern name, the next lines of the file contains the pattern definition
+            line = reader.ReadLine();
+            if (line == null)
+            {
+                throw new FileLoadException("Unknown error reading PAT file.", file);
+            }
+
+            line = line.Trim();
+
+            pattern = new HatchPattern(name, description);
+
+            while (!string.IsNullOrEmpty(line) && !line.StartsWith("*") && !line.StartsWith(";"))
+            {
+                string[] tokens = line.Split(',');
+                if (tokens.Length < 5)
                 {
-                    throw new FileLoadException("Unknown error reading pat file.", file);
+                    throw new FileLoadException("The hatch pattern definition lines must contain at least 5 values.",
+                        file);
                 }
-                line = line.Trim();
 
-                // every pattern definition starts with '*'
-                if (!line.StartsWith("*"))
+                double angle = double.Parse(tokens[0], NumberStyles.Float, CultureInfo.InvariantCulture);
+                Vector2 origin = new(
+                    double.Parse(tokens[1], NumberStyles.Float, CultureInfo.InvariantCulture),
+                    double.Parse(tokens[2], NumberStyles.Float, CultureInfo.InvariantCulture));
+                Vector2 delta = new(
+                    double.Parse(tokens[3], NumberStyles.Float, CultureInfo.InvariantCulture),
+                    double.Parse(tokens[4], NumberStyles.Float, CultureInfo.InvariantCulture));
+
+                HatchPatternLineDefinition lineDefinition = new()
                 {
-                    continue;
-                }
+                    Angle = angle,
+                    Origin = origin,
+                    Delta = delta,
+                };
 
-                // reading pattern name and description
-                int endName = line.IndexOf(','); // the first semicolon divides the name from the description that might contain more semicolons
-                string name = line.Substring(1, endName - 1);
-                string description = line.Substring(endName + 1, line.Length - endName - 1);
+                // the rest of the info is optional if it exists define the dash pattern definition
+                for (int i = 5; i < tokens.Length; i++)
+                    lineDefinition.DashPattern.Add(double.Parse(tokens[i], NumberStyles.Float,
+                        CultureInfo.InvariantCulture));
 
-                // remove start and end spaces
-                description = description.Trim();
-                if (!name.Equals(patternName, StringComparison.OrdinalIgnoreCase))
+                pattern.LineDefinitions.Add(lineDefinition);
+                pattern.Type = HatchType.UserDefined;
+
+                if (reader.EndOfStream)
                 {
-                    continue;
+                    break;
                 }
 
-                // we have found the pattern name, the next lines of the file contains the pattern definition
                 line = reader.ReadLine();
                 if (line == null)
                 {
@@ -350,55 +367,10 @@ public class HatchPattern :
                 }
 
                 line = line.Trim();
-
-                pattern = new HatchPattern(name, description);
-
-                while (!string.IsNullOrEmpty(line) && !line.StartsWith("*") && !line.StartsWith(";"))
-                {
-                    string[] tokens = line.Split(',');
-                    if (tokens.Length < 5)
-                    {
-                        throw new FileLoadException("The hatch pattern definition lines must contain at least 5 values.", file);
-                    }
-
-                    double angle = double.Parse(tokens[0], NumberStyles.Float, CultureInfo.InvariantCulture);
-                    Vector2 origin = new Vector2(
-                        double.Parse(tokens[1], NumberStyles.Float, CultureInfo.InvariantCulture),
-                        double.Parse(tokens[2], NumberStyles.Float, CultureInfo.InvariantCulture));
-                    Vector2 delta = new Vector2(
-                        double.Parse(tokens[3], NumberStyles.Float, CultureInfo.InvariantCulture),
-                        double.Parse(tokens[4], NumberStyles.Float, CultureInfo.InvariantCulture));
-
-                    HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
-                    {
-                        Angle = angle,
-                        Origin = origin,
-                        Delta = delta,
-                    };
-
-                    // the rest of the info is optional if it exists define the dash pattern definition
-                    for (int i = 5; i < tokens.Length; i++)
-                        lineDefinition.DashPattern.Add(double.Parse(tokens[i], NumberStyles.Float, CultureInfo.InvariantCulture));
-
-                    pattern.LineDefinitions.Add(lineDefinition);
-                    pattern.Type = HatchType.UserDefined;
-
-                    if (reader.EndOfStream)
-                    {
-                        break;
-                    }
-
-                    line = reader.ReadLine();
-                    if (line == null)
-                    {
-                        throw new FileLoadException("Unknown error reading PAT file.", file);
-                    }
-                    line = line.Trim();
-                }
-
-                // there is no need to continue parsing the file, the info has been read
-                break;
             }
+
+            // there is no need to continue parsing the file, the info has been read
+            break;
         }
 
         return pattern;
@@ -410,11 +382,11 @@ public class HatchPattern :
     /// <param name="file">File where the current linetype will be saved.</param>
     public void Save(string file)
     {
-        StringBuilder sb = new StringBuilder();
+        StringBuilder sb = new();
 
-        sb.AppendLine(string.Format("*{0},{1}", this.Name, this.description));
+        sb.AppendLine($"*{Name},{Description}");
 
-        foreach (HatchPatternLineDefinition def in this.lineDefinitions)
+        foreach (HatchPatternLineDefinition def in LineDefinitions)
         {
             sb.Append(string.Format("{0},{1},{2},{3},{4}",
                 def.Angle.ToString(CultureInfo.InvariantCulture),
@@ -424,8 +396,9 @@ public class HatchPattern :
                 def.Delta.Y.ToString(CultureInfo.InvariantCulture)));
             foreach (double d in def.DashPattern)
             {
-                sb.Append(string.Format(",{0}", d.ToString(CultureInfo.InvariantCulture)));
+                sb.Append($",{d.ToString(CultureInfo.InvariantCulture)}");
             }
+
             sb.Append(Environment.NewLine);
         }
 
@@ -434,17 +407,17 @@ public class HatchPattern :
 
     public virtual object Clone()
     {
-        HatchPattern copy = new HatchPattern(this.name, this.description)
+        HatchPattern copy = new(Name, Description)
         {
-            Style = this.style,
-            Fill = this.fill,
-            Type = this.type,
-            Origin = this.origin,
-            Angle = this.angle,
-            Scale = this.scale,
+            Style = Style,
+            Fill = Fill,
+            Type = Type,
+            Origin = Origin,
+            Angle = angle,
+            Scale = scale,
         };
 
-        foreach (HatchPatternLineDefinition def in this.lineDefinitions)
+        foreach (HatchPatternLineDefinition def in LineDefinitions)
             copy.LineDefinitions.Add((HatchPatternLineDefinition)def.Clone());
 
         return copy;

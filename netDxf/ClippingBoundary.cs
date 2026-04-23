@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -38,9 +40,6 @@ namespace netDxf;
 public class ClippingBoundary :
     ICloneable
 {
-    private readonly ClippingBoundaryType type;
-    private readonly IReadOnlyList<Vector2> vertexes;
-
     /// <summary>
     /// Initializes a new instance of the <c>ClippingBoundary</c> class as a rectangular clipping boundary.
     /// </summary>
@@ -50,8 +49,8 @@ public class ClippingBoundary :
     /// <param name="height">Rectangle height.</param>
     public ClippingBoundary(double x, double y, double width, double height)
     {
-        this.type = ClippingBoundaryType.Rectangular;
-        this.vertexes = new List<Vector2> { new Vector2(x, y), new Vector2(x + width, y + height) };
+        Type = ClippingBoundaryType.Rectangular;
+        Vertexes = new List<Vector2> { new(x, y), new(x + width, y + height) };
     }
 
     /// <summary>
@@ -61,8 +60,8 @@ public class ClippingBoundary :
     /// <param name="secondCorner">Rectangle second corner.</param>
     public ClippingBoundary(Vector2 firstCorner, Vector2 secondCorner)
     {
-        this.type = ClippingBoundaryType.Rectangular;
-        this.vertexes = new List<Vector2> { firstCorner, secondCorner };
+        Type = ClippingBoundaryType.Rectangular;
+        Vertexes = new List<Vector2> { firstCorner, secondCorner };
     }
 
     /// <summary>
@@ -71,29 +70,24 @@ public class ClippingBoundary :
     /// <param name="vertexes">The list of vertexes of the polygonal boundary.</param>
     public ClippingBoundary(IEnumerable<Vector2> vertexes)
     {
-        this.type = ClippingBoundaryType.Polygonal;
-        this.vertexes = new List<Vector2>(vertexes);
-        if (this.vertexes.Count < 3)
+        Type = ClippingBoundaryType.Polygonal;
+        Vertexes = new List<Vector2>(vertexes);
+        if (Vertexes.Count < 3)
         {
-            throw new ArgumentOutOfRangeException(nameof(vertexes), this.vertexes.Count, "The number of vertexes for the polygonal clipping boundary must be equal or greater than three.");
+            throw new ArgumentOutOfRangeException(nameof(vertexes), Vertexes.Count,
+                "The number of vertexes for the polygonal clipping boundary must be equal or greater than three.");
         }
     }
 
     /// <summary>
     /// Gets the clipping boundary type, rectangular or polygonal.
     /// </summary>
-    public ClippingBoundaryType Type
-    {
-        get { return this.type; }
-    }
+    public ClippingBoundaryType Type { get; }
 
     /// <summary>
     /// Gets the list of vertexes of the polygonal boundary, or the opposite vertexes if the boundary is rectangular.
     /// </summary>
-    public IReadOnlyList<Vector2> Vertexes
-    {
-        get { return this.vertexes; }
-    }
+    public IReadOnlyList<Vector2> Vertexes { get; }
 
     /// <summary>
     /// Creates a new ClippingBoundary that is a copy of the current instance.
@@ -101,8 +95,8 @@ public class ClippingBoundary :
     /// <returns>A new ClippingBoundary that is a copy of this instance.</returns>
     public object Clone()
     {
-        return this.type == ClippingBoundaryType.Rectangular
-            ? new ClippingBoundary(this.vertexes[0], this.vertexes[1])
-            : new ClippingBoundary(this.vertexes);
+        return Type == ClippingBoundaryType.Rectangular
+            ? new ClippingBoundary(Vertexes[0], Vertexes[1])
+            : new ClippingBoundary(Vertexes);
     }
 }

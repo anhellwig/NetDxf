@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -56,7 +58,7 @@ public class BezierCurveQuadratic :
     /// <param name="controlPoint">Second control point.</param>
     /// <param name="endPoint">End anchor point.</param>
     public BezierCurveQuadratic(Vector3 startPoint, Vector3 controlPoint, Vector3 endPoint)
-        : base(new[] { startPoint, controlPoint, endPoint }, 2)
+        : base([startPoint, controlPoint, endPoint], 2)
     {
     }
 
@@ -65,8 +67,8 @@ public class BezierCurveQuadratic :
     /// </summary>
     public Vector3 StartPoint
     {
-        get { return this.controlPoints[0]; }
-        set { this.controlPoints[0] = value; }
+        get => controlPoints[0];
+        set => controlPoints[0] = value;
     }
 
     /// <summary>
@@ -74,8 +76,8 @@ public class BezierCurveQuadratic :
     /// </summary>
     public Vector3 ControlPoint
     {
-        get { return this.controlPoints[1]; }
-        set { this.controlPoints[1] = value; }
+        get => controlPoints[1];
+        set => controlPoints[1] = value;
     }
 
     /// <summary>
@@ -83,8 +85,8 @@ public class BezierCurveQuadratic :
     /// </summary>
     public Vector3 EndPoint
     {
-        get { return this.controlPoints[2]; }
-        set { this.controlPoints[2] = value; }
+        get => controlPoints[2];
+        set => controlPoints[2] = value;
     }
 
     /// <summary>
@@ -94,13 +96,13 @@ public class BezierCurveQuadratic :
     /// <returns>A point along the curve.</returns>
     public override Vector3 CalculatePoint(double t)
     {
-        if (t < 0.0 || t > 1.0)
+        if (t is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(t), t, "The parameter t must be between 0.0 and 1.0.");
         }
 
         double c = 1.0 - t;
-        return c * c * this.StartPoint + 2 * t * c * this.ControlPoint + t * t * this.EndPoint;
+        return c * c * StartPoint + 2 * t * c * ControlPoint + t * t * EndPoint;
     }
 
     /// <summary>
@@ -110,65 +112,66 @@ public class BezierCurveQuadratic :
     /// <returns>A normalized tangent vector.</returns>
     public override Vector3 CalculateTangent(double t)
     {
-        if (t < 0.0 || t > 1.0)
+        if (t is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(t), t, "The parameter t must be between 0.0 and 1.0.");
         }
 
         double c = 1.0 - t;
-        return Vector3.Normalize(c * this.StartPoint + (1 - 2 * t) * this.ControlPoint + t * this.EndPoint);
+        return Vector3.Normalize(c * StartPoint + (1 - 2 * t) * ControlPoint + t * EndPoint);
     }
 
     /// <summary>
-    /// Splits the actual bezier curve in two at parameter t.
+    /// Splits the actual Bézier curve in two at parameter t.
     /// </summary>
     /// <param name="t">Parameter t, between 0.0 and 1.0.</param>
     /// <returns>The two curves result of dividing the actual curve at parameter t.</returns>
     public BezierCurveQuadratic[] Split(double t)
     {
-        if (t < 0.0 || t > 1.0)
+        if (t is < 0.0 or > 1.0)
         {
             throw new ArgumentOutOfRangeException(nameof(t), t, "The parameter t must be between 0.0 and 1.0.");
         }
 
-        Vector3 p12 = (this.ControlPoint - this.StartPoint) * t + this.StartPoint;
-        Vector3 p23 = (this.EndPoint - this.ControlPoint) * t + this.ControlPoint;
+        Vector3 p12 = (ControlPoint - StartPoint) * t + StartPoint;
+        Vector3 p23 = (EndPoint - ControlPoint) * t + ControlPoint;
         Vector3 breakPoint = (p23 - p12) * t + p12;
 
-        return new[]
-        {
-            new BezierCurveQuadratic(this.StartPoint, p12, breakPoint),
-            new BezierCurveQuadratic(breakPoint, p23, this.EndPoint)
-        };
+        return
+        [
+            new BezierCurveQuadratic(StartPoint, p12, breakPoint),
+            new BezierCurveQuadratic(breakPoint, p23, EndPoint)
+        ];
     }
 
     /// <summary>
-    /// Switch the bezier curve direction.
+    /// Switch the Bézier curve direction.
     /// </summary>
     public void Reverse()
     {
-        Array.Reverse(this.controlPoints);
+        Array.Reverse(controlPoints);
     }
 
     /// <summary>
-    /// Converts the bezier curve in a list of vertexes.
+    /// Converts the Bézier curve in a list of vertexes.
     /// </summary>
     /// <param name="precision">Number of vertexes generated.</param>
-    /// <returns>A list vertexes that represents the bezier curve.</returns>
+    /// <returns>A list vertexes that represents the Bézier curve.</returns>
     public List<Vector3> PolygonalVertexes(int precision)
     {
         if (precision < 2)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The precision must be equal or greater than two.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The precision must be equal or greater than two.");
         }
 
-        List<Vector3> vertexes = new List<Vector3>();
+        List<Vector3> vertexes = [];
         double delta = 1.0 / (precision - 1);
 
         for (int i = 0; i < precision; i++)
         {
             double t = delta * i;
-            vertexes.Add(this.CalculatePoint(t));
+            vertexes.Add(CalculatePoint(t));
         }
 
         return vertexes;

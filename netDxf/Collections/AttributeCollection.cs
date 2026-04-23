@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -43,7 +45,7 @@ public sealed class AttributeCollection :
     /// </summary>
     public AttributeCollection()
     {
-        this.innerArray = new List<Attribute>();
+        innerArray = [];
     }
 
     /// <summary>
@@ -56,34 +58,26 @@ public sealed class AttributeCollection :
         {
             throw new ArgumentNullException(nameof(attributes));
         }
-        this.innerArray = new List<Attribute>(attributes);
+
+        innerArray = new List<Attribute>(attributes);
     }
 
     /// <summary>
     /// Gets the number of object contained in the collection.
     /// </summary>
-    public int Count
-    {
-        get { return this.innerArray.Count; }
-    }
+    public int Count => innerArray.Count;
 
     /// <summary>
     /// Gets a value indicating whether the collection is read-only.
     /// </summary>
-    public static bool IsReadOnly
-    {
-        get { return true; }
-    }
+    public static bool IsReadOnly => true;
 
     /// <summary>
     /// Gets the attribute at the specified index.
     /// </summary>
     /// <param name="index"> The zero-based index of the element to get or set.</param>
     /// <returns>The object at the specified index.</returns>
-    public Attribute this[int index]
-    {
-        get { return this.innerArray[index]; }
-    }
+    public Attribute this[int index] => innerArray[index];
 
     /// <summary>
     /// Determines whether an attribute is in the collection.
@@ -92,7 +86,7 @@ public sealed class AttributeCollection :
     /// <returns>True if attribute is found in the collection; otherwise, false.</returns>
     public bool Contains(Attribute item)
     {
-        return this.innerArray.Contains(item);
+        return innerArray.Contains(item);
     }
 
     /// <summary>
@@ -102,7 +96,7 @@ public sealed class AttributeCollection :
     /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
     public void CopyTo(Attribute[] array, int arrayIndex)
     {
-        this.innerArray.CopyTo(array, arrayIndex);
+        innerArray.CopyTo(array, arrayIndex);
     }
 
     /// <summary>
@@ -112,7 +106,7 @@ public sealed class AttributeCollection :
     /// <returns>The zero-based index of the first occurrence of item within the entire collection, if found; otherwise, –1.</returns>
     public int IndexOf(Attribute item)
     {
-        return this.innerArray.IndexOf(item);
+        return innerArray.IndexOf(item);
     }
 
     /// <summary>
@@ -126,7 +120,8 @@ public sealed class AttributeCollection :
         {
             return null;
         }
-        foreach (Attribute att in this.innerArray)
+
+        foreach (Attribute att in innerArray)
         {
             if (att.Definition != null)
             {
@@ -146,11 +141,11 @@ public sealed class AttributeCollection :
     /// <returns>An enumerator that can be used to iterate through the collection.</returns>
     public IEnumerator<Attribute> GetEnumerator()
     {
-        return this.innerArray.GetEnumerator();
+        return innerArray.GetEnumerator();
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.GetEnumerator();
+        return GetEnumerator();
     }
 }

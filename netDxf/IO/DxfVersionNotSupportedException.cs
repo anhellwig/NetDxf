@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using netDxf.Header;
@@ -35,15 +37,13 @@ namespace netDxf.IO;
 public class DxfVersionNotSupportedException :
     Exception
 {
-    private readonly DxfVersion version;
-
     /// <summary>
     /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
     /// </summary>
     /// <param name="version">DXF file version.</param>
     public DxfVersionNotSupportedException(DxfVersion version)
     {
-        this.version = version;
+        Version = version;
     }
 
     /// <summary>
@@ -54,14 +54,11 @@ public class DxfVersionNotSupportedException :
     public DxfVersionNotSupportedException(string message, DxfVersion version)
         : base(message)
     {
-        this.version = version;
+        Version = version;
     }
 
     /// <summary>
     /// Gets the DXF file version that generated the exception.
     /// </summary>
-    public DxfVersion Version
-    {
-        get { return this.version; }
-    }
+    public DxfVersion Version { get; }
 }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,9 +38,6 @@ namespace netDxf.Entities;
 public class LinearDimension :
     Dimension
 {
-    private Vector2 firstRefPoint;
-    private Vector2 secondRefPoint;
-    private double offset;
     private double rotation;
 
     /// <summary>
@@ -105,15 +104,16 @@ public class LinearDimension :
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3> { referenceLine.StartPoint, referenceLine.EndPoint }, normal, CoordinateSystem.World, CoordinateSystem.Object);
-        this.firstRefPoint = new Vector2(ocsPoints[0].X, ocsPoints[0].Y);
-        this.secondRefPoint = new Vector2(ocsPoints[1].X, ocsPoints[1].Y);
-        this.offset = offset;
+            new List<Vector3> { referenceLine.StartPoint, referenceLine.EndPoint }, normal, CoordinateSystem.World,
+            CoordinateSystem.Object);
+        FirstReferencePoint = new Vector2(ocsPoints[0].X, ocsPoints[0].Y);
+        SecondReferencePoint = new Vector2(ocsPoints[1].X, ocsPoints[1].Y);
+        Offset = offset;
         this.rotation = MathHelper.NormalizeAngle(rotation);
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Normal = normal;
-        this.Elevation = ocsPoints[0].Z;
-        this.Update();
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Normal = normal;
+        Elevation = ocsPoints[0].Z;
+        Update();
     }
 
     /// <summary>
@@ -138,50 +138,40 @@ public class LinearDimension :
     /// <param name="rotation">Rotation in degrees of the dimension line.</param>
     /// <param name="style">The <see cref="DimensionStyle">style</see> to use with the dimension.</param>
     /// <remarks>The reference points define the distance to be measure.</remarks>
-    public LinearDimension(Vector2 firstPoint, Vector2 secondPoint, double offset, double rotation, DimensionStyle style)
+    public LinearDimension(Vector2 firstPoint, Vector2 secondPoint, double offset, double rotation,
+        DimensionStyle style)
         : base(DimensionType.Linear)
     {
-        this.firstRefPoint = firstPoint;
-        this.secondRefPoint = secondPoint;
-        this.offset = offset;
+        FirstReferencePoint = firstPoint;
+        SecondReferencePoint = secondPoint;
+        Offset = offset;
         this.rotation = MathHelper.NormalizeAngle(rotation);
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Update();
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Update();
     }
 
     /// <summary>
     /// Gets or sets the first definition point of the dimension in OCS (object coordinate system).
     /// </summary>
-    public Vector2 FirstReferencePoint
-    {
-        get { return this.firstRefPoint; }
-        set { this.firstRefPoint = value; }
-    }
+    public Vector2 FirstReferencePoint { get; set; }
 
     /// <summary>
     /// Gets or sets the second definition point of the dimension in OCS (object coordinate system).
     /// </summary>
-    public Vector2 SecondReferencePoint
-    {
-        get { return this.secondRefPoint; }
-        set { this.secondRefPoint = value; }
-    }
+    public Vector2 SecondReferencePoint { get; set; }
 
     /// <summary>
     /// Gets the location of the dimension line.
     /// </summary>
-    public Vector2 DimLinePosition
-    {
-        get { return this.defPoint; }
-    }
+    public Vector2 DimLinePosition => defPoint;
 
     /// <summary>
     /// Gets or sets the rotation of the dimension line.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -190,11 +180,7 @@ public class LinearDimension :
     /// <remarks>
     /// The positive side at which the dimension line is drawn depends of the direction of its reference line and the dimension rotation.
     /// </remarks>
-    public double Offset
-    {
-        get { return this.offset; }
-        set { this.offset = value; }
-    }
+    public double Offset { get; set; }
 
     /// <summary>
     /// Gets the actual measurement.
@@ -203,8 +189,9 @@ public class LinearDimension :
     {
         get
         {
-            double refRot = Vector2.Angle(this.firstRefPoint, this.secondRefPoint);
-            return Math.Abs(Vector2.Distance(this.firstRefPoint, this.secondRefPoint) * Math.Cos(this.rotation * MathHelper.DegToRad - refRot));
+            double refRot = Vector2.Angle(FirstReferencePoint, SecondReferencePoint);
+            return Math.Abs(Vector2.Distance(FirstReferencePoint, SecondReferencePoint) *
+                            Math.Cos(rotation * MathHelper.DegToRad - refRot));
         }
     }
 
@@ -214,43 +201,45 @@ public class LinearDimension :
     /// <param name="point">Point along the dimension line.</param>
     public void SetDimensionLinePosition(Vector2 point)
     {
-        Vector2 midRef = Vector2.MidPoint(this.firstRefPoint, this.secondRefPoint);
-        double dimRotation = this.Rotation * MathHelper.DegToRad;
+        Vector2 midRef = Vector2.MidPoint(FirstReferencePoint, SecondReferencePoint);
+        double dimRotation = Rotation * MathHelper.DegToRad;
 
-        Vector2 pointDir = point - this.firstRefPoint;
+        Vector2 pointDir = point - FirstReferencePoint;
         Vector2 dimDir = Vector2.Normalize(Vector2.Rotate(Vector2.UnitX, dimRotation));
 
-        this.offset = MathHelper.PointLineDistance(midRef, point, dimDir);
+        Offset = MathHelper.PointLineDistance(midRef, point, dimDir);
         double cross = Vector2.CrossProduct(dimDir, pointDir);
         if (cross < 0)
         {
-            this.offset *= -1;
+            Offset *= -1;
         }
 
         Vector2 offsetDir = Vector2.Perpendicular(dimDir);
-        Vector2 midDimLine = midRef + this.offset * offsetDir;
-        this.defPoint = midDimLine + 0.5 * this.Measurement * dimDir;
+        Vector2 midDimLine = midRef + Offset * offsetDir;
+        defPoint = midDimLine + 0.5 * Measurement * dimDir;
 
-        if (!this.TextPositionManuallySet)
+        if (!TextPositionManuallySet)
         {
             DimensionStyleOverride styleOverride;
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
-            if (dimRotation > MathHelper.HalfPI && dimRotation <= MathHelper.ThreeHalfPI)
+            if (dimRotation is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
             {
                 gap = -gap;
             }
-            this.textRefPoint = midDimLine + gap * offsetDir;
+
+            textRefPoint = midDimLine + gap * offsetDir;
         }
     }
 
@@ -261,55 +250,55 @@ public class LinearDimension :
     /// <param name="translation">Translation vector.</param>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
         Vector3 v;
 
-        v = transOW * new Vector3(this.FirstReferencePoint.X, this.FirstReferencePoint.Y, this.Elevation);
+        v = transOW * new Vector3(FirstReferencePoint.X, FirstReferencePoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newStart = new Vector2(v.X, v.Y);
+        Vector2 newStart = new(v.X, v.Y);
         double newElevation = v.Z;
 
-        v = transOW * new Vector3(this.SecondReferencePoint.X, this.SecondReferencePoint.Y, this.Elevation);
+        v = transOW * new Vector3(SecondReferencePoint.X, SecondReferencePoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newEnd = new Vector2(v.X, v.Y);
+        Vector2 newEnd = new(v.X, v.Y);
 
-        if (this.TextPositionManuallySet)
+        if (TextPositionManuallySet)
         {
-            v = transOW * new Vector3(this.textRefPoint.X, this.textRefPoint.Y, this.Elevation);
+            v = transOW * new Vector3(textRefPoint.X, textRefPoint.Y, Elevation);
             v = transformation * v + translation;
             v = transWO * v;
-            this.textRefPoint = new Vector2(v.X, v.Y);
+            textRefPoint = new Vector2(v.X, v.Y);
         }
 
-        v = transOW * new Vector3(this.defPoint.X, this.defPoint.Y, this.Elevation);
+        v = transOW * new Vector3(defPoint.X, defPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.defPoint = new Vector2(v.X, v.Y);
+        defPoint = new Vector2(v.X, v.Y);
 
-        Vector2 refAxis = Vector2.Rotate(Vector2.UnitX, this.Rotation * MathHelper.DegToRad);
-        v = transOW * new Vector3(refAxis.X, refAxis.Y, this.Elevation);
+        Vector2 refAxis = Vector2.Rotate(Vector2.UnitX, Rotation * MathHelper.DegToRad);
+        v = transOW * new Vector3(refAxis.X, refAxis.Y, Elevation);
         v = transformation * v;
         v = transWO * v;
-        Vector2 axis = new Vector2(v.X, v.Y);
+        Vector2 axis = new(v.X, v.Y);
         double newRotation = Vector2.Angle(axis) * MathHelper.RadToDeg;
 
-        this.Rotation = newRotation;
-        this.FirstReferencePoint = newStart;
-        this.SecondReferencePoint = newEnd;
-        this.Elevation = newElevation;
-        this.Normal = newNormal;
+        Rotation = newRotation;
+        FirstReferencePoint = newStart;
+        SecondReferencePoint = newEnd;
+        Elevation = newElevation;
+        Normal = newNormal;
 
-        this.SetDimensionLinePosition(this.defPoint);
+        SetDimensionLinePosition(defPoint);
     }
 
     /// <summary>
@@ -319,52 +308,54 @@ public class LinearDimension :
     {
         DimensionStyleOverride styleOverride;
 
-        double measure = this.Measurement;
-        Vector2 midRef = Vector2.MidPoint(this.firstRefPoint, this.secondRefPoint);
-        double dimRotation = this.Rotation * MathHelper.DegToRad;
+        double measure = Measurement;
+        Vector2 midRef = Vector2.MidPoint(FirstReferencePoint, SecondReferencePoint);
+        double dimRotation = Rotation * MathHelper.DegToRad;
 
         Vector2 vec = Vector2.Normalize(Vector2.Rotate(Vector2.UnitY, dimRotation));
-        Vector2 midDimLine = midRef + this.offset * vec;
-        double cross = Vector2.CrossProduct(this.secondRefPoint - this.firstRefPoint, vec);
+        Vector2 midDimLine = midRef + Offset * vec;
+        double cross = Vector2.CrossProduct(SecondReferencePoint - FirstReferencePoint, vec);
         if (cross < 0)
         {
-            this.offset *= -1;
+            Offset *= -1;
         }
-        this.defPoint = midDimLine - measure * 0.5 * Vector2.Perpendicular(vec);
 
-        if (this.TextPositionManuallySet)
+        defPoint = midDimLine - measure * 0.5 * Vector2.Perpendicular(vec);
+
+        if (TextPositionManuallySet)
         {
-            DimensionStyleFitTextMove moveText = this.Style.FitTextMove;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
+            DimensionStyleFitTextMove moveText = Style.FitTextMove;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
             {
                 moveText = (DimensionStyleFitTextMove)styleOverride.Value;
             }
 
             if (moveText == DimensionStyleFitTextMove.BesideDimLine)
             {
-                this.SetDimensionLinePosition(this.textRefPoint);
+                SetDimensionLinePosition(textRefPoint);
             }
         }
         else
         {
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
-            if (dimRotation > MathHelper.HalfPI && dimRotation <= MathHelper.ThreeHalfPI)
+            if (dimRotation is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
             {
                 gap = -gap;
             }
 
-            this.textRefPoint = midDimLine + gap * vec;
+            textRefPoint = midDimLine + gap * vec;
         }
     }
 
@@ -384,42 +375,42 @@ public class LinearDimension :
     /// <returns>A new LinearDimension that is a copy of this instance.</returns>
     public override object Clone()
     {
-        LinearDimension entity = new LinearDimension
+        LinearDimension entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Dimension properties
-            Style = (DimensionStyle)this.Style.Clone(),
-            DefinitionPoint = this.DefinitionPoint,
-            TextReferencePoint = this.TextReferencePoint,
-            TextPositionManuallySet = this.TextPositionManuallySet,
-            TextRotation = this.TextRotation,
-            AttachmentPoint = this.AttachmentPoint,
-            LineSpacingStyle = this.LineSpacingStyle,
-            LineSpacingFactor = this.LineSpacingFactor,
-            UserText = this.UserText,
+            Style = (DimensionStyle)Style.Clone(),
+            DefinitionPoint = DefinitionPoint,
+            TextReferencePoint = TextReferencePoint,
+            TextPositionManuallySet = TextPositionManuallySet,
+            TextRotation = TextRotation,
+            AttachmentPoint = AttachmentPoint,
+            LineSpacingStyle = LineSpacingStyle,
+            LineSpacingFactor = LineSpacingFactor,
+            UserText = UserText,
             //LinearDimension properties
-            FirstReferencePoint = this.firstRefPoint,
-            SecondReferencePoint = this.secondRefPoint,
-            Rotation = this.rotation,
-            Offset = this.offset,
-            Elevation = this.Elevation
+            FirstReferencePoint = FirstReferencePoint,
+            SecondReferencePoint = SecondReferencePoint,
+            Rotation = rotation,
+            Offset = Offset,
+            Elevation = Elevation
         };
 
-        foreach (DimensionStyleOverride styleOverride in this.StyleOverrides.Values)
+        foreach (DimensionStyleOverride styleOverride in StyleOverrides.Values)
         {
             object copy = styleOverride.Value is ICloneable value ? value.Clone() : styleOverride.Value;
             entity.StyleOverrides.Add(new DimensionStyleOverride(styleOverride.Type, copy));
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

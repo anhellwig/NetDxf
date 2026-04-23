@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -37,7 +39,6 @@ public struct Vector3 :
     private double x;
     private double y;
     private double z;
-    private bool isNormalized;
 
     /// <summary>
     /// Initializes a new instance of Vector3.
@@ -45,10 +46,10 @@ public struct Vector3 :
     /// <param name="value">X, Y, Z component.</param>
     public Vector3(double value)
     {
-        this.x = value;
-        this.y = value;
-        this.z = value;
-        this.isNormalized = false;
+        x = value;
+        y = value;
+        z = value;
+        IsNormalized = false;
     }
 
     /// <summary>
@@ -62,7 +63,7 @@ public struct Vector3 :
         this.x = x;
         this.y = y;
         this.z = z;
-        this.isNormalized = false;
+        IsNormalized = false;
     }
 
     /// <summary>
@@ -78,65 +79,51 @@ public struct Vector3 :
 
         if (array.Length != 3)
         {
-            throw new ArgumentOutOfRangeException(nameof(array), array.Length, "The dimension of the array must be three.");
+            throw new ArgumentOutOfRangeException(nameof(array), array.Length,
+                "The dimension of the array must be three.");
         }
 
-        this.x = array[0];
-        this.y = array[1];
-        this.z = array[2];
-        this.isNormalized = false;
+        x = array[0];
+        y = array[1];
+        z = array[2];
+        IsNormalized = false;
     }
 
     /// <summary>
     /// Zero vector.
     /// </summary>
-    public static Vector3 Zero
-    {
-        get { return new Vector3(0.0, 0.0, 0.0); }
-    }
+    public static Vector3 Zero => new(0.0, 0.0, 0.0);
 
     /// <summary>
     /// Unit X vector.
     /// </summary>
-    public static Vector3 UnitX
-    {
-        get { return new Vector3(1.0, 0.0, 0.0) { isNormalized = true }; }
-    }
+    public static Vector3 UnitX => new(1.0, 0.0, 0.0) { IsNormalized = true };
 
     /// <summary>
     /// Unit Y vector.
     /// </summary>
-    public static Vector3 UnitY
-    {
-        get { return new Vector3(0.0, 1.0, 0.0) { isNormalized = true }; }
-    }
+    public static Vector3 UnitY => new(0.0, 1.0, 0.0) { IsNormalized = true };
 
     /// <summary>
     /// Unit Z vector.
     /// </summary>
-    public static Vector3 UnitZ
-    {
-        get { return new Vector3(0.0, 0.0, 1.0) { isNormalized = true }; }
-    }
+    public static Vector3 UnitZ => new(0.0, 0.0, 1.0) { IsNormalized = true };
 
     /// <summary>
-    /// Represents a vector with not a number components.
+    /// Represents a vector with not-a-number components.
     /// </summary>
-    public static Vector3 NaN
-    {
-        get { return new Vector3(double.NaN, double.NaN, double.NaN); }
-    }
+    public static Vector3 NaN => new(double.NaN, double.NaN, double.NaN);
 
     /// <summary>
     /// Gets or sets the X component.
     /// </summary>
     public double X
     {
-        get { return this.x; }
+        get => x;
         set
         {
-            this.x = value;
-            this.isNormalized = false;
+            x = value;
+            IsNormalized = false;
         }
     }
 
@@ -145,11 +132,11 @@ public struct Vector3 :
     /// </summary>
     public double Y
     {
-        get { return this.y; }
+        get => y;
         set
         {
-            this.y = value;
-            this.isNormalized = false;
+            y = value;
+            IsNormalized = false;
         }
     }
 
@@ -158,11 +145,11 @@ public struct Vector3 :
     /// </summary>
     public double Z
     {
-        get { return this.z; }
+        get => z;
         set
         {
-            this.z = value;
-            this.isNormalized = false;
+            z = value;
+            IsNormalized = false;
         }
     }
 
@@ -174,46 +161,39 @@ public struct Vector3 :
     {
         get
         {
-            switch (index)
+            return index switch
             {
-                case 0:
-                    return this.x;
-                case 1:
-                    return this.y;
-                case 2:
-                    return this.z;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(index));
-            }
+                0 => x,
+                1 => y,
+                2 => z,
+                _ => throw new ArgumentOutOfRangeException(nameof(index))
+            };
         }
         set
         {
             switch (index)
             {
                 case 0:
-                    this.x = value;
+                    x = value;
                     break;
                 case 1:
-                    this.y = value;
+                    y = value;
                     break;
                 case 2:
-                    this.z = value;
+                    z = value;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(index));
             }
 
-            this.isNormalized = false;
+            IsNormalized = false;
         }
     }
 
     /// <summary>
     /// Gets if the vector has been normalized.
     /// </summary>
-    public bool IsNormalized
-    {
-        get { return this.isNormalized; }
-    }
+    public bool IsNormalized { get; private set; }
 
     /// <summary>
     ///  Returns a value indicating if any component of the specified vector evaluates to a value that is not a number <see cref="System.Double.NaN"/>.
@@ -309,12 +289,12 @@ public struct Vector3 :
     /// </summary>
     /// <param name="v">Vector to rotate.</param>
     /// <param name="axis">Rotation axis.</param>
-    /// <param name="angle">Rotation angle in radians.</param>        
+    /// <param name="angle">Rotation angle in radians.</param>
     /// <returns>The rotated vector.</returns>
     /// <remarks>Method provided by: Idelana. Original Author: Paul Bourke ( http://paulbourke.net/geometry/rotate/ )</remarks>
     public static Vector3 RotateAroundAxis(Vector3 v, Vector3 axis, double angle)
     {
-        Vector3 q = new Vector3();
+        Vector3 q = new();
         axis.Normalize();
         double cos = Math.Cos(angle);
         double sin = Math.Sin(angle);
@@ -426,7 +406,7 @@ public struct Vector3 :
     /// <returns>A normalized vector.</returns>
     public static Vector3 Normalize(Vector3 u)
     {
-        if (u.isNormalized)
+        if (u.IsNormalized)
         {
             return u;
         }
@@ -438,7 +418,7 @@ public struct Vector3 :
         }
 
         double modInv = 1 / mod;
-        return new Vector3(u.x * modInv, u.y * modInv, u.z * modInv) { isNormalized = true };
+        return new Vector3(u.x * modInv, u.y * modInv, u.z * modInv) { IsNormalized = true };
     }
 
     /// <summary>
@@ -514,7 +494,7 @@ public struct Vector3 :
     /// <returns>The negative vector of u.</returns>
     public static Vector3 operator -(Vector3 u)
     {
-        return new Vector3(-u.X, -u.Y, -u.Z) { isNormalized = u.IsNormalized };
+        return new Vector3(-u.X, -u.Y, -u.Z) { IsNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -524,11 +504,11 @@ public struct Vector3 :
     /// <returns>The negative vector of u.</returns>
     public static Vector3 Negate(Vector3 u)
     {
-        return new Vector3(-u.X, -u.Y, -u.Z) { isNormalized = u.IsNormalized };
+        return new Vector3(-u.X, -u.Y, -u.Z) { IsNormalized = u.IsNormalized };
     }
 
     /// <summary>
-    /// Multiplies a vector with an scalar (same as a*u, commutative property).
+    /// Multiplies a vector with a scalar (same as a*u, commutative property).
     /// </summary>
     /// <param name="u">Vector3.</param>
     /// <param name="a">Scalar.</param>
@@ -539,7 +519,7 @@ public struct Vector3 :
     }
 
     /// <summary>
-    /// Multiplies a vector with an scalar (same as a*u, commutative property).
+    /// Multiplies a vector with a scalar (same as a*u, commutative property).
     /// </summary>
     /// <param name="u">Vector3.</param>
     /// <param name="a">Scalar.</param>
@@ -594,7 +574,7 @@ public struct Vector3 :
     }
 
     /// <summary>
-    /// Divides an scalar with a vector.
+    /// Divides a scalar with a vector.
     /// </summary>
     /// <param name="a">Scalar.</param>
     /// <param name="u">Vector3.</param>
@@ -606,7 +586,7 @@ public struct Vector3 :
     }
 
     /// <summary>
-    /// Divides a vector with an scalar.
+    /// Divides a vector with a scalar.
     /// </summary>
     /// <param name="u">Vector3.</param>
     /// <param name="a">Scalar.</param>
@@ -644,12 +624,12 @@ public struct Vector3 :
     /// </summary>
     public void Normalize()
     {
-        if (this.isNormalized)
+        if (IsNormalized)
         {
             return;
         }
 
-        double mod = this.Modulus();
+        double mod = Modulus();
         if (MathHelper.IsZero(mod))
         {
             this = Zero;
@@ -657,11 +637,11 @@ public struct Vector3 :
         }
 
         double modInv = 1 / mod;
-        this.x *= modInv;
-        this.y *= modInv;
-        this.z *= modInv;
+        x *= modInv;
+        y *= modInv;
+        z *= modInv;
 
-        this.isNormalized = true;
+        IsNormalized = true;
     }
 
     /// <summary>
@@ -670,7 +650,7 @@ public struct Vector3 :
     /// <returns>Vector modulus.</returns>
     public double Modulus()
     {
-        return this.isNormalized ? 1.0 : Math.Sqrt(DotProduct(this, this));
+        return IsNormalized ? 1.0 : Math.Sqrt(DotProduct(this, this));
     }
 
     /// <summary>
@@ -679,7 +659,7 @@ public struct Vector3 :
     /// <returns>Array.</returns>
     public double[] ToArray()
     {
-        return new[] { this.x, this.y, this.z };
+        return [x, y, z];
     }
 
     /// <summary>
@@ -712,7 +692,7 @@ public struct Vector3 :
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
     public bool Equals(Vector3 other)
     {
-        return this.Equals(other, MathHelper.Epsilon);
+        return Equals(other, MathHelper.Epsilon);
     }
 
     /// <summary>
@@ -723,7 +703,8 @@ public struct Vector3 :
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
     public bool Equals(Vector3 other, double threshold)
     {
-        return MathHelper.IsEqual(other.X, this.x, threshold) && MathHelper.IsEqual(other.Y, this.y, threshold) && MathHelper.IsEqual(other.Z, this.z, threshold);
+        return MathHelper.IsEqual(other.X, x, threshold) && MathHelper.IsEqual(other.Y, y, threshold) &&
+               MathHelper.IsEqual(other.Z, z, threshold);
     }
 
     /// <summary>
@@ -735,7 +716,7 @@ public struct Vector3 :
     {
         if (other is Vector3 vector)
         {
-            return this.Equals(vector);
+            return Equals(vector);
         }
 
         return false;
@@ -747,7 +728,7 @@ public struct Vector3 :
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
     public override int GetHashCode()
     {
-        return this.X.GetHashCode() ^ this.Y.GetHashCode() ^ this.Z.GetHashCode();
+        return X.GetHashCode() ^ Y.GetHashCode() ^ Z.GetHashCode();
     }
 
     /// <summary>
@@ -756,7 +737,7 @@ public struct Vector3 :
     /// <returns>A string text.</returns>
     public override string ToString()
     {
-        return string.Format("{0}{3} {1}{3} {2}", this.x, this.y, this.z, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
+        return string.Format("{0}{3} {1}{3} {2}", x, y, z, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
 
     /// <summary>
@@ -766,6 +747,7 @@ public struct Vector3 :
     /// <returns>A string text.</returns>
     public string ToString(IFormatProvider provider)
     {
-        return string.Format("{0}{3} {1}{3} {2}", this.x.ToString(provider), this.y.ToString(provider), this.z.ToString(provider), Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
+        return string.Format("{0}{3} {1}{3} {2}", x.ToString(provider), y.ToString(provider), z.ToString(provider),
+            Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
 }

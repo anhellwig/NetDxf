@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using netDxf.Collections;
@@ -33,34 +35,27 @@ namespace netDxf;
 /// </summary>
 public abstract class DxfObject
 {
-    public delegate void XDataAddAppRegEventHandler(DxfObject sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
+    public delegate void XDataAddAppRegEventHandler(DxfObject sender,
+        ObservableCollectionEventArgs<ApplicationRegistry> e);
+
     public event XDataAddAppRegEventHandler XDataAddAppReg;
 
     protected virtual void OnXDataAddAppRegEvent(ApplicationRegistry item)
     {
-        XDataAddAppRegEventHandler ae = this.XDataAddAppReg;
-        if (ae != null)
-        {
-            ae(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
-        }
+        XDataAddAppRegEventHandler ae = XDataAddAppReg;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
-    public delegate void XDataRemoveAppRegEventHandler(DxfObject sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
+    public delegate void XDataRemoveAppRegEventHandler(DxfObject sender,
+        ObservableCollectionEventArgs<ApplicationRegistry> e);
+
     public event XDataRemoveAppRegEventHandler XDataRemoveAppReg;
 
     protected virtual void OnXDataRemoveAppRegEvent(ApplicationRegistry item)
     {
-        XDataRemoveAppRegEventHandler ae = this.XDataRemoveAppReg;
-        if (ae != null)
-        {
-            ae(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
-        }
+        XDataRemoveAppRegEventHandler ae = XDataRemoveAppReg;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
-
-    private string codename;
-    private string handle;
-    private DxfObject owner;
-    private readonly XDataDictionary xData;
 
     /// <summary>
     /// Initializes a new instance of the <c>DxfObject</c> class.
@@ -68,22 +63,18 @@ public abstract class DxfObject
     /// <param name="codename"><see cref="DxfObjectCode">DXF object name</see>.</param>
     protected DxfObject(string codename)
     {
-        this.codename = codename;
-        this.handle = null;
-        this.owner = null;
-        this.xData = new XDataDictionary();
-        this.xData.AddAppReg += this.XData_AddAppReg;
-        this.xData.RemoveAppReg += this.XData_RemoveAppReg;
+        CodeName = codename;
+        Handle = null;
+        Owner = null;
+        XData = new XDataDictionary();
+        XData.AddAppReg += XData_AddAppReg;
+        XData.RemoveAppReg += XData_RemoveAppReg;
     }
 
     /// <summary>
     /// Gets the <see cref="DxfObjectCode">DXF object name</see>.
     /// </summary>
-    public string CodeName
-    {
-        get { return this.codename; }
-        protected set { this.codename = value; }
-    }
+    public string CodeName { get; protected set; }
 
     /// <summary>
     /// Gets the handle assigned to the DXF object.
@@ -92,28 +83,17 @@ public abstract class DxfObject
     /// The handle is a unique hexadecimal number assigned automatically to every DXF object,
     /// that has been added to a <see cref="DxfDocument">DxfDocument</see>.
     /// </remarks>
-    public string Handle
-    {
-        get { return this.handle; }
-        internal set { this.handle = value; }
-    }
+    public string Handle { get; internal set; }
 
     /// <summary>
     /// Gets the owner of the actual <see cref="DxfObject">DxfObject</see>.
     /// </summary>
-    public DxfObject Owner
-    {
-        get { return this.owner; }
-        internal set { this.owner = value; }
-    }
+    public DxfObject Owner { get; internal set; }
 
     /// <summary>
     /// Gets the entity <see cref="XDataDictionary">extended data</see>.
     /// </summary>
-    public XDataDictionary XData
-    {
-        get { return this.xData; }
-    }
+    public XDataDictionary XData { get; }
 
     /// <summary>
     /// Assigns a handle to the object based in a integer counter.
@@ -126,7 +106,7 @@ public abstract class DxfObject
     /// </remarks>
     internal virtual long AssignHandle(long entityNumber)
     {
-        this.handle = entityNumber.ToString("X");
+        Handle = entityNumber.ToString("X");
         return entityNumber + 1;
     }
 
@@ -136,16 +116,16 @@ public abstract class DxfObject
     /// <returns>A string text.</returns>
     public override string ToString()
     {
-        return this.codename;
+        return CodeName;
     }
 
     private void XData_AddAppReg(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e)
     {
-        this.OnXDataAddAppRegEvent(e.Item);
+        OnXDataAddAppRegEvent(e.Item);
     }
 
     private void XData_RemoveAppReg(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e)
     {
-        this.OnXDataRemoveAppRegEvent(e.Item);
+        OnXDataRemoveAppRegEvent(e.Item);
     }
 }

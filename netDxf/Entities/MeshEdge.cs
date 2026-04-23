@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -57,11 +59,13 @@ public class MeshEdge :
     public MeshEdge(int startVertexIndex, int endVertexIndex, double crease)
     {
         if (startVertexIndex < 0)
-            throw new ArgumentOutOfRangeException(nameof(startVertexIndex), startVertexIndex, "The vertex index must be positive.");
+            throw new ArgumentOutOfRangeException(nameof(startVertexIndex), startVertexIndex,
+                "The vertex index must be positive.");
         this.startVertexIndex = startVertexIndex;
 
         if (endVertexIndex < 0)
-            throw new ArgumentOutOfRangeException(nameof(endVertexIndex), endVertexIndex, "The vertex index must be positive.");
+            throw new ArgumentOutOfRangeException(nameof(endVertexIndex), endVertexIndex,
+                "The vertex index must be positive.");
         this.endVertexIndex = endVertexIndex;
         this.crease = crease < 0.0 ? -1.0 : crease;
     }
@@ -74,12 +78,13 @@ public class MeshEdge :
     /// </remarks>
     public int StartVertexIndex
     {
-        get { return this.startVertexIndex; }
+        get => startVertexIndex;
         set
         {
             if (value < 0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The vertex index must be must be equals or greater than zero.");
-            this.startVertexIndex = value;
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The vertex index must be must be equals or greater than zero.");
+            startVertexIndex = value;
         }
     }
 
@@ -88,12 +93,13 @@ public class MeshEdge :
     /// </summary>
     public int EndVertexIndex
     {
-        get { return this.endVertexIndex; }
+        get => endVertexIndex;
         set
         {
             if (value < 0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The vertex index must be must be equals or greater than zero.");
-            this.endVertexIndex = value;
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The vertex index must be must be equals or greater than zero.");
+            endVertexIndex = value;
         }
     }
 
@@ -106,8 +112,8 @@ public class MeshEdge :
     /// </remarks>
     public double Crease
     {
-        get { return this.crease; }
-        set { this.crease = value < 0 ? -1 : value; }
+        get => crease;
+        set => crease = value < 0 ? -1 : value;
     }
 
     /// <summary>
@@ -116,7 +122,8 @@ public class MeshEdge :
     /// <returns>A string text.</returns>
     public override string ToString()
     {
-        return string.Format("{0}: ({1}{4} {2}) crease={3}", "SplineVertex", this.startVertexIndex, this.endVertexIndex, this.crease, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
+        return string.Format("{0}: ({1}{4} {2}) crease={3}", "SplineVertex", startVertexIndex, endVertexIndex, crease,
+            Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
 
     /// <summary>
@@ -126,7 +133,9 @@ public class MeshEdge :
     /// <returns>A string text.</returns>
     public string ToString(IFormatProvider provider)
     {
-        return string.Format("{0}: ({1}{4} {2}) crease={3}", "SplineVertex", this.startVertexIndex.ToString(provider), this.endVertexIndex.ToString(provider), this.crease.ToString(provider), Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
+        return string.Format("{0}: ({1}{4} {2}) crease={3}", "SplineVertex", startVertexIndex.ToString(provider),
+            endVertexIndex.ToString(provider), crease.ToString(provider),
+            Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
 
     /// <summary>
@@ -135,6 +144,6 @@ public class MeshEdge :
     /// <returns>A new MeshEdge that is a copy of this instance.</returns>
     public object Clone()
     {
-        return new MeshEdge(this.startVertexIndex, this.endVertexIndex, this.crease);
+        return new MeshEdge(startVertexIndex, endVertexIndex, crease);
     }
 }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,8 +38,6 @@ public class Polyline3D :
     EntityObject
 {
     private static short defaultSplineSegs = 8;
-    private readonly List<Vector3> vertexes;
-    private PolylineTypeFlags flags;
     private PolylineSmoothType smoothType;
 
     /// <summary>
@@ -70,9 +70,11 @@ public class Polyline3D :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        this.vertexes = new List<Vector3>(vertexes);
-        this.flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM | PolylineTypeFlags.Polyline3D : PolylineTypeFlags.Polyline3D;
-        this.smoothType = PolylineSmoothType.NoSmooth;
+        Vertexes = new List<Vector3>(vertexes);
+        Flags = isClosed
+            ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM | PolylineTypeFlags.Polyline3D
+            : PolylineTypeFlags.Polyline3D;
+        smoothType = PolylineSmoothType.NoSmooth;
     }
 
     /// <summary>
@@ -80,13 +82,14 @@ public class Polyline3D :
     /// </summary>
     public static short DefaultSplineSegs
     {
-        get { return defaultSplineSegs; }
+        get => defaultSplineSegs;
         set
         {
             if (value <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be greater than 0.");
             }
+
             defaultSplineSegs = value;
         }
     }
@@ -94,26 +97,23 @@ public class Polyline3D :
     /// <summary>
     /// Gets the polyline <see cref="Vector3">vertex</see> list.
     /// </summary>
-    public List<Vector3> Vertexes
-    {
-        get { return this.vertexes; }
-    }
+    public List<Vector3> Vertexes { get; }
 
     /// <summary>
     /// Gets or sets if the polyline is closed.
     /// </summary>
     public bool IsClosed
     {
-        get { return this.flags.HasFlag(PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM); }
+        get => Flags.HasFlag(PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM);
         set
         {
             if (value)
             {
-                this.flags |= PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
+                Flags |= PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
             }
             else
             {
-                this.flags &= ~PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
+                Flags &= ~PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
             }
         }
     }
@@ -123,16 +123,16 @@ public class Polyline3D :
     /// </summary>
     public bool LinetypeGeneration
     {
-        get { return this.flags.HasFlag(PolylineTypeFlags.ContinuousLinetypePattern); }
+        get => Flags.HasFlag(PolylineTypeFlags.ContinuousLinetypePattern);
         set
         {
             if (value)
             {
-                this.flags |= PolylineTypeFlags.ContinuousLinetypePattern;
+                Flags |= PolylineTypeFlags.ContinuousLinetypePattern;
             }
             else
             {
-                this.flags &= ~PolylineTypeFlags.ContinuousLinetypePattern;
+                Flags &= ~PolylineTypeFlags.ContinuousLinetypePattern;
             }
         }
     }
@@ -145,41 +145,38 @@ public class Polyline3D :
     /// </remarks>
     public PolylineSmoothType SmoothType
     {
-        get { return this.smoothType; }
+        get => smoothType;
         set
         {
             if (value == PolylineSmoothType.NoSmooth)
             {
-                this.flags &= ~PolylineTypeFlags.SplineFit;
+                Flags &= ~PolylineTypeFlags.SplineFit;
             }
             else
             {
-                this.flags |= PolylineTypeFlags.SplineFit;
+                Flags |= PolylineTypeFlags.SplineFit;
             }
-            this.smoothType = value;
+
+            smoothType = value;
         }
     }
 
     /// <summary>
     /// Gets the Polyline3D flags.
     /// </summary>
-    internal PolylineTypeFlags Flags
-    {
-        get { return this.flags; }
-        set { this.flags = value; }
-    }
+    internal PolylineTypeFlags Flags { get; set; }
 
     /// <summary>
     /// Switch the polyline direction.
     /// </summary>
     public void Reverse()
     {
-        if (this.vertexes.Count < 2)
+        if (Vertexes.Count < 2)
         {
             return;
         }
 
-        this.vertexes.Reverse();
+        Vertexes.Reverse();
     }
 
     /// <summary>
@@ -188,40 +185,41 @@ public class Polyline3D :
     /// <returns>A list of <see cref="Line">lines</see> that made up the polyline.</returns>
     public List<EntityObject> Explode()
     {
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
-        if (this.smoothType == PolylineSmoothType.NoSmooth)
+        if (smoothType == PolylineSmoothType.NoSmooth)
         {
             int index = 0;
-            foreach (Vector3 vertex in this.Vertexes)
+            foreach (Vector3 vertex in Vertexes)
             {
                 Vector3 start;
                 Vector3 end;
 
-                if (index == this.Vertexes.Count - 1)
+                if (index == Vertexes.Count - 1)
                 {
-                    if (!this.IsClosed)
+                    if (!IsClosed)
                     {
                         break;
                     }
+
                     start = vertex;
-                    end = this.vertexes[0];
+                    end = Vertexes[0];
                 }
                 else
                 {
                     start = vertex;
-                    end = this.vertexes[index + 1];
+                    end = Vertexes[index + 1];
                 }
 
                 entities.Add(new Line
                 {
-                    Layer = (Layer)this.Layer.Clone(),
-                    Linetype = (Linetype)this.Linetype.Clone(),
-                    Color = (AciColor)this.Color.Clone(),
-                    Lineweight = this.Lineweight,
-                    Transparency = (Transparency)this.Transparency.Clone(),
-                    LinetypeScale = this.LinetypeScale,
-                    Normal = this.Normal,
+                    Layer = (Layer)Layer.Clone(),
+                    Linetype = (Linetype)Linetype.Clone(),
+                    Color = (AciColor)Color.Clone(),
+                    Lineweight = Lineweight,
+                    Transparency = (Transparency)Transparency.Clone(),
+                    LinetypeScale = LinetypeScale,
+                    Normal = Normal,
                     StartPoint = start,
                     EndPoint = end,
                 });
@@ -232,10 +230,11 @@ public class Polyline3D :
             return entities;
         }
 
-        int degree = this.smoothType == PolylineSmoothType.Quadratic ? 2 : 3;
-        int splineSegs = this.Owner == null ? DefaultSplineSegs : this.Owner.Record.Owner.Owner.DrawingVariables.SplineSegs;
-        int precision = this.IsClosed ? splineSegs * this.Vertexes.Count : splineSegs * (this.Vertexes.Count - 1);
-        List<Vector3> splinePoints = Spline.NurbsEvaluator(this.vertexes.ToArray(), null, null, degree, false, this.IsClosed, precision);
+        int degree = smoothType == PolylineSmoothType.Quadratic ? 2 : 3;
+        int splineSegs = Owner == null ? DefaultSplineSegs : Owner.Record.Owner.Owner.DrawingVariables.SplineSegs;
+        int precision = IsClosed ? splineSegs * Vertexes.Count : splineSegs * (Vertexes.Count - 1);
+        List<Vector3> splinePoints =
+            Spline.NurbsEvaluator(Vertexes.ToArray(), null, null, degree, false, IsClosed, precision);
 
         for (int i = 1; i < splinePoints.Count; i++)
         {
@@ -243,29 +242,29 @@ public class Polyline3D :
             Vector3 end = splinePoints[i];
             entities.Add(new Line
             {
-                Layer = (Layer)this.Layer.Clone(),
-                Linetype = (Linetype)this.Linetype.Clone(),
-                Color = (AciColor)this.Color.Clone(),
-                Lineweight = this.Lineweight,
-                Transparency = (Transparency)this.Transparency.Clone(),
-                LinetypeScale = this.LinetypeScale,
-                Normal = this.Normal,
+                Layer = (Layer)Layer.Clone(),
+                Linetype = (Linetype)Linetype.Clone(),
+                Color = (AciColor)Color.Clone(),
+                Lineweight = Lineweight,
+                Transparency = (Transparency)Transparency.Clone(),
+                LinetypeScale = LinetypeScale,
+                Normal = Normal,
                 StartPoint = start,
                 EndPoint = end
             });
         }
 
-        if (this.IsClosed)
+        if (IsClosed)
         {
             entities.Add(new Line
             {
-                Layer = (Layer)this.Layer.Clone(),
-                Linetype = (Linetype)this.Linetype.Clone(),
-                Color = (AciColor)this.Color.Clone(),
-                Lineweight = this.Lineweight,
-                Transparency = (Transparency)this.Transparency.Clone(),
-                LinetypeScale = this.LinetypeScale,
-                Normal = this.Normal,
+                Layer = (Layer)Layer.Clone(),
+                Linetype = (Linetype)Linetype.Clone(),
+                Color = (AciColor)Color.Clone(),
+                Lineweight = Lineweight,
+                Transparency = (Transparency)Transparency.Clone(),
+                LinetypeScale = LinetypeScale,
+                Normal = Normal,
                 StartPoint = splinePoints[splinePoints.Count - 1],
                 EndPoint = splinePoints[0]
             });
@@ -283,21 +282,22 @@ public class Polyline3D :
     {
         if (precision < 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The precision must be equal or greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The precision must be equal or greater than zero.");
         }
 
         int degree;
-        if (this.smoothType == PolylineSmoothType.Quadratic)
+        if (smoothType == PolylineSmoothType.Quadratic)
         {
             degree = 2;
         }
-        else if (this.smoothType == PolylineSmoothType.Cubic)
+        else if (smoothType == PolylineSmoothType.Cubic)
         {
             degree = 3;
         }
         else
         {
-            List<Vector3> points = new List<Vector3>(this.vertexes);
+            List<Vector3> points = new(Vertexes);
             return points;
         }
 
@@ -308,7 +308,7 @@ public class Polyline3D :
         }
 
         // closed polylines will be considered as closed and periodic
-        return Spline.NurbsEvaluator(this.vertexes.ToArray(), null, null, degree, false, this.IsClosed, precision);
+        return Spline.NurbsEvaluator(Vertexes.ToArray(), null, null, degree, false, IsClosed, precision);
     }
 
     /// <summary>
@@ -321,18 +321,18 @@ public class Polyline3D :
     /// </remarks>
     public Polyline2D ToPolyline2D(int precision)
     {
-        List<Vector3> vertexes3D = this.PolygonalVertexes(precision);
-        List<Vector2> vertexes2D = MathHelper.Transform(vertexes3D, this.Normal, out double _);
-        Polyline2D polyline2D = new Polyline2D(vertexes2D)
+        List<Vector3> vertexes3D = PolygonalVertexes(precision);
+        List<Vector2> vertexes2D = MathHelper.Transform(vertexes3D, Normal, out double _);
+        Polyline2D polyline2D = new(vertexes2D)
         {
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsClosed = this.IsClosed
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsClosed = IsClosed
         };
 
         return polyline2D;
@@ -346,17 +346,18 @@ public class Polyline3D :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        for (int i = 0; i < this.vertexes.Count; i++)
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            this.vertexes[i] = transformation * this.vertexes[i] + translation;
+            Vertexes[i] = transformation * Vertexes[i] + translation;
         }
 
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
-        this.Normal = newNormal;
+
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -365,22 +366,22 @@ public class Polyline3D :
     /// <returns>A new Polyline3D that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Polyline3D entity = new Polyline3D(this.vertexes)
+        Polyline3D entity = new(Vertexes)
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Polyline3D properties
-            Flags = this.flags
+            Flags = Flags
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

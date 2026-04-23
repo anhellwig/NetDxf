@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -34,31 +36,28 @@ namespace netDxf.Entities;
 public class MTextParagraphOptions
 {
     private double heightFactor;
-    private MTextParagraphAlignment alignment;
-    private MTextParagraphVerticalAlignment verticalAlignment;
     private double spaceBefore;
     private double spaceAfter;
     private double firstLineIndent;
     private double leftIndent;
     private double rightIndent;
     private double lineSpacing;
-    private MTextLineSpacingStyle lineSpacingStyle;
 
     /// <summary>
     /// Initializes a new instance of the <c>MTextParagraphOptions</c> class.
     /// </summary>
     public MTextParagraphOptions()
     {
-        this.heightFactor = 1.0;
-        this.alignment = MTextParagraphAlignment.Left;
-        this.verticalAlignment = MTextParagraphVerticalAlignment.Center;
-        this.spaceBefore = 0.0;
-        this.spaceAfter = 0.0;
-        this.firstLineIndent = 0.0;
-        this.leftIndent = 0.0;
-        this.rightIndent = 0.0;
-        this.lineSpacing = 1.0;
-        this.lineSpacingStyle = MTextLineSpacingStyle.Default;
+        heightFactor = 1.0;
+        Alignment = MTextParagraphAlignment.Left;
+        VerticalAlignment = MTextParagraphVerticalAlignment.Center;
+        spaceBefore = 0.0;
+        spaceAfter = 0.0;
+        firstLineIndent = 0.0;
+        leftIndent = 0.0;
+        rightIndent = 0.0;
+        lineSpacing = 1.0;
+        LineSpacingStyle = MTextLineSpacingStyle.Default;
     }
 
     /// <summary>
@@ -67,23 +66,20 @@ public class MTextParagraphOptions
     /// <remarks>Set as 1.0 to apply the default height factor.</remarks>
     public double HeightFactor
     {
-        get { return this.heightFactor; }
+        get => heightFactor;
         set
         {
             if (value <= 0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The character percentage height must be greater than zero.");
-            this.heightFactor = value;
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The character percentage height must be greater than zero.");
+            heightFactor = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the paragraph justification (text horizontal alignment).
     /// </summary>
-    public MTextParagraphAlignment Alignment
-    {
-        get { return this.alignment; }
-        set { this.alignment = value; }
-    }
+    public MTextParagraphAlignment Alignment { get; set; }
 
     /// <summary>
     /// Gets or sets the paragraph line vertical alignment.
@@ -92,11 +88,7 @@ public class MTextParagraphOptions
     /// The vertical alignment affects how fractions, superscripts, subscripts, and characters of different heights are placed in a paragraph line.
     /// By default the paragraph vertical alignment is Center.
     /// </remarks>
-    public MTextParagraphVerticalAlignment VerticalAlignment
-    {
-        get { return this.verticalAlignment; }
-        set { this.verticalAlignment = value; }
-    }
+    public MTextParagraphVerticalAlignment VerticalAlignment { get; set; }
 
     /// <summary>
     /// Specifies the spacing before the paragraphs.
@@ -108,18 +100,19 @@ public class MTextParagraphOptions
     /// </remarks>
     public double SpacingBefore
     {
-        get { return this.spaceBefore; }
+        get => spaceBefore;
         set
         {
             if (MathHelper.IsZero(value))
             {
-                this.spaceBefore = 0.0;
+                spaceBefore = 0.0;
             }
             else
             {
-                if (value < 0.25 || value > 4.0)
-                    throw new ArgumentOutOfRangeException(nameof(value), value, "The paragraph spacing valid values range from 0.25 to 4.0");
-                this.spaceBefore = value;
+                if (value is < 0.25 or > 4.0)
+                    throw new ArgumentOutOfRangeException(nameof(value), value,
+                        "The paragraph spacing valid values range from 0.25 to 4.0");
+                spaceBefore = value;
             }
         }
     }
@@ -134,18 +127,19 @@ public class MTextParagraphOptions
     /// </remarks>
     public double SpacingAfter
     {
-        get { return this.spaceAfter; }
+        get => spaceAfter;
         set
         {
             if (MathHelper.IsZero(value))
             {
-                this.spaceAfter = 0.0;
+                spaceAfter = 0.0;
             }
             else
             {
-                if (value < 0.25 || value > 4.0)
-                    throw new ArgumentOutOfRangeException(nameof(value), value, "The paragraph spacing valid values range from 0.25 to 4.0");
-                this.spaceAfter = value;
+                if (value is < 0.25 or > 4.0)
+                    throw new ArgumentOutOfRangeException(nameof(value), value,
+                        "The paragraph spacing valid values range from 0.25 to 4.0");
+                spaceAfter = value;
             }
         }
     }
@@ -160,13 +154,14 @@ public class MTextParagraphOptions
     /// </remarks>
     public double FirstLineIndent
     {
-        get { return this.firstLineIndent; }
+        get => firstLineIndent;
         set
         {
-            if (value < -10000.0 || value > 10000.0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The paragraph indent valid values range from -10000.0 to 10000.0");
+            if (value is < -10000.0 or > 10000.0)
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The paragraph indent valid values range from -10000.0 to 10000.0");
 
-            this.firstLineIndent = value;
+            firstLineIndent = value;
         }
     }
 
@@ -178,12 +173,13 @@ public class MTextParagraphOptions
     /// </remarks>
     public double LeftIndent
     {
-        get { return this.leftIndent; }
+        get => leftIndent;
         set
         {
-            if (value < 0.0 || value > 10000.0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The paragraph indent valid values range from 0.0 to 10000.0");
-            this.leftIndent = value;
+            if (value is < 0.0 or > 10000.0)
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The paragraph indent valid values range from 0.0 to 10000.0");
+            leftIndent = value;
         }
     }
 
@@ -195,12 +191,13 @@ public class MTextParagraphOptions
     /// </remarks>
     public double RightIndent
     {
-        get { return this.rightIndent; }
+        get => rightIndent;
         set
         {
-            if (value < 0.0 || value > 10000.0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The paragraph indent valid values range from 0.0 to 10000.0");
-            this.rightIndent = value;
+            if (value is < 0.0 or > 10000.0)
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The paragraph indent valid values range from 0.0 to 10000.0");
+            rightIndent = value;
         }
     }
 
@@ -212,21 +209,18 @@ public class MTextParagraphOptions
     /// </remarks>
     public double LineSpacingFactor
     {
-        get { return this.lineSpacing; }
+        get => lineSpacing;
         set
         {
-            if (value < 0.25 || value > 4.0)
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The MText LineSpacingFactor valid values range from 0.25 to 4.0");
-            this.lineSpacing = value;
+            if (value is < 0.25 or > 4.0)
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The MText LineSpacingFactor valid values range from 0.25 to 4.0");
+            lineSpacing = value;
         }
     }
 
     /// <summary>
     /// Get or sets the paragraph <see cref="MTextLineSpacingStyle">line spacing style</see>.
     /// </summary>
-    public MTextLineSpacingStyle LineSpacingStyle
-    {
-        get { return this.lineSpacingStyle; }
-        set { this.lineSpacingStyle = value; }
-    }
+    public MTextLineSpacingStyle LineSpacingStyle { get; set; }
 }

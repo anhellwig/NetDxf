@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -30,22 +32,17 @@ namespace netDxf.Entities;
 public class AttributeChangeEventArgs :
     EventArgs
 {
-    private readonly Attribute item;
-
     /// <summary>
     /// Initializes a new instance of <c>AttributeChangeEventArgs</c>.
     /// </summary>
     /// <param name="item">The attribute that is being added or removed from the insert.</param>
     public AttributeChangeEventArgs(Attribute item)
     {
-        this.item = item;
+        Item = item;
     }
 
     /// <summary>
     /// Gets the attribute that is being added or removed.
     /// </summary>
-    public Attribute Item
-    {
-        get { return this.item; }
-    }
+    public Attribute Item { get; }
 }

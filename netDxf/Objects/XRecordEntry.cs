@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,15 +22,13 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf.Objects;
 
 internal sealed class XRecordEntry
 {
-    private readonly int code;
-    private readonly object value;
-
     public XRecordEntry(int code, object value)
     {
         // Autodesk doesn't know how to keep its own crap together. This is what the OFFICIAL documentation says about the code entries in a XRecord
@@ -51,19 +50,13 @@ internal sealed class XRecordEntry
         //    throw new ArgumentException("Incorrect value type for the specified code", nameof(value));
         //}
 
-        this.code = code;
-        this.value = value;
+        Code = code;
+        Value = value;
     }
 
-    public int Code
-    {
-        get { return this.code; }
-    }
+    public int Code { get; }
 
-    public object Value
-    {
-        get { return this.value; }
-    }
+    public object Value { get; }
 
     //private static bool CheckCodeValuePair(int code, object value)
     //{

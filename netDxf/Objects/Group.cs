@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -37,29 +39,24 @@ public class Group :
     TableObject
 {
     public delegate void EntityAddedEventHandler(Group sender, GroupEntityChangeEventArgs e);
+
     public event EntityAddedEventHandler EntityAdded;
 
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
-        EntityAddedEventHandler ae = this.EntityAdded;
-        if (ae != null)
-            ae(this, new GroupEntityChangeEventArgs(item));
+        EntityAddedEventHandler ae = EntityAdded;
+        ae?.Invoke(this, new GroupEntityChangeEventArgs(item));
     }
 
     public delegate void EntityRemovedEventHandler(Group sender, GroupEntityChangeEventArgs e);
+
     public event EntityRemovedEventHandler EntityRemoved;
 
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
-        EntityRemovedEventHandler ae = this.EntityRemoved;
-        if (ae != null)
-            ae(this, new GroupEntityChangeEventArgs(item));
+        EntityRemovedEventHandler ae = EntityRemoved;
+        ae?.Invoke(this, new GroupEntityChangeEventArgs(item));
     }
-
-    private string description;
-    private bool isSelectable;
-    private bool isUnnamed;
-    private readonly EntityCollection entities;
 
     /// <summary>
     /// Initialized a new unnamed empty group.
@@ -107,31 +104,31 @@ public class Group :
     public Group(string name, IEnumerable<EntityObject> entities)
         : base(name, DxfObjectCode.Group, !string.IsNullOrEmpty(name))
     {
-        this.isUnnamed = string.IsNullOrEmpty(name);
-        this.description = string.Empty;
-        this.isSelectable = true;
-        this.entities = new EntityCollection();
-        this.entities.BeforeAddItem += this.Entities_BeforeAddItem;
-        this.entities.AddItem += this.Entities_AddItem;
-        this.entities.BeforeRemoveItem += this.Entities_BeforeRemoveItem;
-        this.entities.RemoveItem += this.Entities_RemoveItem;
+        IsUnnamed = string.IsNullOrEmpty(name);
+        Description = string.Empty;
+        IsSelectable = true;
+        Entities = [];
+        Entities.BeforeAddItem += Entities_BeforeAddItem;
+        Entities.AddItem += Entities_AddItem;
+        Entities.BeforeRemoveItem += Entities_BeforeRemoveItem;
+        Entities.RemoveItem += Entities_RemoveItem;
         if (entities != null)
         {
-            this.entities.AddRange(entities);
+            Entities.AddRange(entities);
         }
     }
 
     internal Group(string name, bool checkName)
         : base(name, DxfObjectCode.Group, checkName)
     {
-        this.isUnnamed = string.IsNullOrEmpty(name) || name.StartsWith("*");
-        this.description = string.Empty;
-        this.isSelectable = true;
-        this.entities = new EntityCollection();
-        this.entities.BeforeAddItem += this.Entities_BeforeAddItem;
-        this.entities.AddItem += this.Entities_AddItem;
-        this.entities.BeforeRemoveItem += this.Entities_BeforeRemoveItem;
-        this.entities.RemoveItem += this.Entities_RemoveItem;
+        IsUnnamed = string.IsNullOrEmpty(name) || name.StartsWith("*");
+        Description = string.Empty;
+        IsSelectable = true;
+        Entities = [];
+        Entities.BeforeAddItem += Entities_BeforeAddItem;
+        Entities.AddItem += Entities_AddItem;
+        Entities.BeforeRemoveItem += Entities_BeforeRemoveItem;
+        Entities.RemoveItem += Entities_RemoveItem;
     }
 
     /// <summary>
@@ -140,40 +137,28 @@ public class Group :
     /// <remarks>Table object names are case insensitive.</remarks>
     public new string Name
     {
-        get { return base.Name; }
+        get => base.Name;
         set
         {
             base.Name = value;
-            this.isUnnamed = false;
+            IsUnnamed = false;
         }
     }
 
     /// <summary>
     /// Gets or sets the description of the group.
     /// </summary>
-    public string Description
-    {
-        get { return this.description; }
-        set { this.description = value; }
-    }
+    public string Description { get; set; }
 
     /// <summary>
     /// Gets if the group has an automatic generated name.
     /// </summary>
-    public bool IsUnnamed
-    {
-        get { return this.isUnnamed; }
-        internal set { this.isUnnamed = value; }
-    }
+    public bool IsUnnamed { get; internal set; }
 
     /// <summary>
     /// Gets or sets if the group is selectable.
     /// </summary>
-    public bool IsSelectable
-    {
-        get { return this.isSelectable; }
-        set { this.isSelectable = value; }
-    }
+    public bool IsSelectable { get; set; }
 
     /// <summary>
     /// Gets the list of entities contained in the group.
@@ -182,18 +167,15 @@ public class Group :
     /// When the group is added to the document the entities in it will be automatically added too.<br/>
     /// An entity may be contained in different groups.
     /// </remarks>
-    public EntityCollection Entities
-    {
-        get { return this.entities; }
-    }
+    public EntityCollection Entities { get; }
 
     /// <summary>
     /// Gets the owner of the actual DXF object.
     /// </summary>
     public new Groups Owner
     {
-        get { return (Groups)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (Groups)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -208,7 +190,7 @@ public class Group :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -223,12 +205,12 @@ public class Group :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        if (this.Owner == null)
+        if (Owner == null)
         {
             return null;
         }
 
-        return this.Owner.GetReferences(this.Name);
+        return Owner.GetReferences(Name);
     }
 
     /// <summary>
@@ -239,19 +221,19 @@ public class Group :
     /// <remarks>The entities that belong to the group will also be cloned.</remarks>
     public override TableObject Clone(string newName)
     {
-        EntityObject[] refs = new EntityObject[this.entities.Count];
-        for (int i = 0; i < this.entities.Count; i++)
+        EntityObject[] refs = new EntityObject[Entities.Count];
+        for (int i = 0; i < Entities.Count; i++)
         {
-            refs[i] = (EntityObject)this.entities[i].Clone();
+            refs[i] = (EntityObject)Entities[i].Clone();
         }
 
-        Group copy = new Group(newName, refs)
+        Group copy = new(newName, refs)
         {
-            Description = this.description,
-            IsSelectable = this.isSelectable
+            Description = Description,
+            IsSelectable = IsSelectable
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -265,7 +247,7 @@ public class Group :
     /// <returns>A new Group that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.IsUnnamed ? string.Empty : this.Name);
+        return Clone(IsUnnamed ? string.Empty : Name);
     }
 
     private void Entities_BeforeAddItem(EntityCollection sender, EntityCollectionEventArgs e)
@@ -275,7 +257,7 @@ public class Group :
         {
             e.Cancel = true;
         }
-        else if (this.entities.Contains(e.Item))
+        else if (Entities.Contains(e.Item))
         {
             e.Cancel = true;
         }
@@ -288,7 +270,7 @@ public class Group :
     private void Entities_AddItem(EntityCollection sender, EntityCollectionEventArgs e)
     {
         e.Item.AddReactor(this);
-        this.OnEntityAddedEvent(e.Item);
+        OnEntityAddedEvent(e.Item);
     }
 
     private void Entities_BeforeRemoveItem(EntityCollection sender, EntityCollectionEventArgs e)
@@ -298,6 +280,6 @@ public class Group :
     private void Entities_RemoveItem(EntityCollection sender, EntityCollectionEventArgs e)
     {
         e.Item.RemoveReactor(this);
-        this.OnEntityRemovedEvent(e.Item);
+        OnEntityRemovedEvent(e.Item);
     }
 }

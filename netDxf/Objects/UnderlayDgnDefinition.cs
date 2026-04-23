@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -36,8 +38,6 @@ namespace netDxf.Objects;
 public class UnderlayDgnDefinition :
     UnderlayDefinition
 {
-    private string layout;
-
     /// <summary>
     /// Initializes a new instance of the <c>UnderlayDgnDefinition</c> class.
     /// </summary>
@@ -61,25 +61,21 @@ public class UnderlayDgnDefinition :
     public UnderlayDgnDefinition(string name, string file)
         : base(name, file, UnderlayType.DGN)
     {
-        this.layout = "Model";
+        Layout = "Model";
     }
 
     /// <summary>
     /// Gets or sets the layout name to show.
     /// </summary>
-    public string Layout
-    {
-        get { return this.layout; }
-        set { this.layout = value; }
-    }
+    public string Layout { get; set; }
 
     /// <summary>
     /// Gets the owner of the actual underlay DGN definition.
     /// </summary>
     public new UnderlayDgnDefinitions Owner
     {
-        get { return (UnderlayDgnDefinitions)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (UnderlayDgnDefinitions)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -94,7 +90,7 @@ public class UnderlayDgnDefinition :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -109,12 +105,12 @@ public class UnderlayDgnDefinition :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        if (this.Owner == null)
+        if (Owner == null)
         {
             return null;
         }
 
-        return this.Owner.GetReferences(this.Name);
+        return Owner.GetReferences(Name);
     }
 
     /// <summary>
@@ -124,12 +120,12 @@ public class UnderlayDgnDefinition :
     /// <returns>A new UnderlayDgnDefinition that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        UnderlayDgnDefinition copy = new UnderlayDgnDefinition(newName, this.File)
+        UnderlayDgnDefinition copy = new(newName, File)
         {
-            Layout = this.layout
+            Layout = Layout
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -143,6 +139,6 @@ public class UnderlayDgnDefinition :
     /// <returns>A new UnderlayDgnDefinition that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

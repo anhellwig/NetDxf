@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -89,7 +91,8 @@ public class Ellipse :
             return -sum1 / sum2;
         }
 
-        private static double[] ConicCoefficients(Vector2 point1, Vector2 point2, Vector2 point3, Vector2 point4, Vector2 point5)
+        private static double[] ConicCoefficients(Vector2 point1, Vector2 point2, Vector2 point3, Vector2 point4,
+            Vector2 point5)
         {
             double[] lineAlpha = CoefficientsLine(point1, point2);
             double[] lineBeta = CoefficientsLine(point3, point4);
@@ -117,7 +120,8 @@ public class Ellipse :
             return coefficients;
         }
 
-        public static bool EllipseProperties(Vector2 point1, Vector2 point2, Vector2 point3, Vector2 point4, Vector2 point5, out Vector2 center, out double semiMajorAxis, out double semiMinorAxis, out double rotation)
+        public static bool EllipseProperties(Vector2 point1, Vector2 point2, Vector2 point3, Vector2 point4,
+            Vector2 point5, out Vector2 center, out double semiMajorAxis, out double semiMinorAxis, out double rotation)
         {
             center = Vector2.NaN;
             semiMajorAxis = double.NaN;
@@ -181,17 +185,14 @@ public class Ellipse :
                 semiMinorAxis = axis1;
                 rotation += MathHelper.HalfPI;
             }
+
             return true;
         }
     }
 
-    private Vector3 center;
-    private double majorAxis;
-    private double minorAxis;
     private double rotation;
     private double startAngle;
     private double endAngle;
-    private double thickness;
 
     /// <summary>
     /// Initializes a new instance of the <c>Ellipse</c> class.
@@ -231,16 +232,18 @@ public class Ellipse :
     public Ellipse(Vector3 center, double majorAxis, double minorAxis)
         : base(EntityType.Ellipse, DxfObjectCode.Ellipse)
     {
-        this.center = center;
+        Center = center;
 
         if (majorAxis <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(majorAxis), majorAxis, "The major axis value must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(majorAxis), majorAxis,
+                "The major axis value must be greater than zero.");
         }
 
         if (minorAxis <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(minorAxis), minorAxis, "The minor axis value must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(minorAxis), minorAxis,
+                "The minor axis value must be greater than zero.");
         }
 
         if (minorAxis > majorAxis)
@@ -248,48 +251,38 @@ public class Ellipse :
             throw new ArgumentException("The major axis must be greater than the minor axis.");
         }
 
-        this.majorAxis = majorAxis;
-        this.minorAxis = minorAxis;
-        this.startAngle = 0.0;
-        this.endAngle = 0.0;
-        this.rotation = 0.0;
-        this.thickness = 0.0;
+        MajorAxis = majorAxis;
+        MinorAxis = minorAxis;
+        startAngle = 0.0;
+        endAngle = 0.0;
+        rotation = 0.0;
+        Thickness = 0.0;
     }
 
     /// <summary>
     /// Gets or sets the ellipse <see cref="Vector3">center</see> in world coordinates.
     /// </summary>
-    public Vector3 Center
-    {
-        get { return this.center; }
-        set { this.center = value; }
-    }
+    public Vector3 Center { get; set; }
 
     /// <summary>
     /// Gets or sets the ellipse mayor axis.
     /// </summary>
     /// <remarks>The major axis is always measured along the ellipse local X axis.</remarks>
-    public double MajorAxis
-    {
-        get { return this.majorAxis; }
-    }
+    public double MajorAxis { get; private set; }
 
     /// <summary>
     /// Gets or sets the ellipse minor axis.
     /// </summary>
     /// <remarks>The minor axis is always measured along the ellipse local Y axis.</remarks>
-    public double MinorAxis
-    {
-        get { return this.minorAxis; }
-    }
+    public double MinorAxis { get; private set; }
 
     /// <summary>
     /// Gets or sets the ellipse local rotation in degrees along its normal.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -298,8 +291,8 @@ public class Ellipse :
     /// <remarks>To get a full ellipse set the start angle equal to the end angle.</remarks>
     public double StartAngle
     {
-        get { return this.startAngle; }
-        set { this.startAngle = MathHelper.NormalizeAngle(value); }
+        get => startAngle;
+        set => startAngle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -308,27 +301,20 @@ public class Ellipse :
     /// <remarks>To get a full ellipse set the end angle equal to the start angle.</remarks>
     public double EndAngle
     {
-        get { return this.endAngle; }
-        set { this.endAngle = MathHelper.NormalizeAngle(value); }
+        get => endAngle;
+        set => endAngle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
     /// Gets or sets the ellipse thickness.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Checks if the actual instance is a full ellipse.
     /// </summary>
     /// <remarks>An ellipse is considered full when its start and end angles are equal.</remarks>
-    public bool IsFullEllipse
-    {
-        get { return MathHelper.IsEqual(this.startAngle, this.endAngle); }
-    }
+    public bool IsFullEllipse => MathHelper.IsEqual(startAngle, endAngle);
 
     /// <summary>
     /// Sets the ellipse major and minor axis from the two parameters.
@@ -352,13 +338,13 @@ public class Ellipse :
 
         if (axis2 > axis1)
         {
-            this.majorAxis = axis2;
-            this.minorAxis = axis1;
+            MajorAxis = axis2;
+            MinorAxis = axis1;
         }
         else
         {
-            this.majorAxis = axis1;
-            this.minorAxis = axis2;
+            MajorAxis = axis1;
+            MinorAxis = axis2;
         }
     }
 
@@ -369,8 +355,8 @@ public class Ellipse :
     /// <returns>A local point on the ellipse for the given angle relative to the center.</returns>
     public Vector2 PolarCoordinateRelativeToCenter(double angle)
     {
-        double a = this.MajorAxis * 0.5;
-        double b = this.MinorAxis * 0.5;
+        double a = MajorAxis * 0.5;
+        double b = MinorAxis * 0.5;
         double radians = angle * MathHelper.DegToRad;
 
         double a1 = a * Math.Sin(radians);
@@ -391,18 +377,19 @@ public class Ellipse :
     {
         if (precision < 2)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The arc precision must be equal or greater than two.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The arc precision must be equal or greater than two.");
         }
 
-        List<Vector2> points = new List<Vector2>();
-        double beta = this.rotation * MathHelper.DegToRad;
+        List<Vector2> points = [];
+        double beta = rotation * MathHelper.DegToRad;
         double sinBeta = Math.Sin(beta);
         double cosBeta = Math.Cos(beta);
         double start;
         double end;
         double steps;
 
-        if (this.IsFullEllipse)
+        if (IsFullEllipse)
         {
             start = 0;
             end = MathHelper.TwoPI;
@@ -410,10 +397,10 @@ public class Ellipse :
         }
         else
         {
-            Vector2 startPoint = this.PolarCoordinateRelativeToCenter(this.startAngle);
-            Vector2 endPoint = this.PolarCoordinateRelativeToCenter(this.endAngle);
-            double a = 1 / (0.5 * this.majorAxis);
-            double b = 1 / (0.5 * this.minorAxis);
+            Vector2 startPoint = PolarCoordinateRelativeToCenter(startAngle);
+            Vector2 endPoint = PolarCoordinateRelativeToCenter(endAngle);
+            double a = 1 / (0.5 * MajorAxis);
+            double b = 1 / (0.5 * MinorAxis);
             start = Math.Atan2(startPoint.Y * b, startPoint.X * a);
             end = Math.Atan2(endPoint.Y * b, endPoint.X * a);
 
@@ -421,6 +408,7 @@ public class Ellipse :
             {
                 end += MathHelper.TwoPI;
             }
+
             steps = precision - 1;
         }
 
@@ -432,8 +420,8 @@ public class Ellipse :
             double sinAlpha = Math.Sin(angle);
             double cosAlpha = Math.Cos(angle);
 
-            double pointX = 0.5 * (this.majorAxis * cosAlpha * cosBeta - this.minorAxis * sinAlpha * sinBeta);
-            double pointY = 0.5 * (this.majorAxis * cosAlpha * sinBeta + this.minorAxis * sinAlpha * cosBeta);
+            double pointX = 0.5 * (MajorAxis * cosAlpha * cosBeta - MinorAxis * sinAlpha * sinBeta);
+            double pointY = 0.5 * (MajorAxis * cosAlpha * sinBeta + MinorAxis * sinAlpha * cosBeta);
 
             points.Add(new Vector2(pointX, pointY));
         }
@@ -448,20 +436,20 @@ public class Ellipse :
     /// <returns>A new instance of <see cref="Polyline2D">Polyline2D</see> that represents the ellipse.</returns>
     public Polyline2D ToPolyline2D(int precision)
     {
-        List<Vector2> vertexes = this.PolygonalVertexes(precision);
-        Vector3 ocsCenter = MathHelper.Transform(this.center, this.Normal, CoordinateSystem.World, CoordinateSystem.Object);
-        Polyline2D poly = new Polyline2D
+        List<Vector2> vertexes = PolygonalVertexes(precision);
+        Vector3 ocsCenter = MathHelper.Transform(Center, Normal, CoordinateSystem.World, CoordinateSystem.Object);
+        Polyline2D poly = new()
         {
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
             Elevation = ocsCenter.Z,
-            Thickness = this.Thickness,
-            IsClosed = this.IsFullEllipse
+            Thickness = Thickness,
+            IsClosed = IsFullEllipse
         };
 
         foreach (Vector2 v in vertexes)
@@ -484,41 +472,44 @@ public class Ellipse :
         // for non rotated ellipses and/or uniform scaling the code can be simplified
 
         // rectangle that circumscribe the ellipse
-        double semiMajorAxis = this.MajorAxis * 0.5;
-        double semiMinorAxis = this.MinorAxis * 0.5;
+        double semiMajorAxis = MajorAxis * 0.5;
+        double semiMinorAxis = MinorAxis * 0.5;
 
-        Vector2 p1 = new Vector2(-semiMajorAxis, semiMinorAxis);
-        Vector2 p2 = new Vector2(semiMajorAxis, semiMinorAxis);
-        Vector2 p3 = new Vector2(-semiMajorAxis, -semiMinorAxis);
-        Vector2 p4 = new Vector2(semiMajorAxis, -semiMinorAxis);
-        List<Vector2> ocsPoints = MathHelper.Transform(new[] { p1, p2, p3, p4 }, this.Rotation * MathHelper.DegToRad, CoordinateSystem.Object, CoordinateSystem.World);
+        Vector2 p1 = new(-semiMajorAxis, semiMinorAxis);
+        Vector2 p2 = new(semiMajorAxis, semiMinorAxis);
+        Vector2 p3 = new(-semiMajorAxis, -semiMinorAxis);
+        Vector2 p4 = new(semiMajorAxis, -semiMinorAxis);
+        List<Vector2> ocsPoints = MathHelper.Transform([p1, p2, p3, p4], Rotation * MathHelper.DegToRad,
+            CoordinateSystem.Object, CoordinateSystem.World);
 
-        Vector3 p1Prime = new Vector3(ocsPoints[0].X, ocsPoints[0].Y, 0.0);
-        Vector3 p2Prime = new Vector3(ocsPoints[1].X, ocsPoints[1].Y, 0.0);
-        Vector3 p3Prime = new Vector3(ocsPoints[2].X, ocsPoints[2].Y, 0.0);
-        Vector3 p4Prime = new Vector3(ocsPoints[3].X, ocsPoints[3].Y, 0.0);
-        List<Vector3> wcsPoints = MathHelper.Transform(new[] { p1Prime, p2Prime, p3Prime, p4Prime }, this.Normal, CoordinateSystem.Object, CoordinateSystem.World);
+        Vector3 p1Prime = new(ocsPoints[0].X, ocsPoints[0].Y, 0.0);
+        Vector3 p2Prime = new(ocsPoints[1].X, ocsPoints[1].Y, 0.0);
+        Vector3 p3Prime = new(ocsPoints[2].X, ocsPoints[2].Y, 0.0);
+        Vector3 p4Prime = new(ocsPoints[3].X, ocsPoints[3].Y, 0.0);
+        List<Vector3> wcsPoints = MathHelper.Transform([p1Prime, p2Prime, p3Prime, p4Prime], Normal,
+            CoordinateSystem.Object, CoordinateSystem.World);
         for (int i = 0; i < wcsPoints.Count; i++)
         {
-            wcsPoints[i] += this.Center;
+            wcsPoints[i] += Center;
 
             wcsPoints[i] = transformation * wcsPoints[i];
             wcsPoints[i] += translation;
         }
 
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        List<Vector3> rectPoints = MathHelper.Transform(wcsPoints, newNormal, CoordinateSystem.World, CoordinateSystem.Object);
+        List<Vector3> rectPoints =
+            MathHelper.Transform(wcsPoints, newNormal, CoordinateSystem.World, CoordinateSystem.Object);
 
         // corners of the transformed rectangle that circumscribe the new ellipse        
-        Vector2 pointA = new Vector2(rectPoints[0].X, rectPoints[0].Y);
-        Vector2 pointB = new Vector2(rectPoints[1].X, rectPoints[1].Y);
-        Vector2 pointC = new Vector2(rectPoints[2].X, rectPoints[2].Y);
-        Vector2 pointD = new Vector2(rectPoints[3].X, rectPoints[3].Y);
+        Vector2 pointA = new(rectPoints[0].X, rectPoints[0].Y);
+        Vector2 pointB = new(rectPoints[1].X, rectPoints[1].Y);
+        Vector2 pointC = new(rectPoints[2].X, rectPoints[2].Y);
+        Vector2 pointD = new(rectPoints[3].X, rectPoints[3].Y);
 
         // the new ellipse is tangent at the mid points
         Vector2 pointM = Vector2.MidPoint(pointA, pointB);
@@ -546,20 +537,21 @@ public class Ellipse :
             return;
         }
 
-        Vector3 oldNormal = this.Normal;
-        double oldRotation = this.Rotation * MathHelper.DegToRad;
+        Vector3 oldNormal = Normal;
+        double oldRotation = Rotation * MathHelper.DegToRad;
 
-        if (ConicThroughFivePoints.EllipseProperties(pointM, pointN, pointH, pointK, pointZ, out Vector2 _, out double newSemiMajorAxis, out double newSemiMinorAxis, out double newRotation))
+        if (ConicThroughFivePoints.EllipseProperties(pointM, pointN, pointH, pointK, pointZ, out Vector2 _,
+                out double newSemiMajorAxis, out double newSemiMinorAxis, out double newRotation))
         {
             double axis1 = 2 * newSemiMajorAxis;
             axis1 = MathHelper.IsZero(axis1) ? MathHelper.Epsilon : axis1;
             double axis2 = 2 * newSemiMinorAxis;
             axis2 = MathHelper.IsZero(axis2) ? MathHelper.Epsilon : axis2;
 
-            this.Center = transformation * this.Center + translation;
-            this.SetAxis(axis1, axis2);
-            this.Rotation = newRotation * MathHelper.RadToDeg;
-            this.Normal = newNormal;
+            Center = transformation * Center + translation;
+            SetAxis(axis1, axis2);
+            Rotation = newRotation * MathHelper.RadToDeg;
+            Normal = newNormal;
         }
         else
         {
@@ -567,40 +559,42 @@ public class Ellipse :
             return;
         }
 
-        if (this.IsFullEllipse)
+        if (IsFullEllipse)
         {
             return;
         }
 
         //if not full ellipse calculate start and end angles
-        Vector2 start = this.PolarCoordinateRelativeToCenter(this.StartAngle);
-        Vector2 end = this.PolarCoordinateRelativeToCenter(this.EndAngle);
+        Vector2 start = PolarCoordinateRelativeToCenter(StartAngle);
+        Vector2 end = PolarCoordinateRelativeToCenter(EndAngle);
         start = Vector2.Rotate(start, oldRotation);
         end = Vector2.Rotate(end, oldRotation);
 
-        Vector3 wcsStart = MathHelper.Transform(new Vector3(start.X, start.Y, 0.0), oldNormal, CoordinateSystem.Object, CoordinateSystem.World);
+        Vector3 wcsStart = MathHelper.Transform(new Vector3(start.X, start.Y, 0.0), oldNormal, CoordinateSystem.Object,
+            CoordinateSystem.World);
         wcsStart = transformation * wcsStart;
 
-        Vector3 wcsEnd = MathHelper.Transform(new Vector3(end.X, end.Y, 0.0), oldNormal, CoordinateSystem.Object, CoordinateSystem.World);
+        Vector3 wcsEnd = MathHelper.Transform(new Vector3(end.X, end.Y, 0.0), oldNormal, CoordinateSystem.Object,
+            CoordinateSystem.World);
         wcsEnd = transformation * wcsEnd;
 
         Vector3 ocsStart = MathHelper.Transform(wcsStart, newNormal, CoordinateSystem.World, CoordinateSystem.Object);
         Vector3 ocsEnd = MathHelper.Transform(wcsEnd, newNormal, CoordinateSystem.World, CoordinateSystem.Object);
 
-        Vector2 newStart = new Vector2(ocsStart.X, ocsStart.Y);
-        Vector2 newEnd = new Vector2(ocsEnd.X, ocsEnd.Y);
+        Vector2 newStart = new(ocsStart.X, ocsStart.Y);
+        Vector2 newEnd = new(ocsEnd.X, ocsEnd.Y);
         newStart = Vector2.Rotate(newStart, -newRotation);
         newEnd = Vector2.Rotate(newEnd, -newRotation);
 
         if (Math.Sign(transformation.M11 * transformation.M22 * transformation.M33) < 0)
         {
-            this.EndAngle = Vector2.Angle(newStart) * MathHelper.RadToDeg;
-            this.StartAngle = Vector2.Angle(newEnd) * MathHelper.RadToDeg;
+            EndAngle = Vector2.Angle(newStart) * MathHelper.RadToDeg;
+            StartAngle = Vector2.Angle(newEnd) * MathHelper.RadToDeg;
         }
         else
         {
-            this.StartAngle = Vector2.Angle(newStart) * MathHelper.RadToDeg;
-            this.EndAngle = Vector2.Angle(newEnd) * MathHelper.RadToDeg;
+            StartAngle = Vector2.Angle(newStart) * MathHelper.RadToDeg;
+            EndAngle = Vector2.Angle(newEnd) * MathHelper.RadToDeg;
         }
     }
 
@@ -610,28 +604,28 @@ public class Ellipse :
     /// <returns>A new Ellipse that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Ellipse entity = new Ellipse
+        Ellipse entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Ellipse properties
-            Center = this.center,
-            majorAxis = this.majorAxis,
-            minorAxis = this.minorAxis,
-            Rotation = this.rotation,
-            StartAngle = this.startAngle,
-            EndAngle = this.endAngle,
-            Thickness = this.thickness
+            Center = Center,
+            MajorAxis = MajorAxis,
+            MinorAxis = MinorAxis,
+            Rotation = rotation,
+            StartAngle = startAngle,
+            EndAngle = endAngle,
+            Thickness = Thickness
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

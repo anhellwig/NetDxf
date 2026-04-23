@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -32,16 +34,6 @@ namespace netDxf.Tables;
 public class View :
     TableObject
 {
-    private Vector3 target;
-    private Vector3 camera;
-    private double height;
-    private double width;
-    private double rotation;
-    private ViewModeFlags viewmode;
-    private double fov;
-    private double frontClippingPlane;
-    private double backClippingPlane;
-
     /// <summary>
     /// Initializes a new instance of the <c>View</c> class.
     /// </summary>
@@ -58,79 +50,43 @@ public class View :
             throw new ArgumentNullException(nameof(name), "The view name should be at least one character long.");
         }
 
-        this.IsReserved = false;
-        this.target = Vector3.Zero;
-        this.camera = Vector3.UnitZ;
-        this.height = 1.0;
-        this.width = 1.0;
-        this.rotation = 0.0;
-        this.viewmode = ViewModeFlags.Off;
-        this.fov = 40.0;
-        this.frontClippingPlane = 0.0;
-        this.backClippingPlane = 0.0;
+        IsReserved = false;
+        Target = Vector3.Zero;
+        Camera = Vector3.UnitZ;
+        Height = 1.0;
+        Width = 1.0;
+        Rotation = 0.0;
+        Viewmode = ViewModeFlags.Off;
+        Fov = 40.0;
+        FrontClippingPlane = 0.0;
+        BackClippingPlane = 0.0;
     }
 
-    public Vector3 Target
-    {
-        get { return this.target; }
-        set { this.target = value; }
-    }
+    public Vector3 Target { get; set; }
 
-    public Vector3 Camera
-    {
-        get { return this.camera; }
-        set { this.camera = value; }
-    }
+    public Vector3 Camera { get; set; }
 
-    public double Height
-    {
-        get { return this.height; }
-        set { this.height = value; }
-    }
+    public double Height { get; set; }
 
-    public double Width
-    {
-        get { return this.width; }
-        set { this.width = value; }
-    }
+    public double Width { get; set; }
 
-    public double Rotation
-    {
-        get { return this.rotation; }
-        set { this.rotation = value; }
-    }
+    public double Rotation { get; set; }
 
-    public ViewModeFlags Viewmode
-    {
-        get { return this.viewmode; }
-        set { this.viewmode = value; }
-    }
+    public ViewModeFlags Viewmode { get; set; }
 
-    public double Fov
-    {
-        get { return this.fov; }
-        set { this.fov = value; }
-    }
+    public double Fov { get; set; }
 
-    public double FrontClippingPlane
-    {
-        get { return this.frontClippingPlane; }
-        set { this.frontClippingPlane = value; }
-    }
+    public double FrontClippingPlane { get; set; }
 
-    public double BackClippingPlane
-    {
-        get { return this.backClippingPlane; }
-        set { this.backClippingPlane = value; }
-    }
+    public double BackClippingPlane { get; set; }
 
     /// <summary>
     /// Gets the owner of the actual view.
     /// </summary>
     public new Views Owner
     {
-        get { return (Views)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (Views)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -145,7 +101,7 @@ public class View :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -160,7 +116,7 @@ public class View :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -170,20 +126,20 @@ public class View :
     /// <returns>A new View that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        View copy = new View(newName)
+        View copy = new(newName)
         {
-            Target = this.target,
-            Camera = this.camera,
-            Height = this.height,
-            Width = this.width,
-            Rotation = this.rotation,
-            Viewmode = this.viewmode,
-            Fov = this.fov,
-            FrontClippingPlane = this.frontClippingPlane,
-            BackClippingPlane = this.backClippingPlane
+            Target = Target,
+            Camera = Camera,
+            Height = Height,
+            Width = Width,
+            Rotation = Rotation,
+            Viewmode = Viewmode,
+            Fov = Fov,
+            FrontClippingPlane = FrontClippingPlane,
+            BackClippingPlane = BackClippingPlane
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -197,6 +153,6 @@ public class View :
     /// <returns>A new View that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

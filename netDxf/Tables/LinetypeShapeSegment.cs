@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -33,27 +35,27 @@ namespace netDxf.Tables;
 public class LinetypeShapeSegment :
     LinetypeSegment
 {
-    public delegate void ShapeStyleChangedEventHandler(LinetypeShapeSegment sender, TableObjectChangedEventArgs<ShapeStyle> e);
+    public delegate void ShapeStyleChangedEventHandler(LinetypeShapeSegment sender,
+        TableObjectChangedEventArgs<ShapeStyle> e);
+
     public event ShapeStyleChangedEventHandler ShapeStyleChanged;
 
     protected virtual ShapeStyle OnShapeStyleChangedEvent(ShapeStyle oldShapeStyle, ShapeStyle newShapeStyle)
     {
-        ShapeStyleChangedEventHandler ae = this.ShapeStyleChanged;
+        ShapeStyleChangedEventHandler ae = ShapeStyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<ShapeStyle> eventArgs = new TableObjectChangedEventArgs<ShapeStyle>(oldShapeStyle, newShapeStyle);
+            TableObjectChangedEventArgs<ShapeStyle> eventArgs = new(oldShapeStyle, newShapeStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newShapeStyle;
     }
 
     private string name;
     private ShapeStyle style;
-    private Vector2 offset;
-    private LinetypeSegmentRotationType rotationType;
     private double rotation;
-    private double scale;
 
     /// <summary>
     /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
@@ -66,7 +68,8 @@ public class LinetypeShapeSegment :
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
     /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
     /// </remarks>
-    public LinetypeShapeSegment(string name, ShapeStyle style) : this(name, style, 1.0, Vector2.Zero, LinetypeSegmentRotationType.Relative, 0.0, 1.0)
+    public LinetypeShapeSegment(string name, ShapeStyle style) : this(name, style, 1.0, Vector2.Zero,
+        LinetypeSegmentRotationType.Relative, 0.0, 1.0)
     {
     }
 
@@ -82,7 +85,8 @@ public class LinetypeShapeSegment :
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
     /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
     /// </remarks>
-    public LinetypeShapeSegment(string name, ShapeStyle style, double length) : this(name, style, length, Vector2.Zero, LinetypeSegmentRotationType.Relative, 0.0, 1.0)
+    public LinetypeShapeSegment(string name, ShapeStyle style, double length) : this(name, style, length, Vector2.Zero,
+        LinetypeSegmentRotationType.Relative, 0.0, 1.0)
     {
     }
 
@@ -102,19 +106,22 @@ public class LinetypeShapeSegment :
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
     /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
     /// </remarks>
-    public LinetypeShapeSegment(string name, ShapeStyle style, double length, Vector2 offset, LinetypeSegmentRotationType rotationType, double rotation, double scale)
+    public LinetypeShapeSegment(string name, ShapeStyle style, double length, Vector2 offset,
+        LinetypeSegmentRotationType rotationType, double rotation, double scale)
         : base(LinetypeSegmentType.Shape, length)
     {
         if (string.IsNullOrEmpty(name))
         {
-            throw new ArgumentNullException(nameof(name), "The linetype shape name should be at least one character long.");
+            throw new ArgumentNullException(nameof(name),
+                "The linetype shape name should be at least one character long.");
         }
+
         this.name = name;
         this.style = style ?? throw new ArgumentNullException(nameof(style));
-        this.offset = offset;
-        this.rotationType = rotationType;
+        Offset = offset;
+        RotationType = rotationType;
         this.rotation = MathHelper.NormalizeAngle(rotation);
-        this.scale = scale;
+        Scale = scale;
     }
 
     /// <summary>
@@ -127,14 +134,16 @@ public class LinetypeShapeSegment :
     /// </remarks>
     public string Name
     {
-        get { return this.name; }
+        get => name;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentNullException(nameof(value), "The linetype shape name should be at least one character long.");
+                throw new ArgumentNullException(nameof(value),
+                    "The linetype shape name should be at least one character long.");
             }
-            this.name = value;
+
+            name = value;
         }
     }
 
@@ -146,52 +155,41 @@ public class LinetypeShapeSegment :
     /// </remarks>
     public ShapeStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnShapeStyleChangedEvent(this.style, value);
+
+            style = OnShapeStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the shift of the shape along the line.
     /// </summary>
-    public Vector2 Offset
-    {
-        get { return this.offset; }
-        set { this.offset = value; }
-    }
+    public Vector2 Offset { get; set; }
 
     /// <summary>
     /// Gets or sets the type of rotation defined by the rotation value upright, relative, or absolute.
     /// </summary>
-    public LinetypeSegmentRotationType RotationType
-    {
-        get { return this.rotationType; }
-        set { this.rotationType = value; }
-    }
+    public LinetypeSegmentRotationType RotationType { get; set; }
 
     /// <summary>
     /// Gets or sets the angle in degrees of the shape.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
     /// Gets or sets the scale of the shape relative to the scale of the line type.
     /// </summary>
-    public double Scale
-    {
-        get { return this.scale; }
-        set { this.scale = value; }
-    }
+    public double Scale { get; set; }
 
     /// <summary>
     /// Creates a new <c>LinetypeShapeSegment</c> that is a copy of the current instance.
@@ -199,12 +197,12 @@ public class LinetypeShapeSegment :
     /// <returns>A new <c>LinetypeShapeSegment</c> that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return new LinetypeShapeSegment(this.name, (ShapeStyle)this.style.Clone(), this.Length)
+        return new LinetypeShapeSegment(name, (ShapeStyle)style.Clone(), Length)
         {
-            Offset = this.offset,
-            RotationType = this.rotationType,
-            Rotation = this.rotation,
-            Scale = this.scale
+            Offset = Offset,
+            RotationType = RotationType,
+            Rotation = rotation,
+            Scale = Scale
         };
     }
 }

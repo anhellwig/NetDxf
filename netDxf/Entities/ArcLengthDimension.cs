@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,8 +37,6 @@ namespace netDxf.Entities;
 public class ArcLengthDimension :
     Dimension
 {
-    private double offset;
-    private Vector2 center;
     private double radius;
     private double startAngle;
     private double endAngle;
@@ -75,18 +75,19 @@ public class ArcLengthDimension :
 
         // This is the result of how the ArcLengthDimension is implemented in the DXF, although it is no more than other kind of dimension
         // for some reason it is considered its own entity. Its code 0 instead is "ARC_DIMENSION" instead of "DIMENSION" as it is in the rest of dimension entities.
-        this.CodeName = DxfObjectCode.ArcDimension;
+        CodeName = DxfObjectCode.ArcDimension;
 
-        Vector3 refPoint = MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
-        this.center = new Vector2(refPoint.X, refPoint.Y);
-        this.radius = arc.Radius;
-        this.startAngle = arc.StartAngle;
-        this.endAngle = arc.EndAngle;
-        this.offset = offset;
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Normal = arc.Normal;
-        this.Elevation = refPoint.Z;
-        this.Update();
+        Vector3 refPoint =
+            MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
+        CenterPoint = new Vector2(refPoint.X, refPoint.Y);
+        radius = arc.Radius;
+        startAngle = arc.StartAngle;
+        endAngle = arc.EndAngle;
+        Offset = offset;
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Normal = arc.Normal;
+        Elevation = refPoint.Z;
+        Update();
     }
 
     /// <summary>
@@ -98,7 +99,6 @@ public class ArcLengthDimension :
     public ArcLengthDimension(Polyline2DVertex startPoint, Polyline2DVertex endPoint, double offset)
         : this(startPoint.Position, endPoint.Position, startPoint.Bulge, offset)
     {
-
     }
 
     /// <summary>
@@ -126,16 +126,16 @@ public class ArcLengthDimension :
     {
         // This is the result of how the ArcLengthDimension is implemented in the DXF, although it is no more than other kind of dimension
         // for some reason it is considered its own entity. Its code 0 is "ARC_DIMENSION" instead of "DIMENSION" as it is in the rest of dimension entities.
-        this.CodeName = DxfObjectCode.ArcDimension;
+        CodeName = DxfObjectCode.ArcDimension;
 
         Tuple<Vector2, double, double, double> arcData = MathHelper.ArcFromBulge(startPoint, endPoint, bulge);
-        this.center = arcData.Item1;
-        this.radius = arcData.Item2;
-        this.startAngle = arcData.Item3;
-        this.endAngle = arcData.Item4;
-        this.offset = offset;
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Update();
+        CenterPoint = arcData.Item1;
+        radius = arcData.Item2;
+        startAngle = arcData.Item3;
+        endAngle = arcData.Item4;
+        Offset = offset;
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Update();
     }
 
     /// <summary>
@@ -160,48 +160,48 @@ public class ArcLengthDimension :
     /// <param name="endAngle">Arc end angle in degrees.</param>
     /// <param name="offset">Distance between the center of the measured arc and the dimension line.</param>
     /// <param name="style">The <see cref="DimensionStyle">style</see> to use with the dimension.</param>
-    public ArcLengthDimension(Vector2 center, double radius, double startAngle, double endAngle, double offset, DimensionStyle style)
+    public ArcLengthDimension(Vector2 center, double radius, double startAngle, double endAngle, double offset,
+        DimensionStyle style)
         : base(DimensionType.ArcLength)
     {
         // This is the result of how the ArcLengthDimension is implemented in the DXF, although it is no more than other kind of dimension
         // for some reason it is considered its own entity. Its code 0 is "ARC_DIMENSION" instead of "DIMENSION" as it is in the rest of dimension entities.
-        this.CodeName = DxfObjectCode.ArcDimension;
+        CodeName = DxfObjectCode.ArcDimension;
 
-        this.center = center;
+        CenterPoint = center;
         if (radius <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(radius), radius, "The arc radius must be greater than zero.");
         }
+
         this.radius = radius;
         this.startAngle = MathHelper.NormalizeAngle(startAngle);
         this.endAngle = MathHelper.NormalizeAngle(endAngle);
-        this.offset = offset;
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Update();
+        Offset = offset;
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Update();
     }
 
     /// <summary>
     /// Gets or sets the center <see cref="Vector2">point</see> of the arc in OCS (object coordinate system).
     /// </summary>
-    public Vector2 CenterPoint
-    {
-        get { return this.center; }
-        set { this.center = value; }
-    }
+    public Vector2 CenterPoint { get; set; }
 
     /// <summary>
     /// Gets or sets the arc radius.
     /// </summary>
     public double Radius
     {
-        get { return this.radius; }
+        get => radius;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The arc radius must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The arc radius must be greater than zero.");
             }
-            this.radius = value;
+
+            radius = value;
         }
     }
 
@@ -210,8 +210,8 @@ public class ArcLengthDimension :
     /// </summary>
     public double StartAngle
     {
-        get { return this.startAngle; }
-        set { this.startAngle = MathHelper.NormalizeAngle(value); }
+        get => startAngle;
+        set => startAngle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -219,17 +219,14 @@ public class ArcLengthDimension :
     /// </summary>
     public double EndAngle
     {
-        get { return this.endAngle; }
-        set { this.endAngle = MathHelper.NormalizeAngle(value); }
+        get => endAngle;
+        set => endAngle = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
     /// Gets the location of the dimension line arc.
     /// </summary>
-    public Vector2 ArcDefinitionPoint
-    {
-        get { return this.defPoint; }
-    }
+    public Vector2 ArcDefinitionPoint => defPoint;
 
     /// <summary>
     /// Gets or sets the distance between the center of the measured arc and the dimension line.
@@ -238,11 +235,7 @@ public class ArcLengthDimension :
     /// Positive values will measure the arc length between the start point and the end point while negative values will measure the opposite arc length.
     /// Even thought, zero values are allowed, they are not recommended.
     /// </remarks>
-    public double Offset
-    {
-        get { return this.offset; }
-        set { this.offset = value; }
-    }
+    public double Offset { get; set; }
 
     /// <summary>
     /// Gets the angle of the measured arc in degrees.
@@ -251,12 +244,13 @@ public class ArcLengthDimension :
     {
         get
         {
-            double angle = MathHelper.NormalizeAngle(this.endAngle - this.startAngle);
+            double angle = MathHelper.NormalizeAngle(endAngle - startAngle);
 
-            if (this.offset < 0)
+            if (Offset < 0)
             {
                 return 360.0 - angle;
             }
+
             return angle;
         }
     }
@@ -264,10 +258,7 @@ public class ArcLengthDimension :
     /// <summary>
     /// Actual measurement.
     /// </summary>
-    public override double Measurement
-    {
-        get { return this.radius * this.ArcAngle * MathHelper.DegToRad; }
-    }
+    public override double Measurement => radius * ArcAngle * MathHelper.DegToRad;
 
     /// <summary>
     /// Calculates the dimension offset from a point along the dimension line.
@@ -279,42 +270,42 @@ public class ArcLengthDimension :
     /// </remarks>
     public void SetDimensionLinePosition(Vector2 point)
     {
-        double newOffset = Vector2.Distance(this.center, point);
+        double newOffset = Vector2.Distance(CenterPoint, point);
 
-        this.offset = newOffset;
-        Vector2 start = Vector2.Polar(this.center, this.radius, this.startAngle * MathHelper.DegToRad);
-        Vector2 end = Vector2.Polar(this.center, this.radius, this.endAngle * MathHelper.DegToRad);
-        Vector2 dirPoint = point - this.center;
-        double cross1 = Vector2.CrossProduct(start - this.center, dirPoint);
-        double cross2 = Vector2.CrossProduct(end - this.center, dirPoint);
+        Offset = newOffset;
+        Vector2 start = Vector2.Polar(CenterPoint, radius, startAngle * MathHelper.DegToRad);
+        Vector2 end = Vector2.Polar(CenterPoint, radius, endAngle * MathHelper.DegToRad);
+        Vector2 dirPoint = point - CenterPoint;
+        double cross1 = Vector2.CrossProduct(start - CenterPoint, dirPoint);
+        double cross2 = Vector2.CrossProduct(end - CenterPoint, dirPoint);
 
         if (!(cross1 >= 0) || !(cross2 < 0))
         {
-            this.offset *= -1;
+            Offset *= -1;
         }
 
-        double angle = this.offset >= 0 ? this.startAngle : this.endAngle;
-        double midRot = (angle + 0.5 * this.ArcAngle) * MathHelper.DegToRad;
-        Vector2 midDim = Vector2.Polar(this.center, Math.Abs(this.offset), midRot);
-        this.defPoint = midDim;
+        double angle = Offset >= 0 ? startAngle : endAngle;
+        double midRot = (angle + 0.5 * ArcAngle) * MathHelper.DegToRad;
+        Vector2 midDim = Vector2.Polar(CenterPoint, Math.Abs(Offset), midRot);
+        defPoint = midDim;
 
-        if (!this.TextPositionManuallySet)
+        if (!TextPositionManuallySet)
         {
             DimensionStyleOverride styleOverride;
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
 
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
-            this.textRefPoint = midDim + gap * Vector2.Normalize(midDim - this.center);
+            textRefPoint = midDim + gap * Vector2.Normalize(midDim - CenterPoint);
         }
     }
 
@@ -329,31 +320,31 @@ public class ArcLengthDimension :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        Vector3 newCenter = transOW * new Vector3(this.CenterPoint.X, this.CenterPoint.Y, this.Elevation);
+        Vector3 newCenter = transOW * new Vector3(CenterPoint.X, CenterPoint.Y, Elevation);
         newCenter = transformation * newCenter + translation;
         newCenter = transWO * newCenter;
 
-        Vector3 axis = transOW * new Vector3(this.Radius, 0.0, 0.0);
+        Vector3 axis = transOW * new Vector3(Radius, 0.0, 0.0);
         axis = transformation * axis;
         axis = transWO * axis;
-        Vector2 axisPoint = new Vector2(axis.X, axis.Y);
+        Vector2 axisPoint = new(axis.X, axis.Y);
         double newRadius = axisPoint.Modulus();
         if (MathHelper.IsZero(newRadius))
         {
             newRadius = MathHelper.Epsilon;
         }
 
-        Vector2 start = Vector2.Rotate(new Vector2(this.Radius, 0.0), this.StartAngle * MathHelper.DegToRad);
-        Vector2 end = Vector2.Rotate(new Vector2(this.Radius, 0.0), this.EndAngle * MathHelper.DegToRad);
+        Vector2 start = Vector2.Rotate(new Vector2(Radius, 0.0), StartAngle * MathHelper.DegToRad);
+        Vector2 end = Vector2.Rotate(new Vector2(Radius, 0.0), EndAngle * MathHelper.DegToRad);
 
         Vector3 vStart = transOW * new Vector3(start.X, start.Y, 0.0);
         vStart = transformation * vStart;
@@ -363,40 +354,40 @@ public class ArcLengthDimension :
         vEnd = transformation * vEnd;
         vEnd = transWO * vEnd;
 
-        Vector2 startPoint = new Vector2(vStart.X, vStart.Y);
-        Vector2 endPoint = new Vector2(vEnd.X, vEnd.Y);
+        Vector2 startPoint = new(vStart.X, vStart.Y);
+        Vector2 endPoint = new(vEnd.X, vEnd.Y);
 
-        this.Normal = newNormal;
-        this.CenterPoint = new Vector2(newCenter.X, newCenter.Y);
-        this.Radius = newRadius;
-        this.Elevation = newCenter.Z;
+        Normal = newNormal;
+        CenterPoint = new Vector2(newCenter.X, newCenter.Y);
+        Radius = newRadius;
+        Elevation = newCenter.Z;
 
         if (Math.Sign(transformation.M11 * transformation.M22 * transformation.M33) < 0)
         {
-            this.EndAngle = Vector2.Angle(startPoint) * MathHelper.RadToDeg;
-            this.StartAngle = Vector2.Angle(endPoint) * MathHelper.RadToDeg;
+            EndAngle = Vector2.Angle(startPoint) * MathHelper.RadToDeg;
+            StartAngle = Vector2.Angle(endPoint) * MathHelper.RadToDeg;
         }
         else
         {
-            this.StartAngle = Vector2.Angle(startPoint) * MathHelper.RadToDeg;
-            this.EndAngle = Vector2.Angle(endPoint) * MathHelper.RadToDeg;
+            StartAngle = Vector2.Angle(startPoint) * MathHelper.RadToDeg;
+            EndAngle = Vector2.Angle(endPoint) * MathHelper.RadToDeg;
         }
 
         Vector3 v;
-        if (this.TextPositionManuallySet)
+        if (TextPositionManuallySet)
         {
-            v = transOW * new Vector3(this.textRefPoint.X, this.textRefPoint.Y, this.Elevation);
+            v = transOW * new Vector3(textRefPoint.X, textRefPoint.Y, Elevation);
             v = transformation * v + translation;
             v = transWO * v;
-            this.textRefPoint = new Vector2(v.X, v.Y);
+            textRefPoint = new Vector2(v.X, v.Y);
         }
 
-        v = transOW * new Vector3(this.defPoint.X, this.defPoint.Y, this.Elevation);
+        v = transOW * new Vector3(defPoint.X, defPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.defPoint = new Vector2(v.X, v.Y);
+        defPoint = new Vector2(v.X, v.Y);
 
-        this.SetDimensionLinePosition(this.defPoint);
+        SetDimensionLinePosition(defPoint);
     }
 
     /// <summary>
@@ -405,40 +396,41 @@ public class ArcLengthDimension :
     protected override void CalculateReferencePoints()
     {
         DimensionStyleOverride styleOverride;
-        double start = this.offset >= 0 ? this.startAngle : this.endAngle;
-        double midRot = (start + 0.5 * this.ArcAngle) * MathHelper.DegToRad;
-        Vector2 midDim = Vector2.Polar(this.center, Math.Abs(this.offset), midRot);
+        double start = Offset >= 0 ? startAngle : endAngle;
+        double midRot = (start + 0.5 * ArcAngle) * MathHelper.DegToRad;
+        Vector2 midDim = Vector2.Polar(CenterPoint, Math.Abs(Offset), midRot);
 
-        this.defPoint = midDim;
+        defPoint = midDim;
 
-        if (this.TextPositionManuallySet)
+        if (TextPositionManuallySet)
         {
-            DimensionStyleFitTextMove moveText = this.Style.FitTextMove;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
+            DimensionStyleFitTextMove moveText = Style.FitTextMove;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
             {
                 moveText = (DimensionStyleFitTextMove)styleOverride.Value;
             }
 
             if (moveText == DimensionStyleFitTextMove.BesideDimLine)
             {
-                this.SetDimensionLinePosition(this.textRefPoint);
+                SetDimensionLinePosition(textRefPoint);
             }
         }
         else
         {
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
-            this.textRefPoint = midDim + gap * Vector2.Normalize(midDim - this.center);
+            textRefPoint = midDim + gap * Vector2.Normalize(midDim - CenterPoint);
         }
     }
 
@@ -458,43 +450,43 @@ public class ArcLengthDimension :
     /// <returns>A new ArcLengthDimension that is a copy of this instance.</returns>
     public override object Clone()
     {
-        ArcLengthDimension entity = new ArcLengthDimension
+        ArcLengthDimension entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Dimension properties
-            Style = (DimensionStyle)this.Style.Clone(),
-            DefinitionPoint = this.DefinitionPoint,
-            TextReferencePoint = this.TextReferencePoint,
-            TextPositionManuallySet = this.TextPositionManuallySet,
-            TextRotation = this.TextRotation,
-            AttachmentPoint = this.AttachmentPoint,
-            LineSpacingStyle = this.LineSpacingStyle,
-            LineSpacingFactor = this.LineSpacingFactor,
-            UserText = this.UserText,
-            Elevation = this.Elevation,
+            Style = (DimensionStyle)Style.Clone(),
+            DefinitionPoint = DefinitionPoint,
+            TextReferencePoint = TextReferencePoint,
+            TextPositionManuallySet = TextPositionManuallySet,
+            TextRotation = TextRotation,
+            AttachmentPoint = AttachmentPoint,
+            LineSpacingStyle = LineSpacingStyle,
+            LineSpacingFactor = LineSpacingFactor,
+            UserText = UserText,
+            Elevation = Elevation,
             //Angular3PointDimension properties
-            CenterPoint = this.center,
-            Radius = this.radius,
-            StartAngle = this.startAngle,
-            EndAngle = this.endAngle,
-            Offset = this.offset
+            CenterPoint = CenterPoint,
+            Radius = radius,
+            StartAngle = startAngle,
+            EndAngle = endAngle,
+            Offset = Offset
         };
 
-        foreach (DimensionStyleOverride styleOverride in this.StyleOverrides.Values)
+        foreach (DimensionStyleOverride styleOverride in StyleOverrides.Values)
         {
             object copy = styleOverride.Value is ICloneable value ? value.Clone() : styleOverride.Value;
             entity.StyleOverrides.Add(new DimensionStyleOverride(styleOverride.Type, copy));
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

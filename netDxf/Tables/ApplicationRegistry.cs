@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -47,10 +49,7 @@ public class ApplicationRegistry :
     /// <summary>
     /// Gets the default application registry.
     /// </summary>
-    public static ApplicationRegistry Default
-    {
-        get { return new ApplicationRegistry(DefaultName); }
-    }
+    public static ApplicationRegistry Default => new(DefaultName);
 
     /// <summary>
     /// Initializes a new instance of the <c>ApplicationRegistry</c> class.
@@ -66,7 +65,8 @@ public class ApplicationRegistry :
     {
         if (string.IsNullOrEmpty(name))
         {
-            throw new ArgumentNullException(nameof(name), "The application registry name should be at least one character long.");
+            throw new ArgumentNullException(nameof(name),
+                "The application registry name should be at least one character long.");
         }
 
         // the DXF official documentation says that the application registry name cannot have more than 31 characters
@@ -76,7 +76,7 @@ public class ApplicationRegistry :
         //    throw new ArgumentOutOfRangeException(nameof(name), "The application registry name cannot have more than 31 characters.");
         //}
 
-        this.IsReserved = name.Equals(DefaultName, StringComparison.OrdinalIgnoreCase);
+        IsReserved = name.Equals(DefaultName, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -84,8 +84,8 @@ public class ApplicationRegistry :
     /// </summary>
     public new ApplicationRegistries Owner
     {
-        get { return (ApplicationRegistries)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (ApplicationRegistries)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -100,7 +100,7 @@ public class ApplicationRegistry :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -115,7 +115,7 @@ public class ApplicationRegistry :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -127,11 +127,12 @@ public class ApplicationRegistry :
     {
         // container to temporary store application registries that has already been cloned,
         // this will handle possible circular references inside de extended data structure
-        Dictionary<string, ApplicationRegistry> cloned = new Dictionary<string, ApplicationRegistry>();
+        Dictionary<string, ApplicationRegistry> cloned = new();
         return CloneApplicationRegistry(this, ref cloned);
     }
 
-    private static ApplicationRegistry CloneApplicationRegistry(ApplicationRegistry appReg, ref Dictionary<string, ApplicationRegistry> cloned)
+    private static ApplicationRegistry CloneApplicationRegistry(ApplicationRegistry appReg,
+        ref Dictionary<string, ApplicationRegistry> cloned)
     {
         if (!cloned.TryGetValue(appReg.Name, out ApplicationRegistry copy))
         {
@@ -141,11 +142,12 @@ public class ApplicationRegistry :
             foreach (XData data in appReg.XData.Values)
             {
                 ApplicationRegistry xdataAppReg = CloneApplicationRegistry(data.ApplicationRegistry, ref cloned);
-                XData xdataCopy = new XData(xdataAppReg);
+                XData xdataCopy = new(xdataAppReg);
                 foreach (XDataRecord record in data.XDataRecord)
                 {
                     xdataCopy.XDataRecord.Add(new XDataRecord(record.Code, record.Value));
                 }
+
                 copy.XData.Add(xdataCopy);
             }
         }
@@ -159,6 +161,6 @@ public class ApplicationRegistry :
     /// <returns>A new ApplicationRegistry that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

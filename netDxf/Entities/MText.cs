@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -90,31 +92,29 @@ namespace netDxf.Entities;
 public class MText :
     EntityObject
 {
-
     public delegate void TextStyleChangedEventHandler(MText sender, TableObjectChangedEventArgs<TextStyle> e);
+
     public event TextStyleChangedEventHandler TextStyleChanged;
+
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        TextStyleChangedEventHandler ae = this.TextStyleChanged;
+        TextStyleChangedEventHandler ae = TextStyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<TextStyle> eventArgs = new TableObjectChangedEventArgs<TextStyle>(oldTextStyle, newTextStyle);
+            TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newTextStyle;
     }
 
-    private Vector3 position;
     private double rectangleWidth;
     private double height;
     private double rotation;
     private double lineSpacing;
     private MTextLineSpacingStyle lineSpacingStyle;
-    private MTextDrawingDirection drawingDirection;
-    private MTextAttachmentPoint attachmentPoint;
     private TextStyle style;
-    private string text;
 
     /// <summary>
     /// Initializes a new instance of the <c>MText</c> class.
@@ -269,38 +269,35 @@ public class MText :
     public MText(string text, Vector3 position, double height, double rectangleWidth, TextStyle style)
         : base(EntityType.MText, DxfObjectCode.MText)
     {
-        this.text = text;
-        this.position = position;
-        this.attachmentPoint = MTextAttachmentPoint.TopLeft;
+        Value = text;
+        Position = position;
+        AttachmentPoint = MTextAttachmentPoint.TopLeft;
         this.style = style ?? throw new ArgumentNullException(nameof(style));
         this.rectangleWidth = rectangleWidth;
         if (height <= 0.0)
         {
-            throw new ArgumentOutOfRangeException(nameof(height), this.text, "The MText height must be greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(height), Value, "The MText height must be greater than zero.");
         }
+
         this.height = height;
-        this.lineSpacing = 1.0;
-        this.lineSpacingStyle = MTextLineSpacingStyle.AtLeast;
-        this.drawingDirection = MTextDrawingDirection.ByStyle;
-        this.rotation = 0.0;
+        lineSpacing = 1.0;
+        lineSpacingStyle = MTextLineSpacingStyle.AtLeast;
+        DrawingDirection = MTextDrawingDirection.ByStyle;
+        rotation = 0.0;
     }
 
     /// <summary>
     /// Gets or sets if the text will be mirrored when a symmetry is performed, when the current MText entity does not belong to a DXF document.
     /// </summary>
-    public static bool DefaultMirrText
-    {
-        get;
-        set;
-    }
+    public static bool DefaultMirrText { get; set; }
 
     /// <summary>
     /// Gets or sets the text rotation in degrees.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -308,14 +305,16 @@ public class MText :
     /// </summary>
     public double Height
     {
-        get { return this.height; }
+        get => height;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The MText height must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The MText height must be greater than zero.");
             }
-            this.height = value;
+
+            height = value;
         }
     }
 
@@ -327,16 +326,19 @@ public class MText :
     /// </remarks>
     public double LineSpacingFactor
     {
-        get { return this.lineSpacing; }
+        get => lineSpacing;
         set
         {
-            if (value < 0.25 || value > 4.0)
+            if (value is < 0.25 or > 4.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The MText LineSpacingFactor valid values range from 0.25 to 4.0");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The MText LineSpacingFactor valid values range from 0.25 to 4.0");
             }
-            this.lineSpacing = value;
+
+            lineSpacing = value;
         }
     }
+
     /// <summary>
     /// Get or sets the <see cref="MTextLineSpacingStyle">line spacing style</see>.
     /// </summary>
@@ -345,25 +347,23 @@ public class MText :
     /// </remarks>
     public MTextLineSpacingStyle LineSpacingStyle
     {
-        get { return this.lineSpacingStyle; }
+        get => lineSpacingStyle;
         set
         {
-            if (value == MTextLineSpacingStyle.Default || value == MTextLineSpacingStyle.Multiple)
+            if (value is MTextLineSpacingStyle.Default or MTextLineSpacingStyle.Multiple)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The Default and Multiple options are only applicable to MTextParagraphOptions objects.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The Default and Multiple options are only applicable to MTextParagraphOptions objects.");
             }
-            this.lineSpacingStyle = value;
+
+            lineSpacingStyle = value;
         }
     }
 
     /// <summary>
     /// Get or sets the <see cref="MTextDrawingDirection">text drawing direction</see>.
     /// </summary>
-    public MTextDrawingDirection DrawingDirection
-    {
-        get { return this.drawingDirection; }
-        set { this.drawingDirection = value; }
-    }
+    public MTextDrawingDirection DrawingDirection { get; set; }
 
     /// <summary>
     /// Gets or sets the text reference rectangle width.
@@ -375,59 +375,50 @@ public class MText :
     ///  </remarks>
     public double RectangleWidth
     {
-        get { return this.rectangleWidth; }
+        get => rectangleWidth;
         set
         {
             if (value < 0.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The MText rectangle width must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The MText rectangle width must be equals or greater than zero.");
             }
-            this.rectangleWidth = value;
+
+            rectangleWidth = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the text <see cref="MTextAttachmentPoint">attachment point</see>.
     /// </summary>
-    public MTextAttachmentPoint AttachmentPoint
-    {
-        get { return this.attachmentPoint; }
-        set { this.attachmentPoint = value; }
-    }
+    public MTextAttachmentPoint AttachmentPoint { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="TextStyle">text style</see>.
     /// </summary>
     public TextStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnTextStyleChangedEvent(this.style, value);
+
+            style = OnTextStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the Text <see cref="Vector3">position</see> in world coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the raw text string.
     /// </summary>
-    public string Value
-    {
-        get { return this.text; }
-        set { this.text = value; }
-    }
+    public string Value { get; set; }
 
     /// <summary>
     /// Formats a text string to represent a fraction.
@@ -441,7 +432,7 @@ public class MText :
     /// </remarks>
     public void WriteFraction(string numerator, string denominator, FractionFormatType fractionType)
     {
-        this.WriteFraction(numerator, denominator, fractionType, null);
+        WriteFraction(numerator, denominator, fractionType, null);
     }
 
     /// <summary>
@@ -456,36 +447,31 @@ public class MText :
     /// In fractions the characters '/' and '#' are reserved if you need to write them you must write "\/" and "\#", respectively.<br />
     /// Do not combine fractions with super or subscript options, it is not supported (stacking commands cannot be nested).
     /// </remarks>
-    public void WriteFraction(string numerator, string denominator, FractionFormatType fractionType, MTextFormattingOptions options)
+    public void WriteFraction(string numerator, string denominator, FractionFormatType fractionType,
+        MTextFormattingOptions options)
     {
-        string txt = string.Empty;
-        switch (fractionType)
+        string txt = fractionType switch
         {
-            case FractionFormatType.Diagonal:
-                txt = "\\S" + numerator + "#" + denominator + ";";
-                break;
-            case FractionFormatType.Horizontal:
-                txt = "\\S" + numerator + "/" + denominator + ";";
-                break;
-            case FractionFormatType.NotStacked:
-                txt = numerator + "/" + denominator;
-                break;
-        }
+            FractionFormatType.Diagonal => "\\S" + numerator + "#" + denominator + ";",
+            FractionFormatType.Horizontal => "\\S" + numerator + "/" + denominator + ";",
+            FractionFormatType.NotStacked => numerator + "/" + denominator,
+            _ => string.Empty
+        };
 
-        this.Write(txt, options);
+        Write(txt, options);
     }
 
     /// <summary>
-    /// Adds the text to the current paragraph. 
+    /// Adds the text to the current paragraph.
     /// </summary>
     /// <param name="txt">Text string.</param>
     public void Write(string txt)
     {
-        this.Write(txt, null);
+        Write(txt, null);
     }
 
     /// <summary>
-    /// Adds the text to the current paragraph. 
+    /// Adds the text to the current paragraph.
     /// </summary>
     /// <param name="txt">Text string.</param>
     /// <param name="options">Text formatting options.</param>
@@ -493,7 +479,7 @@ public class MText :
     {
         if (options == null)
         {
-            this.text += txt;
+            Value += txt;
             return;
         }
 
@@ -502,19 +488,20 @@ public class MText :
 
         if (options.Superscript)
         {
-            formattedText = string.Format("\\S{0}^ ;", formattedText);
+            formattedText = $"\\S{formattedText}^ ;";
             baseHeightFactor *= options.SuperSubScriptHeightFactor;
         }
+
         if (options.Subscript)
         {
-            formattedText = string.Format("\\S^ {0};", formattedText);
+            formattedText = $"\\S^ {formattedText};";
             baseHeightFactor *= options.SuperSubScriptHeightFactor;
         }
 
         string f;
         if (string.IsNullOrEmpty(options.FontName))
         {
-            f = string.IsNullOrEmpty(this.style.FontFamilyName) ? this.style.FontFile : this.style.FontFamilyName;
+            f = string.IsNullOrEmpty(style.FontFamilyName) ? style.FontFile : style.FontFamilyName;
         }
         else
         {
@@ -523,34 +510,34 @@ public class MText :
 
         if (options.Bold && options.Italic)
         {
-            formattedText = string.Format("\\F{0}|b1|i1;{1}", f, formattedText);
+            formattedText = $"\\F{f}|b1|i1;{formattedText}";
         }
         else if (options.Bold && !options.Italic)
         {
-            formattedText = string.Format("\\F{0}|b1|i0;{1}", f, formattedText);
+            formattedText = $"\\F{f}|b1|i0;{formattedText}";
         }
         else if (!options.Bold && options.Italic)
         {
-            formattedText = string.Format("\\F{0}|i1|b0;{1}", f, formattedText);
+            formattedText = $"\\F{f}|i1|b0;{formattedText}";
         }
         else
         {
-            formattedText = string.Format("\\F{0}|b0|i0;{1}", f, formattedText);
+            formattedText = $"\\F{f}|b0|i0;{formattedText}";
         }
 
         if (options.Overline)
         {
-            formattedText = string.Format("\\O{0}\\o", formattedText);
+            formattedText = $"\\O{formattedText}\\o";
         }
 
         if (options.Underline)
         {
-            formattedText = string.Format("\\L{0}\\l", formattedText);
+            formattedText = $"\\L{formattedText}\\l";
         }
 
         if (options.StrikeThrough)
         {
-            formattedText = string.Format("\\K{0}\\k", formattedText);
+            formattedText = $"\\K{formattedText}\\k";
         }
 
         if (options.Color != null)
@@ -558,43 +545,44 @@ public class MText :
             // The DXF is not consistent in the way it converts a true color to its 24-bit representation,
             // while stuff like layer colors it follows BGR order, when formatting text it uses RGB order.
             formattedText = options.Color.UseTrueColor
-                ? string.Format("\\C{0};\\c{1};{2}", options.Color.Index, BitConverter.ToInt32(new byte[] { options.Color.R, options.Color.G, options.Color.B, 0 }, 0), formattedText)
-                : string.Format("\\C{0};{1}", options.Color.Index, formattedText);
+                ? $"\\C{options.Color.Index};\\c{BitConverter.ToInt32([options.Color.R, options.Color.G, options.Color.B, 0
+                ], 0)};{formattedText}"
+                : $"\\C{options.Color.Index};{formattedText}";
         }
 
         if (!MathHelper.IsOne(baseHeightFactor))
         {
-            formattedText = string.Format("\\H{0}x;{1}", baseHeightFactor.ToString(CultureInfo.InvariantCulture), formattedText);
+            formattedText = FormattableString.Invariant($"\\H{baseHeightFactor}x;{formattedText}");
         }
 
         if (!MathHelper.IsZero(options.ObliqueAngle))
         {
-            formattedText = string.Format("\\Q{0};{1}", options.ObliqueAngle.ToString(CultureInfo.InvariantCulture), formattedText);
+            formattedText = FormattableString.Invariant($"\\Q{options.ObliqueAngle};{formattedText}");
         }
 
         if (!MathHelper.IsOne(options.CharacterSpaceFactor))
         {
-            formattedText = string.Format("\\T{0};{1}", options.CharacterSpaceFactor.ToString(CultureInfo.InvariantCulture), formattedText);
+            formattedText = FormattableString.Invariant($"\\T{options.CharacterSpaceFactor};{formattedText}");
         }
 
         if (!MathHelper.IsOne(options.WidthFactor))
         {
-            formattedText = string.Format("\\W{0};{1}", options.WidthFactor.ToString(CultureInfo.InvariantCulture), formattedText);
+            formattedText = FormattableString.Invariant($"\\W{options.WidthFactor};{formattedText}");
         }
 
-        this.text += "{" + formattedText + "}";
+        Value += "{" + formattedText + "}";
     }
 
     /// <summary>
-    /// Ends the current paragraph. 
+    /// Ends the current paragraph.
     /// </summary>
     public void EndParagraph()
     {
-        this.text += "\\P";
+        Value += "\\P";
     }
 
     /// <summary>
-    /// Starts a new paragraph. 
+    /// Starts a new paragraph.
     /// </summary>
     /// <remarks>
     /// When no paragraph options are used, strictly speaking, there is no need to call this method, the previous paragraph options will be inherited.<br />
@@ -604,11 +592,11 @@ public class MText :
     /// </remarks>
     public void StartParagraph()
     {
-        this.StartParagraph(null);
-
+        StartParagraph(null);
     }
+
     /// <summary>
-    /// Starts a new paragraph. 
+    /// Starts a new paragraph.
     /// </summary>
     /// <param name="options">Paragraph options.</param>
     /// <remarks>
@@ -621,30 +609,21 @@ public class MText :
     {
         if (options == null)
         {
-            this.text += "\\A1;";
+            Value += "\\A1;";
             return;
         }
 
         string codes = string.Empty;
 
-        switch (options.Alignment)
+        codes = options.Alignment switch
         {
-            case MTextParagraphAlignment.Left:
-                codes = string.Format("\\pql;{0}", codes);
-                break;
-            case MTextParagraphAlignment.Center:
-                codes = string.Format("\\pqc;{0}", codes);
-                break;
-            case MTextParagraphAlignment.Right:
-                codes = string.Format("\\pqr;{0}", codes);
-                break;
-            case MTextParagraphAlignment.Justified:
-                codes = string.Format("\\pqj;{0}", codes);
-                break;
-            case MTextParagraphAlignment.Distribute:
-                codes = string.Format("\\pqd;{0}", codes);
-                break;
-        }
+            MTextParagraphAlignment.Left => $"\\pql;{codes}",
+            MTextParagraphAlignment.Center => $"\\pqc;{codes}",
+            MTextParagraphAlignment.Right => $"\\pqr;{codes}",
+            MTextParagraphAlignment.Justified => $"\\pqj;{codes}",
+            MTextParagraphAlignment.Distribute => $"\\pqd;{codes}",
+            _ => codes
+        };
 
         // when the first line indent is negative, it cannot be lower than the available space left by the left indent
         double fli = options.FirstLineIndent;
@@ -653,33 +632,22 @@ public class MText :
             fli = -options.LeftIndent;
         }
 
-        codes = string.Format("\\pi{0},l{1},r{2},b{3},a{4};{5}",
-            fli.ToString(CultureInfo.InvariantCulture),
-            options.LeftIndent.ToString(CultureInfo.InvariantCulture),
-            options.RightIndent.ToString(CultureInfo.InvariantCulture),
-            options.SpacingBefore.ToString(CultureInfo.InvariantCulture),
-            options.SpacingAfter.ToString(CultureInfo.InvariantCulture),
-            codes);
-
-        switch (options.LineSpacingStyle)
+        codes = options.LineSpacingStyle switch
         {
-            case MTextLineSpacingStyle.Default:
-                codes = string.Format("\\ps*;{0}", codes);
-                break;
-            case MTextLineSpacingStyle.AtLeast:
-                codes = string.Format("\\psa{0};{1}", options.LineSpacingFactor.ToString(CultureInfo.InvariantCulture), codes);
-                break;
-            case MTextLineSpacingStyle.Exact:
-                codes = string.Format("\\pse{0};{1}", options.LineSpacingFactor.ToString(CultureInfo.InvariantCulture), codes);
-                break;
-            case MTextLineSpacingStyle.Multiple:
-                codes = string.Format("\\psm{0};{1}", options.LineSpacingFactor.ToString(CultureInfo.InvariantCulture), codes);
-                break;
-        }
+            MTextLineSpacingStyle.Default => $"\\ps*;{codes}",
+            MTextLineSpacingStyle.AtLeast => FormattableString.Invariant($"\\psa{options.LineSpacingFactor};{codes}"),
+            MTextLineSpacingStyle.Exact => FormattableString.Invariant($"\\pse{options.LineSpacingFactor};{codes}"),
+            MTextLineSpacingStyle.Multiple => FormattableString.Invariant($"\\psm{options.LineSpacingFactor};{codes}"),
+            _ => string.Format("\\pi{0},l{1},r{2},b{3},a{4};{5}", fli.ToString(CultureInfo.InvariantCulture),
+                options.LeftIndent.ToString(CultureInfo.InvariantCulture),
+                options.RightIndent.ToString(CultureInfo.InvariantCulture),
+                options.SpacingBefore.ToString(CultureInfo.InvariantCulture),
+                options.SpacingAfter.ToString(CultureInfo.InvariantCulture), codes)
+        };
 
-        codes = string.Format("\\A{0};\\H{1}x;{2}", (int)options.VerticalAlignment, options.HeightFactor.ToString(CultureInfo.InvariantCulture), codes);
+        codes = FormattableString.Invariant($"\\A{(int)options.VerticalAlignment};\\H{options.HeightFactor}x;{codes}");
 
-        this.text += codes;
+        Value += codes;
     }
 
     /// <summary>
@@ -689,16 +657,16 @@ public class MText :
     /// <returns>MText text value without the formatting codes.</returns>
     public string PlainText()
     {
-        if (string.IsNullOrEmpty(this.text))
+        if (string.IsNullOrEmpty(Value))
             return string.Empty;
 
-        string txt = this.text;
+        string txt = Value;
 
         //text = text.Replace("%%c", "Ø");
         //text = text.Replace("%%d", "°");
         //text = text.Replace("%%p", "±");
 
-        StringBuilder rawText = new StringBuilder();
+        StringBuilder rawText = new();
 
         using (CharEnumerator chars = txt.GetEnumerator())
         {
@@ -719,7 +687,8 @@ public class MText :
                         /* discard one char commands */
                     }
                     else if (token == 'P' | token == 'X')
-                        rawText.Append(Environment.NewLine); // replace the end paragraph command with the standard new line, carriage return code "\r\n".
+                        rawText.Append(Environment
+                            .NewLine); // replace the end paragraph command with the standard new line, carriage return code "\r\n".
                     else if (token == 'S')
                     {
                         if (chars.MoveNext())
@@ -728,7 +697,7 @@ public class MText :
                             return rawText.ToString(); // premature end of text
 
                         // we want to preserve the text under the stacking command
-                        StringBuilder data = new StringBuilder();
+                        StringBuilder data = new();
 
                         while (token != ';')
                         {
@@ -804,33 +773,32 @@ public class MText :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        bool mirrText = this.Owner == null ? DefaultMirrText : this.Owner.Record.Owner.Owner.DrawingVariables.MirrText;
+        bool mirrText = Owner == null ? DefaultMirrText : Owner.Record.Owner.Owner.DrawingVariables.MirrText;
 
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
 
         List<Vector2> uv = MathHelper.Transform(
-            new[]
-            {
+            [
                 Vector2.UnitX, Vector2.UnitY
-            },
-            this.Rotation * MathHelper.DegToRad,
+            ],
+            Rotation * MathHelper.DegToRad,
             CoordinateSystem.Object, CoordinateSystem.World);
 
         Vector3 v;
         v = transOW * new Vector3(uv[0].X, uv[0].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newUvector = new Vector2(v.X, v.Y);
+        Vector2 newUvector = new(v.X, v.Y);
 
         // the MText entity does not support non-uniform scaling
         double scale = newUvector.Modulus();
@@ -838,7 +806,7 @@ public class MText :
         v = transOW * new Vector3(uv[1].X, uv[1].Y, 0.0);
         v = transformation * v;
         v = transWO * v;
-        Vector2 newVvector = new Vector2(v.X, v.Y);
+        Vector2 newVvector = new(v.X, v.Y);
 
         double newRotation = Vector2.Angle(newUvector) * MathHelper.RadToDeg;
 
@@ -858,64 +826,41 @@ public class MText :
                 {
                     newRotation += 180;
 
-                    switch (this.AttachmentPoint)
+                    AttachmentPoint = AttachmentPoint switch
                     {
-                        case MTextAttachmentPoint.TopLeft:
-                            this.AttachmentPoint = MTextAttachmentPoint.TopRight;
-                            break;
-                        case MTextAttachmentPoint.TopRight:
-                            this.AttachmentPoint = MTextAttachmentPoint.TopLeft;
-                            break;
-                        case MTextAttachmentPoint.MiddleLeft:
-                            this.AttachmentPoint = MTextAttachmentPoint.MiddleRight;
-                            break;
-                        case MTextAttachmentPoint.MiddleRight:
-                            this.AttachmentPoint = MTextAttachmentPoint.MiddleLeft;
-                            break;
-                        case MTextAttachmentPoint.BottomLeft:
-                            this.AttachmentPoint = MTextAttachmentPoint.BottomRight;
-                            break;
-                        case MTextAttachmentPoint.BottomRight:
-                            this.AttachmentPoint = MTextAttachmentPoint.BottomLeft;
-                            break;
-                    }
+                        MTextAttachmentPoint.TopLeft => MTextAttachmentPoint.TopRight,
+                        MTextAttachmentPoint.TopRight => MTextAttachmentPoint.TopLeft,
+                        MTextAttachmentPoint.MiddleLeft => MTextAttachmentPoint.MiddleRight,
+                        MTextAttachmentPoint.MiddleRight => MTextAttachmentPoint.MiddleLeft,
+                        MTextAttachmentPoint.BottomLeft => MTextAttachmentPoint.BottomRight,
+                        MTextAttachmentPoint.BottomRight => MTextAttachmentPoint.BottomLeft,
+                        _ => AttachmentPoint
+                    };
                 }
                 else
                 {
-                    switch (this.AttachmentPoint)
+                    AttachmentPoint = AttachmentPoint switch
                     {
-                        case MTextAttachmentPoint.TopLeft:
-                            this.AttachmentPoint = MTextAttachmentPoint.BottomLeft;
-                            break;
-                        case MTextAttachmentPoint.TopCenter:
-                            this.attachmentPoint = MTextAttachmentPoint.BottomCenter;
-                            break;
-                        case MTextAttachmentPoint.TopRight:
-                            this.AttachmentPoint = MTextAttachmentPoint.BottomRight;
-                            break;
-                        case MTextAttachmentPoint.BottomLeft:
-                            this.AttachmentPoint = MTextAttachmentPoint.TopLeft;
-                            break;
-                        case MTextAttachmentPoint.BottomCenter:
-                            this.attachmentPoint = MTextAttachmentPoint.TopCenter;
-                            break;
-                        case MTextAttachmentPoint.BottomRight:
-                            this.AttachmentPoint = MTextAttachmentPoint.TopRight;
-                            break;
-                    }
+                        MTextAttachmentPoint.TopLeft => MTextAttachmentPoint.BottomLeft,
+                        MTextAttachmentPoint.TopCenter => MTextAttachmentPoint.BottomCenter,
+                        MTextAttachmentPoint.TopRight => MTextAttachmentPoint.BottomRight,
+                        MTextAttachmentPoint.BottomLeft => MTextAttachmentPoint.TopLeft,
+                        MTextAttachmentPoint.BottomCenter => MTextAttachmentPoint.TopCenter,
+                        MTextAttachmentPoint.BottomRight => MTextAttachmentPoint.TopRight,
+                        _ => AttachmentPoint
+                    };
                 }
             }
         }
 
-        double newHeight = this.Height * scale;
+        double newHeight = Height * scale;
         newHeight = MathHelper.IsZero(newHeight) ? MathHelper.Epsilon : newHeight;
 
-        this.Position = newPosition;
-        this.Normal = newNormal;
-        this.Rotation = newRotation;
-        this.Height = newHeight;
-        this.RectangleWidth *= scale;
-
+        Position = newPosition;
+        Normal = newNormal;
+        Rotation = newRotation;
+        Height = newHeight;
+        RectangleWidth *= scale;
     }
 
     /// <summary>
@@ -924,30 +869,30 @@ public class MText :
     /// <returns>A new MText that is a copy of this instance.</returns>
     public override object Clone()
     {
-        MText entity = new MText
+        MText entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //MText properties
-            Position = this.position,
-            Rotation = this.rotation,
-            Height = this.height,
-            LineSpacingFactor = this.lineSpacing,
-            LineSpacingStyle = this.lineSpacingStyle,
-            RectangleWidth = this.rectangleWidth,
-            AttachmentPoint = this.attachmentPoint,
-            Style = (TextStyle)this.style.Clone(),
-            Value = this.text
+            Position = Position,
+            Rotation = rotation,
+            Height = height,
+            LineSpacingFactor = lineSpacing,
+            LineSpacingStyle = lineSpacingStyle,
+            RectangleWidth = rectangleWidth,
+            AttachmentPoint = AttachmentPoint,
+            Style = (TextStyle)style.Clone(),
+            Value = Value
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

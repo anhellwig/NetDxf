@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -38,87 +40,79 @@ public abstract class EntityObject :
     ICloneable
 {
     public delegate void LayerChangedEventHandler(EntityObject sender, TableObjectChangedEventArgs<Layer> e);
+
     public event LayerChangedEventHandler LayerChanged;
 
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        LayerChangedEventHandler ae = this.LayerChanged;
+        LayerChangedEventHandler ae = LayerChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Layer> eventArgs = new TableObjectChangedEventArgs<Layer>(oldLayer, newLayer);
+            TableObjectChangedEventArgs<Layer> eventArgs = new(oldLayer, newLayer);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newLayer;
     }
 
     public delegate void LinetypeChangedEventHandler(EntityObject sender, TableObjectChangedEventArgs<Linetype> e);
+
     public event LinetypeChangedEventHandler LinetypeChanged;
 
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
-        LinetypeChangedEventHandler ae = this.LinetypeChanged;
+        LinetypeChangedEventHandler ae = LinetypeChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Linetype> eventArgs = new TableObjectChangedEventArgs<Linetype>(oldLinetype, newLinetype);
+            TableObjectChangedEventArgs<Linetype> eventArgs = new(oldLinetype, newLinetype);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newLinetype;
     }
 
-    private readonly EntityType type;
     private AciColor color;
     private Layer layer;
     private Linetype linetype;
-    private Lineweight lineweight;
     private Transparency transparency;
     private double linetypeScale;
-    private bool isVisible;
     private Vector3 normal;
     private readonly List<DxfObject> reactors;
 
     protected EntityObject(EntityType type, string dxfCode)
         : base(dxfCode)
     {
-        this.type = type;
-        this.color = AciColor.ByLayer;
-        this.layer = Layer.Default;
-        this.linetype = Linetype.ByLayer;
-        this.lineweight = Lineweight.ByLayer;
-        this.transparency = Transparency.ByLayer;
-        this.linetypeScale = 1.0;
-        this.isVisible = true;
-        this.normal = Vector3.UnitZ;
-        this.reactors = new List<DxfObject>();
+        Type = type;
+        color = AciColor.ByLayer;
+        layer = Layer.Default;
+        linetype = Linetype.ByLayer;
+        Lineweight = Lineweight.ByLayer;
+        transparency = Transparency.ByLayer;
+        linetypeScale = 1.0;
+        IsVisible = true;
+        normal = Vector3.UnitZ;
+        reactors = [];
     }
 
     /// <summary>
     /// Gets the list of DXF objects that has been attached to this entity.
     /// </summary>
-    public IReadOnlyList<DxfObject> Reactors
-    {
-        get { return this.reactors; }
-    }
+    public IReadOnlyList<DxfObject> Reactors => reactors;
 
     /// <summary>
     /// Gets the entity <see cref="EntityType">type</see>.
     /// </summary>
-    public EntityType Type
-    {
-        get { return this.type; }
-    }
+    public EntityType Type { get; }
 
     /// <summary>
     /// Gets or sets the entity <see cref="AciColor">color</see>.
     /// </summary>
     public AciColor Color
     {
-        get { return this.color; }
-        set
-        {
-            this.color = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => color;
+        set => color = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -126,14 +120,15 @@ public abstract class EntityObject :
     /// </summary>
     public Layer Layer
     {
-        get { return this.layer; }
+        get => layer;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.layer = this.OnLayerChangedEvent(this.layer, value);
+
+            layer = OnLayerChangedEvent(layer, value);
         }
     }
 
@@ -142,36 +137,30 @@ public abstract class EntityObject :
     /// </summary>
     public Linetype Linetype
     {
-        get { return this.linetype; }
+        get => linetype;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.linetype = this.OnLinetypeChangedEvent(this.linetype, value);
+
+            linetype = OnLinetypeChangedEvent(linetype, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the entity <see cref="Lineweight">line weight</see>, one unit is always 1/100 mm (default = ByLayer).
     /// </summary>
-    public Lineweight Lineweight
-    {
-        get { return this.lineweight; }
-        set { this.lineweight = value; }
-    }
+    public Lineweight Lineweight { get; set; }
 
     /// <summary>
     /// Gets or sets layer <see cref="Transparency">transparency</see> (default: ByLayer).
     /// </summary>
     public Transparency Transparency
     {
-        get { return this.transparency; }
-        set
-        {
-            this.transparency = value ?? throw new ArgumentNullException(nameof(value));
-        }
+        get => transparency;
+        set => transparency = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary>
@@ -179,36 +168,34 @@ public abstract class EntityObject :
     /// </summary>
     public double LinetypeScale
     {
-        get { return this.linetypeScale; }
+        get => linetypeScale;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The line type scale must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The line type scale must be greater than zero.");
             }
-            this.linetypeScale = value;
+
+            linetypeScale = value;
         }
     }
 
     /// <summary>
     /// Gets or set the entity visibility.
     /// </summary>
-    public bool IsVisible
-    {
-        get { return this.isVisible; }
-        set { this.isVisible = value; }
-    }
+    public bool IsVisible { get; set; }
 
     /// <summary>
     /// Gets or sets the entity <see cref="Vector3">normal</see>.
     /// </summary>
     public Vector3 Normal
     {
-        get { return this.normal; }
+        get => normal;
         set
         {
-            this.normal = Vector3.Normalize(value);
-            if (Vector3.IsZero(this.normal))
+            normal = Vector3.Normalize(value);
+            if (Vector3.IsZero(normal))
             {
                 throw new ArgumentException("The normal can not be the zero vector.", nameof(value));
             }
@@ -220,18 +207,18 @@ public abstract class EntityObject :
     /// </summary>
     public new Block Owner
     {
-        get { return (Block)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (Block)base.Owner;
+        internal set => base.Owner = value;
     }
 
     internal void AddReactor(DxfObject o)
     {
-        this.reactors.Add(o);
+        reactors.Add(o);
     }
 
     internal bool RemoveReactor(DxfObject o)
     {
-        return this.reactors.Remove(o);
+        return reactors.Remove(o);
     }
 
     /// <summary>
@@ -249,12 +236,12 @@ public abstract class EntityObject :
     /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public void TransformBy(Matrix4 transformation)
     {
-        Matrix3 m = new Matrix3(transformation.M11, transformation.M12, transformation.M13,
-                                transformation.M21, transformation.M22, transformation.M23,
-                                transformation.M31, transformation.M32, transformation.M33);
-        Vector3 v = new Vector3(transformation.M14, transformation.M24, transformation.M34);
+        Matrix3 m = new(transformation.M11, transformation.M12, transformation.M13,
+            transformation.M21, transformation.M22, transformation.M23,
+            transformation.M31, transformation.M32, transformation.M33);
+        Vector3 v = new(transformation.M14, transformation.M24, transformation.M34);
 
-        this.TransformBy(m, v);
+        TransformBy(m, v);
     }
 
     /// <summary>
@@ -263,7 +250,7 @@ public abstract class EntityObject :
     /// <returns>The string representation.</returns>
     public override string ToString()
     {
-        return this.type.ToString();
+        return Type.ToString();
     }
 
     /// <summary>

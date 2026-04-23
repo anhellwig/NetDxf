@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -30,22 +32,17 @@ namespace netDxf.Objects;
 public class MLineStyleElementChangeEventArgs :
     EventArgs
 {
-    private readonly MLineStyleElement item;
-
     /// <summary>
     /// Initializes a new instance of <c>MLineStyleElementChangeEventArgs</c>.
     /// </summary>
     /// <param name="item">The item that is being added or removed from the MLineStyle elements list.</param>
     public MLineStyleElementChangeEventArgs(MLineStyleElement item)
     {
-        this.item = item;
+        Item = item;
     }
 
     /// <summary>
     /// Gets the item that is being added or removed from the MLineStyle elements list.
     /// </summary>
-    public MLineStyleElement Item
-    {
-        get { return this.item; }
-    }
+    public MLineStyleElement Item { get; }
 }

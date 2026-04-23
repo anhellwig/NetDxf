@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -30,22 +32,17 @@ namespace netDxf.Tables;
 public class DimensionStyleOverrideChangeEventArgs :
     EventArgs
 {
-    private readonly DimensionStyleOverride item;
-
     /// <summary>
     /// Initializes a new instance of <c>DimensionStyleOverrideChangeEventArgs</c>.
     /// </summary>
     /// <param name="item">The DimensionStyleOverride that is being added or removed from the insert.</param>
     public DimensionStyleOverrideChangeEventArgs(DimensionStyleOverride item)
     {
-        this.item = item;
+        Item = item;
     }
 
     /// <summary>
     /// Gets the DimensionStyleOverride that is being added or removed.
     /// </summary>
-    public DimensionStyleOverride Item
-    {
-        get { return this.item; }
-    }
+    public DimensionStyleOverride Item { get; }
 }

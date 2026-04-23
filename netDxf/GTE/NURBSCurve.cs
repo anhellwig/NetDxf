@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -37,10 +39,6 @@ namespace netDxf.GTE;
 public class NURBSCurve :
     ParametricCurve
 {
-    private readonly BasisFunction basisFunction;
-    private readonly Vector3[] controls;
-    private readonly double[] weights;
-
     // Construction.  If the input controls is non-null, a copy is made of
     // the controls.  To defer setting the control points or weights, pass
     // null pointers and later access the control points or weights via
@@ -50,85 +48,73 @@ public class NURBSCurve :
     public NURBSCurve(BasisFunctionInput input, Vector3[] controls, double[] weights)
         : base(0.0, 1.0)
     {
-        this.basisFunction = new BasisFunction(input);
+        BasisFunction = new BasisFunction(input);
 
         // The mBasisFunction stores the domain but so does ParametricCurve.
-        this.SetTimeInterval(this.basisFunction.MinDomain, this.basisFunction.MaxDomain);
+        SetTimeInterval(BasisFunction.MinDomain, BasisFunction.MaxDomain);
 
         // The replication of control points for periodic splines is
         // avoided by wrapping the i-loop index in Evaluate.
-        this.controls = new Vector3[input.NumControls];
+        Controls = new Vector3[input.NumControls];
         if (controls != null)
         {
-            controls.CopyTo(this.controls, 0);
+            controls.CopyTo(Controls, 0);
         }
 
-        this.weights = new double[input.NumControls];
+        Weights = new double[input.NumControls];
         if (weights != null)
         {
-            weights.CopyTo(this.weights, 0);
+            weights.CopyTo(Weights, 0);
         }
 
-        this.isConstructed = true;
+        isConstructed = true;
     }
 
     // Member access.
-    public BasisFunction BasisFunction
-    {
-        get { return this.basisFunction; }
-    }
+    public BasisFunction BasisFunction { get; }
 
-    public int NumControls
-    {
-        get { return this.controls.Length; }
-    }
+    public int NumControls => Controls.Length;
 
-    public Vector3[] Controls
-    {
-        get { return this.controls; }
-    }
+    public Vector3[] Controls { get; }
 
-    public double[] Weights
-    {
-        get { return this.weights; }
-    }
+    public double[] Weights { get; }
 
     public void SetControl(int i, Vector3 control)
     {
-        if (0 <= i && i < this.NumControls)
+        if (0 <= i && i < NumControls)
         {
-            this.controls[i] = control;
+            Controls[i] = control;
         }
     }
 
     public Vector3 GetControl(int i)
     {
-        if (0 <= i && i < this.NumControls)
+        if (0 <= i && i < NumControls)
         {
-            return this.controls[i];
+            return Controls[i];
         }
 
         // Invalid index, return something.
-        return this.controls[0];
+        return Controls[0];
     }
 
     public void SetWeight(int i, double weight)
     {
-        if (0 <= i && i < this.NumControls)
+        if (0 <= i && i < NumControls)
         {
-            this.weights[i] = weight;
+            Weights[i] = weight;
         }
     }
 
     public double GetWeight(int i)
     {
-        if (0 <= i && i < this.NumControls)
+        if (0 <= i && i < NumControls)
         {
-            return this.weights[i];
+            return Weights[i];
         }
 
         // Invalid index, return something.
-        return this.weights[0];
+        return Weights[0];
     }
 
     // Evaluation of the curve.  The function supports derivative
@@ -143,35 +129,35 @@ public class NURBSCurve :
         const int supOrder = SUP_ORDER;
         jet = new Vector3[supOrder];
 
-        if (!this.isConstructed || order >= supOrder)
+        if (!isConstructed || order >= supOrder)
         {
             // Return a zero-valued jet for invalid state.
             return;
         }
 
-        this.basisFunction.Evaluate(t, order, out int imin, out int imax);
+        BasisFunction.Evaluate(t, order, out int imin, out int imax);
 
         // Compute position.
-        this.Compute(0, imin, imax, out Vector3 X, out double w);
+        Compute(0, imin, imax, out Vector3 X, out double w);
         double invW = 1.0 / w;
         jet[0] = invW * X;
 
         if (order >= 1)
         {
             // Compute first derivative.
-            this.Compute(1, imin, imax, out Vector3 xDer1, out double wDer1);
+            Compute(1, imin, imax, out Vector3 xDer1, out double wDer1);
             jet[1] = invW * (xDer1 - wDer1 * jet[0]);
 
             if (order >= 2)
             {
                 // Compute second derivative.
-                this.Compute(2, imin, imax, out Vector3 xDer2, out double wDer2);
+                Compute(2, imin, imax, out Vector3 xDer2, out double wDer2);
                 jet[2] = invW * (xDer2 - 2.0 * wDer1 * jet[1] - wDer2 * jet[0]);
 
                 if (order == 3)
                 {
                     // Compute third derivative.
-                    this.Compute(3, imin, imax, out Vector3 xDer3, out double wDer3);
+                    Compute(3, imin, imax, out Vector3 xDer3, out double wDer3);
                     jet[3] = invW * (xDer3 - 3.0 * wDer1 * jet[2] - 3.0 * wDer2 * jet[1] - wDer3 * jet[0]);
                 }
             }
@@ -185,14 +171,14 @@ public class NURBSCurve :
         // handle both aperiodic and periodic splines.  For aperiodic
         // splines, j = i always.
 
-        int numControls = this.NumControls;
+        int numControls = NumControls;
         x = Vector3.Zero;
         w = 0.0;
         for (int i = imin; i <= imax; ++i)
         {
             int j = (i >= numControls ? i - numControls : i);
-            double tmp = this.basisFunction.GetValue(order, i) * this.weights[j];
-            x += tmp * this.controls[j];
+            double tmp = BasisFunction.GetValue(order, i) * Weights[j];
+            x += tmp * Controls[j];
             w += tmp;
         }
     }

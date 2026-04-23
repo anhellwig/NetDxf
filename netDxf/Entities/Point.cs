@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using netDxf.Tables;
@@ -33,8 +35,6 @@ namespace netDxf.Entities;
 public class Point :
     EntityObject
 {
-    private Vector3 position;
-    private double thickness;
     private double rotation;
 
     /// <summary>
@@ -44,9 +44,9 @@ public class Point :
     public Point(Vector3 position)
         : base(EntityType.Point, DxfObjectCode.Point)
     {
-        this.position = position;
-        this.thickness = 0.0f;
-        this.rotation = 0.0;
+        Position = position;
+        Thickness = 0.0f;
+        rotation = 0.0;
     }
 
     /// <summary>
@@ -80,28 +80,20 @@ public class Point :
     /// <summary>
     /// Gets or sets the point <see cref="Vector3">position</see>.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the point thickness.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Gets or sets the point local rotation in degrees along its normal.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -112,25 +104,25 @@ public class Point :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        Vector2 refAxis = Vector2.Rotate(Vector2.UnitX, this.Rotation * MathHelper.DegToRad);
+        Vector2 refAxis = Vector2.Rotate(Vector2.UnitX, Rotation * MathHelper.DegToRad);
         Vector3 v = transOW * new Vector3(refAxis.X, refAxis.Y, 0.0);
         v = transformation * v;
         v = transWO * v;
         double newRotation = Vector2.Angle(new Vector2(v.X, v.Y)) * MathHelper.RadToDeg;
 
-        this.Position = newPosition;
-        this.Rotation = newRotation;
-        this.Normal = newNormal;
+        Position = newPosition;
+        Rotation = newRotation;
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -139,24 +131,24 @@ public class Point :
     /// <returns>A new Point that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Point entity = new Point
+        Point entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Point properties
-            Position = this.position,
-            Rotation = this.rotation,
-            Thickness = this.thickness
+            Position = Position,
+            Rotation = rotation,
+            Thickness = Thickness
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

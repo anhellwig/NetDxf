@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -108,6 +110,7 @@ public static class RootsBisection
                     break;
                 }
             }
+
             return i;
         }
 
@@ -119,7 +122,8 @@ public static class RootsBisection
     // bisector.  This is useful when |f0| or |f1| is infinite, and you
     // can pass sign(f0) or sign(f1) rather than then infinity because
     // the bisector cares only about the signs of f.
-    public static int Find(Func<double, double> f, double t0, double t1, double f0, double f1, int maxIterations, out double root)
+    public static int Find(Func<double, double> f, double t0, double t1, double f0, double f1, int maxIterations,
+        out double root)
     {
         // Set 'root' initially to avoid "potentially uninitialized
         // variable" warnings by a compiler.
@@ -175,6 +179,7 @@ public static class RootsBisection
                     break;
                 }
             }
+
             return i;
         }
 

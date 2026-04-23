@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -38,9 +40,6 @@ public abstract class TableObjects<T> :
     DxfObject,
     IEnumerable<T> where T : TableObject
 {
-    private readonly Dictionary<string, T> list;
-    private readonly Dictionary<string, DxfObjectReferences> references;
-
     /// <summary>
     /// Initializes a new instance of the <c>TableObjects</c> class.
     /// </summary>
@@ -50,20 +49,20 @@ public abstract class TableObjects<T> :
     protected TableObjects(DxfDocument document, string codeName, string handle)
         : base(codeName)
     {
-        this.list = new Dictionary<string, T>(StringComparer.OrdinalIgnoreCase);
-        this.references = new Dictionary<string, DxfObjectReferences>(StringComparer.OrdinalIgnoreCase);
-        this.Owner = document;
+        List = new Dictionary<string, T>(StringComparer.OrdinalIgnoreCase);
+        References = new Dictionary<string, DxfObjectReferences>(StringComparer.OrdinalIgnoreCase);
+        Owner = document;
 
         if (string.IsNullOrEmpty(handle))
         {
-            this.Owner.NumHandles = base.AssignHandle(this.Owner.NumHandles);
+            Owner.NumHandles = base.AssignHandle(Owner.NumHandles);
         }
         else
         {
-            this.Handle = handle;
+            Handle = handle;
         }
 
-        this.Owner.AddedObjects.Add(this.Handle, this);
+        Owner.AddedObjects.Add(Handle, this);
     }
 
     /// <summary>
@@ -72,53 +71,35 @@ public abstract class TableObjects<T> :
     /// <param name="name">Table object name.</param>
     /// <returns>The table object with the specified name.</returns>
     /// <remarks>Table object names are case insensitive.</remarks>
-    public T this[string name]
-    {
-        get { return this.list.TryGetValue(name, out T item) ? item : null; }
-    }
+    public T this[string name] => List.TryGetValue(name, out T item) ? item : null;
 
     /// <summary>
     /// Gets the table object list.
     /// </summary>
-    public ICollection<T> Items
-    {
-        get { return this.list.Values; }
-    }
+    public ICollection<T> Items => List.Values;
 
     /// <summary>
     /// Gets the ObjectTable names.
     /// </summary>
-    public ICollection<string> Names
-    {
-        get { return this.list.Keys; }
-    }
+    public ICollection<string> Names => List.Keys;
 
     /// <summary>
     /// Gets the number of table objects.
     /// </summary>
-    public int Count
-    {
-        get { return this.list.Count; }
-    }
+    public int Count => List.Count;
 
     /// <summary>
     /// Gets the owner of the actual DXF object.
     /// </summary>
     public new DxfDocument Owner
     {
-        get { return (DxfDocument)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (DxfDocument)base.Owner;
+        internal set => base.Owner = value;
     }
 
-    internal Dictionary<string, T> List
-    {
-        get { return this.list; }
-    }
+    internal Dictionary<string, T> List { get; }
 
-    internal Dictionary<string, DxfObjectReferences> References
-    {
-        get { return this.references; }
-    }
+    internal Dictionary<string, DxfObjectReferences> References { get; }
 
     /// <summary>
     /// Checks if the specified TableObject has been referenced by other DxfObjects. 
@@ -129,7 +110,7 @@ public abstract class TableObjects<T> :
     /// </returns>
     public bool HasReferences(string name)
     {
-        return !this.references[name].IsEmpty();
+        return !References[name].IsEmpty();
     }
 
     /// <summary>
@@ -141,7 +122,7 @@ public abstract class TableObjects<T> :
     /// </returns>
     public bool HasReferences(T item)
     {
-        return !this.references[item.Name].IsEmpty();
+        return !References[item.Name].IsEmpty();
     }
 
     /// <summary>
@@ -155,7 +136,7 @@ public abstract class TableObjects<T> :
     /// </remarks>
     public List<DxfObjectReference> GetReferences(string name)
     {
-        return this.references[name].ToList();
+        return References[name].ToList();
     }
 
     /// <summary>
@@ -169,7 +150,7 @@ public abstract class TableObjects<T> :
     /// </remarks>
     public List<DxfObjectReference> GetReferences(T item)
     {
-        return this.references[item.Name].ToList();
+        return References[item.Name].ToList();
     }
 
     /// <summary>
@@ -179,7 +160,7 @@ public abstract class TableObjects<T> :
     /// <returns>True is a table object exists with the specified name, false otherwise.</returns>
     public bool Contains(string name)
     {
-        return this.list.ContainsKey(name);
+        return List.ContainsKey(name);
     }
 
     /// <summary>
@@ -189,7 +170,7 @@ public abstract class TableObjects<T> :
     /// <returns>True is a table object exists, false otherwise.</returns>
     public bool Contains(T item)
     {
-        return this.list.ContainsValue(item);
+        return List.ContainsValue(item);
     }
 
     /// <summary>
@@ -201,7 +182,7 @@ public abstract class TableObjects<T> :
     /// <returns>True if the table contains an element with the specified name; otherwise, false.</returns>
     public bool TryGetValue(string name, out T item)
     {
-        return this.list.TryGetValue(name, out item);
+        return List.TryGetValue(name, out item);
     }
 
     /// <summary>
@@ -219,7 +200,7 @@ public abstract class TableObjects<T> :
             throw new ArgumentNullException(nameof(item));
         }
 
-        return this.Add(item, true);
+        return Add(item, true);
     }
 
     internal abstract T Add(T item, bool assignHandle);
@@ -245,11 +226,11 @@ public abstract class TableObjects<T> :
     /// </summary>
     public void Clear()
     {
-        string[] names = new string[this.list.Count];
-        this.list.Keys.CopyTo(names, 0);
+        string[] names = new string[List.Count];
+        List.Keys.CopyTo(names, 0);
         foreach (string o in names)
         {
-            this.Remove(o);
+            Remove(o);
         }
     }
 
@@ -259,7 +240,7 @@ public abstract class TableObjects<T> :
     /// <returns>An enumerator for the table object collection.</returns>
     public IEnumerator<T> GetEnumerator()
     {
-        return this.list.Values.GetEnumerator();
+        return List.Values.GetEnumerator();
     }
 
     /// <summary>
@@ -268,6 +249,6 @@ public abstract class TableObjects<T> :
     /// <returns>An enumerator for the table object collection.</returns>
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.list.Values.GetEnumerator();
+        return List.Values.GetEnumerator();
     }
 }

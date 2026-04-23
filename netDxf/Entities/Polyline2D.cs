@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -39,10 +41,6 @@ public class Polyline2D :
     EntityObject
 {
     private static short defaultSplineSegs = 8;
-    private readonly List<Polyline2DVertex> vertexes;
-    private PolylineTypeFlags flags;
-    private double elevation;
-    private double thickness;
     private PolylineSmoothType smoothType;
 
     /// <summary>
@@ -75,16 +73,16 @@ public class Polyline2D :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        this.vertexes = new List<Polyline2DVertex>();
+        Vertexes = [];
         foreach (Vector2 vertex in vertexes)
         {
-            this.vertexes.Add(new Polyline2DVertex(vertex));
+            Vertexes.Add(new Polyline2DVertex(vertex));
         }
 
-        this.elevation = 0.0;
-        this.thickness = 0.0;
-        this.flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM : PolylineTypeFlags.OpenPolyline;
-        this.smoothType = PolylineSmoothType.NoSmooth;
+        Elevation = 0.0;
+        Thickness = 0.0;
+        Flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM : PolylineTypeFlags.OpenPolyline;
+        smoothType = PolylineSmoothType.NoSmooth;
     }
 
     /// <summary>
@@ -109,11 +107,11 @@ public class Polyline2D :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        this.vertexes = new List<Polyline2DVertex>(vertexes);
-        this.elevation = 0.0;
-        this.thickness = 0.0;
-        this.flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM : PolylineTypeFlags.OpenPolyline;
-        this.smoothType = PolylineSmoothType.NoSmooth;
+        Vertexes = new List<Polyline2DVertex>(vertexes);
+        Elevation = 0.0;
+        Thickness = 0.0;
+        Flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM : PolylineTypeFlags.OpenPolyline;
+        smoothType = PolylineSmoothType.NoSmooth;
     }
 
     /// <summary>
@@ -124,13 +122,14 @@ public class Polyline2D :
     /// </remarks>
     public static short DefaultSplineSegs
     {
-        get { return defaultSplineSegs; }
+        get => defaultSplineSegs;
         set
         {
             if (value <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be greater than 0.");
             }
+
             defaultSplineSegs = value;
         }
     }
@@ -138,26 +137,23 @@ public class Polyline2D :
     /// <summary>
     /// Gets or sets the polyline <see cref="Polyline2DVertex">vertex</see> list.
     /// </summary>
-    public List<Polyline2DVertex> Vertexes
-    {
-        get { return this.vertexes; }
-    }
+    public List<Polyline2DVertex> Vertexes { get; }
 
     /// <summary>
     /// Gets or sets if the polyline is closed.
     /// </summary>
     public bool IsClosed
     {
-        get { return this.flags.HasFlag(PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM); }
+        get => Flags.HasFlag(PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM);
         set
         {
             if (value)
             {
-                this.flags |= PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
+                Flags |= PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
             }
             else
             {
-                this.flags &= ~PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
+                Flags &= ~PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
             }
         }
     }
@@ -165,37 +161,29 @@ public class Polyline2D :
     /// <summary>
     /// Gets or sets the polyline thickness.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Gets or sets the polyline elevation.
     /// </summary>
     /// <remarks>This is the distance from the origin to the plane of the light weight polyline.</remarks>
-    public double Elevation
-    {
-        get { return this.elevation; }
-        set { this.elevation = value; }
-    }
+    public double Elevation { get; set; }
 
     /// <summary>
     /// Enable or disable if the linetype pattern is generated continuously around the vertexes of the polyline.
     /// </summary>
     public bool LinetypeGeneration
     {
-        get { return this.flags.HasFlag(PolylineTypeFlags.ContinuousLinetypePattern); }
+        get => Flags.HasFlag(PolylineTypeFlags.ContinuousLinetypePattern);
         set
         {
             if (value)
             {
-                this.flags |= PolylineTypeFlags.ContinuousLinetypePattern;
+                Flags |= PolylineTypeFlags.ContinuousLinetypePattern;
             }
             else
             {
-                this.flags &= ~PolylineTypeFlags.ContinuousLinetypePattern;
+                Flags &= ~PolylineTypeFlags.ContinuousLinetypePattern;
             }
         }
     }
@@ -208,52 +196,49 @@ public class Polyline2D :
     /// </remarks>
     public PolylineSmoothType SmoothType
     {
-        get { return this.smoothType; }
+        get => smoothType;
         set
         {
             if (value == PolylineSmoothType.NoSmooth)
             {
-                this.CodeName = DxfObjectCode.LwPolyline;
-                this.flags &= ~PolylineTypeFlags.SplineFit;
+                CodeName = DxfObjectCode.LwPolyline;
+                Flags &= ~PolylineTypeFlags.SplineFit;
             }
             else
             {
-                this.CodeName = DxfObjectCode.Polyline;
-                this.flags |= PolylineTypeFlags.SplineFit;
+                CodeName = DxfObjectCode.Polyline;
+                Flags |= PolylineTypeFlags.SplineFit;
             }
-            this.smoothType = value;
+
+            smoothType = value;
         }
     }
 
     /// <summary>
     /// Gets the polyline flags.
     /// </summary>
-    internal PolylineTypeFlags Flags
-    {
-        get { return this.flags; }
-        set { this.flags = value; }
-    }
+    internal PolylineTypeFlags Flags { get; set; }
 
     /// <summary>
     /// Switch the polyline direction.
     /// </summary>
     public void Reverse()
     {
-        if (this.vertexes.Count < 2)
+        if (Vertexes.Count < 2)
         {
             return;
         }
 
-        this.vertexes.Reverse();
+        Vertexes.Reverse();
 
-        double firstBulge = this.vertexes[0].Bulge;
+        double firstBulge = Vertexes[0].Bulge;
 
-        for (int i = 0; i < this.vertexes.Count - 1; i++)
+        for (int i = 0; i < Vertexes.Count - 1; i++)
         {
-            this.vertexes[i].Bulge = -this.vertexes[i + 1].Bulge;
+            Vertexes[i].Bulge = -Vertexes[i + 1].Bulge;
         }
 
-        this.vertexes[this.vertexes.Count - 1].Bulge = -firstBulge;
+        Vertexes[Vertexes.Count - 1].Bulge = -firstBulge;
     }
 
     /// <summary>
@@ -265,7 +250,7 @@ public class Polyline2D :
     /// </remarks>
     public void SetConstantWidth(double width)
     {
-        foreach (Polyline2DVertex v in this.vertexes)
+        foreach (Polyline2DVertex v in Vertexes)
         {
             v.StartWidth = width;
             v.EndWidth = width;
@@ -278,50 +263,53 @@ public class Polyline2D :
     /// <returns>A list of <see cref="Line">lines</see> and <see cref="Arc">arcs</see> that made up the polyline.</returns>
     public List<EntityObject> Explode()
     {
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
-        if (this.smoothType == PolylineSmoothType.NoSmooth)
+        if (smoothType == PolylineSmoothType.NoSmooth)
         {
             int index = 0;
-            foreach (Polyline2DVertex vertex in this.Vertexes)
+            foreach (Polyline2DVertex vertex in Vertexes)
             {
                 double bulge = vertex.Bulge;
                 Vector2 p1;
                 Vector2 p2;
 
-                if (index == this.Vertexes.Count - 1)
+                if (index == Vertexes.Count - 1)
                 {
-                    if (!this.IsClosed)
+                    if (!IsClosed)
                     {
                         break;
                     }
+
                     p1 = new Vector2(vertex.Position.X, vertex.Position.Y);
-                    p2 = new Vector2(this.vertexes[0].Position.X, this.vertexes[0].Position.Y);
+                    p2 = new Vector2(Vertexes[0].Position.X, Vertexes[0].Position.Y);
                 }
                 else
                 {
                     p1 = new Vector2(vertex.Position.X, vertex.Position.Y);
-                    p2 = new Vector2(this.vertexes[index + 1].Position.X, this.vertexes[index + 1].Position.Y);
+                    p2 = new Vector2(Vertexes[index + 1].Position.X, Vertexes[index + 1].Position.Y);
                 }
 
                 if (MathHelper.IsZero(bulge))
                 {
                     // the polyline edge is a line
-                    Vector3 start = MathHelper.Transform(new Vector3(p1.X, p1.Y, this.elevation), this.Normal, CoordinateSystem.Object, CoordinateSystem.World);
-                    Vector3 end = MathHelper.Transform(new Vector3(p2.X, p2.Y, this.elevation), this.Normal, CoordinateSystem.Object, CoordinateSystem.World);
+                    Vector3 start = MathHelper.Transform(new Vector3(p1.X, p1.Y, Elevation), Normal,
+                        CoordinateSystem.Object, CoordinateSystem.World);
+                    Vector3 end = MathHelper.Transform(new Vector3(p2.X, p2.Y, Elevation), Normal,
+                        CoordinateSystem.Object, CoordinateSystem.World);
 
                     entities.Add(new Line
                     {
-                        Layer = (Layer)this.Layer.Clone(),
-                        Linetype = (Linetype)this.Linetype.Clone(),
-                        Color = (AciColor)this.Color.Clone(),
-                        Lineweight = this.Lineweight,
-                        Transparency = (Transparency)this.Transparency.Clone(),
-                        LinetypeScale = this.LinetypeScale,
-                        Normal = this.Normal,
+                        Layer = (Layer)Layer.Clone(),
+                        Linetype = (Linetype)Linetype.Clone(),
+                        Color = (AciColor)Color.Clone(),
+                        Lineweight = Lineweight,
+                        Transparency = (Transparency)Transparency.Clone(),
+                        LinetypeScale = LinetypeScale,
+                        Normal = Normal,
                         StartPoint = start,
                         EndPoint = end,
-                        Thickness = this.Thickness
+                        Thickness = Thickness
                     });
                 }
                 else
@@ -338,70 +326,71 @@ public class Polyline2D :
                     {
                         // the polyline edge is a line
                         List<Vector3> points = MathHelper.Transform(
-                            new[]
-                            {
-                                new Vector3(p1.X, p1.Y, this.elevation),
-                                new Vector3(p2.X, p2.Y, this.elevation)
-                            },
-                            this.Normal,
+                            [
+                                new Vector3(p1.X, p1.Y, Elevation),
+                                new Vector3(p2.X, p2.Y, Elevation)
+                            ],
+                            Normal,
                             CoordinateSystem.Object, CoordinateSystem.World);
 
                         entities.Add(new Line
                         {
-                            Layer = (Layer)this.Layer.Clone(),
-                            Linetype = (Linetype)this.Linetype.Clone(),
-                            Color = (AciColor)this.Color.Clone(),
-                            Lineweight = this.Lineweight,
-                            Transparency = (Transparency)this.Transparency.Clone(),
-                            LinetypeScale = this.LinetypeScale,
-                            Normal = this.Normal,
+                            Layer = (Layer)Layer.Clone(),
+                            Linetype = (Linetype)Linetype.Clone(),
+                            Color = (AciColor)Color.Clone(),
+                            Lineweight = Lineweight,
+                            Transparency = (Transparency)Transparency.Clone(),
+                            LinetypeScale = LinetypeScale,
+                            Normal = Normal,
                             StartPoint = points[0],
                             EndPoint = points[1],
-                            Thickness = this.Thickness,
+                            Thickness = Thickness,
                         });
                     }
                     else
                     {
                         Vector3 point = MathHelper.Transform(
-                            new Vector3(center.X, center.Y, this.elevation),
-                            this.Normal,
+                            new Vector3(center.X, center.Y, Elevation),
+                            Normal,
                             CoordinateSystem.Object,
                             CoordinateSystem.World);
 
                         entities.Add(new Arc
                         {
-                            Layer = (Layer)this.Layer.Clone(),
-                            Linetype = (Linetype)this.Linetype.Clone(),
-                            Color = (AciColor)this.Color.Clone(),
-                            Lineweight = this.Lineweight,
-                            Transparency = (Transparency)this.Transparency.Clone(),
-                            LinetypeScale = this.LinetypeScale,
-                            Normal = this.Normal,
+                            Layer = (Layer)Layer.Clone(),
+                            Linetype = (Linetype)Linetype.Clone(),
+                            Color = (AciColor)Color.Clone(),
+                            Lineweight = Lineweight,
+                            Transparency = (Transparency)Transparency.Clone(),
+                            LinetypeScale = LinetypeScale,
+                            Normal = Normal,
                             Center = point,
                             Radius = radius,
                             StartAngle = startAngle,
                             EndAngle = endAngle,
-                            Thickness = this.Thickness,
+                            Thickness = Thickness,
                         });
                     }
                 }
+
                 index++;
             }
+
             return entities;
         }
 
-        Vector3[] wcsVertexes = new Vector3[this.vertexes.Count];
-        Matrix3 trans = MathHelper.ArbitraryAxis(this.Normal);
-        for (int i = 0; i < this.vertexes.Count; i++)
+        Vector3[] wcsVertexes = new Vector3[Vertexes.Count];
+        Matrix3 trans = MathHelper.ArbitraryAxis(Normal);
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            Vector3 wcsVertex = trans * new Vector3(this.vertexes[i].Position.X, this.vertexes[i].Position.Y, this.elevation);
+            Vector3 wcsVertex = trans * new Vector3(Vertexes[i].Position.X, Vertexes[i].Position.Y, Elevation);
             wcsVertexes[i] = wcsVertex;
         }
 
-        int degree = this.smoothType == PolylineSmoothType.Quadratic ? 2 : 3;
-        int splineSegs = this.Owner == null ? DefaultSplineSegs : this.Owner.Record.Owner.Owner.DrawingVariables.SplineSegs;
-        int precision = this.IsClosed ? splineSegs * this.Vertexes.Count : splineSegs * (this.Vertexes.Count - 1);
-        List<Vector3> splinePoints = Spline.NurbsEvaluator(wcsVertexes, null, null, degree, false, this.IsClosed, precision);
+        int degree = smoothType == PolylineSmoothType.Quadratic ? 2 : 3;
+        int splineSegs = Owner == null ? DefaultSplineSegs : Owner.Record.Owner.Owner.DrawingVariables.SplineSegs;
+        int precision = IsClosed ? splineSegs * Vertexes.Count : splineSegs * (Vertexes.Count - 1);
+        List<Vector3> splinePoints = Spline.NurbsEvaluator(wcsVertexes, null, null, degree, false, IsClosed, precision);
 
         for (int i = 1; i < splinePoints.Count; i++)
         {
@@ -409,33 +398,33 @@ public class Polyline2D :
             Vector3 end = splinePoints[i];
             entities.Add(new Line
             {
-                Layer = (Layer)this.Layer.Clone(),
-                Linetype = (Linetype)this.Linetype.Clone(),
-                Color = (AciColor)this.Color.Clone(),
-                Lineweight = this.Lineweight,
-                Transparency = (Transparency)this.Transparency.Clone(),
-                LinetypeScale = this.LinetypeScale,
-                Normal = this.Normal,
+                Layer = (Layer)Layer.Clone(),
+                Linetype = (Linetype)Linetype.Clone(),
+                Color = (AciColor)Color.Clone(),
+                Lineweight = Lineweight,
+                Transparency = (Transparency)Transparency.Clone(),
+                LinetypeScale = LinetypeScale,
+                Normal = Normal,
                 StartPoint = start,
                 EndPoint = end,
-                Thickness = this.Thickness
+                Thickness = Thickness
             });
         }
 
-        if (this.IsClosed)
+        if (IsClosed)
         {
             entities.Add(new Line
             {
-                Layer = (Layer)this.Layer.Clone(),
-                Linetype = (Linetype)this.Linetype.Clone(),
-                Color = (AciColor)this.Color.Clone(),
-                Lineweight = this.Lineweight,
-                Transparency = (Transparency)this.Transparency.Clone(),
-                LinetypeScale = this.LinetypeScale,
-                Normal = this.Normal,
+                Layer = (Layer)Layer.Clone(),
+                Linetype = (Linetype)Linetype.Clone(),
+                Color = (AciColor)Color.Clone(),
+                Lineweight = Lineweight,
+                Transparency = (Transparency)Transparency.Clone(),
+                LinetypeScale = LinetypeScale,
+                Normal = Normal,
                 StartPoint = splinePoints[splinePoints.Count - 1],
                 EndPoint = splinePoints[0],
-                Thickness = this.Thickness
+                Thickness = Thickness
             });
         }
 
@@ -455,7 +444,7 @@ public class Polyline2D :
     /// </remarks>
     public List<Vector2> PolygonalVertexes(int precision)
     {
-        return this.PolygonalVertexes(precision, MathHelper.Epsilon, MathHelper.Epsilon);
+        return PolygonalVertexes(precision, MathHelper.Epsilon, MathHelper.Epsilon);
     }
 
     /// <summary>
@@ -475,16 +464,17 @@ public class Polyline2D :
     {
         if (precision < 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(precision), precision, "The bulge precision must be equal or greater than zero.");
+            throw new ArgumentOutOfRangeException(nameof(precision), precision,
+                "The bulge precision must be equal or greater than zero.");
         }
 
-        List<Vector2> ocsVertexes = new List<Vector2>();
+        List<Vector2> ocsVertexes = [];
         int degree;
-        if (this.smoothType == PolylineSmoothType.Quadratic)
+        if (smoothType == PolylineSmoothType.Quadratic)
         {
             degree = 2;
         }
-        else if (this.smoothType == PolylineSmoothType.Cubic)
+        else if (smoothType == PolylineSmoothType.Cubic)
         {
             degree = 3;
         }
@@ -492,26 +482,27 @@ public class Polyline2D :
         {
             int index = 0;
 
-            foreach (Polyline2DVertex vertex in this.Vertexes)
+            foreach (Polyline2DVertex vertex in Vertexes)
             {
                 double bulge = vertex.Bulge;
                 Vector2 p1;
                 Vector2 p2;
 
-                if (index == this.Vertexes.Count - 1)
+                if (index == Vertexes.Count - 1)
                 {
                     p1 = new Vector2(vertex.Position.X, vertex.Position.Y);
-                    if (!this.IsClosed)
+                    if (!IsClosed)
                     {
                         ocsVertexes.Add(p1);
                         continue;
                     }
-                    p2 = new Vector2(this.vertexes[0].Position.X, this.vertexes[0].Position.Y);
+
+                    p2 = new Vector2(Vertexes[0].Position.X, Vertexes[0].Position.Y);
                 }
                 else
                 {
                     p1 = new Vector2(vertex.Position.X, vertex.Position.Y);
-                    p2 = new Vector2(this.vertexes[index + 1].Position.X, this.vertexes[index + 1].Position.Y);
+                    p2 = new Vector2(Vertexes[index + 1].Position.X, Vertexes[index + 1].Position.Y);
                 }
 
                 if (!p1.Equals(p2, weldThreshold))
@@ -540,7 +531,8 @@ public class Polyline2D :
                             for (int i = 1; i <= arcPrecision; i++)
                             {
                                 Vector2 curvePoint = center + Vector2.Rotate(startDir, i * angle);
-                                if (!curvePoint.Equals(prevCurvePoint, weldThreshold) && !curvePoint.Equals(p2, weldThreshold))
+                                if (!curvePoint.Equals(prevCurvePoint, weldThreshold) &&
+                                    !curvePoint.Equals(p2, weldThreshold))
                                 {
                                     ocsVertexes.Add(curvePoint);
                                     prevCurvePoint = curvePoint;
@@ -553,6 +545,7 @@ public class Polyline2D :
                         }
                     }
                 }
+
                 index++;
             }
 
@@ -565,15 +558,15 @@ public class Polyline2D :
             precision = 2;
         }
 
-        Vector3[] ctrlPoints = new Vector3[this.vertexes.Count];
-        for (int i = 0; i < this.vertexes.Count; i++)
+        Vector3[] ctrlPoints = new Vector3[Vertexes.Count];
+        for (int i = 0; i < Vertexes.Count; i++)
         {
-            Vector2 position = this.vertexes[i].Position;
+            Vector2 position = Vertexes[i].Position;
             ctrlPoints[i] = new Vector3(position.X, position.Y, 0.0);
         }
 
         // closed polylines will be considered as closed and periodic
-        List<Vector3> points = Spline.NurbsEvaluator(ctrlPoints, null, null, degree, false, this.IsClosed, precision);
+        List<Vector3> points = Spline.NurbsEvaluator(ctrlPoints, null, null, degree, false, IsClosed, precision);
         foreach (Vector3 point in points)
         {
             ocsVertexes.Add(new Vector2(point.X, point.Y));
@@ -594,26 +587,27 @@ public class Polyline2D :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        double newElevation = this.Elevation;
-        Vector3 newNormal = transformation * this.Normal;
+        double newElevation = Elevation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        foreach (Polyline2DVertex vertex in this.Vertexes)
+        foreach (Polyline2DVertex vertex in Vertexes)
         {
-            Vector3 v = transOW * new Vector3(vertex.Position.X, vertex.Position.Y, this.Elevation);
+            Vector3 v = transOW * new Vector3(vertex.Position.X, vertex.Position.Y, Elevation);
             v = transformation * v + translation;
             v = transWO * v;
             vertex.Position = new Vector2(v.X, v.Y);
             newElevation = v.Z;
         }
-        this.Elevation = newElevation;
-        this.Normal = newNormal;
+
+        Elevation = newElevation;
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -622,29 +616,29 @@ public class Polyline2D :
     /// <returns>A new Polyline2D that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Polyline2D entity = new Polyline2D
+        Polyline2D entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //LwPolyline properties
-            Elevation = this.elevation,
-            Thickness = this.thickness,
-            Flags = this.flags
+            Elevation = Elevation,
+            Thickness = Thickness,
+            Flags = Flags
         };
 
-        foreach (Polyline2DVertex vertex in this.vertexes)
+        foreach (Polyline2DVertex vertex in Vertexes)
         {
             entity.Vertexes.Add((Polyline2DVertex)vertex.Clone());
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

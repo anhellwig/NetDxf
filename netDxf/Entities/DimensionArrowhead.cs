@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -64,14 +66,14 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_DOT");
+            Block arrowhead = new("_DOT");
 
-            List<Polyline2DVertex> vertexes = new List<Polyline2DVertex>
-            {
-                new Polyline2DVertex(-0.25, 0.0, 1.0),
-                new Polyline2DVertex(0.25, 0.0, 1.0)
-            };
-            Polyline2D pol = new Polyline2D(vertexes, true)
+            List<Polyline2DVertex> vertexes =
+            [
+                new(-0.25, 0.0, 1.0),
+                new(0.25, 0.0, 1.0)
+            ];
+            Polyline2D pol = new(vertexes, true)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -80,7 +82,7 @@ public static class DimensionArrowhead
             pol.SetConstantWidth(0.5);
             arrowhead.Entities.Add(pol);
 
-            Line line = new Line(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line = new(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -100,14 +102,14 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_DOTSMALL");
+            Block arrowhead = new("_DOTSMALL");
 
-            List<Polyline2DVertex> vertexes = new List<Polyline2DVertex>
-            {
-                new Polyline2DVertex(-0.0625, 0.0, 1.0),
-                new Polyline2DVertex(0.0625, 0.0, 1.0)
-            };
-            Polyline2D pol = new Polyline2D(vertexes, true)
+            List<Polyline2DVertex> vertexes =
+            [
+                new(-0.0625, 0.0, 1.0),
+                new(0.0625, 0.0, 1.0)
+            ];
+            Polyline2D pol = new(vertexes, true)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -127,9 +129,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_DOTBLANK");
+            Block arrowhead = new("_DOTBLANK");
 
-            Circle circle = new Circle(new Vector3(0.0, 0.0, 0.0), 0.5)
+            Circle circle = new(new Vector3(0.0, 0.0, 0.0), 0.5)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -138,7 +140,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(circle);
 
-            Line line = new Line(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line = new(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -158,9 +160,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_ORIGIN");
+            Block arrowhead = new("_ORIGIN");
 
-            Circle circle = new Circle(new Vector3(0.0, 0.0, 0.0), 0.5)
+            Circle circle = new(new Vector3(0.0, 0.0, 0.0), 0.5)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -169,7 +171,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(circle);
 
-            Line line = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -189,9 +191,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_ORIGIN2");
+            Block arrowhead = new("_ORIGIN2");
 
-            Circle circle1 = new Circle(new Vector3(0.0, 0.0, 0.0), 0.5)
+            Circle circle1 = new(new Vector3(0.0, 0.0, 0.0), 0.5)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -200,7 +202,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(circle1);
 
-            Circle circle2 = new Circle(new Vector3(0.0, 0.0, 0.0), 0.25)
+            Circle circle2 = new(new Vector3(0.0, 0.0, 0.0), 0.25)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -209,7 +211,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(circle2);
 
-            Line line = new Line(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line = new(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -229,9 +231,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_OPEN");
+            Block arrowhead = new("_OPEN");
 
-            Line line1 = new Line(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(0.0, 0.0, 0.0))
+            Line line1 = new(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(0.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -240,7 +242,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
+            Line line2 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -249,7 +251,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line3 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -269,9 +271,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_OPEN90");
+            Block arrowhead = new("_OPEN90");
 
-            Line line1 = new Line(new Vector3(-0.5, 0.5, 0.0), new Vector3(0.0, 0.0, 0.0))
+            Line line1 = new(new Vector3(-0.5, 0.5, 0.0), new Vector3(0.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -280,7 +282,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-0.5, -0.5, 0.0))
+            Line line2 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-0.5, -0.5, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -289,7 +291,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line3 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -309,9 +311,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_OPEN30");
+            Block arrowhead = new("_OPEN30");
 
-            Line line1 = new Line(new Vector3(-1.0, 0.26794919, 0.0), new Vector3(0.0, 0.0, 0.0))
+            Line line1 = new(new Vector3(-1.0, 0.26794919, 0.0), new Vector3(0.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -320,7 +322,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.26794919, 0.0))
+            Line line2 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.26794919, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -329,7 +331,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line3 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -349,9 +351,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_CLOSED");
+            Block arrowhead = new("_CLOSED");
 
-            Line line1 = new Line(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(0.0, 0.0, 0.0))
+            Line line1 = new(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(0.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -360,7 +362,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
+            Line line2 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -369,7 +371,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
+            Line line3 = new(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -378,7 +380,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line3);
 
-            Line line4 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line4 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -398,9 +400,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_SMALL");
+            Block arrowhead = new("_SMALL");
 
-            Circle circle = new Circle(new Vector3(0.0, 0.0, 0.0), 0.25)
+            Circle circle = new(new Vector3(0.0, 0.0, 0.0), 0.25)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -420,7 +422,7 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_NONE");
+            Block arrowhead = new("_NONE");
             return arrowhead;
         }
     }
@@ -432,9 +434,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_OBLIQUE");
+            Block arrowhead = new("_OBLIQUE");
 
-            Line line = new Line(new Vector3(-0.5, -0.5, 0.0), new Vector3(0.5, 0.5, 0.0))
+            Line line = new(new Vector3(-0.5, -0.5, 0.0), new Vector3(0.5, 0.5, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -454,9 +456,10 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_BOXFILLED");
+            Block arrowhead = new("_BOXFILLED");
 
-            Solid solid = new Solid(new Vector2(-0.5, 0.5), new Vector2(0.5, 0.5), new Vector2(-0.5, -0.5), new Vector2(0.5, -0.5))
+            Solid solid = new(new Vector2(-0.5, 0.5), new Vector2(0.5, 0.5), new Vector2(-0.5, -0.5),
+                new Vector2(0.5, -0.5))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -464,7 +467,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(solid);
 
-            Line line = new Line(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line = new(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -484,9 +487,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_BOXBLANK");
+            Block arrowhead = new("_BOXBLANK");
 
-            Line line1 = new Line(new Vector3(-0.5, -0.5, 0.0), new Vector3(0.5, -0.5, 0.0))
+            Line line1 = new(new Vector3(-0.5, -0.5, 0.0), new Vector3(0.5, -0.5, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -495,7 +498,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(0.5, -0.5, 0.0), new Vector3(0.5, 0.5, 0.0))
+            Line line2 = new(new Vector3(0.5, -0.5, 0.0), new Vector3(0.5, 0.5, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -504,7 +507,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(0.5, 0.5, 0.0), new Vector3(-0.5, 0.5, 0.0))
+            Line line3 = new(new Vector3(0.5, 0.5, 0.0), new Vector3(-0.5, 0.5, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -513,7 +516,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line3);
 
-            Line line4 = new Line(new Vector3(-0.5, 0.5, 0.0), new Vector3(-0.5, -0.5, 0.0))
+            Line line4 = new(new Vector3(-0.5, 0.5, 0.0), new Vector3(-0.5, -0.5, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -522,7 +525,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line4);
 
-            Line line5 = new Line(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line5 = new(new Vector3(-0.5, 0.0, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -542,9 +545,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_CLOSEDBLANK");
+            Block arrowhead = new("_CLOSEDBLANK");
 
-            Line line1 = new Line(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(0.0, 0.0, 0.0))
+            Line line1 = new(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(0.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -553,7 +556,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
+            Line line2 = new(new Vector3(0.0, 0.0, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -562,7 +565,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
+            Line line3 = new(new Vector3(-1.0, 0.1666666666666666, 0.0), new Vector3(-1.0, -0.1666666666666666, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -582,9 +585,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_DATUMFILLED");
+            Block arrowhead = new("_DATUMFILLED");
 
-            Solid solid = new Solid(new Vector2(0.0, 0.57735027), new Vector2(-1.0, 0.0), new Vector2(0.0, -0.57735027))
+            Solid solid = new(new Vector2(0.0, 0.57735027), new Vector2(-1.0, 0.0), new Vector2(0.0, -0.57735027))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -603,9 +606,9 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_DATUMBLANK");
+            Block arrowhead = new("_DATUMBLANK");
 
-            Line line1 = new Line(new Vector3(0.0, 0.5773502700000001, 0.0), new Vector3(-1.0, 0.0, 0.0))
+            Line line1 = new(new Vector3(0.0, 0.5773502700000001, 0.0), new Vector3(-1.0, 0.0, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -614,7 +617,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line1);
 
-            Line line2 = new Line(new Vector3(-1.0, 0.0, 0.0), new Vector3(0.0, -0.5773502700000001, 0.0))
+            Line line2 = new(new Vector3(-1.0, 0.0, 0.0), new Vector3(0.0, -0.5773502700000001, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -623,7 +626,7 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(line2);
 
-            Line line3 = new Line(new Vector3(0.0, -0.5773502700000001, 0.0), new Vector3(0.0, 0.5773502700000001, 0.0))
+            Line line3 = new(new Vector3(0.0, -0.5773502700000001, 0.0), new Vector3(0.0, 0.5773502700000001, 0.0))
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -643,9 +646,10 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_INTEGRAL");
+            Block arrowhead = new("_INTEGRAL");
 
-            Arc arc1 = new Arc(new Vector3(0.44488802, -0.09133463, 0.0), 0.4541666700000001, 101.9999999980395, 167.9999999799193)
+            Arc arc1 = new(new Vector3(0.44488802, -0.09133463, 0.0), 0.4541666700000001, 101.9999999980395,
+                167.9999999799193)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -654,7 +658,8 @@ public static class DimensionArrowhead
             };
             arrowhead.Entities.Add(arc1);
 
-            Arc arc2 = new Arc(new Vector3(-0.44488802, 0.09133463, 0.0), 0.4541666700000001, 282.0000000215427, 348.0000000034225)
+            Arc arc2 = new(new Vector3(-0.44488802, 0.09133463, 0.0), 0.4541666700000001, 282.0000000215427,
+                348.0000000034225)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,
@@ -674,14 +679,14 @@ public static class DimensionArrowhead
     {
         get
         {
-            Block arrowhead = new Block("_ARCHTICK");
+            Block arrowhead = new("_ARCHTICK");
 
-            List<Polyline2DVertex> vertexes = new List<Polyline2DVertex>
-            {
-                new Polyline2DVertex(-0.5, -0.5),
-                new Polyline2DVertex(0.5, 0.5)
-            };
-            Polyline2D pol = new Polyline2D(vertexes, false)
+            List<Polyline2DVertex> vertexes =
+            [
+                new(-0.5, -0.5),
+                new(0.5, 0.5)
+            ];
+            Polyline2D pol = new(vertexes, false)
             {
                 Layer = Layer.Default,
                 Linetype = Linetype.ByBlock,

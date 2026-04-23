@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,11 +37,6 @@ namespace netDxf.Entities;
 public class Angular3PointDimension :
     Dimension
 {
-    private double offset;
-    private Vector2 center;
-    private Vector2 start;
-    private Vector2 end;
-
     /// <summary>
     /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
     /// </summary>
@@ -72,15 +69,16 @@ public class Angular3PointDimension :
             throw new ArgumentNullException(nameof(arc));
         }
 
-        Vector3 refPoint = MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
-        this.center = new Vector2(refPoint.X, refPoint.Y);
-        this.start = Vector2.Polar(this.center, arc.Radius, arc.StartAngle * MathHelper.DegToRad);
-        this.end = Vector2.Polar(this.center, arc.Radius, arc.EndAngle * MathHelper.DegToRad);
-        this.offset = offset;
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Normal = arc.Normal;
-        this.Elevation = refPoint.Z;
-        this.Update();
+        Vector3 refPoint =
+            MathHelper.Transform(arc.Center, arc.Normal, CoordinateSystem.World, CoordinateSystem.Object);
+        CenterPoint = new Vector2(refPoint.X, refPoint.Y);
+        StartPoint = Vector2.Polar(CenterPoint, arc.Radius, arc.StartAngle * MathHelper.DegToRad);
+        EndPoint = Vector2.Polar(CenterPoint, arc.Radius, arc.EndAngle * MathHelper.DegToRad);
+        Offset = offset;
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Normal = arc.Normal;
+        Elevation = refPoint.Z;
+        Update();
     }
 
     /// <summary>
@@ -103,51 +101,37 @@ public class Angular3PointDimension :
     /// <param name="endPoint">Angle end point.</param>
     /// <param name="offset">Distance between the center point and the dimension line.</param>
     /// <param name="style">The <see cref="DimensionStyle">style</see> to use with the dimension.</param>
-    public Angular3PointDimension(Vector2 centerPoint, Vector2 startPoint, Vector2 endPoint, double offset, DimensionStyle style)
+    public Angular3PointDimension(Vector2 centerPoint, Vector2 startPoint, Vector2 endPoint, double offset,
+        DimensionStyle style)
         : base(DimensionType.Angular3Point)
     {
-        this.center = centerPoint;
-        this.start = startPoint;
-        this.end = endPoint;
-        this.offset = offset;
-        this.Style = style ?? throw new ArgumentNullException(nameof(style));
-        this.Update();
+        CenterPoint = centerPoint;
+        StartPoint = startPoint;
+        EndPoint = endPoint;
+        Offset = offset;
+        Style = style ?? throw new ArgumentNullException(nameof(style));
+        Update();
     }
 
     /// <summary>
     /// Gets or sets the center <see cref="Vector2">point</see> of the arc in OCS (object coordinate system).
     /// </summary>
-    public Vector2 CenterPoint
-    {
-        get { return this.center; }
-        set { this.center = value; }
-    }
+    public Vector2 CenterPoint { get; set; }
 
     /// <summary>
     /// Gets or sets the angle start <see cref="Vector2">point</see> of the dimension in OCS (object coordinate system).
     /// </summary>
-    public Vector2 StartPoint
-    {
-        get { return this.start; }
-        set { this.start = value; }
-    }
+    public Vector2 StartPoint { get; set; }
 
     /// <summary>
     /// Gets or sets the angle end <see cref="Vector2">point</see> of the dimension in OCS (object coordinate system).
     /// </summary>
-    public Vector2 EndPoint
-    {
-        get { return this.end; }
-        set { this.end = value; }
-    }
+    public Vector2 EndPoint { get; set; }
 
     /// <summary>
     /// Gets the location of the dimension line arc.
     /// </summary>
-    public Vector2 ArcDefinitionPoint
-    {
-        get { return this.defPoint; }
-    }
+    public Vector2 ArcDefinitionPoint => defPoint;
 
     /// <summary>
     /// Gets or sets the distance between the center point and the dimension line.
@@ -156,11 +140,7 @@ public class Angular3PointDimension :
     /// Positive values will measure the angle between the start point and the end point while negative values will measure the opposite arc angle.
     /// Even thought, zero values are allowed, they are not recommended.
     /// </remarks>
-    public double Offset
-    {
-        get { return this.offset; }
-        set { this.offset = value; }
-    }
+    public double Offset { get; set; }
 
     /// <summary>
     /// Actual measurement.
@@ -169,8 +149,8 @@ public class Angular3PointDimension :
     {
         get
         {
-            Vector2 dirRef1 = this.start - this.center;
-            Vector2 dirRef2 = this.end - this.center;
+            Vector2 dirRef1 = StartPoint - CenterPoint;
+            Vector2 dirRef2 = EndPoint - CenterPoint;
             if (Vector2.Equals(dirRef1, dirRef2))
             {
                 return 0.0;
@@ -183,10 +163,11 @@ public class Angular3PointDimension :
 
             double angle = Vector2.AngleBetween(dirRef1, dirRef2) * MathHelper.RadToDeg;
 
-            if (this.offset < 0)
+            if (Offset < 0)
             {
                 return 360 - angle;
             }
+
             return angle;
         }
     }
@@ -197,39 +178,40 @@ public class Angular3PointDimension :
     /// <param name="point">Point along the dimension line.</param>
     public void SetDimensionLinePosition(Vector2 point)
     {
-        double newOffset = Vector2.Distance(this.center, point);
+        double newOffset = Vector2.Distance(CenterPoint, point);
 
-        this.offset = newOffset;
-        Vector2 dirPoint = point - this.center;
-        double cross1 = Vector2.CrossProduct(this.start - this.center, dirPoint);
-        double cross2 = Vector2.CrossProduct(this.end - this.center, dirPoint);
+        Offset = newOffset;
+        Vector2 dirPoint = point - CenterPoint;
+        double cross1 = Vector2.CrossProduct(StartPoint - CenterPoint, dirPoint);
+        double cross2 = Vector2.CrossProduct(EndPoint - CenterPoint, dirPoint);
 
         if (!(cross1 >= 0) || !(cross2 < 0))
         {
-            this.offset *= -1;
+            Offset *= -1;
         }
 
-        double startAngle = this.offset >= 0 ? Vector2.Angle(this.center, this.start) : Vector2.Angle(this.center, this.end);
-        double midRot = startAngle + 0.5 * this.Measurement * MathHelper.DegToRad;
-        Vector2 midDim = Vector2.Polar(this.center, Math.Abs(this.offset), midRot);
-        this.defPoint = midDim;
+        double startAngle = Offset >= 0 ? Vector2.Angle(CenterPoint, StartPoint) : Vector2.Angle(CenterPoint, EndPoint);
+        double midRot = startAngle + 0.5 * Measurement * MathHelper.DegToRad;
+        Vector2 midDim = Vector2.Polar(CenterPoint, Math.Abs(Offset), midRot);
+        defPoint = midDim;
 
-        if (!this.TextPositionManuallySet)
+        if (!TextPositionManuallySet)
         {
             DimensionStyleOverride styleOverride;
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
-            this.textRefPoint = midDim + gap * Vector2.Normalize(midDim - this.center);
+            textRefPoint = midDim + gap * Vector2.Normalize(midDim - CenterPoint);
         }
     }
 
@@ -245,51 +227,51 @@ public class Angular3PointDimension :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal).Transpose();
 
-        Vector3 v = transOW * new Vector3(this.StartPoint.X, this.StartPoint.Y, this.Elevation);
+        Vector3 v = transOW * new Vector3(StartPoint.X, StartPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newStart = new Vector2(v.X, v.Y);
+        Vector2 newStart = new(v.X, v.Y);
         double newElevation = v.Z;
 
-        v = transOW * new Vector3(this.EndPoint.X, this.EndPoint.Y, this.Elevation);
+        v = transOW * new Vector3(EndPoint.X, EndPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newEnd = new Vector2(v.X, v.Y);
+        Vector2 newEnd = new(v.X, v.Y);
 
-        v = transOW * new Vector3(this.CenterPoint.X, this.CenterPoint.Y, this.Elevation);
+        v = transOW * new Vector3(CenterPoint.X, CenterPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        Vector2 newCenter = new Vector2(v.X, v.Y);
+        Vector2 newCenter = new(v.X, v.Y);
 
-        if (this.TextPositionManuallySet)
+        if (TextPositionManuallySet)
         {
-            v = transOW * new Vector3(this.textRefPoint.X, this.textRefPoint.Y, this.Elevation);
+            v = transOW * new Vector3(textRefPoint.X, textRefPoint.Y, Elevation);
             v = transformation * v + translation;
             v = transWO * v;
-            this.textRefPoint = new Vector2(v.X, v.Y);
+            textRefPoint = new Vector2(v.X, v.Y);
         }
 
-        v = transOW * new Vector3(this.defPoint.X, this.defPoint.Y, this.Elevation);
+        v = transOW * new Vector3(defPoint.X, defPoint.Y, Elevation);
         v = transformation * v + translation;
         v = transWO * v;
-        this.defPoint = new Vector2(v.X, v.Y);
+        defPoint = new Vector2(v.X, v.Y);
 
-        this.StartPoint = newStart;
-        this.EndPoint = newEnd;
-        this.CenterPoint = newCenter;
-        this.Elevation = newElevation;
-        this.Normal = newNormal;
+        StartPoint = newStart;
+        EndPoint = newEnd;
+        CenterPoint = newCenter;
+        Elevation = newElevation;
+        Normal = newNormal;
 
-        this.SetDimensionLinePosition(this.defPoint);
+        SetDimensionLinePosition(defPoint);
     }
 
     /// <summary>
@@ -298,40 +280,41 @@ public class Angular3PointDimension :
     protected override void CalculateReferencePoints()
     {
         DimensionStyleOverride styleOverride;
-        double startAngle = this.offset >= 0 ? Vector2.Angle(this.center, this.start) : Vector2.Angle(this.center, this.end);
-        double midRot = startAngle + 0.5 * this.Measurement * MathHelper.DegToRad;
-        Vector2 midDim = Vector2.Polar(this.center, Math.Abs(this.offset), midRot);
+        double startAngle = Offset >= 0 ? Vector2.Angle(CenterPoint, StartPoint) : Vector2.Angle(CenterPoint, EndPoint);
+        double midRot = startAngle + 0.5 * Measurement * MathHelper.DegToRad;
+        Vector2 midDim = Vector2.Polar(CenterPoint, Math.Abs(Offset), midRot);
 
-        this.defPoint = midDim;
+        defPoint = midDim;
 
-        if (this.TextPositionManuallySet)
+        if (TextPositionManuallySet)
         {
-            DimensionStyleFitTextMove moveText = this.Style.FitTextMove;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
+            DimensionStyleFitTextMove moveText = Style.FitTextMove;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
             {
                 moveText = (DimensionStyleFitTextMove)styleOverride.Value;
             }
 
             if (moveText == DimensionStyleFitTextMove.BesideDimLine)
             {
-                this.SetDimensionLinePosition(this.textRefPoint);
+                SetDimensionLinePosition(textRefPoint);
             }
         }
         else
         {
-            double textGap = this.Style.TextOffset;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            double textGap = Style.TextOffset;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }
-            double scale = this.Style.DimScaleOverall;
-            if (this.StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+
+            double scale = Style.DimScaleOverall;
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
             {
                 scale = (double)styleOverride.Value;
             }
 
             double gap = textGap * scale;
-            this.textRefPoint = midDim + gap * Vector2.Normalize(midDim - this.center);
+            textRefPoint = midDim + gap * Vector2.Normalize(midDim - CenterPoint);
         }
     }
 
@@ -351,42 +334,42 @@ public class Angular3PointDimension :
     /// <returns>A new Angular3PointDimension that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Angular3PointDimension entity = new Angular3PointDimension
+        Angular3PointDimension entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Dimension properties
-            Style = (DimensionStyle)this.Style.Clone(),
-            DefinitionPoint = this.DefinitionPoint,
-            TextReferencePoint = this.TextReferencePoint,
-            TextPositionManuallySet = this.TextPositionManuallySet,
-            TextRotation = this.TextRotation,
-            AttachmentPoint = this.AttachmentPoint,
-            LineSpacingStyle = this.LineSpacingStyle,
-            LineSpacingFactor = this.LineSpacingFactor,
-            UserText = this.UserText,
-            Elevation = this.Elevation,
+            Style = (DimensionStyle)Style.Clone(),
+            DefinitionPoint = DefinitionPoint,
+            TextReferencePoint = TextReferencePoint,
+            TextPositionManuallySet = TextPositionManuallySet,
+            TextRotation = TextRotation,
+            AttachmentPoint = AttachmentPoint,
+            LineSpacingStyle = LineSpacingStyle,
+            LineSpacingFactor = LineSpacingFactor,
+            UserText = UserText,
+            Elevation = Elevation,
             //Angular3PointDimension properties
-            CenterPoint = this.center,
-            StartPoint = this.start,
-            EndPoint = this.end,
-            Offset = this.offset
+            CenterPoint = CenterPoint,
+            StartPoint = StartPoint,
+            EndPoint = EndPoint,
+            Offset = Offset
         };
 
-        foreach (DimensionStyleOverride styleOverride in this.StyleOverrides.Values)
+        foreach (DimensionStyleOverride styleOverride in StyleOverrides.Values)
         {
             object copy = styleOverride.Value is ICloneable value ? value.Clone() : styleOverride.Value;
             entity.StyleOverrides.Add(new DimensionStyleOverride(styleOverride.Type, copy));
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

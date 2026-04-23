@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -31,22 +33,17 @@ namespace netDxf.Objects;
 public class GroupEntityChangeEventArgs :
     EventArgs
 {
-    private readonly EntityObject item;
-
     /// <summary>
     /// Initializes a new instance of <c>BlockEntityChangeEventArgs</c>.
     /// </summary>
     /// <param name="item">The entity that is being added or removed from the block.</param>
     public GroupEntityChangeEventArgs(EntityObject item)
     {
-        this.item = item;
+        Item = item;
     }
 
     /// <summary>
     /// Gets the entity that is being added or removed.
     /// </summary>
-    public EntityObject Item
-    {
-        get { return this.item; }
-    }
+    public EntityObject Item { get; }
 }

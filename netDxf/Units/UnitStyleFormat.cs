@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -34,48 +36,32 @@ public class UnitStyleFormat
 {
     private short linearDecimalPlaces;
     private short angularDecimalPlaces;
-    private string decimalSeparator;
-    private string feetInchesSeparator;
-    private string degreesSymbol;
-    private string minutesSymbol;
-    private string secondsSymbol;
-    private string radiansSymbol;
-    private string gradiansSymbol;
-    private string feetSymbol;
-    private string inchesSymbol;
     private double fractionHeightScale;
-    private FractionFormatType fractionType;
-    private bool suppressLinearLeadingZeros;
-    private bool suppressLinearTrailingZeros;
-    private bool suppressAngularLeadingZeros;
-    private bool suppressAngularTrailingZeros;
-    private bool suppressZeroFeet;
-    private bool suppressZeroInches;
 
     /// <summary>
     /// Initializes a new instance of the <c>UnitStyleFormat</c> class.
     /// </summary>
     public UnitStyleFormat()
     {
-        this.linearDecimalPlaces = 2;
-        this.angularDecimalPlaces = 0;
-        this.decimalSeparator = ".";
-        this.feetInchesSeparator = "-";
-        this.degreesSymbol = "°";
-        this.minutesSymbol = "\'";
-        this.secondsSymbol = "\"";
-        this.radiansSymbol = "r";
-        this.gradiansSymbol = "g";
-        this.feetSymbol = "\'";
-        this.inchesSymbol = "\"";
-        this.fractionHeightScale = 1.0;
-        this.fractionType = FractionFormatType.Horizontal;
-        this.suppressLinearLeadingZeros = false;
-        this.suppressLinearTrailingZeros = false;
-        this.suppressAngularLeadingZeros = false;
-        this.suppressAngularTrailingZeros = false;
-        this.suppressZeroFeet = true;
-        this.suppressZeroInches = true;
+        linearDecimalPlaces = 2;
+        angularDecimalPlaces = 0;
+        DecimalSeparator = ".";
+        FeetInchesSeparator = "-";
+        DegreesSymbol = "°";
+        MinutesSymbol = "\'";
+        SecondsSymbol = "\"";
+        RadiansSymbol = "r";
+        GradiansSymbol = "g";
+        FeetSymbol = "\'";
+        InchesSymbol = "\"";
+        fractionHeightScale = 1.0;
+        FractionType = FractionFormatType.Horizontal;
+        SuppressLinearLeadingZeros = false;
+        SuppressLinearTrailingZeros = false;
+        SuppressAngularLeadingZeros = false;
+        SuppressAngularTrailingZeros = false;
+        SuppressZeroFeet = true;
+        SuppressZeroInches = true;
     }
 
     /// <summary>
@@ -86,14 +72,16 @@ public class UnitStyleFormat
     /// </remarks>
     public short LinearDecimalPlaces
     {
-        get { return this.linearDecimalPlaces; }
+        get => linearDecimalPlaces;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The number of decimal places must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The number of decimal places must be equals or greater than zero.");
             }
-            this.linearDecimalPlaces = value;
+
+            linearDecimalPlaces = value;
         }
     }
 
@@ -102,111 +90,79 @@ public class UnitStyleFormat
     /// </summary>
     public short AngularDecimalPlaces
     {
-        get { return this.angularDecimalPlaces; }
+        get => angularDecimalPlaces;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The number of decimal places must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The number of decimal places must be equals or greater than zero.");
             }
-            this.angularDecimalPlaces = value;
+
+            angularDecimalPlaces = value;
         }
     }
 
     /// <summary>
     /// Gets or set the decimal separator.
     /// </summary>
-    public string DecimalSeparator
-    {
-        get { return this.decimalSeparator; }
-        set { this.decimalSeparator = value; }
-    }
+    public string DecimalSeparator { get; set; }
 
     /// <summary>
     /// Gets or sets the separator between feet and inches.
     /// </summary>
-    public string FeetInchesSeparator
-    {
-        get { return this.feetInchesSeparator; }
-        set { this.feetInchesSeparator = value; }
-    }
+    public string FeetInchesSeparator { get; set; }
 
     /// <summary>
     /// Gets or set the angle degrees symbol.
     /// </summary>
-    public string DegreesSymbol
-    {
-        get { return this.degreesSymbol; }
-        set { this.degreesSymbol = value; }
-    }
+    public string DegreesSymbol { get; set; }
 
     /// <summary>
     /// Gets or set the angle minutes symbol.
     /// </summary>
-    public string MinutesSymbol
-    {
-        get { return this.minutesSymbol; }
-        set { this.minutesSymbol = value; }
-    }
+    public string MinutesSymbol { get; set; }
 
     /// <summary>
     /// Gets or set the angle seconds symbol.
     /// </summary>
-    public string SecondsSymbol
-    {
-        get { return this.secondsSymbol; }
-        set { this.secondsSymbol = value; }
-    }
+    public string SecondsSymbol { get; set; }
 
     /// <summary>
     /// Gets or set the angle radians symbol.
     /// </summary>
-    public string RadiansSymbol
-    {
-        get { return this.radiansSymbol; }
-        set { this.radiansSymbol = value; }
-    }
+    public string RadiansSymbol { get; set; }
 
     /// <summary>
     /// Gets or set the angle gradians symbol.
     /// </summary>
-    public string GradiansSymbol
-    {
-        get { return this.gradiansSymbol; }
-        set { this.gradiansSymbol = value; }
-    }
+    public string GradiansSymbol { get; set; }
 
     /// <summary>
     /// Gets or set the feet symbol.
     /// </summary>
-    public string FeetSymbol
-    {
-        get { return this.feetSymbol; }
-        set { this.feetSymbol = value; }
-    }
+    public string FeetSymbol { get; set; }
 
     /// <summary>
     /// Gets or set the inches symbol.
     /// </summary>
-    public string InchesSymbol
-    {
-        get { return this.inchesSymbol; }
-        set { this.inchesSymbol = value; }
-    }
+    public string InchesSymbol { get; set; }
 
     /// <summary>
     /// Gets or sets the scale of fractions relative to dimension text height.
     /// </summary>
     public double FractionHeightScale
     {
-        get { return this.fractionHeightScale; }
+        get => fractionHeightScale;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The fraction height scale must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The fraction height scale must be greater than zero.");
             }
-            this.fractionHeightScale = value;
+
+            fractionHeightScale = value;
         }
     }
 
@@ -218,63 +174,35 @@ public class UnitStyleFormat
     /// Diagonal stacking<br/>
     /// Not stacked (for example, 1/2)
     /// </remarks>
-    public FractionFormatType FractionType
-    {
-        get { return this.fractionType; }
-        set { this.fractionType = value; }
-    }
+    public FractionFormatType FractionType { get; set; }
 
     /// <summary>
     /// Suppresses leading zeros in linear decimal dimensions (for example, 0.5000 becomes .5000).
     /// </summary>
-    public bool SuppressLinearLeadingZeros
-    {
-        get { return this.suppressLinearLeadingZeros; }
-        set { this.suppressLinearLeadingZeros = value; }
-    }
+    public bool SuppressLinearLeadingZeros { get; set; }
 
     /// <summary>
     /// Suppresses trailing zeros in linear decimal dimensions (for example, 12.5000 becomes 12.5).
     /// </summary>
-    public bool SuppressLinearTrailingZeros
-    {
-        get { return this.suppressLinearTrailingZeros; }
-        set { this.suppressLinearTrailingZeros = value; }
-    }
+    public bool SuppressLinearTrailingZeros { get; set; }
 
     /// <summary>
     /// Suppresses leading zeros in angular decimal dimensions (for example, 0.5000 becomes .5000).
     /// </summary>
-    public bool SuppressAngularLeadingZeros
-    {
-        get { return this.suppressAngularLeadingZeros; }
-        set { this.suppressAngularLeadingZeros = value; }
-    }
+    public bool SuppressAngularLeadingZeros { get; set; }
 
     /// <summary>
     /// Suppresses trailing zeros in angular decimal dimensions (for example, 12.5000 becomes 12.5).
     /// </summary>
-    public bool SuppressAngularTrailingZeros
-    {
-        get { return this.suppressAngularTrailingZeros; }
-        set { this.suppressAngularTrailingZeros = value; }
-    }
+    public bool SuppressAngularTrailingZeros { get; set; }
 
     /// <summary>
     /// Suppresses zero feet in architectural dimensions.
     /// </summary>
-    public bool SuppressZeroFeet
-    {
-        get { return this.suppressZeroFeet; }
-        set { this.suppressZeroFeet = value; }
-    }
+    public bool SuppressZeroFeet { get; set; }
 
     /// <summary>
     /// Suppresses zero inches in architectural dimensions.
     /// </summary>
-    public bool SuppressZeroInches
-    {
-        get { return this.suppressZeroInches; }
-        set { this.suppressZeroInches = value; }
-    }
+    public bool SuppressZeroInches { get; set; }
 }

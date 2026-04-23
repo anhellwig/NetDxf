@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -68,7 +70,7 @@ public class HatchBoundaryPath :
 
         protected Edge(EdgeType type)
         {
-            this.Type = type;
+            Type = type;
         }
 
         /// <summary>
@@ -125,25 +127,26 @@ public class HatchBoundaryPath :
 
             if (entity.Type == EntityType.Polyline2D)
             {
-                Entities.Polyline2D poly = (Entities.Polyline2D)entity;
-                this.IsClosed = poly.IsClosed;
-                this.Vertexes = new Vector3[poly.Vertexes.Count];
+                Polyline2D poly = (Polyline2D)entity;
+                IsClosed = poly.IsClosed;
+                Vertexes = new Vector3[poly.Vertexes.Count];
                 for (int i = 0; i < poly.Vertexes.Count; i++)
                 {
-                    this.Vertexes[i] = new Vector3(poly.Vertexes[i].Position.X, poly.Vertexes[i].Position.Y, poly.Vertexes[i].Bulge);
+                    Vertexes[i] = new Vector3(poly.Vertexes[i].Position.X, poly.Vertexes[i].Position.Y,
+                        poly.Vertexes[i].Bulge);
                 }
             }
             else if (entity.Type == EntityType.Polyline3D)
             {
                 Matrix3 trans = MathHelper.ArbitraryAxis(entity.Normal).Transpose();
 
-                Entities.Polyline3D poly = (Entities.Polyline3D)entity;
-                this.IsClosed = poly.IsClosed;
-                this.Vertexes = new Vector3[poly.Vertexes.Count];
+                Polyline3D poly = (Polyline3D)entity;
+                IsClosed = poly.IsClosed;
+                Vertexes = new Vector3[poly.Vertexes.Count];
                 for (int i = 0; i < poly.Vertexes.Count; i++)
                 {
                     Vector3 point = trans * poly.Vertexes[i];
-                    this.Vertexes[i] = new Vector3(point.X, point.Y, 0.0);
+                    Vertexes[i] = new Vector3(point.X, point.Y, 0.0);
                 }
             }
             else
@@ -154,37 +157,37 @@ public class HatchBoundaryPath :
         /// Decompose the actual polyline in its internal entities, <see cref="HatchBoundaryPath.Line">lines</see> and <see cref="HatchBoundaryPath.Arc">arcs</see>.
         /// </summary>
         /// <returns>A list of <see cref="HatchBoundaryPath.Line">lines</see> and <see cref="HatchBoundaryPath.Arc">arcs</see> that made up the polyline.</returns>
-        public List<HatchBoundaryPath.Edge> Explode()
+        public List<Edge> Explode()
         {
-            List<HatchBoundaryPath.Edge> edges = new List<HatchBoundaryPath.Edge>();
+            List<Edge> edges = [];
 
             int index = 0;
-            foreach (Vector3 vertex in this.Vertexes)
+            foreach (Vector3 vertex in Vertexes)
             {
                 double bulge = vertex.Z;
                 Vector2 p1;
                 Vector2 p2;
 
-                if (index == this.Vertexes.Length - 1)
+                if (index == Vertexes.Length - 1)
                 {
-                    if (!this.IsClosed)
+                    if (!IsClosed)
                     {
                         break;
                     }
 
                     p1 = new Vector2(vertex.X, vertex.Y);
-                    p2 = new Vector2(this.Vertexes[0].X, this.Vertexes[0].Y);
+                    p2 = new Vector2(Vertexes[0].X, Vertexes[0].Y);
                 }
                 else
                 {
                     p1 = new Vector2(vertex.X, vertex.Y);
-                    p2 = new Vector2(this.Vertexes[index + 1].X, this.Vertexes[index + 1].Y);
+                    p2 = new Vector2(Vertexes[index + 1].X, Vertexes[index + 1].Y);
                 }
 
                 if (MathHelper.IsZero(bulge))
                 {
                     // the polyline edge is a line
-                    HatchBoundaryPath.Line line = new Line
+                    Line line = new()
                     {
                         Start = p1,
                         End = p2
@@ -204,7 +207,7 @@ public class HatchBoundaryPath :
                     if (MathHelper.IsZero(radius))
                     {
                         // the polyline edge is a line
-                        HatchBoundaryPath.Line line = new Line
+                        Line line = new()
                         {
                             Start = p1,
                             End = p2
@@ -213,7 +216,7 @@ public class HatchBoundaryPath :
                     }
                     else
                     {
-                        HatchBoundaryPath.Arc arc = new HatchBoundaryPath.Arc
+                        Arc arc = new()
                         {
                             Center = center,
                             Radius = radius,
@@ -226,6 +229,7 @@ public class HatchBoundaryPath :
 
                 index++;
             }
+
             return edges;
         }
 
@@ -244,12 +248,13 @@ public class HatchBoundaryPath :
         /// <returns>An <see cref="EntityObject">entity</see> equivalent to the actual edge.</returns>
         public override EntityObject ConvertTo()
         {
-            List<Polyline2DVertex> points = new List<Polyline2DVertex>(this.Vertexes.Length);
-            foreach (Vector3 point in this.Vertexes)
+            List<Polyline2DVertex> points = new(Vertexes.Length);
+            foreach (Vector3 point in Vertexes)
             {
                 points.Add(new Polyline2DVertex(point.X, point.Y, point.Z));
             }
-            return new Entities.Polyline2D(points, this.IsClosed);
+
+            return new Polyline2D(points, IsClosed);
         }
 
         /// <summary>
@@ -258,15 +263,16 @@ public class HatchBoundaryPath :
         /// <returns>A copy of the actual edge.</returns>
         public override object Clone()
         {
-            Polyline copy = new Polyline
+            Polyline copy = new()
             {
-                Vertexes = new Vector3[this.Vertexes.Length]
+                Vertexes = new Vector3[Vertexes.Length]
             };
 
-            for (int i = 0; i < this.Vertexes.Length; i++)
+            for (int i = 0; i < Vertexes.Length; i++)
             {
-                copy.Vertexes[i] = this.Vertexes[i];
+                copy.Vertexes[i] = Vertexes[i];
             }
+
             return copy;
         }
     }
@@ -313,9 +319,9 @@ public class HatchBoundaryPath :
             Matrix3 trans = MathHelper.ArbitraryAxis(entity.Normal).Transpose();
 
             point = trans * line.StartPoint;
-            this.Start = new Vector2(point.X, point.Y);
+            Start = new Vector2(point.X, point.Y);
             point = trans * line.EndPoint;
-            this.End = new Vector2(point.X, point.Y);
+            End = new Vector2(point.X, point.Y);
         }
 
         /// <summary>
@@ -334,7 +340,7 @@ public class HatchBoundaryPath :
         /// <returns>An <see cref="EntityObject">entity</see> equivalent to the actual edge.</returns>
         public override EntityObject ConvertTo()
         {
-            return new Entities.Line(this.Start, this.End);
+            return new Entities.Line(Start, End);
         }
 
         /// <summary>
@@ -343,10 +349,10 @@ public class HatchBoundaryPath :
         /// <returns>A copy of the actual edge.</returns>
         public override object Clone()
         {
-            Line copy = new Line
+            Line copy = new()
             {
-                Start = this.Start,
-                End = this.End
+                Start = Start,
+                End = End
             };
 
             return copy;
@@ -408,20 +414,20 @@ public class HatchBoundaryPath :
                 case EntityType.Arc:
                     Entities.Arc arc = (Entities.Arc)entity;
                     point = trans * arc.Center;
-                    this.Center = new Vector2(point.X, point.Y);
-                    this.Radius = arc.Radius;
-                    this.StartAngle = arc.StartAngle;
-                    this.EndAngle = arc.EndAngle;
-                    this.IsCounterclockwise = true;
+                    Center = new Vector2(point.X, point.Y);
+                    Radius = arc.Radius;
+                    StartAngle = arc.StartAngle;
+                    EndAngle = arc.EndAngle;
+                    IsCounterclockwise = true;
                     break;
                 case EntityType.Circle:
-                    Entities.Circle circle = (Circle)entity;
+                    Circle circle = (Circle)entity;
                     point = trans * circle.Center;
-                    this.Center = new Vector2(point.X, point.Y);
-                    this.Radius = circle.Radius;
-                    this.StartAngle = 0.0;
-                    this.EndAngle = 360.0;
-                    this.IsCounterclockwise = true;
+                    Center = new Vector2(point.X, point.Y);
+                    Radius = circle.Radius;
+                    StartAngle = 0.0;
+                    EndAngle = 360.0;
+                    IsCounterclockwise = true;
                     break;
                 default:
                     throw new ArgumentException("The entity is not a Circle or an Arc", nameof(entity));
@@ -443,17 +449,17 @@ public class HatchBoundaryPath :
         /// <returns>An <see cref="EntityObject">entity</see> equivalent to the actual edge.</returns>
         public override EntityObject ConvertTo()
         {
-            if (MathHelper.IsEqual(MathHelper.NormalizeAngle(this.StartAngle), MathHelper.NormalizeAngle(this.EndAngle)))
+            if (MathHelper.IsEqual(MathHelper.NormalizeAngle(StartAngle), MathHelper.NormalizeAngle(EndAngle)))
             {
-                return new Entities.Circle(this.Center, this.Radius);
+                return new Circle(Center, Radius);
             }
 
-            if (this.IsCounterclockwise)
+            if (IsCounterclockwise)
             {
-                return new Entities.Arc(this.Center, this.Radius, this.StartAngle, this.EndAngle);
+                return new Entities.Arc(Center, Radius, StartAngle, EndAngle);
             }
 
-            return new Entities.Arc(this.Center, this.Radius, 360 - this.EndAngle, 360 - this.StartAngle);
+            return new Entities.Arc(Center, Radius, 360 - EndAngle, 360 - StartAngle);
         }
 
         /// <summary>
@@ -462,13 +468,13 @@ public class HatchBoundaryPath :
         /// <returns>A copy of the actual edge.</returns>
         public override object Clone()
         {
-            Arc copy = new Arc
+            Arc copy = new()
             {
-                Center = this.Center,
-                Radius = this.Radius,
-                StartAngle = this.StartAngle,
-                EndAngle = this.EndAngle,
-                IsCounterclockwise = this.IsCounterclockwise
+                Center = Center,
+                Radius = Radius,
+                StartAngle = StartAngle,
+                EndAngle = EndAngle,
+                IsCounterclockwise = IsCounterclockwise
             };
 
             return copy;
@@ -536,23 +542,24 @@ public class HatchBoundaryPath :
             Matrix3 trans = MathHelper.ArbitraryAxis(entity.Normal).Transpose();
 
             Vector3 point = trans * ellipse.Center;
-            this.Center = new Vector2(point.X, point.Y);
+            Center = new Vector2(point.X, point.Y);
 
             double sine = 0.5 * ellipse.MajorAxis * Math.Sin(ellipse.Rotation * MathHelper.DegToRad);
             double cosine = 0.5 * ellipse.MajorAxis * Math.Cos(ellipse.Rotation * MathHelper.DegToRad);
-            this.EndMajorAxis = new Vector2(cosine, sine);
-            this.MinorRatio = ellipse.MinorAxis / ellipse.MajorAxis;
+            EndMajorAxis = new Vector2(cosine, sine);
+            MinorRatio = ellipse.MinorAxis / ellipse.MajorAxis;
             if (ellipse.IsFullEllipse)
             {
-                this.StartAngle = 0.0;
-                this.EndAngle = 360.0;
+                StartAngle = 0.0;
+                EndAngle = 360.0;
             }
             else
             {
-                this.StartAngle = ellipse.StartAngle;
-                this.EndAngle = ellipse.EndAngle;
+                StartAngle = ellipse.StartAngle;
+                EndAngle = ellipse.EndAngle;
             }
-            this.IsCounterclockwise = true;
+
+            IsCounterclockwise = true;
         }
 
         /// <summary>
@@ -570,19 +577,19 @@ public class HatchBoundaryPath :
         /// <returns>An <see cref="EntityObject">entity</see> equivalent to the actual edge.</returns>
         public override EntityObject ConvertTo()
         {
-            Vector3 center = new Vector3(this.Center.X, this.Center.Y, 0.0);
-            Vector3 axisPoint = new Vector3(this.EndMajorAxis.X, this.EndMajorAxis.Y, 0.0);
+            Vector3 center = new(Center.X, Center.Y, 0.0);
+            Vector3 axisPoint = new(EndMajorAxis.X, EndMajorAxis.Y, 0.0);
             Vector3 ocsAxisPoint = MathHelper.Transform(axisPoint,
                 Vector3.UnitZ,
                 CoordinateSystem.World,
                 CoordinateSystem.Object);
             double rotation = Vector2.Angle(new Vector2(ocsAxisPoint.X, ocsAxisPoint.Y)) * MathHelper.RadToDeg;
             double majorAxis = 2 * axisPoint.Modulus();
-            return new Entities.Ellipse(center, majorAxis, majorAxis * this.MinorRatio)
+            return new Entities.Ellipse(center, majorAxis, majorAxis * MinorRatio)
             {
                 Rotation = rotation,
-                StartAngle = this.IsCounterclockwise ? this.StartAngle : 360 - this.EndAngle,
-                EndAngle = this.IsCounterclockwise ? this.EndAngle : 360 - this.StartAngle,
+                StartAngle = IsCounterclockwise ? StartAngle : 360 - EndAngle,
+                EndAngle = IsCounterclockwise ? EndAngle : 360 - StartAngle,
             };
         }
 
@@ -592,14 +599,14 @@ public class HatchBoundaryPath :
         /// <returns>A copy of the actual edge.</returns>
         public override object Clone()
         {
-            Ellipse copy = new Ellipse
+            Ellipse copy = new()
             {
-                Center = this.Center,
-                EndMajorAxis = this.EndMajorAxis,
-                MinorRatio = this.MinorRatio,
-                StartAngle = this.StartAngle,
-                EndAngle = this.EndAngle,
-                IsCounterclockwise = this.IsCounterclockwise
+                Center = Center,
+                EndMajorAxis = EndMajorAxis,
+                MinorRatio = MinorRatio,
+                StartAngle = StartAngle,
+                EndAngle = EndAngle,
+                IsCounterclockwise = IsCounterclockwise
             };
 
             return copy;
@@ -666,27 +673,28 @@ public class HatchBoundaryPath :
                 throw new ArgumentException("The entity is not an Spline", nameof(entity));
             }
 
-            this.Degree = spline.Degree;
-            this.IsRational = true;
-            this.IsPeriodic = spline.IsClosedPeriodic;
+            Degree = spline.Degree;
+            IsRational = true;
+            IsPeriodic = spline.IsClosedPeriodic;
             if (spline.ControlPoints.Length == 0)
             {
-                throw new ArgumentException("The HatchBoundaryPath spline edge requires a spline entity with control points.", nameof(entity));
+                throw new ArgumentException(
+                    "The HatchBoundaryPath spline edge requires a spline entity with control points.", nameof(entity));
             }
 
             Matrix3 trans = MathHelper.ArbitraryAxis(entity.Normal).Transpose();
 
-            this.ControlPoints = new Vector3[spline.ControlPoints.Length];
+            ControlPoints = new Vector3[spline.ControlPoints.Length];
             for (int i = 0; i < spline.ControlPoints.Length; i++)
             {
                 Vector3 point = trans * spline.ControlPoints[i];
-                this.ControlPoints[i] = new Vector3(point.X, point.Y, spline.Weights[i]);
+                ControlPoints[i] = new Vector3(point.X, point.Y, spline.Weights[i]);
             }
 
-            this.Knots = new double[spline.Knots.Length];
+            Knots = new double[spline.Knots.Length];
             for (int i = 0; i < spline.Knots.Length; i++)
             {
-                this.Knots[i] = spline.Knots[i];
+                Knots[i] = spline.Knots[i];
             }
         }
 
@@ -705,16 +713,17 @@ public class HatchBoundaryPath :
         /// <returns>An <see cref="EntityObject">entity</see> equivalent to the actual edge.</returns>
         public override EntityObject ConvertTo()
         {
-            List<Vector3> ctrl = new List<Vector3>();
-            List<double> weights = new List<double>();
-            List<double> knots = new List<double>(this.Knots);
+            List<Vector3> ctrl = [];
+            List<double> weights = [];
+            List<double> knots = new(Knots);
 
-            foreach (Vector3 point in this.ControlPoints)
+            foreach (Vector3 point in ControlPoints)
             {
                 ctrl.Add(new Vector3(point.X, point.Y, 0.0));
                 weights.Add(point.Z);
             }
-            return new Entities.Spline(ctrl, weights, knots, this.Degree, this.IsPeriodic);
+
+            return new Entities.Spline(ctrl, weights, knots, Degree, IsPeriodic);
         }
 
         /// <summary>
@@ -723,29 +732,30 @@ public class HatchBoundaryPath :
         /// <returns>A copy of the actual edge.</returns>
         public override object Clone()
         {
-            Spline copy = new Spline
+            Spline copy = new()
             {
-                Degree = this.Degree,
-                IsRational = this.IsRational,
-                IsPeriodic = this.IsPeriodic,
-                Knots = new double[this.Knots.Length],
-                ControlPoints = new Vector3[this.ControlPoints.Length],
+                Degree = Degree,
+                IsRational = IsRational,
+                IsPeriodic = IsPeriodic,
+                Knots = new double[Knots.Length],
+                ControlPoints = new Vector3[ControlPoints.Length],
             };
-            for (int i = 0; i < this.Knots.Length; i++)
+            for (int i = 0; i < Knots.Length; i++)
             {
-                copy.Knots[i] = this.Knots[i];
+                copy.Knots[i] = Knots[i];
             }
-            for (int i = 0; i < this.ControlPoints.Length; i++)
+
+            for (int i = 0; i < ControlPoints.Length; i++)
             {
-                copy.ControlPoints[i] = this.ControlPoints[i];
+                copy.ControlPoints[i] = ControlPoints[i];
             }
+
             return copy;
         }
     }
 
     private readonly List<EntityObject> entities;
     private readonly List<Edge> edges;
-    private HatchBoundaryPathTypeFlags pathType;
 
     /// <summary>
     /// Initializes a new instance of the <c>HatchBoundaryPath</c> class.
@@ -757,10 +767,11 @@ public class HatchBoundaryPath :
         {
             throw new ArgumentNullException(nameof(edges));
         }
-        this.edges = new List<Edge>();
-        this.pathType = HatchBoundaryPathTypeFlags.Derived | HatchBoundaryPathTypeFlags.External;
-        this.entities = new List<EntityObject>(edges);
-        this.Update();
+
+        this.edges = [];
+        PathType = HatchBoundaryPathTypeFlags.Derived | HatchBoundaryPathTypeFlags.External;
+        entities = new List<EntityObject>(edges);
+        Update();
     }
 
     /// <summary>
@@ -773,14 +784,15 @@ public class HatchBoundaryPath :
         {
             throw new ArgumentNullException(nameof(edges));
         }
-        this.pathType = HatchBoundaryPathTypeFlags.Derived | HatchBoundaryPathTypeFlags.External;
-        this.entities = new List<EntityObject>();
-        this.edges = new List<Edge>();
+
+        PathType = HatchBoundaryPathTypeFlags.Derived | HatchBoundaryPathTypeFlags.External;
+        entities = [];
+        this.edges = [];
         foreach (Edge edge in edges)
         {
             if (edges.Count() == 1 && edge.Type == EdgeType.Polyline)
             {
-                this.pathType |= HatchBoundaryPathTypeFlags.Polyline;
+                PathType |= HatchBoundaryPathTypeFlags.Polyline;
                 this.edges.Add(edge);
             }
             else
@@ -788,7 +800,7 @@ public class HatchBoundaryPath :
                 if (edge.Type == EdgeType.Polyline)
                 {
                     // Only a single polyline edge can be part of a HatchBoundaryPath. The polyline will be automatically exploded.
-                    HatchBoundaryPath.Polyline polyline = (HatchBoundaryPath.Polyline)edge;
+                    Polyline polyline = (Polyline)edge;
                     this.edges.AddRange(polyline.Explode());
                 }
                 else
@@ -802,46 +814,36 @@ public class HatchBoundaryPath :
     /// <summary>
     /// Gets the list of edges that makes a loop for the hatch boundary path.
     /// </summary>
-    public IReadOnlyList<Edge> Edges
-    {
-        get { return this.edges; }
-    }
+    public IReadOnlyList<Edge> Edges => edges;
 
     /// <summary>
     /// Gets the boundary path type flag.
     /// </summary>
-    public HatchBoundaryPathTypeFlags PathType
-    {
-        get { return this.pathType; }
-        internal set { this.pathType = value; }
-    }
+    public HatchBoundaryPathTypeFlags PathType { get; internal set; }
 
     /// <summary>
     /// Gets the list of entities that makes the boundary.
     /// </summary>
     /// <remarks>If the boundary path belongs to a non-associative hatch this list will contain zero entities.</remarks>
-    public IReadOnlyList<EntityObject> Entities
-    {
-        get { return this.entities; }
-    }
+    public IReadOnlyList<EntityObject> Entities => entities;
 
     internal void AddContour(EntityObject entity)
     {
-        this.entities.Add(entity);
+        entities.Add(entity);
     }
 
     internal void ClearContour()
     {
-        this.entities.Clear();
+        entities.Clear();
     }
 
     internal bool RemoveContour(EntityObject entity)
     {
-        return this.entities.Remove(entity);
+        return entities.Remove(entity);
     }
 
     /// <summary>
-    /// Updates the internal HatchBoundaryPath data. 
+    /// Updates the internal HatchBoundaryPath data.
     /// </summary>
     /// <remarks>
     /// It is necessary to manually call this method when changes to the boundary entities are made. This is only applicable to associative hatches,
@@ -849,7 +851,7 @@ public class HatchBoundaryPath :
     /// </remarks>
     public void Update()
     {
-        this.SetInternalInfo(this.entities, true);
+        SetInternalInfo(entities, true);
     }
 
     private void SetInternalInfo(IEnumerable<EntityObject> contour, bool clearEdges)
@@ -857,14 +859,15 @@ public class HatchBoundaryPath :
         bool containsPolyline = false;
         if (clearEdges)
         {
-            this.edges.Clear();
+            edges.Clear();
         }
 
         foreach (EntityObject entity in contour)
         {
             if (containsPolyline)
             {
-                throw new ArgumentException("Closed polylines cannot be combined with other entities to make a hatch boundary path.");
+                throw new ArgumentException(
+                    "Closed polylines cannot be combined with other entities to make a hatch boundary path.");
             }
 
             // it seems that AutoCad does not have problems on creating loops that theoretically does not make sense,
@@ -873,52 +876,59 @@ public class HatchBoundaryPath :
             switch (entity.Type)
             {
                 case EntityType.Arc:
-                    this.edges.Add(Arc.ConvertFrom(entity));
+                    edges.Add(Arc.ConvertFrom(entity));
                     break;
                 case EntityType.Circle:
-                    this.edges.Add(Arc.ConvertFrom(entity));
+                    edges.Add(Arc.ConvertFrom(entity));
                     break;
                 case EntityType.Ellipse:
-                    this.edges.Add(Ellipse.ConvertFrom(entity));
+                    edges.Add(Ellipse.ConvertFrom(entity));
                     break;
                 case EntityType.Line:
-                    this.edges.Add(Line.ConvertFrom(entity));
+                    edges.Add(Line.ConvertFrom(entity));
                     break;
                 case EntityType.Polyline2D:
-                    Entities.Polyline2D lwpoly = (Entities.Polyline2D)entity;
+                    Polyline2D lwpoly = (Polyline2D)entity;
                     if (lwpoly.IsClosed)
                     {
-                        if (this.edges.Count != 0)
+                        if (edges.Count != 0)
                         {
-                            throw new ArgumentException("Closed polylines cannot be combined with other entities to make a hatch boundary path.");
+                            throw new ArgumentException(
+                                "Closed polylines cannot be combined with other entities to make a hatch boundary path.");
                         }
-                        this.edges.Add(Polyline.ConvertFrom(entity));
-                        this.pathType |= HatchBoundaryPathTypeFlags.Polyline;
+
+                        edges.Add(Polyline.ConvertFrom(entity));
+                        PathType |= HatchBoundaryPathTypeFlags.Polyline;
                         containsPolyline = true;
                     }
                     else
-                        this.SetInternalInfo(lwpoly.Explode(), false); // open polylines will always be exploded, only one polyline can be present in a path
+                        SetInternalInfo(lwpoly.Explode(), false); // open polylines will always be exploded, only one polyline can be present in a path
+
                     break;
                 case EntityType.Polyline3D:
-                    Entities.Polyline3D poly = (Entities.Polyline3D)entity;
+                    Polyline3D poly = (Polyline3D)entity;
                     if (poly.IsClosed)
                     {
-                        if (this.edges.Count != 0)
+                        if (edges.Count != 0)
                         {
-                            throw new ArgumentException("Closed polylines cannot be combined with other entities to make a hatch boundary path.");
+                            throw new ArgumentException(
+                                "Closed polylines cannot be combined with other entities to make a hatch boundary path.");
                         }
-                        this.edges.Add(Polyline.ConvertFrom(entity));
-                        this.pathType |= HatchBoundaryPathTypeFlags.Polyline;
+
+                        edges.Add(Polyline.ConvertFrom(entity));
+                        PathType |= HatchBoundaryPathTypeFlags.Polyline;
                         containsPolyline = true;
                     }
                     else
-                        this.SetInternalInfo(poly.Explode(), false); // open polylines will always be exploded, only one polyline can be present in a path
+                        SetInternalInfo(poly.Explode(), false); // open polylines will always be exploded, only one polyline can be present in a path
+
                     break;
                 case EntityType.Spline:
-                    this.edges.Add(Spline.ConvertFrom(entity));
+                    edges.Add(Spline.ConvertFrom(entity));
                     break;
                 default:
-                    throw new ArgumentException(string.Format("The entity type {0} cannot be part of a hatch boundary. Only Arc, Circle, Ellipse, Line, Polyline2D, Polyline3D, and Spline entities are allowed.", entity.Type));
+                    throw new ArgumentException(
+                        $"The entity type {entity.Type} cannot be part of a hatch boundary. Only Arc, Circle, Ellipse, Line, Polyline2D, Polyline3D, and Spline entities are allowed.");
             }
         }
     }
@@ -930,8 +940,8 @@ public class HatchBoundaryPath :
     /// <remarks>When cloning a HatchBoundaryPath, if it has entities that defines its contour, they will not be cloned.</remarks>
     public object Clone()
     {
-        List<Edge> copyEdges = new List<Edge>();
-        foreach (Edge edge in this.edges)
+        List<Edge> copyEdges = [];
+        foreach (Edge edge in edges)
         {
             copyEdges.Add((Edge)edge.Clone());
         }

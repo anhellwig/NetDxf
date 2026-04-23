@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -30,42 +32,27 @@ namespace netDxf.Objects;
 internal class DictionaryObject :
     DxfObject
 {
-    private readonly Dictionary<string, string> entries;
-    private bool isHardOwner;
-    private DictionaryCloningFlags cloning;
-
     public DictionaryObject(DxfObject owner)
         : base(DxfObjectCode.Dictionary)
     {
-        this.isHardOwner = true;
-        this.cloning = DictionaryCloningFlags.KeepExisting;
-        this.entries = new Dictionary<string, string>();
-        this.Owner = owner;
+        IsHardOwner = true;
+        Cloning = DictionaryCloningFlags.KeepExisting;
+        Entries = new Dictionary<string, string>();
+        Owner = owner;
     }
 
     /// <summary>
     /// Gets the entries dictionary (key: owner entry handle, value: name)
     /// </summary>
-    public Dictionary<string, string> Entries
-    {
-        get { return this.entries; }
-    }
+    public Dictionary<string, string> Entries { get; }
 
     /// <summary>
     /// Gets or sets if the dictionary object is hard owner.
     /// </summary>
-    public bool IsHardOwner
-    {
-        get { return this.isHardOwner; }
-        set { this.isHardOwner = value; }
-    }
+    public bool IsHardOwner { get; set; }
 
     /// <summary>
     /// Gets or sets the dictionary object cloning flags.
     /// </summary>
-    public DictionaryCloningFlags Cloning
-    {
-        get { return this.cloning; }
-        set { this.cloning = value; }
-    }
+    public DictionaryCloningFlags Cloning { get; set; }
 }

@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -83,13 +85,15 @@ public static class MathHelper
     /// </remarks>
     public static double Epsilon
     {
-        get { return epsilon; }
+        get => epsilon;
         set
         {
             if (value <= 0.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The epsilon value must be a positive number greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The epsilon value must be a positive number greater than zero.");
             }
+
             epsilon = value;
         }
     }
@@ -134,7 +138,7 @@ public static class MathHelper
     /// Checks if a number is close to one.
     /// </summary>
     /// <param name="number">Double precision number.</param>
-    /// <returns>True if its close to one or false in any other case.</returns>
+    /// <returns>True if it's close to one or false in any other case.</returns>
     public static bool IsOne(double number)
     {
         return IsOne(number, Epsilon);
@@ -145,7 +149,7 @@ public static class MathHelper
     /// </summary>
     /// <param name="number">Double precision number.</param>
     /// <param name="threshold">Tolerance.</param>
-    /// <returns>True if its close to one or false in any other case.</returns>
+    /// <returns>True if it's close to one or false in any other case.</returns>
     public static bool IsOne(double number, double threshold)
     {
         return IsZero(number - 1, threshold);
@@ -155,7 +159,7 @@ public static class MathHelper
     /// Checks if a number is close to zero.
     /// </summary>
     /// <param name="number">Double precision number.</param>
-    /// <returns>True if its close to one or false in any other case.</returns>
+    /// <returns>True if it's close to one or false in any other case.</returns>
     public static bool IsZero(double number)
     {
         return IsZero(number, Epsilon);
@@ -166,7 +170,7 @@ public static class MathHelper
     /// </summary>
     /// <param name="number">Double precision number.</param>
     /// <param name="threshold">Tolerance.</param>
-    /// <returns>True if its close to one or false in any other case.</returns>
+    /// <returns>True if it's close to one or false in any other case.</returns>
     public static bool IsZero(double number, double threshold)
     {
         return number >= -threshold && number <= threshold;
@@ -177,7 +181,7 @@ public static class MathHelper
     /// </summary>
     /// <param name="a">Double precision number.</param>
     /// <param name="b">Double precision number.</param>
-    /// <returns>True if its close to one or false in any other case.</returns>
+    /// <returns>True if it's close to one or false in any other case.</returns>
     public static bool IsEqual(double a, double b)
     {
         return IsEqual(a, b, Epsilon);
@@ -189,7 +193,7 @@ public static class MathHelper
     /// <param name="a">Double precision number.</param>
     /// <param name="b">Double precision number.</param>
     /// <param name="threshold">Tolerance.</param>
-    /// <returns>True if its close to one or false in any other case.</returns>
+    /// <returns>True if it's close to one or false in any other case.</returns>
     public static bool IsEqual(double a, double b, double threshold)
     {
         return IsZero(a - b, threshold);
@@ -213,15 +217,14 @@ public static class MathHelper
 
         double sin = Math.Sin(rotation);
         double cos = Math.Cos(rotation);
-        switch (from)
+        return from switch
         {
-            case CoordinateSystem.World when to == CoordinateSystem.Object:
-                return new Vector2(point.X * cos + point.Y * sin, -point.X * sin + point.Y * cos);
-            case CoordinateSystem.Object when to == CoordinateSystem.World:
-                return new Vector2(point.X * cos - point.Y * sin, point.X * sin + point.Y * cos);
-            default:
-                return point;
-        }
+            CoordinateSystem.World when to == CoordinateSystem.Object => new Vector2(point.X * cos + point.Y * sin,
+                -point.X * sin + point.Y * cos),
+            CoordinateSystem.Object when to == CoordinateSystem.World => new Vector2(point.X * cos - point.Y * sin,
+                point.X * sin + point.Y * cos),
+            _ => point
+        };
     }
 
     /// <summary>
@@ -232,7 +235,8 @@ public static class MathHelper
     /// <param name="from">Point coordinate system.</param>
     /// <param name="to">Coordinate system of the transformed point.</param>
     /// <returns>Transformed point list.</returns>
-    public static List<Vector2> Transform(IEnumerable<Vector2> points, double rotation, CoordinateSystem from, CoordinateSystem to)
+    public static List<Vector2> Transform(IEnumerable<Vector2> points, double rotation, CoordinateSystem from,
+        CoordinateSystem to)
     {
         if (points == null)
         {
@@ -242,7 +246,7 @@ public static class MathHelper
         // if the rotation is 0 no transformation is needed the transformation matrix is the identity
         if (IsZero(rotation))
         {
-            return new List<Vector2>(points);
+            return [..points];
         }
 
         double sin = Math.Sin(rotation);
@@ -252,25 +256,27 @@ public static class MathHelper
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
+            {
+                transPoints = [];
+                foreach (Vector2 p in points)
                 {
-                    transPoints = new List<Vector2>();
-                    foreach (Vector2 p in points)
-                    {
-                        transPoints.Add(new Vector2(p.X * cos + p.Y * sin, -p.X * sin + p.Y * cos));
-                    }
-                    return transPoints;
+                    transPoints.Add(new Vector2(p.X * cos + p.Y * sin, -p.X * sin + p.Y * cos));
                 }
+
+                return transPoints;
+            }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
+            {
+                transPoints = [];
+                foreach (Vector2 p in points)
                 {
-                    transPoints = new List<Vector2>();
-                    foreach (Vector2 p in points)
-                    {
-                        transPoints.Add(new Vector2(p.X * cos - p.Y * sin, p.X * sin + p.Y * cos));
-                    }
-                    return transPoints;
+                    transPoints.Add(new Vector2(p.X * cos - p.Y * sin, p.X * sin + p.Y * cos));
                 }
+
+                return transPoints;
+            }
             default:
-                return new List<Vector2>(points);
+                return [..points];
         }
     }
 
@@ -305,7 +311,8 @@ public static class MathHelper
     /// <param name="from">Points coordinate system.</param>
     /// <param name="to">Coordinate system of the transformed points.</param>
     /// <returns>Transformed point list.</returns>
-    public static List<Vector3> Transform(IEnumerable<Vector3> points, Vector3 zAxis, CoordinateSystem from, CoordinateSystem to)
+    public static List<Vector3> Transform(IEnumerable<Vector3> points, Vector3 zAxis, CoordinateSystem from,
+        CoordinateSystem to)
     {
         if (points == null)
         {
@@ -317,26 +324,28 @@ public static class MathHelper
         switch (from)
         {
             case CoordinateSystem.World when to == CoordinateSystem.Object:
+            {
+                transPoints = [];
+                trans = trans.Transpose();
+                foreach (Vector3 p in points)
                 {
-                    transPoints = new List<Vector3>();
-                    trans = trans.Transpose();
-                    foreach (Vector3 p in points)
-                    {
-                        transPoints.Add(trans * p);
-                    }
-                    return transPoints;
+                    transPoints.Add(trans * p);
                 }
+
+                return transPoints;
+            }
             case CoordinateSystem.Object when to == CoordinateSystem.World:
+            {
+                transPoints = [];
+                foreach (Vector3 p in points)
                 {
-                    transPoints = new List<Vector3>();
-                    foreach (Vector3 p in points)
-                    {
-                        transPoints.Add(trans * p);
-                    }
-                    return transPoints;
+                    transPoints.Add(trans * p);
                 }
+
+                return transPoints;
+            }
             default:
-                return new List<Vector3>(points);
+                return [..points];
         }
     }
 
@@ -367,12 +376,13 @@ public static class MathHelper
             throw new ArgumentNullException(nameof(points));
         }
 
-        List<Vector3> transPoints = new List<Vector3>();
+        List<Vector3> transPoints = [];
         Matrix3 trans = ArbitraryAxis(zAxis);
         foreach (Vector2 p in points)
         {
             transPoints.Add(trans * new Vector3(p.X, p.Y, elevation));
         }
+
         return transPoints;
     }
 
@@ -405,7 +415,7 @@ public static class MathHelper
             throw new ArgumentNullException(nameof(points));
         }
 
-        List<Vector2> transPoints = new List<Vector2>();
+        List<Vector2> transPoints = [];
         Matrix3 trans = ArbitraryAxis(zAxis).Transpose();
         elevation = 0.0;
         foreach (Vector3 point in points)
@@ -507,11 +517,13 @@ public static class MathHelper
         {
             return -1;
         }
+
         double dot = Vector3.DotProduct(dir, dir);
         if (t > dot)
         {
             return 1;
         }
+
         return 0;
     }
 
@@ -536,11 +548,13 @@ public static class MathHelper
         {
             return -1;
         }
+
         double dot = Vector2.DotProduct(dir, dir);
         if (t > dot)
         {
             return 1;
         }
+
         return 0;
     }
 
@@ -624,19 +638,22 @@ public static class MathHelper
     /// <param name="endPoint">Arc end point.</param>
     /// <param name="bulge">Arc bulge value.</param>
     /// <returns>A Tuple(center, radius, startAngle in degrees, endAngle in degrees) with the arc data.</returns>
-    public static Tuple<Vector2, double, double, double> ArcFromBulge(Vector2 startPoint, Vector2 endPoint, double bulge)
+    public static Tuple<Vector2, double, double, double> ArcFromBulge(Vector2 startPoint, Vector2 endPoint,
+        double bulge)
     {
         if (IsZero(bulge))
         {
-            throw new ArgumentOutOfRangeException(nameof(bulge), bulge, "The bulge value must be different than zero to make an arc.");
+            throw new ArgumentOutOfRangeException(nameof(bulge), bulge,
+                "The bulge value must be different than zero to make an arc.");
         }
+
         double theta = 4 * Math.Atan(Math.Abs(bulge));
         double dist = 0.5 * Vector2.Distance(startPoint, endPoint);
         double gamma = 0.5 * (Math.PI - theta);
         double phi = Vector2.Angle(startPoint, endPoint) + Math.Sign(bulge) * gamma;
 
         double radius = dist / Math.Sin(0.5 * theta);
-        Vector2 center = new Vector2(startPoint.X + radius * Math.Cos(phi), startPoint.Y + radius * Math.Sin(phi));
+        Vector2 center = new(startPoint.X + radius * Math.Cos(phi), startPoint.Y + radius * Math.Sin(phi));
         double startAngle;
         double endAngle;
         if (bulge > 0)
@@ -661,7 +678,8 @@ public static class MathHelper
     /// <param name="startAngle">Arc start angle in degrees.</param>
     /// <param name="endAngle">Arc end angle in degrees.</param>
     /// <returns>A Tuple(start point, end point, bulge value) for the specified arc data.</returns>
-    public static Tuple<Vector2, Vector2, double> ArcToBulge(Vector2 center, double radius, double startAngle, double endAngle)
+    public static Tuple<Vector2, Vector2, double> ArcToBulge(Vector2 center, double radius, double startAngle,
+        double endAngle)
     {
         if (radius <= 0.0)
         {

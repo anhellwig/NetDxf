@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 namespace netDxf.Entities;
@@ -33,54 +35,45 @@ public enum HatchGradientPatternType
     /// <summary>
     /// Linear.
     /// </summary>
-    [StringValue("LINEAR")]
-    Linear = 0,
+    [StringValue("LINEAR")] Linear = 0,
 
     /// <summary>
     /// Cylinder.
     /// </summary>
-    [StringValue("CYLINDER")]
-    Cylinder = 1,
+    [StringValue("CYLINDER")] Cylinder = 1,
 
     /// <summary>
     /// Inverse cylinder.
     /// </summary>
-    [StringValue("INVCYLINDER")]
-    InvCylinder = 2,
+    [StringValue("INVCYLINDER")] InvCylinder = 2,
 
     /// <summary>
     /// Spherical.
     /// </summary>
-    [StringValue("SPHERICAL")]
-    Spherical = 3,
+    [StringValue("SPHERICAL")] Spherical = 3,
 
     /// <summary>
     /// Inverse spherical.
     /// </summary>
-    [StringValue("INVSPHERICAL")]
-    InvSpherical = 4,
+    [StringValue("INVSPHERICAL")] InvSpherical = 4,
 
     /// <summary>
     /// Hemispherical.
     /// </summary>
-    [StringValue("HEMISPHERICAL")]
-    Hemispherical = 5,
+    [StringValue("HEMISPHERICAL")] Hemispherical = 5,
 
     /// <summary>
     /// Inverse hemispherical.
     /// </summary>
-    [StringValue("INVHEMISPHERICAL")]
-    InvHemispherical = 6,
+    [StringValue("INVHEMISPHERICAL")] InvHemispherical = 6,
 
     /// <summary>
     /// Curved.
     /// </summary>
-    [StringValue("CURVED")]
-    Curved = 7,
+    [StringValue("CURVED")] Curved = 7,
 
     /// <summary>
     /// Inverse curved.
     /// </summary>
-    [StringValue("INVCURVED")]
-    InvCurved = 8
+    [StringValue("INVCURVED")] InvCurved = 8
 }

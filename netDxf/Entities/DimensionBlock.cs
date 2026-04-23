@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -38,9 +40,10 @@ namespace netDxf.Entities;
 /// </summary>
 public static class DimensionBlock
 {
-    private static List<string> FormatDimensionText(double measure, DimensionType dimType, string userText, DimensionStyle style, Block owner)
+    private static List<string> FormatDimensionText(double measure, DimensionType dimType, string userText,
+        DimensionStyle style, Block owner)
     {
-        List<string> texts = new List<string>();
+        List<string> texts = [];
         if (userText == " ")
         {
             texts.Add(string.Empty);
@@ -49,7 +52,7 @@ public static class DimensionBlock
 
         string dimText = string.Empty;
 
-        UnitStyleFormat unitFormat = new UnitStyleFormat
+        UnitStyleFormat unitFormat = new()
         {
             LinearDecimalPlaces = style.LengthPrecision,
             AngularDecimalPlaces = style.AngularPrecision == -1 ? style.LengthPrecision : style.AngularPrecision,
@@ -64,26 +67,17 @@ public static class DimensionBlock
             SuppressZeroInches = style.SuppressZeroInches
         };
 
-        if (dimType == DimensionType.Angular || dimType == DimensionType.Angular3Point)
+        if (dimType is DimensionType.Angular or DimensionType.Angular3Point)
         {
-            switch (style.DimAngularUnits)
+            dimText = style.DimAngularUnits switch
             {
-                case AngleUnitType.DecimalDegrees:
-                    dimText = AngleUnitFormat.ToDecimal(measure, unitFormat);
-                    break;
-                case AngleUnitType.DegreesMinutesSeconds:
-                    dimText = AngleUnitFormat.ToDegreesMinutesSeconds(measure, unitFormat);
-                    break;
-                case AngleUnitType.Gradians:
-                    dimText = AngleUnitFormat.ToGradians(measure, unitFormat);
-                    break;
-                case AngleUnitType.Radians:
-                    dimText = AngleUnitFormat.ToRadians(measure, unitFormat);
-                    break;
-                case AngleUnitType.SurveyorUnits:
-                    dimText = AngleUnitFormat.ToDecimal(measure, unitFormat);
-                    break;
-            }
+                AngleUnitType.DecimalDegrees => AngleUnitFormat.ToDecimal(measure, unitFormat),
+                AngleUnitType.DegreesMinutesSeconds => AngleUnitFormat.ToDegreesMinutesSeconds(measure, unitFormat),
+                AngleUnitType.Gradians => AngleUnitFormat.ToGradians(measure, unitFormat),
+                AngleUnitType.Radians => AngleUnitFormat.ToRadians(measure, unitFormat),
+                AngleUnitType.SurveyorUnits => AngleUnitFormat.ToDecimal(measure, unitFormat),
+                _ => dimText
+            };
         }
         else
         {
@@ -128,8 +122,10 @@ public static class DimensionBlock
                     dimText = LinearUnitFormat.ToScientific(measure, unitFormat);
                     break;
                 case LinearUnitType.WindowsDesktop:
-                    unitFormat.LinearDecimalPlaces = (short)Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalDigits;
-                    unitFormat.DecimalSeparator = Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+                    unitFormat.LinearDecimalPlaces =
+                        (short)Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalDigits;
+                    unitFormat.DecimalSeparator =
+                        Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator;
                     dimText = LinearUnitFormat.ToDecimal(measure * style.DimScaleLinear, unitFormat);
                     break;
             }
@@ -146,7 +142,7 @@ public static class DimensionBlock
             prefix = string.IsNullOrEmpty(style.DimPrefix) ? "R" : style.DimPrefix;
         }
 
-        dimText = string.Format("{0}{1}{2}", prefix, dimText, style.DimSuffix);
+        dimText = $"{prefix}{dimText}{style.DimSuffix}";
 
         if (!string.IsNullOrEmpty(userText))
         {
@@ -234,7 +230,8 @@ public static class DimensionBlock
         };
     }
 
-    private static Arc DimensionArc(Vector2 center, Vector2 start, Vector2 end, double startAngle, double endAngle, double radius, DimensionStyle style, out double e1, out double e2)
+    private static Arc DimensionArc(Vector2 center, Vector2 start, Vector2 end, double startAngle, double endAngle,
+        double radius, DimensionStyle style, out double e1, out double e2)
     {
         double ext1 = style.ArrowSize * style.DimScaleOverall;
         double ext2 = -style.ArrowSize * style.DimScaleOverall;
@@ -280,7 +277,8 @@ public static class DimensionBlock
 
         start = Vector2.Polar(start, ext1, startAngle + MathHelper.HalfPI);
         end = Vector2.Polar(end, ext2, endAngle + MathHelper.HalfPI);
-        return new Arc(center, radius, Vector2.Angle(center, start) * MathHelper.RadToDeg, Vector2.Angle(center, end) * MathHelper.RadToDeg)
+        return new Arc(center, radius, Vector2.Angle(center, start) * MathHelper.RadToDeg,
+            Vector2.Angle(center, end) * MathHelper.RadToDeg)
         {
             Color = style.DimLineColor,
             Linetype = style.DimLineLinetype,
@@ -288,7 +286,8 @@ public static class DimensionBlock
         };
     }
 
-    private static Line DimensionRadialLine(Vector2 start, Vector2 end, double rotation, short reversed, DimensionStyle style)
+    private static Line DimensionRadialLine(Vector2 start, Vector2 end, double rotation, short reversed,
+        DimensionStyle style)
     {
         double ext = -style.ArrowSize * style.DimScaleOverall;
         Block block;
@@ -331,7 +330,7 @@ public static class DimensionBlock
         if (block == null)
         {
             Vector2 arrowRef = Vector2.Polar(position, -style.ArrowSize * style.DimScaleOverall, rotation);
-            Solid arrow = new Solid(position,
+            Solid arrow = new(position,
                 Vector2.Polar(arrowRef, -(style.ArrowSize / 6) * style.DimScaleOverall, rotation + MathHelper.HalfPI),
                 Vector2.Polar(arrowRef, (style.ArrowSize / 6) * style.DimScaleOverall, rotation + MathHelper.HalfPI))
             {
@@ -341,7 +340,7 @@ public static class DimensionBlock
         }
         else
         {
-            Insert arrow = new Insert(block, position)
+            Insert arrow = new(block, position)
             {
                 Color = style.DimLineColor,
                 Scale = new Vector3(style.ArrowSize * style.DimScaleOverall),
@@ -359,7 +358,7 @@ public static class DimensionBlock
         if (block == null)
         {
             Vector2 arrowRef = Vector2.Polar(position, -style.ArrowSize * style.DimScaleOverall, rotation);
-            Solid arrow = new Solid(position,
+            Solid arrow = new(position,
                 Vector2.Polar(arrowRef, -(style.ArrowSize / 6) * style.DimScaleOverall, rotation + MathHelper.HalfPI),
                 Vector2.Polar(arrowRef, (style.ArrowSize / 6) * style.DimScaleOverall, rotation + MathHelper.HalfPI))
             {
@@ -369,7 +368,7 @@ public static class DimensionBlock
         }
         else
         {
-            Insert arrow = new Insert(block, position)
+            Insert arrow = new(block, position)
             {
                 Color = style.DimLineColor,
                 Scale = new Vector3(style.ArrowSize * style.DimScaleOverall),
@@ -380,14 +379,15 @@ public static class DimensionBlock
         }
     }
 
-    private static MText DimensionText(Vector2 position, MTextAttachmentPoint attachmentPoint, double rotation, string text, DimensionStyle style)
+    private static MText DimensionText(Vector2 position, MTextAttachmentPoint attachmentPoint, double rotation,
+        string text, DimensionStyle style)
     {
         if (string.IsNullOrEmpty(text))
         {
             return null;
         }
 
-        MText mText = new MText(text, position, style.TextHeight * style.DimScaleOverall, 0.0, style.TextStyle)
+        MText mText = new(text, position, style.TextHeight * style.DimScaleOverall, 0.0, style.TextStyle)
         {
             Color = style.TextColor,
             AttachmentPoint = attachmentPoint,
@@ -399,7 +399,7 @@ public static class DimensionBlock
 
     private static List<EntityObject> CenterCross(Vector2 center, double radius, DimensionStyle style)
     {
-        List<EntityObject> lines = new List<EntityObject>();
+        List<EntityObject> lines = [];
         if (MathHelper.IsZero(style.CenterMarkSize))
         {
             return lines;
@@ -436,6 +436,7 @@ public static class DimensionBlock
             c2 = new Vector2(0.0, -radius - dist) + center;
             lines.Add(new Line(c1, c2) { Color = style.ExtLineColor, Lineweight = style.ExtLineLineweight });
         }
+
         return lines;
     }
 
@@ -448,7 +449,7 @@ public static class DimensionBlock
         }
 
         // make a shallow copy of the actual dimension style, there is no need of the full copy that the Clone method does
-        DimensionStyle copy = new DimensionStyle(dim.Style.Name)
+        DimensionStyle copy = new(dim.Style.Name)
         {
             // dimension lines
             DimLineColor = dim.Style.DimLineColor,
@@ -666,37 +667,18 @@ public static class DimensionBlock
     /// </remarks>
     public static Block Build(Dimension dim, string name)
     {
-        Block block;
-        switch (dim.DimensionType)
+        Block block = dim.DimensionType switch
         {
-            case DimensionType.Linear:
-                block = Build((LinearDimension)dim, name);
-                break;
-            case DimensionType.Aligned:
-                block = Build((AlignedDimension)dim, name);
-                break;
-            case DimensionType.Angular:
-                block = Build((Angular2LineDimension)dim, name);
-                break;
-            case DimensionType.Angular3Point:
-                block = Build((Angular3PointDimension)dim, name);
-                break;
-            case DimensionType.Diameter:
-                block = Build((DiametricDimension)dim, name);
-                break;
-            case DimensionType.Radius:
-                block = Build((RadialDimension)dim, name);
-                break;
-            case DimensionType.Ordinate:
-                block = Build((OrdinateDimension)dim, name);
-                break;
-            case DimensionType.ArcLength:
-                block = Build((ArcLengthDimension)dim, name);
-                break;
-            default:
-                block = null;
-                break;
-        }
+            DimensionType.Linear => Build((LinearDimension)dim, name),
+            DimensionType.Aligned => Build((AlignedDimension)dim, name),
+            DimensionType.Angular => Build((Angular2LineDimension)dim, name),
+            DimensionType.Angular3Point => Build((Angular3PointDimension)dim, name),
+            DimensionType.Diameter => Build((DiametricDimension)dim, name),
+            DimensionType.Radius => Build((RadialDimension)dim, name),
+            DimensionType.Ordinate => Build((OrdinateDimension)dim, name),
+            DimensionType.ArcLength => Build((ArcLengthDimension)dim, name),
+            _ => null
+        };
 
         return block;
     }
@@ -716,7 +698,7 @@ public static class DimensionBlock
     public static Block Build(AlignedDimension dim, string name)
     {
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         double measure = dim.Measurement;
 
@@ -730,7 +712,7 @@ public static class DimensionBlock
         double refAngle = Vector2.Angle(ref1, ref2);
 
         // reference points
-        Layer defPointLayer = new Layer("Defpoints") { Plot = false };
+        Layer defPointLayer = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1) { Layer = defPointLayer });
         entities.Add(new Point(ref2) { Layer = defPointLayer });
         entities.Add(new Point(dimRef2) { Layer = defPointLayer });
@@ -759,7 +741,7 @@ public static class DimensionBlock
         Vector2 textRef = Vector2.MidPoint(dimRef1, dimRef2);
         double gap = style.TextOffset * style.DimScaleOverall;
         double textRot = refAngle;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             gap = -gap;
             textRot += MathHelper.PI;
@@ -806,7 +788,7 @@ public static class DimensionBlock
     public static Block Build(LinearDimension dim, string name)
     {
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         double measure = dim.Measurement;
         double dimRotation = dim.Rotation * MathHelper.DegToRad;
@@ -825,7 +807,7 @@ public static class DimensionBlock
         Vector2 dimRef2 = dim.DimLinePosition;
 
         // reference points
-        Layer defPointLayer = new Layer("Defpoints") { Plot = false };
+        Layer defPointLayer = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1) { Layer = defPointLayer });
         entities.Add(new Point(ref2) { Layer = defPointLayer });
         entities.Add(new Point(dimRef1) { Layer = defPointLayer });
@@ -845,19 +827,21 @@ public static class DimensionBlock
         double dimexe = style.ExtLineExtend * style.DimScaleOverall;
         if (!style.ExtLine1Off)
         {
-            entities.Add(ExtensionLine(ref1 + dimexo * dirRef1, dimRef1 + dimexe * dirRef1, style, style.ExtLine1Linetype));
+            entities.Add(ExtensionLine(ref1 + dimexo * dirRef1, dimRef1 + dimexe * dirRef1, style,
+                style.ExtLine1Linetype));
         }
 
         if (!style.ExtLine2Off)
         {
-            entities.Add(ExtensionLine(ref2 + dimexo * dirRef2, dimRef2 + dimexe * dirRef2, style, style.ExtLine2Linetype));
+            entities.Add(ExtensionLine(ref2 + dimexo * dirRef2, dimRef2 + dimexe * dirRef2, style,
+                style.ExtLine2Linetype));
         }
 
         // dimension text
         Vector2 textRef = Vector2.MidPoint(dimRef1, dimRef2);
         double gap = style.TextOffset * style.DimScaleOverall;
         double textRot = dimRotation;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             gap = -gap;
             textRot += MathHelper.PI;
@@ -907,7 +891,7 @@ public static class DimensionBlock
         double offset = MathHelper.IsZero(dim.Offset) ? MathHelper.Epsilon : dim.Offset;
         double measure = dim.Measurement;
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 ref1Start = dim.StartFirstLine;
         Vector2 ref1End = dim.EndFirstLine;
@@ -925,7 +909,7 @@ public static class DimensionBlock
         Vector2 midDim = dim.ArcDefinitionPoint; // Vector2.Polar(center, offset, midRot);
 
         // reference points
-        Layer defPoints = new Layer("Defpoints") { Plot = false };
+        Layer defPoints = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1Start) { Layer = defPoints });
         entities.Add(new Point(ref1End) { Layer = defPoints });
         entities.Add(new Point(ref2Start) { Layer = defPoints });
@@ -934,7 +918,8 @@ public static class DimensionBlock
         // dimension lines
         if (!style.DimLine1Off && !style.DimLine2Off)
         {
-            Arc arc = DimensionArc(center, dimRef1, dimRef2, startAngle, endAngle, offset, style, out double ext1, out double ext2);
+            Arc arc = DimensionArc(center, dimRef1, dimRef2, startAngle, endAngle, offset, style, out double ext1,
+                out double ext2);
             if (!MathHelper.IsZero(measure))
             {
                 entities.Add(arc);
@@ -956,7 +941,8 @@ public static class DimensionBlock
         if (!style.ExtLine1Off && t != 0)
         {
             Vector2 s = Vector2.Polar(t < 0 ? ref1Start : ref1End, t * dimexo, startAngle);
-            entities.Add(ExtensionLine(s, Vector2.Polar(dimRef1, t * dimexe, startAngle), style, style.ExtLine1Linetype));
+            entities.Add(
+                ExtensionLine(s, Vector2.Polar(dimRef1, t * dimexe, startAngle), style, style.ExtLine1Linetype));
         }
 
         t = MathHelper.PointInSegment(dimRef2, ref2Start, ref2End);
@@ -968,7 +954,7 @@ public static class DimensionBlock
 
         double textRot = midRot - MathHelper.HalfPI;
         double gap = style.TextOffset * style.DimScaleOverall;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             textRot += MathHelper.PI;
             gap *= -1;
@@ -990,6 +976,7 @@ public static class DimensionBlock
             dimText = texts[0];
             attachmentPoint = MTextAttachmentPoint.BottomCenter;
         }
+
         MText mText = DimensionText(position, attachmentPoint, textRot, dimText, style);
         if (mText != null)
         {
@@ -1020,7 +1007,7 @@ public static class DimensionBlock
         double offset = MathHelper.IsZero(dim.Offset) ? MathHelper.Epsilon : Math.Abs(dim.Offset);
         double measure = dim.Measurement;
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 refCenter = dim.CenterPoint;
         Vector2 ref1 = dim.StartPoint;
@@ -1039,7 +1026,7 @@ public static class DimensionBlock
         Vector2 midDim = dim.ArcDefinitionPoint;
 
         // reference points
-        Layer defPoints = new Layer("Defpoints") { Plot = false };
+        Layer defPoints = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1) { Layer = defPoints });
         entities.Add(new Point(ref2) { Layer = defPoints });
         entities.Add(new Point(refCenter) { Layer = defPoints });
@@ -1047,7 +1034,8 @@ public static class DimensionBlock
         // dimension lines
         if (!style.DimLine1Off && !style.DimLine2Off)
         {
-            Arc arc = DimensionArc(refCenter, dimRef1, dimRef2, startAngle, endAngle, offset, style, out double ext1, out double ext2);
+            Arc arc = DimensionArc(refCenter, dimRef1, dimRef2, startAngle, endAngle, offset, style, out double ext1,
+                out double ext2);
             if (!MathHelper.IsZero(measure))
             {
                 entities.Add(arc);
@@ -1071,18 +1059,20 @@ public static class DimensionBlock
         double dimexe = style.ExtLineExtend * style.DimScaleOverall;
         if (!style.ExtLine1Off)
         {
-            entities.Add(ExtensionLine(Vector2.Polar(ref1, dimexo, startAngle + refAngle), Vector2.Polar(dimRef1, dimexe, startAngle + refAngle), style, style.ExtLine1Linetype));
+            entities.Add(ExtensionLine(Vector2.Polar(ref1, dimexo, startAngle + refAngle),
+                Vector2.Polar(dimRef1, dimexe, startAngle + refAngle), style, style.ExtLine1Linetype));
         }
 
         if (!style.ExtLine2Off)
         {
-            entities.Add(ExtensionLine(Vector2.Polar(ref2, dimexo, endAngle + refAngle), Vector2.Polar(dimRef2, dimexe, endAngle + refAngle), style, style.ExtLine1Linetype));
+            entities.Add(ExtensionLine(Vector2.Polar(ref2, dimexo, endAngle + refAngle),
+                Vector2.Polar(dimRef2, dimexe, endAngle + refAngle), style, style.ExtLine1Linetype));
         }
 
         // dimension text
         double textRot = midRot - MathHelper.HalfPI;
         double gap = style.TextOffset * style.DimScaleOverall;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             textRot += MathHelper.PI;
             gap *= -1;
@@ -1104,6 +1094,7 @@ public static class DimensionBlock
             dimText = texts[0];
             attachmentPoint = MTextAttachmentPoint.BottomCenter;
         }
+
         MText mText = DimensionText(position, attachmentPoint, textRot, dimText, style);
         if (mText != null)
         {
@@ -1135,7 +1126,7 @@ public static class DimensionBlock
         double offset = Vector2.Distance(dim.CenterPoint, dim.TextReferencePoint);
         double radius = measure * 0.5;
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 centerRef = dim.CenterPoint;
         Vector2 ref1 = dim.ReferencePoint;
@@ -1167,7 +1158,7 @@ public static class DimensionBlock
         Vector2 dimRef = Vector2.Polar(centerRef, offset - style.TextOffset * style.DimScaleOverall, angleRef);
 
         // reference points
-        Layer defPoints = new Layer("Defpoints") { Plot = false };
+        Layer defPoints = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1) { Layer = defPoints });
 
         // dimension lines
@@ -1189,7 +1180,8 @@ public static class DimensionBlock
                 entities.Add(DimensionRadialLine(dimRef, ref1, angleRef, inside, style));
                 entities.Add(EndArrowHead(ref1, MathHelper.PI + angleRef, style));
 
-                Vector2 dimRef2 = Vector2.Polar(centerRef, radius + minOffset - style.TextOffset * style.DimScaleOverall, MathHelper.PI + angleRef);
+                Vector2 dimRef2 = Vector2.Polar(centerRef,
+                    radius + minOffset - style.TextOffset * style.DimScaleOverall, MathHelper.PI + angleRef);
                 entities.Add(DimensionRadialLine(dimRef2, defPoint, MathHelper.PI + angleRef, inside, style));
                 entities.Add(EndArrowHead(defPoint, angleRef, style));
             }
@@ -1215,14 +1207,15 @@ public static class DimensionBlock
 
         double textRot = angleRef;
         short reverse = 1;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             textRot += MathHelper.PI;
             reverse = -1;
         }
 
         Vector2 textPos = Vector2.Polar(dimRef, -reverse * inside * style.TextOffset * style.DimScaleOverall, textRot);
-        MTextAttachmentPoint attachmentPoint = reverse * inside < 0 ? MTextAttachmentPoint.MiddleLeft : MTextAttachmentPoint.MiddleRight;
+        MTextAttachmentPoint attachmentPoint =
+            reverse * inside < 0 ? MTextAttachmentPoint.MiddleLeft : MTextAttachmentPoint.MiddleRight;
         MText mText = DimensionText(textPos, attachmentPoint, textRot, dimText, style);
         if (mText != null)
         {
@@ -1252,7 +1245,7 @@ public static class DimensionBlock
         double offset = Vector2.Distance(dim.CenterPoint, dim.TextReferencePoint);
         double radius = dim.Measurement;
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 centerRef = dim.CenterPoint;
         Vector2 ref1 = dim.ReferencePoint;
@@ -1284,7 +1277,7 @@ public static class DimensionBlock
         Vector2 dimRef = Vector2.Polar(centerRef, offset - style.TextOffset * style.DimScaleOverall, angleRef);
 
         // reference points
-        Layer defPoints = new Layer("Defpoints") { Plot = false };
+        Layer defPoints = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1) { Layer = defPoints });
 
         // dimension lines
@@ -1326,14 +1319,15 @@ public static class DimensionBlock
 
         double textRot = angleRef;
         short reverse = 1;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             textRot += MathHelper.PI;
             reverse = -1;
         }
 
         Vector2 textPos = Vector2.Polar(dimRef, -reverse * side * style.TextOffset * style.DimScaleOverall, textRot);
-        MTextAttachmentPoint attachmentPoint = reverse * side < 0 ? MTextAttachmentPoint.MiddleLeft : MTextAttachmentPoint.MiddleRight;
+        MTextAttachmentPoint attachmentPoint =
+            reverse * side < 0 ? MTextAttachmentPoint.MiddleLeft : MTextAttachmentPoint.MiddleRight;
         MText mText = DimensionText(textPos, attachmentPoint, textRot, dimText, style);
         if (mText != null)
         {
@@ -1344,7 +1338,6 @@ public static class DimensionBlock
         dim.TextPositionManuallySet = false;
 
         return new Block(name, entities, null, false) { Flags = BlockTypeFlags.AnonymousBlock };
-
     }
 
     /// <summary>
@@ -1362,7 +1355,7 @@ public static class DimensionBlock
     public static Block Build(OrdinateDimension dim, string name)
     {
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         double measure = dim.Measurement;
         double minOffset = 2 * dim.Style.ArrowSize;
@@ -1406,12 +1399,14 @@ public static class DimensionBlock
                 pto1 = new Vector2(-minOffset, 0);
                 pto2 = new Vector2(ocsDimRef.X + minOffset, ocsDimRef.Y);
             }
+
             side = -1;
         }
+
         pto1 = ref1 + Vector2.Rotate(pto1, rotation);
         pto2 = ref1 + Vector2.Rotate(pto2, rotation);
         // reference points
-        Layer defPoints = new Layer("Defpoints") { Plot = false };
+        Layer defPoints = new("Defpoints") { Plot = false };
         entities.Add(new Point(dim.Origin) { Layer = defPoints });
         entities.Add(new Point(dim.FeaturePoint) { Layer = defPoints });
 
@@ -1434,7 +1429,8 @@ public static class DimensionBlock
             dimText = texts[0];
         }
 
-        MTextAttachmentPoint attachmentPoint = side < 0 ? MTextAttachmentPoint.MiddleRight : MTextAttachmentPoint.MiddleLeft;
+        MTextAttachmentPoint attachmentPoint =
+            side < 0 ? MTextAttachmentPoint.MiddleRight : MTextAttachmentPoint.MiddleLeft;
         MText mText = DimensionText(midText, attachmentPoint, rotation, dimText, style);
         if (mText != null)
         {
@@ -1466,7 +1462,7 @@ public static class DimensionBlock
         double arcAngle = dim.ArcAngle;
         double measure = dim.Measurement;
         DimensionStyle style = BuildDimensionStyleOverride(dim);
-        List<EntityObject> entities = new List<EntityObject>();
+        List<EntityObject> entities = [];
 
         Vector2 refCenter = dim.CenterPoint;
         Vector2 ref1 = Vector2.Polar(dim.CenterPoint, dim.Radius, dim.StartAngle * MathHelper.DegToRad);
@@ -1485,7 +1481,7 @@ public static class DimensionBlock
         Vector2 midDim = dim.ArcDefinitionPoint;
 
         // reference points
-        Layer defPoints = new Layer("Defpoints") { Plot = false };
+        Layer defPoints = new("Defpoints") { Plot = false };
         entities.Add(new Point(ref1) { Layer = defPoints });
         entities.Add(new Point(ref2) { Layer = defPoints });
         entities.Add(new Point(refCenter) { Layer = defPoints });
@@ -1493,7 +1489,8 @@ public static class DimensionBlock
         // dimension lines
         if (!style.DimLine1Off && !style.DimLine2Off)
         {
-            Arc arc = DimensionArc(refCenter, dimRef1, dimRef2, startAngle, endAngle, offset, style, out double ext1, out double ext2);
+            Arc arc = DimensionArc(refCenter, dimRef1, dimRef2, startAngle, endAngle, offset, style, out double ext1,
+                out double ext2);
             if (!MathHelper.IsZero(arcAngle))
             {
                 entities.Add(arc);
@@ -1517,18 +1514,20 @@ public static class DimensionBlock
         double dimexe = style.ExtLineExtend * style.DimScaleOverall;
         if (!style.ExtLine1Off)
         {
-            entities.Add(ExtensionLine(Vector2.Polar(ref1, dimexo, startAngle + refAngle), Vector2.Polar(dimRef1, dimexe, startAngle + refAngle), style, style.ExtLine1Linetype));
+            entities.Add(ExtensionLine(Vector2.Polar(ref1, dimexo, startAngle + refAngle),
+                Vector2.Polar(dimRef1, dimexe, startAngle + refAngle), style, style.ExtLine1Linetype));
         }
 
         if (!style.ExtLine2Off)
         {
-            entities.Add(ExtensionLine(Vector2.Polar(ref2, dimexo, endAngle + refAngle), Vector2.Polar(dimRef2, dimexe, endAngle + refAngle), style, style.ExtLine1Linetype));
+            entities.Add(ExtensionLine(Vector2.Polar(ref2, dimexo, endAngle + refAngle),
+                Vector2.Polar(dimRef2, dimexe, endAngle + refAngle), style, style.ExtLine1Linetype));
         }
 
         // dimension text
         double textRot = midRot - MathHelper.HalfPI;
         double gap = style.TextOffset * style.DimScaleOverall;
-        if (textRot > MathHelper.HalfPI && textRot <= MathHelper.ThreeHalfPI)
+        if (textRot is > MathHelper.HalfPI and <= MathHelper.ThreeHalfPI)
         {
             textRot += MathHelper.PI;
             gap *= -1;
@@ -1550,6 +1549,7 @@ public static class DimensionBlock
             dimText = texts[0];
             attachmentPoint = MTextAttachmentPoint.BottomCenter;
         }
+
         MText mText = DimensionText(position, attachmentPoint, textRot, dimText, style);
         if (mText != null)
         {

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -36,24 +38,26 @@ namespace netDxf.Collections;
 public sealed class XDataDictionary :
     IDictionary<string, XData>
 {
-    public delegate void AddAppRegEventHandler(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
+    public delegate void AddAppRegEventHandler(XDataDictionary sender,
+        ObservableCollectionEventArgs<ApplicationRegistry> e);
+
     public event AddAppRegEventHandler AddAppReg;
 
     private void OnAddAppRegEvent(ApplicationRegistry item)
     {
-        AddAppRegEventHandler ae = this.AddAppReg;
-        if (ae != null)
-            ae(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
+        AddAppRegEventHandler ae = AddAppReg;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
-    public delegate void RemoveAppRegEventHandler(XDataDictionary sender, ObservableCollectionEventArgs<ApplicationRegistry> e);
+    public delegate void RemoveAppRegEventHandler(XDataDictionary sender,
+        ObservableCollectionEventArgs<ApplicationRegistry> e);
+
     public event RemoveAppRegEventHandler RemoveAppReg;
 
     private void OnRemoveAppRegEvent(ApplicationRegistry item)
     {
-        RemoveAppRegEventHandler ae = this.RemoveAppReg;
-        if (ae != null)
-            ae(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
+        RemoveAppRegEventHandler ae = RemoveAppReg;
+        ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
     private readonly Dictionary<string, XData> innerDictionary;
@@ -63,7 +67,7 @@ public sealed class XDataDictionary :
     /// </summary>
     public XDataDictionary()
     {
-        this.innerDictionary = new Dictionary<string, XData>(StringComparer.OrdinalIgnoreCase);
+        innerDictionary = new Dictionary<string, XData>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -72,8 +76,8 @@ public sealed class XDataDictionary :
     /// <param name="items">The list of <see cref="XData">extended data</see> items initially stored.</param>
     public XDataDictionary(IEnumerable<XData> items)
     {
-        this.innerDictionary = new Dictionary<string, XData>(StringComparer.OrdinalIgnoreCase);
-        this.AddRange(items);
+        innerDictionary = new Dictionary<string, XData>(StringComparer.OrdinalIgnoreCase);
+        AddRange(items);
     }
 
     /// <summary>
@@ -82,7 +86,7 @@ public sealed class XDataDictionary :
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public XDataDictionary(int capacity)
     {
-        this.innerDictionary = new Dictionary<string, XData>(capacity, StringComparer.OrdinalIgnoreCase);
+        innerDictionary = new Dictionary<string, XData>(capacity, StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -92,7 +96,7 @@ public sealed class XDataDictionary :
     /// <returns>The <see cref="XData">extended data</see> of the application registry.</returns>
     public XData this[string appId]
     {
-        get { return this.innerDictionary[appId]; }
+        get => innerDictionary[appId];
         set
         {
             if (value == null)
@@ -102,44 +106,33 @@ public sealed class XDataDictionary :
 
             if (!string.Equals(value.ApplicationRegistry.Name, appId, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ArgumentException(string.Format("The extended data application registry name {0} must be equal to the specified appId {1}.", value.ApplicationRegistry.Name, appId));
+                throw new ArgumentException(
+                    $"The extended data application registry name {value.ApplicationRegistry.Name} must be equal to the specified appId {appId}.");
             }
 
-            this.innerDictionary[appId] = value;
+            innerDictionary[appId] = value;
         }
     }
 
     /// <summary>
     /// Gets an ICollection containing the application registry names of the current dictionary.
     /// </summary>
-    public ICollection<string> AppIds
-    {
-        get { return this.innerDictionary.Keys; }
-    }
+    public ICollection<string> AppIds => innerDictionary.Keys;
 
     /// <summary>
     /// Gets an ICollection containing the <see cref="XData">extended data</see> list of the current dictionary.
     /// </summary>
-    public ICollection<XData> Values
-    {
-        get { return this.innerDictionary.Values; }
-    }
+    public ICollection<XData> Values => innerDictionary.Values;
 
     /// <summary>
     /// Gets the number of <see cref="XData">extended data</see> contained in the current dictionary.
     /// </summary>
-    public int Count
-    {
-        get { return this.innerDictionary.Count; }
-    }
+    public int Count => innerDictionary.Count;
 
     /// <summary>
     /// Gets a value indicating whether the actual dictionary is read-only.
     /// </summary>
-    public bool IsReadOnly
-    {
-        get { return false; }
-    }
+    public bool IsReadOnly => false;
 
     /// <summary>
     /// Adds an <see cref="XData">extended data</see> to the current dictionary.
@@ -156,15 +149,15 @@ public sealed class XDataDictionary :
             throw new ArgumentNullException(nameof(item));
         }
 
-        if (this.innerDictionary.TryGetValue(item.ApplicationRegistry.Name, out XData xdata))
+        if (innerDictionary.TryGetValue(item.ApplicationRegistry.Name, out XData xdata))
         {
             xdata.XDataRecord.AddRange(item.XDataRecord);
         }
         else
         {
-            this.innerDictionary.Add(item.ApplicationRegistry.Name, item);
-            item.ApplicationRegistry.NameChanged += this.ApplicationRegistry_NameChanged;
-            this.OnAddAppRegEvent(item.ApplicationRegistry);
+            innerDictionary.Add(item.ApplicationRegistry.Name, item);
+            item.ApplicationRegistry.NameChanged += ApplicationRegistry_NameChanged;
+            OnAddAppRegEvent(item.ApplicationRegistry);
         }
     }
 
@@ -181,7 +174,7 @@ public sealed class XDataDictionary :
 
         foreach (XData data in items)
         {
-            this.Add(data);
+            Add(data);
         }
     }
 
@@ -192,15 +185,15 @@ public sealed class XDataDictionary :
     /// <returns>True if the <see cref="XData">extended data</see> is successfully removed; otherwise, false.</returns>
     public bool Remove(string appId)
     {
-        if (!this.innerDictionary.ContainsKey(appId))
+        if (!innerDictionary.ContainsKey(appId))
         {
             return false;
         }
 
-        XData xdata = this.innerDictionary[appId];
-        xdata.ApplicationRegistry.NameChanged -= this.ApplicationRegistry_NameChanged;
-        this.innerDictionary.Remove(appId);
-        this.OnRemoveAppRegEvent(xdata.ApplicationRegistry);
+        XData xdata = innerDictionary[appId];
+        xdata.ApplicationRegistry.NameChanged -= ApplicationRegistry_NameChanged;
+        innerDictionary.Remove(appId);
+        OnRemoveAppRegEvent(xdata.ApplicationRegistry);
         return true;
     }
 
@@ -209,11 +202,11 @@ public sealed class XDataDictionary :
     /// </summary>
     public void Clear()
     {
-        string[] ids = new string[this.innerDictionary.Count];
-        this.innerDictionary.Keys.CopyTo(ids, 0);
+        string[] ids = new string[innerDictionary.Count];
+        innerDictionary.Keys.CopyTo(ids, 0);
         foreach (string appId in ids)
         {
-            this.Remove(appId);
+            Remove(appId);
         }
     }
 
@@ -224,7 +217,7 @@ public sealed class XDataDictionary :
     /// <returns>True if the current dictionary contains an <see cref="XData">extended data</see> with the application registry name; otherwise, false.</returns>
     public bool ContainsAppId(string appId)
     {
-        return this.innerDictionary.ContainsKey(appId);
+        return innerDictionary.ContainsKey(appId);
     }
 
     /// <summary>
@@ -234,7 +227,7 @@ public sealed class XDataDictionary :
     /// <returns>True if the current dictionary contains the <see cref="XData">extended data</see>; otherwise, false.</returns>
     public bool ContainsValue(XData value)
     {
-        return this.innerDictionary.ContainsValue(value);
+        return innerDictionary.ContainsValue(value);
     }
 
     /// <summary>
@@ -246,7 +239,7 @@ public sealed class XDataDictionary :
     /// <returns>True if the current dictionary contains an <see cref="XData">extended data</see> with the specified application registry name; otherwise, false.</returns>
     public bool TryGetValue(string appId, out XData value)
     {
-        return this.innerDictionary.TryGetValue(appId, out value);
+        return innerDictionary.TryGetValue(appId, out value);
     }
 
     /// <summary>
@@ -255,53 +248,50 @@ public sealed class XDataDictionary :
     /// <returns>An enumerator that can be used to iterate through the dictionary.</returns>
     public IEnumerator<KeyValuePair<string, XData>> GetEnumerator()
     {
-        return this.innerDictionary.GetEnumerator();
+        return innerDictionary.GetEnumerator();
     }
 
-    ICollection<string> IDictionary<string, XData>.Keys
-    {
-        get { return this.innerDictionary.Keys; }
-    }
+    ICollection<string> IDictionary<string, XData>.Keys => innerDictionary.Keys;
 
     bool IDictionary<string, XData>.ContainsKey(string tag)
     {
-        return this.innerDictionary.ContainsKey(tag);
+        return innerDictionary.ContainsKey(tag);
     }
 
     void IDictionary<string, XData>.Add(string key, XData value)
     {
-        this.Add(value);
+        Add(value);
     }
 
     void ICollection<KeyValuePair<string, XData>>.Add(KeyValuePair<string, XData> item)
     {
-        this.Add(item.Value);
+        Add(item.Value);
     }
 
     bool ICollection<KeyValuePair<string, XData>>.Remove(KeyValuePair<string, XData> item)
     {
-        return ReferenceEquals(item.Value, this.innerDictionary[item.Key]) && this.Remove(item.Key);
+        return ReferenceEquals(item.Value, innerDictionary[item.Key]) && Remove(item.Key);
     }
 
     bool ICollection<KeyValuePair<string, XData>>.Contains(KeyValuePair<string, XData> item)
     {
-        return ((IDictionary<string, XData>)this.innerDictionary).Contains(item);
+        return ((IDictionary<string, XData>)innerDictionary).Contains(item);
     }
 
     void ICollection<KeyValuePair<string, XData>>.CopyTo(KeyValuePair<string, XData>[] array, int arrayIndex)
     {
-        ((IDictionary<string, XData>)this.innerDictionary).CopyTo(array, arrayIndex);
+        ((IDictionary<string, XData>)innerDictionary).CopyTo(array, arrayIndex);
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return this.GetEnumerator();
+        return GetEnumerator();
     }
 
     private void ApplicationRegistry_NameChanged(TableObject sender, TableObjectChangedEventArgs<string> e)
     {
-        XData xdata = this.innerDictionary[e.OldValue];
-        this.innerDictionary.Remove(e.OldValue);
-        this.innerDictionary.Add(e.NewValue, xdata);
+        XData xdata = innerDictionary[e.OldValue];
+        innerDictionary.Remove(e.OldValue);
+        innerDictionary.Add(e.NewValue, xdata);
     }
 }

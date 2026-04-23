@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -39,12 +41,10 @@ public class PolygonMesh :
     private static short defaultSurfU = 6;
     private static short defaultSurfV = 6;
 
-    private readonly Vector3[] vertexes;
     private readonly short u;
     private readonly short v;
     private short densityU;
     private short densityV;
-    private PolylineTypeFlags flags;
     private PolylineSmoothType smoothType;
 
     /// <summary>
@@ -56,16 +56,20 @@ public class PolygonMesh :
     public PolygonMesh(short u, short v, IEnumerable<Vector3> vertexes)
         : base(EntityType.PolygonMesh, DxfObjectCode.Polyline)
     {
-        if (u < 2 || u > 256)
+        if (u is < 2 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(this.u), this.u, "The number of vertexes along the U direction must be between 2 and 256.");
+            throw new ArgumentOutOfRangeException(nameof(this.u), this.u,
+                "The number of vertexes along the U direction must be between 2 and 256.");
         }
+
         this.u = u;
 
-        if (v < 2 || v > 256)
+        if (v is < 2 or > 256)
         {
-            throw new ArgumentOutOfRangeException(nameof(this.v), this.v, "The number of vertexes along the V direction must be between 2 and 256.");
+            throw new ArgumentOutOfRangeException(nameof(this.v), this.v,
+                "The number of vertexes along the V direction must be between 2 and 256.");
         }
+
         this.v = v;
 
         if (vertexes == null)
@@ -73,26 +77,23 @@ public class PolygonMesh :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        this.vertexes = vertexes.ToArray();
+        Vertexes = vertexes.ToArray();
 
-        if (this.vertexes.Length != u * v)
+        if (Vertexes.Length != u * v)
         {
             throw new ArgumentException("The number of vertexes must be equal to UxV.", nameof(vertexes));
         }
 
-        this.densityU = 0;
-        this.densityV = 0;
-        this.smoothType = PolylineSmoothType.NoSmooth;
-        this.flags = PolylineTypeFlags.PolygonMesh;
+        densityU = 0;
+        densityV = 0;
+        smoothType = PolylineSmoothType.NoSmooth;
+        Flags = PolylineTypeFlags.PolygonMesh;
     }
 
     /// <summary>
     /// Gets the mesh vertexes.
     /// </summary>
-    public Vector3[] Vertexes
-    {
-        get { return this.vertexes; }
-    }
+    public Vector3[] Vertexes { get; }
 
     /// <summary>
     /// Set a PolygonMesh vertex by its indexes.
@@ -102,9 +103,9 @@ public class PolygonMesh :
     /// <param name="vertex">A Vector3.</param>
     public void SetVertex(int i0, int i1, Vector3 vertex)
     {
-        if (0 <= i0 && i0 < this.u && 0 <= i1 && i1 < this.v)
+        if (0 <= i0 && i0 < u && 0 <= i1 && i1 < v)
         {
-            this.vertexes[i0 + this.u * i1] = vertex;
+            Vertexes[i0 + u * i1] = vertex;
         }
     }
 
@@ -115,29 +116,23 @@ public class PolygonMesh :
     /// <param name="i1">Index of the vertex in the V direction.</param>
     public Vector3 GetVertex(int i0, int i1)
     {
-        if (0 <= i0 && i0 < this.u && 0 <= i1 && i1 < this.v)
+        if (0 <= i0 && i0 < u && 0 <= i1 && i1 < v)
         {
-            return this.vertexes[i0 + this.u * i1];
+            return Vertexes[i0 + u * i1];
         }
 
-        return this.vertexes[0];
+        return Vertexes[0];
     }
 
     /// <summary>
     /// Gets the number of vertexes along the U direction (local X axis).
     /// </summary>
-    public short U
-    {
-        get { return this.u; }
-    }
+    public short U => u;
 
     /// <summary>
     /// Gets the number of vertexes along the V direction (local Y axis).
     /// </summary>
-    public short V
-    {
-        get { return this.v; }
-    }
+    public short V => v;
 
     /// <summary>
     /// Smooth surface U density.
@@ -145,14 +140,16 @@ public class PolygonMesh :
     /// <remarks>Valid values range from 3 to 201.</remarks>
     public short DensityU
     {
-        get { return this.densityU; }
+        get => densityU;
         set
         {
-            if (value < 3 || value > 201)
+            if (value is < 3 or > 201)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The density value must be between 3 and 201.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The density value must be between 3 and 201.");
             }
-            this.densityU = value;
+
+            densityU = value;
         }
     }
 
@@ -162,14 +159,16 @@ public class PolygonMesh :
     /// <remarks>Valid values range from 3 to 201.</remarks>
     public short DensityV
     {
-        get { return this.densityV; }
+        get => densityV;
         set
         {
-            if (value < 3 || value > 201)
+            if (value is < 3 or > 201)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The density value must be between 3 and 201.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The density value must be between 3 and 201.");
             }
-            this.densityV = value;
+
+            densityV = value;
         }
     }
 
@@ -178,16 +177,16 @@ public class PolygonMesh :
     /// </summary>
     public bool IsClosedInU
     {
-        get { return this.flags.HasFlag(PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM); }
+        get => Flags.HasFlag(PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM);
         set
         {
             if (value)
             {
-                this.flags |= PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
+                Flags |= PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
             }
             else
             {
-                this.flags &= ~PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
+                Flags &= ~PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM;
             }
         }
     }
@@ -197,16 +196,16 @@ public class PolygonMesh :
     /// </summary>
     public bool IsClosedInV
     {
-        get { return this.flags.HasFlag(PolylineTypeFlags.ClosedPolygonMeshInN); }
+        get => Flags.HasFlag(PolylineTypeFlags.ClosedPolygonMeshInN);
         set
         {
             if (value)
             {
-                this.flags |= PolylineTypeFlags.ClosedPolygonMeshInN;
+                Flags |= PolylineTypeFlags.ClosedPolygonMeshInN;
             }
             else
             {
-                this.flags &= ~PolylineTypeFlags.ClosedPolygonMeshInN;
+                Flags &= ~PolylineTypeFlags.ClosedPolygonMeshInN;
             }
         }
     }
@@ -219,18 +218,19 @@ public class PolygonMesh :
     /// </remarks>
     public PolylineSmoothType SmoothType
     {
-        get { return this.smoothType; }
+        get => smoothType;
         set
         {
             if (value == PolylineSmoothType.NoSmooth)
             {
-                this.flags &= ~PolylineTypeFlags.SplineFit;
+                Flags &= ~PolylineTypeFlags.SplineFit;
             }
             else
             {
-                this.flags |= PolylineTypeFlags.SplineFit;
+                Flags |= PolylineTypeFlags.SplineFit;
             }
-            this.smoothType = value;
+
+            smoothType = value;
         }
     }
 
@@ -243,13 +243,14 @@ public class PolygonMesh :
     /// </remarks>
     public static short DefaultSurfU
     {
-        get { return defaultSurfU; }
+        get => defaultSurfU;
         set
         {
-            if (value < 0 || value > 200)
+            if (value is < 0 or > 200)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be between 0 and 200.");
             }
+
             defaultSurfU = value;
         }
     }
@@ -263,13 +264,14 @@ public class PolygonMesh :
     /// </remarks>
     public static short DefaultSurfV
     {
-        get { return defaultSurfV; }
+        get => defaultSurfV;
         set
         {
-            if (value < 0 || value > 200)
+            if (value is < 0 or > 200)
             {
                 throw new ArgumentOutOfRangeException(nameof(value), value, "Values must be between 0 and 200.");
             }
+
             defaultSurfV = value;
         }
     }
@@ -277,11 +279,7 @@ public class PolygonMesh :
     /// <summary>
     /// Gets the polygon mesh flags.
     /// </summary>
-    internal PolylineTypeFlags Flags
-    {
-        get { return this.flags; }
-        set { this.flags = value; }
-    }
+    internal PolylineTypeFlags Flags { get; set; }
 
     /// <summary>
     /// Obtains a list of vertexes that represent the polygon mesh approximating the surface faces as necessary.
@@ -292,19 +290,25 @@ public class PolygonMesh :
     /// </remarks>
     public List<Vector3> MeshVertexes()
     {
-        int precisionU = this.densityU == 0 ? this.Owner == null ? DefaultSurfU + 1 : this.Owner.Record.Owner.Owner.DrawingVariables.SurfU + 1 : this.densityU;
-        int precisionV = this.densityV == 0 ? this.Owner == null ? DefaultSurfV + 1 : this.Owner.Record.Owner.Owner.DrawingVariables.SurfV + 1 : this.densityV;
+        int precisionU = densityU == 0
+            ? Owner == null ? DefaultSurfU + 1 : Owner.Record.Owner.Owner.DrawingVariables.SurfU + 1
+            : densityU;
+        int precisionV = densityV == 0
+            ? Owner == null ? DefaultSurfV + 1 : Owner.Record.Owner.Owner.DrawingVariables.SurfV + 1
+            : densityV;
 
         // the minimum vertexes generated is 3.
         if (precisionU < 3)
         {
             precisionU = 3;
         }
+
         if (precisionV < 3)
         {
             precisionV = 3;
         }
-        return this.MeshVertexes(precisionU, precisionV);
+
+        return MeshVertexes(precisionU, precisionV);
     }
 
     /// <summary>
@@ -317,53 +321,57 @@ public class PolygonMesh :
     {
         if (precisionU < 3)
         {
-            throw new ArgumentOutOfRangeException(nameof(precisionU), precisionU, "The precisionU must be equal or greater than three.");
+            throw new ArgumentOutOfRangeException(nameof(precisionU), precisionU,
+                "The precisionU must be equal or greater than three.");
         }
+
         if (precisionV < 3)
         {
-            throw new ArgumentOutOfRangeException(nameof(precisionV), precisionV, "The precisionV must be equal or greater than three.");
+            throw new ArgumentOutOfRangeException(nameof(precisionV), precisionV,
+                "The precisionV must be equal or greater than three.");
         }
 
         int degree;
-        if (this.smoothType == PolylineSmoothType.Quadratic)
+        if (smoothType == PolylineSmoothType.Quadratic)
         {
             degree = 2;
         }
-        else if (this.smoothType == PolylineSmoothType.Cubic)
+        else if (smoothType == PolylineSmoothType.Cubic)
         {
             degree = 3;
         }
         else
         {
-            return new List<Vector3>(this.vertexes);
+            return [..Vertexes];
         }
 
-        List<Vector3> controlsUV = new List<Vector3>();
-        int numU = this.u;
-        int numV = this.v;
+        List<Vector3> controlsUV = [];
+        int numU = u;
+        int numV = v;
 
         // duplicate vertexes to handle periodic BSpline surfaces
-        if (this.IsClosedInU)
+        if (IsClosedInU)
         {
             numU += degree;
-            for (int i = 0; i < this.v; i++)
+            for (int i = 0; i < v; i++)
             {
-                for (int j = 0; j < this.u + degree; j++)
+                for (int j = 0; j < u + degree; j++)
                 {
-                    if (j < this.u)
+                    if (j < u)
                     {
-                        controlsUV.Add(this.vertexes[i * this.u + j]);
+                        controlsUV.Add(Vertexes[i * u + j]);
                     }
                     else
                     {
                         for (int k = 0; k < degree; k++, j++)
                         {
-                            controlsUV.Add(this.vertexes[i * this.u + k]);
+                            controlsUV.Add(Vertexes[i * u + k]);
                         }
                     }
                 }
             }
-            if (this.IsClosedInV)
+
+            if (IsClosedInV)
             {
                 numV += degree;
                 for (int i = 0; i < degree; i++)
@@ -375,52 +383,52 @@ public class PolygonMesh :
                 }
             }
         }
-        else if (this.IsClosedInV)
+        else if (IsClosedInV)
         {
-            controlsUV.AddRange(this.vertexes);
+            controlsUV.AddRange(Vertexes);
             numV += degree;
             for (int i = 0; i < degree; i++)
             {
-                for (int j = 0; j < this.u; j++)
+                for (int j = 0; j < u; j++)
                 {
-                    controlsUV.Add(this.vertexes[i * this.u + j]);
+                    controlsUV.Add(Vertexes[i * u + j]);
                 }
             }
         }
         else
         {
-            controlsUV.AddRange(this.vertexes);
+            controlsUV.AddRange(Vertexes);
         }
 
-        GTE.BasisFunctionInput bfU = new GTE.BasisFunctionInput(numU, degree);
-        GTE.BasisFunctionInput bfV = new GTE.BasisFunctionInput(numV, degree);
+        GTE.BasisFunctionInput bfU = new(numU, degree);
+        GTE.BasisFunctionInput bfV = new(numV, degree);
 
-        GTE.BSplineSurface surface = new GTE.BSplineSurface(bfU, bfV, controlsUV.ToArray());
+        GTE.BSplineSurface surface = new(bfU, bfV, controlsUV.ToArray());
 
         //change the knot vector to handle periodic BSplines
-        if (this.IsClosedInU)
+        if (IsClosedInU)
         {
-            double factor = 1.0 / this.u;
+            double factor = 1.0 / u;
             for (int i = 0; i < surface.BasisFunction(0).NumKnots; i++)
             {
                 surface.BasisFunction(0).Knots[i] = (i - surface.BasisFunction(0).Degree) * factor;
             }
         }
 
-        if (this.IsClosedInV)
+        if (IsClosedInV)
         {
-            double factor = 1.0 / this.v;
+            double factor = 1.0 / v;
             for (int i = 0; i < surface.BasisFunction(1).NumKnots; i++)
             {
                 surface.BasisFunction(1).Knots[i] = (i - surface.BasisFunction(1).Degree) * factor;
             }
         }
 
-        double stepU = this.IsClosedInU ? 1.0 / precisionU : 1.0 / (precisionU - 1);
-        double stepV = this.IsClosedInV ? 1.0 / precisionV : 1.0 / (precisionV - 1);
+        double stepU = IsClosedInU ? 1.0 / precisionU : 1.0 / (precisionU - 1);
+        double stepV = IsClosedInV ? 1.0 / precisionV : 1.0 / (precisionV - 1);
         double tU = 0.0;
         double tV = 0.0;
-        List<Vector3> ocsVertexes = new List<Vector3>(precisionU * precisionV);
+        List<Vector3> ocsVertexes = new(precisionU * precisionV);
         for (int i = 0; i < precisionV; i++)
         {
             for (int j = 0; j < precisionU; j++)
@@ -442,10 +450,14 @@ public class PolygonMesh :
     /// <returns>A <see cref="Mesh">Mesh entity</see>.</returns>
     public Mesh ToMesh()
     {
-        int precisionU = this.densityU == 0 ? this.Owner == null ? DefaultSurfU + 1 : this.Owner.Record.Owner.Owner.DrawingVariables.SurfU + 1 : this.densityU;
-        int precisionV = this.densityV == 0 ? this.Owner == null ? DefaultSurfV + 1 : this.Owner.Record.Owner.Owner.DrawingVariables.SurfV + 1 : this.densityV;
+        int precisionU = densityU == 0
+            ? Owner == null ? DefaultSurfU + 1 : Owner.Record.Owner.Owner.DrawingVariables.SurfU + 1
+            : densityU;
+        int precisionV = densityV == 0
+            ? Owner == null ? DefaultSurfV + 1 : Owner.Record.Owner.Owner.DrawingVariables.SurfV + 1
+            : densityV;
 
-        return this.ToMesh(precisionU, precisionV);
+        return ToMesh(precisionU, precisionV);
     }
 
     /// <summary>
@@ -459,14 +471,14 @@ public class PolygonMesh :
     /// </remarks>
     public Mesh ToMesh(int precisionU, int precisionV)
     {
-        List<Vector3> meshVertexes = this.MeshVertexes(precisionU, precisionV);
+        List<Vector3> meshVertexes = MeshVertexes(precisionU, precisionV);
 
         int precU;
         int precV;
-        if (this.smoothType == PolylineSmoothType.NoSmooth)
+        if (smoothType == PolylineSmoothType.NoSmooth)
         {
-            precU = this.u;
-            precV = this.v;
+            precU = u;
+            precV = v;
         }
         else
         {
@@ -474,7 +486,7 @@ public class PolygonMesh :
             precV = precisionV;
         }
 
-        List<int[]> faces = new List<int[]>();
+        List<int[]> faces = [];
 
         for (int i = 0; i < precV; i++)
         {
@@ -484,27 +496,29 @@ public class PolygonMesh :
 
                 if (j == precU - 1)
                 {
-                    if (this.IsClosedInU && i < precV - 1)
+                    if (IsClosedInU && i < precV - 1)
                     {
                         v1 = i * precU + j;
                         v2 = i * precU;
                         v3 = (i + 1) * precU;
                         v4 = (i + 1) * precU + j;
-                        faces.Add(new[] { v1, v2, v3, v4 });
+                        faces.Add([v1, v2, v3, v4]);
                     }
+
                     continue;
                 }
 
                 if (i == precV - 1)
                 {
-                    if (this.IsClosedInV && j < precU - 1)
+                    if (IsClosedInV && j < precU - 1)
                     {
                         v1 = i * precU + j;
                         v2 = v1 + 1;
                         v4 = j;
                         v3 = v4 + 1;
-                        faces.Add(new[] { v1, v2, v3, v4 });
+                        faces.Add([v1, v2, v3, v4]);
                     }
+
                     continue;
                 }
 
@@ -512,7 +526,7 @@ public class PolygonMesh :
                 v2 = v1 + 1;
                 v4 = (i + 1) * precU + j;
                 v3 = v4 + 1;
-                faces.Add(new[] { v1, v2, v3, v4 });
+                faces.Add([v1, v2, v3, v4]);
             }
         }
 
@@ -525,22 +539,22 @@ public class PolygonMesh :
     /// <returns>A list of <see cref="Face3D">faces 3D</see> that made up the polygon mesh.</returns>
     public List<Face3D> Explode()
     {
-        List<Vector3> meshVertexes = this.MeshVertexes();
+        List<Vector3> meshVertexes = MeshVertexes();
 
         int precU;
         int precV;
-        if (this.smoothType == PolylineSmoothType.NoSmooth)
+        if (smoothType == PolylineSmoothType.NoSmooth)
         {
-            precU = this.u;
-            precV = this.v;
+            precU = u;
+            precV = v;
         }
         else
         {
-            precU = this.densityU;
-            precV = this.densityV;
+            precU = densityU;
+            precV = densityV;
         }
 
-        List<Face3D> faces = new List<Face3D>();
+        List<Face3D> faces = [];
 
         for (int i = 0; i < precV; i++)
         {
@@ -549,7 +563,7 @@ public class PolygonMesh :
                 int v1, v2, v3, v4;
                 if (j == precU - 1)
                 {
-                    if (this.IsClosedInU && i < precV - 1)
+                    if (IsClosedInU && i < precV - 1)
                     {
                         v1 = i * precU + j;
                         v2 = i * precU;
@@ -557,12 +571,13 @@ public class PolygonMesh :
                         v4 = (i + 1) * precU + j;
                         faces.Add(new Face3D(meshVertexes[v1], meshVertexes[v2], meshVertexes[v3], meshVertexes[v4]));
                     }
+
                     continue;
                 }
 
                 if (i == precV - 1)
                 {
-                    if (this.IsClosedInV && j < precU - 1)
+                    if (IsClosedInV && j < precU - 1)
                     {
                         v1 = i * precU + j;
                         v2 = v1 + 1;
@@ -570,6 +585,7 @@ public class PolygonMesh :
                         v3 = v4 + 1;
                         faces.Add(new Face3D(meshVertexes[v1], meshVertexes[v2], meshVertexes[v3], meshVertexes[v4]));
                     }
+
                     continue;
                 }
 
@@ -592,17 +608,18 @@ public class PolygonMesh :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        for (int i = 0; i < this.vertexes.Length; i++)
+        for (int i = 0; i < Vertexes.Length; i++)
         {
-            this.vertexes[i] = transformation * this.vertexes[i] + translation;
+            Vertexes[i] = transformation * Vertexes[i] + translation;
         }
 
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
-        this.Normal = newNormal;
+
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -611,24 +628,24 @@ public class PolygonMesh :
     /// <returns>A new PolygonMesh that is a copy of this instance.</returns>
     public override object Clone()
     {
-        PolygonMesh entity = new PolygonMesh(this.u, this.v, this.vertexes)
+        PolygonMesh entity = new(u, v, Vertexes)
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //PolygonMesh properties
-            DensityU = this.densityU,
-            DensityV = this.densityV,
-            Flags = this.flags
+            DensityU = densityU,
+            DensityV = densityV,
+            Flags = Flags
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using netDxf.Tables;
@@ -33,10 +35,6 @@ namespace netDxf.Entities;
 public class Line :
     EntityObject
 {
-    private Vector3 start;
-    private Vector3 end;
-    private double thickness;
-
     /// <summary>
     /// Initializes a new instance of the <c>Line</c> class.
     /// </summary>
@@ -63,54 +61,39 @@ public class Line :
     public Line(Vector3 startPoint, Vector3 endPoint)
         : base(EntityType.Line, DxfObjectCode.Line)
     {
-        this.start = startPoint;
-        this.end = endPoint;
-        this.thickness = 0.0;
+        StartPoint = startPoint;
+        EndPoint = endPoint;
+        Thickness = 0.0;
     }
 
     /// <summary>
     /// Gets or sets the line <see cref="Vector3">start point</see>.
     /// </summary>
-    public Vector3 StartPoint
-    {
-        get { return this.start; }
-        set { this.start = value; }
-    }
+    public Vector3 StartPoint { get; set; }
 
     /// <summary>
     /// Gets or sets the line <see cref="Vector3">end point</see>.
     /// </summary>
-    public Vector3 EndPoint
-    {
-        get { return this.end; }
-        set { this.end = value; }
-    }
+    public Vector3 EndPoint { get; set; }
 
     /// <summary>
     /// Gets the direction of the line.
     /// </summary>
-    public Vector3 Direction
-    {
-        get { return this.end - this.start; }
-    }
+    public Vector3 Direction => EndPoint - StartPoint;
 
     /// <summary>
     /// Gets or sets the line thickness.
     /// </summary>
-    public double Thickness
-    {
-        get { return this.thickness; }
-        set { this.thickness = value; }
-    }
+    public double Thickness { get; set; }
 
     /// <summary>
     /// Switch the line direction.
     /// </summary>
     public void Reverse()
     {
-        Vector3 tmp = this.start;
-        this.start = this.end;
-        this.end = tmp;
+        Vector3 tmp = StartPoint;
+        StartPoint = EndPoint;
+        EndPoint = tmp;
     }
 
     /// <summary>
@@ -121,15 +104,15 @@ public class Line :
     /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        this.StartPoint = transformation * this.StartPoint + translation;
-        this.EndPoint = transformation * this.EndPoint + translation;
-        this.Normal = newNormal;
+        StartPoint = transformation * StartPoint + translation;
+        EndPoint = transformation * EndPoint + translation;
+        Normal = newNormal;
     }
 
     /// <summary>
@@ -138,24 +121,24 @@ public class Line :
     /// <returns>A new Line that is a copy of this instance.</returns>
     public override object Clone()
     {
-        Line entity = new Line
+        Line entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Line properties
-            StartPoint = this.start,
-            EndPoint = this.end,
-            Thickness = this.thickness
+            StartPoint = StartPoint,
+            EndPoint = EndPoint,
+            Thickness = Thickness
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }

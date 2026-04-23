@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -53,32 +55,27 @@ public class Insert :
     //}
 
     public delegate void AttributeAddedEventHandler(Insert sender, AttributeChangeEventArgs e);
+
     public event AttributeAddedEventHandler AttributeAdded;
+
     protected virtual void OnAttributeAddedEvent(Attribute item)
     {
-        AttributeAddedEventHandler ae = this.AttributeAdded;
-        if (ae != null)
-        {
-            ae(this, new AttributeChangeEventArgs(item));
-        }
+        AttributeAddedEventHandler ae = AttributeAdded;
+        ae?.Invoke(this, new AttributeChangeEventArgs(item));
     }
 
     public delegate void AttributeRemovedEventHandler(Insert sender, AttributeChangeEventArgs e);
+
     public event AttributeRemovedEventHandler AttributeRemoved;
+
     protected virtual void OnAttributeRemovedEvent(Attribute item)
     {
-        AttributeRemovedEventHandler ae = this.AttributeRemoved;
-        if (ae != null)
-        {
-            ae(this, new AttributeChangeEventArgs(item));
-        }
+        AttributeRemovedEventHandler ae = AttributeRemoved;
+        ae?.Invoke(this, new AttributeChangeEventArgs(item));
     }
 
-    private Block block;
-    private Vector3 position;
     private Vector3 scale;
     private double rotation;
-    private AttributeCollection attributes;
 
     internal Insert(List<Attribute> attributes)
         : base(EntityType.Insert, DxfObjectCode.Insert)
@@ -88,20 +85,23 @@ public class Insert :
             throw new ArgumentNullException(nameof(attributes));
         }
 
-        this.attributes = new AttributeCollection(attributes);
-        foreach (Attribute att in this.attributes)
+        Attributes = new AttributeCollection(attributes);
+        foreach (Attribute att in Attributes)
         {
             if (att.Owner != null)
             {
-                throw new ArgumentException("The attributes list contains at least an attribute that already has an owner.", nameof(attributes));
+                throw new ArgumentException(
+                    "The attributes list contains at least an attribute that already has an owner.",
+                    nameof(attributes));
             }
+
             att.Owner = this;
         }
 
-        this.block = null;
-        this.position = Vector3.Zero;
-        this.scale = new Vector3(1.0);
-        this.rotation = 0.0;
+        Block = null;
+        Position = Vector3.Zero;
+        scale = new Vector3(1.0);
+        rotation = 0.0;
     }
 
     /// <summary>
@@ -131,83 +131,44 @@ public class Insert :
     public Insert(Block block, Vector3 position)
         : base(EntityType.Insert, DxfObjectCode.Insert)
     {
-        this.block = block ?? throw new ArgumentNullException(nameof(block));
-        this.position = position;
-        this.scale = new Vector3(1.0);
-        this.rotation = 0.0;
+        Block = block ?? throw new ArgumentNullException(nameof(block));
+        Position = position;
+        scale = new Vector3(1.0);
+        rotation = 0.0;
 
-        List<Attribute> atts = new List<Attribute>(block.AttributeDefinitions.Count);
+        List<Attribute> atts = new(block.AttributeDefinitions.Count);
         foreach (AttributeDefinition attdef in block.AttributeDefinitions.Values)
         {
-            Attribute att = new Attribute(attdef)
+            Attribute att = new(attdef)
             {
-                Position = attdef.Position + this.position - this.block.Origin,
+                Position = attdef.Position + Position - Block.Origin,
                 Owner = this
             };
             atts.Add(att);
         }
 
-        this.attributes = new AttributeCollection(atts);
+        Attributes = new AttributeCollection(atts);
     }
 
     /// <summary>
     /// Gets or sets the default drawing units to obtain the Insert transformation matrix, when the current Insert entity does not belong to a DXF document.
     /// </summary>
-    public static DrawingUnits DefaultInsUnits
-    {
-        get;
-        set;
-    }
+    public static DrawingUnits DefaultInsUnits { get; set; }
 
     /// <summary>
     /// Gets the insert list of <see cref="Attribute">attributes</see>.
     /// </summary>
-    public AttributeCollection Attributes
-    {
-        get { return this.attributes; }
-    }
+    public AttributeCollection Attributes { get; private set; }
 
     /// <summary>
     /// Gets the insert <see cref="Block">block definition</see>.
     /// </summary>
-    public Block Block
-    {
-        get { return this.block; }
-        internal set
-        {
-            //if (value == null)
-            //{
-            //    throw new ArgumentNullException(nameof(value));
-            //}
-
-            //if (value.IsForInternalUseOnly)
-            //{
-            //    throw new ArgumentException("The block is for internal use only.");
-            //}
-
-            //this.block = this.OnBlockChangedEvent(this.block, value);
-
-            //// remove all attributes in the actual insert
-            //foreach (Attribute att in this.attributes)
-            //{
-            //    this.OnAttributeRemovedEvent(att);
-            //    att.Handle = null;
-            //    att.Owner = null;
-            //}
-            //this.attributes = new AttributeCollection();
-
-            this.block = value;
-        }
-    }
+    public Block Block { get; internal set; }
 
     /// <summary>
     /// Gets or sets the <see cref="Vector3">position</see> in world coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the insert <see cref="Vector3">scale</see>.
@@ -215,15 +176,16 @@ public class Insert :
     /// <remarks>None of the vector scale components can be zero.</remarks>
     public Vector3 Scale
     {
-        get { return this.scale; }
+        get => scale;
         set
         {
             if (MathHelper.IsZero(value.X) || MathHelper.IsZero(value.Y) || MathHelper.IsZero(value.Z))
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "None of the vector scale components can be zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "None of the vector scale components can be zero.");
             }
 
-            this.scale = value;
+            scale = value;
         }
     }
 
@@ -232,8 +194,8 @@ public class Insert :
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -246,41 +208,42 @@ public class Insert :
     /// </remarks>
     public void Sync()
     {
-        List<Attribute> atts = new List<Attribute>();
+        List<Attribute> atts = [];
 
         // remove all attributes that have no attribute definition in the block
-        foreach (Attribute att in this.attributes)
+        foreach (Attribute att in Attributes)
         {
             string tag = att.Tag;
-            if (this.block.AttributeDefinitions.ContainsTag(tag))
+            if (Block.AttributeDefinitions.ContainsTag(tag))
             {
                 atts.Add(att);
             }
             else
             {
-                this.OnAttributeRemovedEvent(att);
+                OnAttributeRemovedEvent(att);
                 att.Handle = null;
                 att.Owner = null;
             }
         }
 
         // add any new attributes from the attribute definitions of the block
-        foreach (AttributeDefinition attdef in this.block.AttributeDefinitions.Values)
+        foreach (AttributeDefinition attdef in Block.AttributeDefinitions.Values)
         {
-            if (this.attributes.AttributeWithTag(attdef.Tag) == null)
+            if (Attributes.AttributeWithTag(attdef.Tag) == null)
             {
-                Attribute att = new Attribute(attdef)
+                Attribute att = new(attdef)
                 {
                     Owner = this
                 };
 
                 atts.Add(att);
-                this.OnAttributeAddedEvent(att);
+                OnAttributeAddedEvent(att);
             }
         }
-        this.attributes = new AttributeCollection(atts);
 
-        this.TransformAttributes();
+        Attributes = new AttributeCollection(atts);
+
+        TransformAttributes();
     }
 
     /// <summary>
@@ -295,19 +258,21 @@ public class Insert :
     public Matrix3 GetTransformation()
     {
         DrawingUnits insUnits;
-        if (this.Owner == null)
+        if (Owner == null)
         {
             insUnits = DefaultInsUnits;
         }
         else
         {
-            insUnits = this.Owner.Record.Layout == null ? this.Owner.Record.Units : this.Owner.Record.Owner.Owner.DrawingVariables.InsUnits;
+            insUnits = Owner.Record.Layout == null
+                ? Owner.Record.Units
+                : Owner.Record.Owner.Owner.DrawingVariables.InsUnits;
         }
 
-        double docScale = UnitHelper.ConversionFactor(this.Block.Record.Units, insUnits);
-        Matrix3 trans = MathHelper.ArbitraryAxis(this.Normal);
-        trans *= Matrix3.RotationZ(this.rotation * MathHelper.DegToRad);
-        trans *= Matrix3.Scale(this.scale * docScale);
+        double docScale = UnitHelper.ConversionFactor(Block.Record.Units, insUnits);
+        Matrix3 trans = MathHelper.ArbitraryAxis(Normal);
+        trans *= Matrix3.RotationZ(rotation * MathHelper.DegToRad);
+        trans *= Matrix3.Scale(scale * docScale);
 
         return trans;
     }
@@ -319,10 +284,10 @@ public class Insert :
     /// <returns>The insert transformation matrix.</returns>
     public Matrix3 GetTransformation(DrawingUnits insertionUnits)
     {
-        double docScale = UnitHelper.ConversionFactor(this.Block.Record.Units, insertionUnits);
-        Matrix3 trans = MathHelper.ArbitraryAxis(this.Normal);
-        trans *= Matrix3.RotationZ(this.rotation * MathHelper.DegToRad);
-        trans *= Matrix3.Scale(this.scale * docScale);
+        double docScale = UnitHelper.ConversionFactor(Block.Record.Units, insertionUnits);
+        Matrix3 trans = MathHelper.ArbitraryAxis(Normal);
+        trans *= Matrix3.RotationZ(rotation * MathHelper.DegToRad);
+        trans *= Matrix3.Scale(scale * docScale);
 
         return trans;
     }
@@ -342,15 +307,15 @@ public class Insert :
     public void TransformAttributes()
     {
         // if the insert does not contain attributes there is nothing to do
-        if (this.attributes.Count == 0)
+        if (Attributes.Count == 0)
         {
             return;
         }
 
-        Matrix3 transformation = this.GetTransformation();
-        Vector3 translation = this.Position - transformation * this.block.Origin;
+        Matrix3 transformation = GetTransformation();
+        Vector3 translation = Position - transformation * Block.Origin;
 
-        foreach (Attribute att in this.attributes)
+        foreach (Attribute att in Attributes)
         {
             AttributeDefinition attDef = att.Definition;
             if (attDef == null)
@@ -381,13 +346,14 @@ public class Insert :
     /// <returns>A list of entities.</returns>
     public List<EntityObject> Explode()
     {
-        List<EntityObject> entities = new List<EntityObject>();
-        Matrix3 transformation = this.GetTransformation();
-        Vector3 translation = this.Position - transformation * this.block.Origin;
+        List<EntityObject> entities = [];
+        Matrix3 transformation = GetTransformation();
+        Vector3 translation = Position - transformation * Block.Origin;
 
-        foreach (EntityObject entity in this.block.Entities)
+        foreach (EntityObject entity in Block.Entities)
         {
-            Vector3 localScale = MathHelper.Transform(this.Scale, entity.Normal, CoordinateSystem.World, CoordinateSystem.Object);
+            Vector3 localScale =
+                MathHelper.Transform(Scale, entity.Normal, CoordinateSystem.World, CoordinateSystem.Object);
             bool isUniformScale = MathHelper.IsEqual(localScale.X, localScale.Y);
 
             // entities with reactors are associated with other entities they will handle the transformation
@@ -401,130 +367,132 @@ public class Insert :
                 switch (entity.Type)
                 {
                     case EntityType.Circle:
+                    {
+                        Circle circle = (Circle)entity;
+                        Ellipse ellipse = new(circle.Center, 2 * circle.Radius, 2 * circle.Radius)
                         {
-                            Circle circle = (Circle)entity;
-                            Ellipse ellipse = new Ellipse(circle.Center, 2 * circle.Radius, 2 * circle.Radius)
-                            {
-                                //EntityObject properties
-                                Layer = (Layer)entity.Layer.Clone(),
-                                Linetype = (Linetype)entity.Linetype.Clone(),
-                                Color = (AciColor)entity.Color.Clone(),
-                                Lineweight = entity.Lineweight,
-                                Transparency = (Transparency)entity.Transparency.Clone(),
-                                LinetypeScale = entity.LinetypeScale,
-                                Normal = entity.Normal,
-                                IsVisible = entity.IsVisible,
-                                //Ellipse properties
-                                Thickness = circle.Thickness
-                            };
+                            //EntityObject properties
+                            Layer = (Layer)entity.Layer.Clone(),
+                            Linetype = (Linetype)entity.Linetype.Clone(),
+                            Color = (AciColor)entity.Color.Clone(),
+                            Lineweight = entity.Lineweight,
+                            Transparency = (Transparency)entity.Transparency.Clone(),
+                            LinetypeScale = entity.LinetypeScale,
+                            Normal = entity.Normal,
+                            IsVisible = entity.IsVisible,
+                            //Ellipse properties
+                            Thickness = circle.Thickness
+                        };
 
-                            ellipse.TransformBy(transformation, translation);
-                            entities.Add(ellipse);
-                            break;
-                        }
+                        ellipse.TransformBy(transformation, translation);
+                        entities.Add(ellipse);
+                        break;
+                    }
                     case EntityType.Arc:
+                    {
+                        Arc arc = (Arc)entity;
+                        Ellipse ellipse = new(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
                         {
-                            Arc arc = (Arc)entity;
-                            Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
-                            {
-                                //EntityObject properties
-                                Layer = (Layer)entity.Layer.Clone(),
-                                Linetype = (Linetype)entity.Linetype.Clone(),
-                                Color = (AciColor)entity.Color.Clone(),
-                                Lineweight = entity.Lineweight,
-                                Transparency = (Transparency)entity.Transparency.Clone(),
-                                LinetypeScale = entity.LinetypeScale,
-                                Normal = entity.Normal,
-                                IsVisible = entity.IsVisible,
-                                //Ellipse properties
-                                StartAngle = arc.StartAngle,
-                                EndAngle = arc.EndAngle,
-                                Thickness = arc.Thickness
-                            };
+                            //EntityObject properties
+                            Layer = (Layer)entity.Layer.Clone(),
+                            Linetype = (Linetype)entity.Linetype.Clone(),
+                            Color = (AciColor)entity.Color.Clone(),
+                            Lineweight = entity.Lineweight,
+                            Transparency = (Transparency)entity.Transparency.Clone(),
+                            LinetypeScale = entity.LinetypeScale,
+                            Normal = entity.Normal,
+                            IsVisible = entity.IsVisible,
+                            //Ellipse properties
+                            StartAngle = arc.StartAngle,
+                            EndAngle = arc.EndAngle,
+                            Thickness = arc.Thickness
+                        };
 
-                            ellipse.TransformBy(transformation, translation);
-                            entities.Add(ellipse);
-                            break;
-                        }
+                        ellipse.TransformBy(transformation, translation);
+                        entities.Add(ellipse);
+                        break;
+                    }
                     case EntityType.Polyline2D:
+                    {
+                        List<EntityObject> newEntities = ((Polyline2D)entity).Explode();
+                        foreach (EntityObject newEntity in newEntities)
                         {
-                            List<EntityObject> newEntities = ((Polyline2D)entity).Explode();
-                            foreach (EntityObject newEntity in newEntities)
+                            if (newEntity.Type == EntityType.Arc)
                             {
-                                if (newEntity.Type == EntityType.Arc)
+                                Arc arc = (Arc)newEntity;
+                                Ellipse ellipse = new(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
                                 {
-                                    Arc arc = (Arc)newEntity;
-                                    Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
-                                    {
-                                        //EntityObject properties
-                                        Layer = (Layer)entity.Layer.Clone(),
-                                        Linetype = (Linetype)entity.Linetype.Clone(),
-                                        Color = (AciColor)entity.Color.Clone(),
-                                        Lineweight = entity.Lineweight,
-                                        Transparency = (Transparency)entity.Transparency.Clone(),
-                                        LinetypeScale = entity.LinetypeScale,
-                                        Normal = entity.Normal,
-                                        IsVisible = entity.IsVisible,
-                                        //Ellipse properties
-                                        StartAngle = arc.StartAngle,
-                                        EndAngle = arc.EndAngle,
-                                        Thickness = arc.Thickness
-                                    };
+                                    //EntityObject properties
+                                    Layer = (Layer)entity.Layer.Clone(),
+                                    Linetype = (Linetype)entity.Linetype.Clone(),
+                                    Color = (AciColor)entity.Color.Clone(),
+                                    Lineweight = entity.Lineweight,
+                                    Transparency = (Transparency)entity.Transparency.Clone(),
+                                    LinetypeScale = entity.LinetypeScale,
+                                    Normal = entity.Normal,
+                                    IsVisible = entity.IsVisible,
+                                    //Ellipse properties
+                                    StartAngle = arc.StartAngle,
+                                    EndAngle = arc.EndAngle,
+                                    Thickness = arc.Thickness
+                                };
 
-                                    ellipse.TransformBy(transformation, translation);
-                                    entities.Add(ellipse);
-                                }
-                                else
-                                {
-                                    newEntity.TransformBy(transformation, translation);
-                                    entities.Add(newEntity);
-                                }
+                                ellipse.TransformBy(transformation, translation);
+                                entities.Add(ellipse);
                             }
-                            break;
+                            else
+                            {
+                                newEntity.TransformBy(transformation, translation);
+                                entities.Add(newEntity);
+                            }
                         }
+
+                        break;
+                    }
                     case EntityType.MLine:
+                    {
+                        List<EntityObject> newEntities = ((MLine)entity).Explode();
+                        foreach (EntityObject newEntity in newEntities)
                         {
-                            List<EntityObject> newEntities = ((MLine)entity).Explode();
-                            foreach (EntityObject newEntity in newEntities)
+                            if (newEntity.Type == EntityType.Arc)
                             {
-                                if (newEntity.Type == EntityType.Arc)
+                                Arc arc = (Arc)newEntity;
+                                Ellipse ellipse = new(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
                                 {
-                                    Arc arc = (Arc)newEntity;
-                                    Ellipse ellipse = new Ellipse(arc.Center, 2 * arc.Radius, 2 * arc.Radius)
-                                    {
-                                        //EntityObject properties
-                                        Layer = (Layer)entity.Layer.Clone(),
-                                        Linetype = (Linetype)entity.Linetype.Clone(),
-                                        Color = (AciColor)entity.Color.Clone(),
-                                        Lineweight = entity.Lineweight,
-                                        Transparency = (Transparency)entity.Transparency.Clone(),
-                                        LinetypeScale = entity.LinetypeScale,
-                                        Normal = entity.Normal,
-                                        IsVisible = entity.IsVisible,
-                                        //Ellipse properties
-                                        StartAngle = arc.StartAngle,
-                                        EndAngle = arc.EndAngle,
-                                        Thickness = arc.Thickness
-                                    };
+                                    //EntityObject properties
+                                    Layer = (Layer)entity.Layer.Clone(),
+                                    Linetype = (Linetype)entity.Linetype.Clone(),
+                                    Color = (AciColor)entity.Color.Clone(),
+                                    Lineweight = entity.Lineweight,
+                                    Transparency = (Transparency)entity.Transparency.Clone(),
+                                    LinetypeScale = entity.LinetypeScale,
+                                    Normal = entity.Normal,
+                                    IsVisible = entity.IsVisible,
+                                    //Ellipse properties
+                                    StartAngle = arc.StartAngle,
+                                    EndAngle = arc.EndAngle,
+                                    Thickness = arc.Thickness
+                                };
 
-                                    ellipse.TransformBy(transformation, translation);
-                                    entities.Add(ellipse);
-                                }
-                                else
-                                {
-                                    newEntity.TransformBy(transformation, translation);
-                                    entities.Add(newEntity);
-                                }
+                                ellipse.TransformBy(transformation, translation);
+                                entities.Add(ellipse);
                             }
-                            break;
+                            else
+                            {
+                                newEntity.TransformBy(transformation, translation);
+                                entities.Add(newEntity);
+                            }
                         }
+
+                        break;
+                    }
                     default:
-                        {
-                            EntityObject newEntity = (EntityObject)entity.Clone();
-                            newEntity.TransformBy(transformation, translation);
-                            entities.Add(newEntity);
-                            break;
-                        }
+                    {
+                        EntityObject newEntity = (EntityObject)entity.Clone();
+                        newEntity.TransformBy(transformation, translation);
+                        entities.Add(newEntity);
+                        break;
+                    }
                 }
             }
             else
@@ -535,10 +503,10 @@ public class Insert :
             }
         }
 
-        foreach (Attribute attribute in this.attributes)
+        foreach (Attribute attribute in Attributes)
         {
             // the attributes will be exploded as a Text entity
-            Text text = new Text
+            Text text = new()
             {
                 //Attribute properties
                 Layer = (Layer)attribute.Layer.Clone(),
@@ -577,15 +545,15 @@ public class Insert :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
-        transOW *= Matrix3.RotationZ(this.Rotation * MathHelper.DegToRad);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
+        transOW *= Matrix3.RotationZ(Rotation * MathHelper.DegToRad);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
@@ -597,20 +565,20 @@ public class Insert :
 
         transWO = Matrix3.RotationZ(newRotation).Transpose() * transWO;
 
-        Vector3 s = transOW * this.Scale;
+        Vector3 s = transOW * Scale;
         s = transformation * s;
         s = transWO * s;
-        Vector3 newScale = new Vector3(
+        Vector3 newScale = new(
             MathHelper.IsZero(s.X) ? MathHelper.Epsilon : s.X,
             MathHelper.IsZero(s.Y) ? MathHelper.Epsilon : s.Y,
             MathHelper.IsZero(s.Z) ? MathHelper.Epsilon : s.Z);
 
-        this.Normal = newNormal;
-        this.Position = newPosition;
-        this.Scale = newScale;
-        this.Rotation = newRotation * MathHelper.RadToDeg;
+        Normal = newNormal;
+        Position = newPosition;
+        Scale = newScale;
+        Rotation = newRotation * MathHelper.RadToDeg;
 
-        foreach (Attribute att in this.attributes)
+        foreach (Attribute att in Attributes)
         {
             att.TransformBy(transformation, translation);
         }
@@ -627,12 +595,14 @@ public class Insert :
     /// </remarks>
     internal override long AssignHandle(long entityNumber)
     {
-        foreach (Attribute attrib in this.attributes)
+        foreach (Attribute attrib in Attributes)
         {
             entityNumber = attrib.AssignHandle(entityNumber);
         }
+
         return base.AssignHandle(entityNumber);
     }
+
     /// <summary>
     /// Creates a new Insert that is a copy of the current instance.
     /// </summary>
@@ -640,30 +610,30 @@ public class Insert :
     public override object Clone()
     {
         // copy attributes
-        List<Attribute> copyAttributes = new List<Attribute>();
-        foreach (Attribute att in this.attributes)
+        List<Attribute> copyAttributes = [];
+        foreach (Attribute att in Attributes)
             copyAttributes.Add((Attribute)att.Clone());
 
-        Insert entity = new Insert(copyAttributes)
+        Insert entity = new(copyAttributes)
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Insert properties
-            Position = this.position,
-            Block = (Block)this.block.Clone(),
-            Scale = this.scale,
-            Rotation = this.rotation,
+            Position = Position,
+            Block = (Block)Block.Clone(),
+            Scale = scale,
+            Rotation = rotation,
         };
 
         // copy extended data
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
             entity.XData.Add((XData)data.Clone());
 
         return entity;

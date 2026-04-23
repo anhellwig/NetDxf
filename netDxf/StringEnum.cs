@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -35,24 +37,19 @@ namespace netDxf;
 /// </summary>
 public class StringEnum<T> where T : Enum
 {
-    private readonly Type enumType;
-
     /// <summary>
     /// Creates a new <see cref="StringEnum{T}"/> instance.
     /// </summary>
     public StringEnum()
     {
-        this.enumType = typeof(T);
+        EnumType = typeof(T);
     }
 
     /// <summary>
     /// Gets the underlying enum type for this instance.
     /// </summary>
     /// <value></value>
-    public Type EnumType
-    {
-        get { return this.enumType; }
-    }
+    public Type EnumType { get; }
 
     /// <summary>
     /// Gets the string values associated with the enum.
@@ -60,12 +57,13 @@ public class StringEnum<T> where T : Enum
     /// <returns>String value array</returns>
     public List<string> GetStringValues()
     {
-        List<string> values = new List<string>();
+        List<string> values = [];
         //Look for our string value associated with fields in this enum
-        foreach (FieldInfo fi in this.enumType.GetFields())
+        foreach (FieldInfo fi in EnumType.GetFields())
         {
             //Check for our custom attribute
-            StringValueAttribute[] attrs = fi.GetCustomAttributes(typeof(StringValueAttribute), false) as StringValueAttribute[];
+            StringValueAttribute[] attrs =
+                fi.GetCustomAttributes(typeof(StringValueAttribute), false) as StringValueAttribute[];
             if (attrs == null)
             {
                 continue;
@@ -86,12 +84,13 @@ public class StringEnum<T> where T : Enum
     /// <returns>A dictionary containing each enum entry with its corresponding string value.</returns>
     public Dictionary<T, string> GetValues()
     {
-        Dictionary<T, string> values = new Dictionary<T, string>();
+        Dictionary<T, string> values = new();
         //Look for our string value associated with fields in this enum
-        foreach (FieldInfo fi in this.enumType.GetFields())
+        foreach (FieldInfo fi in EnumType.GetFields())
         {
             //Check for our custom attribute
-            StringValueAttribute[] attrs = fi.GetCustomAttributes(typeof(StringValueAttribute), false) as StringValueAttribute[];
+            StringValueAttribute[] attrs =
+                fi.GetCustomAttributes(typeof(StringValueAttribute), false) as StringValueAttribute[];
             if (attrs == null)
             {
                 continue;
@@ -99,7 +98,7 @@ public class StringEnum<T> where T : Enum
 
             if (attrs.Length > 0)
             {
-                object str = Enum.Parse(this.enumType, fi.Name);
+                object str = Enum.Parse(EnumType, fi.Name);
                 values.Add((T)str, attrs[0].Value);
             }
         }
@@ -143,7 +142,7 @@ public class StringEnum<T> where T : Enum
     {
         string output = null;
         Type type = value.GetType();
-        Hashtable stringValues = new Hashtable();
+        Hashtable stringValues = new();
 
         if (stringValues.ContainsKey(value))
         {
@@ -158,13 +157,10 @@ public class StringEnum<T> where T : Enum
             FieldInfo fi = type.GetField(value.ToString());
             if (fi != null)
             {
-                if (fi.GetCustomAttributes(typeof(StringValueAttribute), false) is StringValueAttribute[] attrs)
+                if (fi.GetCustomAttributes(typeof(StringValueAttribute), false) is StringValueAttribute[] { Length: > 0 } attrs)
                 {
-                    if (attrs.Length > 0)
-                    {
-                        stringValues.Add(value, attrs[0]);
-                        output = attrs[0].Value;
-                    }
+                    stringValues.Add(value, attrs[0]);
+                    output = attrs[0].Value;
                 }
             }
         }
@@ -198,12 +194,9 @@ public class StringEnum<T> where T : Enum
         foreach (FieldInfo fi in type.GetFields())
         {
             //Check for our custom attribute
-            if (fi.GetCustomAttributes(typeof(StringValueAttribute), false) is StringValueAttribute[] attrs)
+            if (fi.GetCustomAttributes(typeof(StringValueAttribute), false) is StringValueAttribute[] { Length: > 0 } attrs)
             {
-                if (attrs.Length > 0)
-                {
-                    enumStringValue = attrs[0].Value;
-                }
+                enumStringValue = attrs[0].Value;
             }
 
             //Check for equality then select actual enum value.
@@ -213,13 +206,13 @@ public class StringEnum<T> where T : Enum
                 {
                     output = (T)Enum.Parse(type, fi.Name);
                 }
+
                 break;
             }
         }
 
         return output;
     }
-
 }
 
 /// <summary>
@@ -228,22 +221,17 @@ public class StringEnum<T> where T : Enum
 [AttributeUsage(AttributeTargets.Field)]
 public sealed class StringValueAttribute : Attribute
 {
-    private readonly string value;
-
     /// <summary>
     /// Creates a new <see cref="StringValueAttribute"/> instance.
     /// </summary>
     /// <param name="value">Value.</param>
     public StringValueAttribute(string value)
     {
-        this.value = value;
+        Value = value;
     }
 
     /// <summary>
     /// Gets the value.
     /// </summary>
-    public string Value
-    {
-        get { return this.value; }
-    }
+    public string Value { get; }
 }

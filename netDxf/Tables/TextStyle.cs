@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -39,9 +41,6 @@ public class TextStyle :
     private string file;
     private string bigFont;
     private double height;
-    private bool isBackward;
-    private bool isUpsideDown;
-    private bool isVertical;
     private double obliqueAngle;
     private double widthFactor;
     private FontStyle fontStyle;
@@ -60,10 +59,7 @@ public class TextStyle :
     /// <summary>
     /// Gets the default text style.
     /// </summary>
-    public static TextStyle Default
-    {
-        get { return new TextStyle(DefaultName, DefaultFont); }
-    }
+    public static TextStyle Default => new(DefaultName, DefaultFont);
 
     /// <summary>
     /// Initializes a new instance of the <c>TextStyle</c> class.
@@ -100,17 +96,17 @@ public class TextStyle :
             throw new ArgumentException("Only true type TTF fonts and ACAD compiled shape SHX fonts are allowed.");
         }
 
-        this.IsReserved = name.Equals(DefaultName, StringComparison.OrdinalIgnoreCase);
-        this.file = font;
-        this.bigFont = string.Empty;
-        this.widthFactor = 1.0;
-        this.obliqueAngle = 0.0;
-        this.height = 0.0;
-        this.isVertical = false;
-        this.isBackward = false;
-        this.isUpsideDown = false;
-        this.fontFamilyName = string.Empty;
-        this.fontStyle = FontStyle.Regular;
+        IsReserved = name.Equals(DefaultName, StringComparison.OrdinalIgnoreCase);
+        file = font;
+        bigFont = string.Empty;
+        widthFactor = 1.0;
+        obliqueAngle = 0.0;
+        height = 0.0;
+        IsVertical = false;
+        IsBackward = false;
+        IsUpsideDown = false;
+        fontFamilyName = string.Empty;
+        fontStyle = FontStyle.Regular;
     }
 
     /// <summary>
@@ -136,19 +132,20 @@ public class TextStyle :
     internal TextStyle(string name, string fontFamily, FontStyle fontStyle, bool checkName)
         : base(name, DxfObjectCode.TextStyle, checkName)
     {
-        this.file = string.Empty;
-        this.bigFont = string.Empty;
-        this.widthFactor = 1.0;
-        this.obliqueAngle = 0.0;
-        this.height = 0.0;
-        this.isVertical = false;
-        this.isBackward = false;
-        this.isUpsideDown = false;
+        file = string.Empty;
+        bigFont = string.Empty;
+        widthFactor = 1.0;
+        obliqueAngle = 0.0;
+        height = 0.0;
+        IsVertical = false;
+        IsBackward = false;
+        IsUpsideDown = false;
         if (string.IsNullOrEmpty(fontFamily))
         {
             throw new ArgumentNullException(nameof(fontFamily));
         }
-        this.fontFamilyName = fontFamily;
+
+        fontFamilyName = fontFamily;
         this.fontStyle = fontStyle;
     }
 
@@ -162,7 +159,7 @@ public class TextStyle :
     /// </remarks>
     public string FontFile
     {
-        get { return this.file; }
+        get => file;
         set
         {
             if (string.IsNullOrEmpty(value))
@@ -176,10 +173,10 @@ public class TextStyle :
                 throw new ArgumentException("Only true type TTF fonts and ACAD compiled shape SHX fonts are allowed.");
             }
 
-            this.fontFamilyName = string.Empty;
-            this.bigFont = string.Empty;
-            this.fontStyle = FontStyle.Regular;
-            this.file = value;
+            fontFamilyName = string.Empty;
+            bigFont = string.Empty;
+            fontStyle = FontStyle.Regular;
+            file = value;
         }
     }
 
@@ -189,21 +186,21 @@ public class TextStyle :
     /// <remarks>Only ACAD compiled shape SHX fonts are valid for creating Big Fonts.</remarks>
     public string BigFont
     {
-        get { return this.bigFont; }
+        get => bigFont;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
-                this.bigFont = string.Empty;
+                bigFont = string.Empty;
             }
             else
             {
-                if (string.IsNullOrEmpty(this.file))
+                if (string.IsNullOrEmpty(file))
                 {
                     throw new NullReferenceException("The Big Font is only applicable for SHX Asian fonts.");
                 }
 
-                if (!Path.GetExtension(this.file).Equals(".SHX", StringComparison.OrdinalIgnoreCase))
+                if (!Path.GetExtension(file).Equals(".SHX", StringComparison.OrdinalIgnoreCase))
                 {
                     throw new NullReferenceException("The Big Font is only applicable for SHX Asian fonts.");
                 }
@@ -213,7 +210,7 @@ public class TextStyle :
                     throw new ArgumentException("The Big Font is only applicable for SHX Asian fonts.", nameof(value));
                 }
 
-                this.bigFont = value;
+                bigFont = value;
             }
         }
     }
@@ -229,17 +226,18 @@ public class TextStyle :
     /// </remarks>
     public string FontFamilyName
     {
-        get { return this.fontFamilyName; }
+        get => fontFamilyName;
         set
         {
             if (string.IsNullOrEmpty(value))
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.file = string.Empty;
-            this.bigFont = string.Empty;
-            this.fontStyle = FontStyle.Regular;
-            this.fontFamilyName = value;
+
+            file = string.Empty;
+            bigFont = string.Empty;
+            fontStyle = FontStyle.Regular;
+            fontFamilyName = value;
         }
     }
 
@@ -252,12 +250,12 @@ public class TextStyle :
     /// </remarks>
     public FontStyle FontStyle
     {
-        get { return this.fontStyle; }
+        get => fontStyle;
         set
         {
-            if (string.IsNullOrEmpty(this.file))
+            if (string.IsNullOrEmpty(file))
             {
-                this.fontStyle = value;
+                fontStyle = value;
             }
         }
     }
@@ -268,14 +266,16 @@ public class TextStyle :
     /// <remarks>Fixed text height; 0 if not fixed.</remarks>
     public double Height
     {
-        get { return this.height; }
+        get => height;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The TextStyle height must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The TextStyle height must be equals or greater than zero.");
             }
-            this.height = value;
+
+            height = value;
         }
     }
 
@@ -285,14 +285,16 @@ public class TextStyle :
     /// <remarks>Valid values range from 0.01 to 100. Default: 1.0.</remarks>
     public double WidthFactor
     {
-        get { return this.widthFactor; }
+        get => widthFactor;
         set
         {
-            if (value < 0.01 || value > 100.0)
+            if (value is < 0.01 or > 100.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The TextStyle width factor valid values range from 0.01 to 100.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The TextStyle width factor valid values range from 0.01 to 100.");
             }
-            this.widthFactor = value;
+
+            widthFactor = value;
         }
     }
 
@@ -302,51 +304,41 @@ public class TextStyle :
     /// <remarks>Valid values range from -85 to 85. Default: 0.0.</remarks>
     public double ObliqueAngle
     {
-        get { return this.obliqueAngle; }
+        get => obliqueAngle;
         set
         {
-            if (value < -85.0 || value > 85.0)
+            if (value is < -85.0 or > 85.0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The TextStyle oblique angle valid values range from -85 to 85.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The TextStyle oblique angle valid values range from -85 to 85.");
             }
-            this.obliqueAngle = value;
+
+            obliqueAngle = value;
         }
     }
 
     /// <summary>
     /// Gets or sets the text is vertical.
     /// </summary>
-    public bool IsVertical
-    {
-        get { return this.isVertical; }
-        set { this.isVertical = value; }
-    }
+    public bool IsVertical { get; set; }
 
     /// <summary>
     /// Gets or sets if the text is backward (mirrored in X).
     /// </summary>
-    public bool IsBackward
-    {
-        get { return this.isBackward; }
-        set { this.isBackward = value; }
-    }
+    public bool IsBackward { get; set; }
 
     /// <summary>
     /// Gets or sets if the text is upside down (mirrored in Y).
     /// </summary>
-    public bool IsUpsideDown
-    {
-        get { return this.isUpsideDown; }
-        set { this.isUpsideDown = value; }
-    }
+    public bool IsUpsideDown { get; set; }
 
     /// <summary>
     /// Gets the owner of the actual text style.
     /// </summary>
     public new TextStyles Owner
     {
-        get { return (TextStyles)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (TextStyles)base.Owner;
+        internal set => base.Owner = value;
     }
 
 #if NETFRAMEWORK
@@ -371,11 +363,11 @@ public class TextStyle :
         }
 
         // try to find the file in the specified directory, if not try it in the fonts system folder
-        string fontFile = File.Exists(ttfFont) ?
-            Path.GetFullPath(ttfFont) :
-            string.Format("{0}{1}{2}", Environment.GetFolderPath(Environment.SpecialFolder.Fonts), Path.DirectorySeparatorChar, Path.GetFileName(ttfFont));
+        string fontFile = File.Exists(ttfFont)
+            ? Path.GetFullPath(ttfFont)
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Fonts), Path.GetFileName(ttfFont));
 
-        System.Drawing.Text.PrivateFontCollection fontCollection = new System.Drawing.Text.PrivateFontCollection();
+        System.Drawing.Text.PrivateFontCollection fontCollection = new();
         try
         {
             fontCollection.AddFontFile(fontFile);
@@ -394,7 +386,7 @@ public class TextStyle :
 #endif
 
     /// <summary>
-    /// Checks if this instance has been referenced by other DxfObjects. 
+    /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.
@@ -405,7 +397,7 @@ public class TextStyle :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -420,7 +412,7 @@ public class TextStyle :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        return this.Owner?.GetReferences(this.Name);
+        return Owner?.GetReferences(Name);
     }
 
     /// <summary>
@@ -432,32 +424,32 @@ public class TextStyle :
     {
         TextStyle copy;
 
-        if (string.IsNullOrEmpty(this.FontFamilyName))
+        if (string.IsNullOrEmpty(FontFamilyName))
         {
-            copy = new TextStyle(newName, this.file)
+            copy = new TextStyle(newName, file)
             {
-                Height = this.height,
-                IsBackward = this.isBackward,
-                IsUpsideDown = this.isUpsideDown,
-                IsVertical = this.isVertical,
-                ObliqueAngle = this.obliqueAngle,
-                WidthFactor = this.widthFactor
+                Height = height,
+                IsBackward = IsBackward,
+                IsUpsideDown = IsUpsideDown,
+                IsVertical = IsVertical,
+                ObliqueAngle = obliqueAngle,
+                WidthFactor = widthFactor
             };
         }
         else
         {
-            copy = new TextStyle(newName, this.fontFamilyName, this.fontStyle)
+            copy = new TextStyle(newName, fontFamilyName, fontStyle)
             {
-                Height = this.height,
-                IsBackward = this.isBackward,
-                IsUpsideDown = this.isUpsideDown,
-                IsVertical = this.isVertical,
-                ObliqueAngle = this.obliqueAngle,
-                WidthFactor = this.widthFactor
+                Height = height,
+                IsBackward = IsBackward,
+                IsUpsideDown = IsUpsideDown,
+                IsVertical = IsVertical,
+                ObliqueAngle = obliqueAngle,
+                WidthFactor = widthFactor
             };
         }
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -471,6 +463,6 @@ public class TextStyle :
     /// <returns>A new TextStyle that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

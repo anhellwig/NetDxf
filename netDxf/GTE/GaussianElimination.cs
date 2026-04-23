@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -49,9 +51,11 @@ namespace netDxf.GTE;
 
 public static class GaussianElimination
 {
-    public static bool Solve(int numRows, double[] M, double[] inverseM, out double determinant, double[] B, double[] X, double[] C, int numCols, double[] Y)
+    public static bool Solve(int numRows, double[] M, double[] inverseM, out double determinant, double[] B, double[] X,
+        double[] C, int numCols, double[] Y)
     {
-        if (numRows <= 0 || M == null || ((B != null) != (X != null)) || ((C != null) != (Y != null)) || (C != null && numCols < 1))
+        if (numRows <= 0 || M == null || ((B != null) != (X != null)) || ((C != null) != (Y != null)) ||
+            (C != null && numCols < 1))
         {
             Debug.Assert(false, "Invalid input.");
         }
@@ -74,8 +78,8 @@ public static class GaussianElimination
             Set(numRows * numCols, C, out Y);
         }
 
-        LexicoArray2 matInvM = new LexicoArray2(numRows, numRows, inverseM);
-        LexicoArray2 matY = new LexicoArray2(numRows, numCols, Y);
+        LexicoArray2 matInvM = new(numRows, numRows, inverseM);
+        LexicoArray2 matY = new(numRows, numCols, Y);
 
         int[] colIndex = new int[numRows];
         int[] rowIndex = new int[numRows];
@@ -120,6 +124,7 @@ public static class GaussianElimination
                 {
                     Set(numElements, null, out inverseM);
                 }
+
                 determinant = zero;
 
                 if (B != null)
@@ -131,6 +136,7 @@ public static class GaussianElimination
                 {
                     Set(numRows * numCols, null, out Y);
                 }
+
                 return false;
             }
 

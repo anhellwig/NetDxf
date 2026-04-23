@@ -1,4 +1,5 @@
 ﻿#region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 // This is a translation to C# from the original C++ code of the Geometric Tool Library
@@ -37,9 +39,6 @@ namespace netDxf.GTE;
 public class BSplineCurve :
     ParametricCurve
 {
-    private readonly BasisFunction basisFunction;
-    private readonly Vector3[] controls;
-
     // Construction.  If the input controls is non-null, a copy is made of
     // the controls.  To defer setting the control points, pass a null
     // pointer and later access the control points via GetControls() or
@@ -49,37 +48,28 @@ public class BSplineCurve :
     public BSplineCurve(BasisFunctionInput input, Vector3[] controls)
         : base(0.0, 1.0)
     {
-        this.basisFunction = new BasisFunction(input);
+        BasisFunction = new BasisFunction(input);
 
         // The mBasisFunction stores the domain but so does ParametricCurve.
-        this.SetTimeInterval(this.basisFunction.MinDomain, this.basisFunction.MaxDomain);
+        SetTimeInterval(BasisFunction.MinDomain, BasisFunction.MaxDomain);
 
         // The replication of control points for periodic splines is
         // avoided by wrapping the i-loop index in Evaluate.
-        this.controls = new Vector3[input.NumControls];
+        Controls = new Vector3[input.NumControls];
         if (controls != null)
         {
-            controls.CopyTo(this.controls, 0);
+            controls.CopyTo(Controls, 0);
         }
 
-        this.isConstructed = true;
+        isConstructed = true;
     }
 
     // Member access.
-    public BasisFunction BasisFunction
-    {
-        get { return this.basisFunction; }
-    }
+    public BasisFunction BasisFunction { get; }
 
-    public int NumControls
-    {
-        get { return this.controls.Length; }
-    }
+    public int NumControls => Controls.Length;
 
-    public Vector3[] Controls
-    {
-        get { return this.controls; }
-    }
+    public Vector3[] Controls { get; }
 
     // Evaluation of the curve.  The function supports derivative
     // calculation through order 3; that is, order <= 3 is required.  If
@@ -93,27 +83,27 @@ public class BSplineCurve :
         int supOrder = SUP_ORDER;
         jet = new Vector3[supOrder];
 
-        if (!this.isConstructed || order >= supOrder)
+        if (!isConstructed || order >= supOrder)
         {
             // Return a zero-valued jet for invalid state.
             return;
         }
 
-        this.basisFunction.Evaluate(t, order, out int imin, out int imax);
+        BasisFunction.Evaluate(t, order, out int imin, out int imax);
 
         // Compute position.
-        jet[0] = this.Compute(0, imin, imax);
+        jet[0] = Compute(0, imin, imax);
         if (order >= 1)
         {
             // Compute first derivative.
-            jet[1] = this.Compute(1, imin, imax);
+            jet[1] = Compute(1, imin, imax);
             if (order >= 2)
             {
                 // Compute second derivative.
-                jet[2] = this.Compute(2, imin, imax);
+                jet[2] = Compute(2, imin, imax);
                 if (order == 3)
                 {
-                    jet[3] = this.Compute(3, imin, imax);
+                    jet[3] = Compute(3, imin, imax);
                 }
             }
         }
@@ -126,14 +116,15 @@ public class BSplineCurve :
         // both aperiodic and periodic splines.  For aperiodic splines, j = i
         // always.
 
-        int numControls = this.NumControls;
+        int numControls = NumControls;
         Vector3 result = Vector3.Zero;
         for (int i = imin; i <= imax; i++)
         {
-            double tmp = this.basisFunction.GetValue(order, i);
+            double tmp = BasisFunction.GetValue(order, i);
             int j = i >= numControls ? i - numControls : i;
-            result += tmp * this.controls[j];
+            result += tmp * Controls[j];
         }
+
         return result;
     }
 }

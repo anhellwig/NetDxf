@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -34,22 +36,17 @@ namespace netDxf.Blocks;
 public class BlockAttributeDefinitionChangeEventArgs :
     EventArgs
 {
-    private readonly AttributeDefinition item;
-
     /// <summary>
     /// Initializes a new instance of <c>BlockAttributeDefinitionChangeEventArgs</c>.
     /// </summary>
     /// <param name="item">The attribute definition that is being added or removed from the block.</param>
     public BlockAttributeDefinitionChangeEventArgs(AttributeDefinition item)
     {
-        this.item = item;
+        Item = item;
     }
 
     /// <summary>
     /// Gets the attribute definition that is being added or removed.
     /// </summary>
-    public AttributeDefinition Item
-    {
-        get { return this.item; }
-    }
+    public AttributeDefinition Item { get; }
 }

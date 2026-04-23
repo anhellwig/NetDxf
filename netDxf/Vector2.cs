@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -36,7 +38,6 @@ public struct Vector2 :
 {
     private double x;
     private double y;
-    private bool isNormalized;
 
     /// <summary>
     /// Initializes a new instance of Vector2.
@@ -44,9 +45,9 @@ public struct Vector2 :
     /// <param name="value">X, Y component.</param>
     public Vector2(double value)
     {
-        this.x = value;
-        this.y = value;
-        this.isNormalized = false;
+        x = value;
+        y = value;
+        IsNormalized = false;
     }
 
     /// <summary>
@@ -58,7 +59,7 @@ public struct Vector2 :
     {
         this.x = x;
         this.y = y;
-        this.isNormalized = false;
+        IsNormalized = false;
     }
 
     /// <summary>
@@ -74,56 +75,45 @@ public struct Vector2 :
 
         if (array.Length != 2)
         {
-            throw new ArgumentOutOfRangeException(nameof(array), array.Length, "The dimension of the array must be two.");
+            throw new ArgumentOutOfRangeException(nameof(array), array.Length,
+                "The dimension of the array must be two.");
         }
 
-        this.x = array[0];
-        this.y = array[1];
-        this.isNormalized = false;
+        x = array[0];
+        y = array[1];
+        IsNormalized = false;
     }
 
     /// <summary>
     /// Zero vector.
     /// </summary>
-    public static Vector2 Zero
-    {
-        get { return new Vector2(0.0, 0.0); }
-    }
+    public static Vector2 Zero => new(0.0, 0.0);
 
     /// <summary>
     /// Unit X vector.
     /// </summary>
-    public static Vector2 UnitX
-    {
-        get { return new Vector2(1.0, 0.0) { isNormalized = true }; }
-    }
+    public static Vector2 UnitX => new(1.0, 0.0) { IsNormalized = true };
 
     /// <summary>
     /// Unit Y vector.
     /// </summary>
-    public static Vector2 UnitY
-    {
-        get { return new Vector2(0.0, 1.0) { isNormalized = true }; }
-    }
+    public static Vector2 UnitY => new(0.0, 1.0) { IsNormalized = true };
 
     /// <summary>
-    /// Represents a vector with not a number components.
+    /// Represents a vector with not-a-number components.
     /// </summary>
-    public static Vector2 NaN
-    {
-        get { return new Vector2(double.NaN, double.NaN); }
-    }
+    public static Vector2 NaN => new(double.NaN, double.NaN);
 
     /// <summary>
     /// Gets or sets the X component.
     /// </summary>
     public double X
     {
-        get { return this.x; }
+        get => x;
         set
         {
-            this.isNormalized = false;
-            this.x = value;
+            IsNormalized = false;
+            x = value;
         }
     }
 
@@ -132,11 +122,11 @@ public struct Vector2 :
     /// </summary>
     public double Y
     {
-        get { return this.y; }
+        get => y;
         set
         {
-            this.isNormalized = false;
-            this.y = value;
+            IsNormalized = false;
+            y = value;
         }
     }
 
@@ -148,26 +138,23 @@ public struct Vector2 :
     {
         get
         {
-            switch (index)
+            return index switch
             {
-                case 0:
-                    return this.x;
-                case 1:
-                    return this.y;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(index));
-            }
+                0 => x,
+                1 => y,
+                _ => throw new ArgumentOutOfRangeException(nameof(index))
+            };
         }
         set
         {
-            this.isNormalized = false;
+            IsNormalized = false;
             switch (index)
             {
                 case 0:
-                    this.x = value;
+                    x = value;
                     break;
                 case 1:
-                    this.y = value;
+                    y = value;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(index));
@@ -178,10 +165,7 @@ public struct Vector2 :
     /// <summary>
     /// Gets if the vector has been normalized.
     /// </summary>
-    public bool IsNormalized
-    {
-        get { return this.isNormalized; }
-    }
+    public bool IsNormalized { get; private set; }
 
     /// <summary>
     /// Returns a value indicating if any component of the specified vector evaluates to a value that is not a number <see cref="System.Double.NaN"/>.
@@ -226,13 +210,13 @@ public struct Vector2 :
     }
 
     /// <summary>
-    /// Obtains the counter clockwise perpendicular vector.
+    /// Obtains the counterclockwise perpendicular vector.
     /// </summary>
     /// <param name="u">Vector2.</param>
     /// <returns>The perpendicular vector.</returns>
     public static Vector2 Perpendicular(Vector2 u)
     {
-        return new Vector2(-u.Y, u.X) { isNormalized = u.IsNormalized };
+        return new Vector2(-u.Y, u.X) { IsNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -245,11 +229,11 @@ public struct Vector2 :
     {
         double sin = Math.Sin(angle);
         double cos = Math.Cos(angle);
-        return new Vector2(u.X * cos - u.Y * sin, u.X * sin + u.Y * cos) { isNormalized = u.IsNormalized };
+        return new Vector2(u.X * cos - u.Y * sin, u.X * sin + u.Y * cos) { IsNormalized = u.IsNormalized };
     }
 
     /// <summary>
-    /// Obtains the polar point of another point. 
+    /// Obtains the polar point of another point.
     /// </summary>
     /// <param name="u">Reference point.</param>
     /// <param name="distance">Distance from point u.</param>
@@ -257,7 +241,7 @@ public struct Vector2 :
     /// <returns>The polar point of the specified point.</returns>
     public static Vector2 Polar(Vector2 u, double distance, double angle)
     {
-        Vector2 dir = new Vector2(Math.Cos(angle), Math.Sin(angle));
+        Vector2 dir = new(Math.Cos(angle), Math.Sin(angle));
         return u + dir * distance;
     }
 
@@ -408,7 +392,7 @@ public struct Vector2 :
     /// <returns>A normalized vector.</returns>
     public static Vector2 Normalize(Vector2 u)
     {
-        if (u.isNormalized)
+        if (u.IsNormalized)
         {
             return u;
         }
@@ -420,7 +404,7 @@ public struct Vector2 :
         }
 
         double modInv = 1 / mod;
-        return new Vector2(u.x * modInv, u.y * modInv) { isNormalized = true };
+        return new Vector2(u.x * modInv, u.y * modInv) { IsNormalized = true };
     }
 
     /// <summary>
@@ -496,7 +480,7 @@ public struct Vector2 :
     /// <returns>The negative vector of u.</returns>
     public static Vector2 operator -(Vector2 u)
     {
-        return new Vector2(-u.X, -u.Y) { isNormalized = u.IsNormalized };
+        return new Vector2(-u.X, -u.Y) { IsNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -506,7 +490,7 @@ public struct Vector2 :
     /// <returns>The negative vector of u.</returns>
     public static Vector2 Negate(Vector2 u)
     {
-        return new Vector2(-u.X, -u.Y) { isNormalized = u.IsNormalized };
+        return new Vector2(-u.X, -u.Y) { IsNormalized = u.IsNormalized };
     }
 
     /// <summary>
@@ -521,7 +505,7 @@ public struct Vector2 :
     }
 
     /// <summary>
-    /// Multiplies a vector with an scalar.
+    /// Multiplies a vector with a scalar.
     /// </summary>
     /// <param name="u">Vector2.</param>
     /// <param name="a">Scalar.</param>
@@ -576,7 +560,7 @@ public struct Vector2 :
     }
 
     /// <summary>
-    /// Divides a vector with an scalar.
+    /// Divides a vector with a scalar.
     /// </summary>
     /// <param name="u">Vector2.</param>
     /// <param name="a">Scalar.</param>
@@ -588,7 +572,7 @@ public struct Vector2 :
     }
 
     /// <summary>
-    /// Divides a vector with an scalar.
+    /// Divides a vector with a scalar.
     /// </summary>
     /// <param name="u">Vector2.</param>
     /// <param name="a">Scalar.</param>
@@ -626,12 +610,12 @@ public struct Vector2 :
     /// </summary>
     public void Normalize()
     {
-        if (this.isNormalized)
+        if (IsNormalized)
         {
             return;
         }
 
-        double mod = this.Modulus();
+        double mod = Modulus();
         if (MathHelper.IsZero(mod))
         {
             this = Zero;
@@ -639,10 +623,10 @@ public struct Vector2 :
         }
 
         double modInv = 1 / mod;
-        this.x *= modInv;
-        this.y *= modInv;
+        x *= modInv;
+        y *= modInv;
 
-        this.isNormalized = true;
+        IsNormalized = true;
     }
 
     /// <summary>
@@ -651,7 +635,7 @@ public struct Vector2 :
     /// <returns>Vector modulus.</returns>
     public double Modulus()
     {
-        return this.isNormalized ? 1.0 : Math.Sqrt(DotProduct(this, this));
+        return IsNormalized ? 1.0 : Math.Sqrt(DotProduct(this, this));
     }
 
     /// <summary>
@@ -660,7 +644,7 @@ public struct Vector2 :
     /// <returns>Array.</returns>
     public double[] ToArray()
     {
-        return new[] { this.x, this.y };
+        return [x, y];
     }
 
     /// <summary>
@@ -693,7 +677,7 @@ public struct Vector2 :
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
     public bool Equals(Vector2 other)
     {
-        return this.Equals(other, MathHelper.Epsilon);
+        return Equals(other, MathHelper.Epsilon);
     }
 
     /// <summary>
@@ -704,7 +688,7 @@ public struct Vector2 :
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
     public bool Equals(Vector2 other, double threshold)
     {
-        return MathHelper.IsEqual(other.X, this.x, threshold) && MathHelper.IsEqual(other.Y, this.y, threshold);
+        return MathHelper.IsEqual(other.X, x, threshold) && MathHelper.IsEqual(other.Y, y, threshold);
     }
 
     /// <summary>
@@ -716,7 +700,7 @@ public struct Vector2 :
     {
         if (other is Vector2 vector)
         {
-            return this.Equals(vector);
+            return Equals(vector);
         }
 
         return false;
@@ -728,7 +712,7 @@ public struct Vector2 :
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
     public override int GetHashCode()
     {
-        return this.X.GetHashCode() ^ this.Y.GetHashCode();
+        return X.GetHashCode() ^ Y.GetHashCode();
     }
 
     /// <summary>
@@ -737,7 +721,7 @@ public struct Vector2 :
     /// <returns>A string text.</returns>
     public override string ToString()
     {
-        return string.Format("{0}{2} {1}", this.x, this.y, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
+        return string.Format("{0}{2} {1}", x, y, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
 
     /// <summary>
@@ -747,6 +731,7 @@ public struct Vector2 :
     /// <returns>A string text.</returns>
     public string ToString(IFormatProvider provider)
     {
-        return string.Format("{0}{2} {1}", this.x.ToString(provider), this.y.ToString(provider), Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
+        return string.Format("{0}{2} {1}", x.ToString(provider), y.ToString(provider),
+            Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
 }

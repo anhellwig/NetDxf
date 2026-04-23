@@ -1,18 +1,19 @@
 #region netDxf library licensed under the MIT License
-// 
+
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,7 +21,8 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
+
 #endregion
 
 using System;
@@ -47,16 +49,16 @@ public sealed class VPorts :
     {
         // add the current document viewport, it is always present
         VPort active = VPort.Active;
-        this.Owner.NumHandles = active.AssignHandle(this.Owner.NumHandles);
+        Owner.NumHandles = active.AssignHandle(Owner.NumHandles);
 
-        this.Owner.AddedObjects.Add(active.Handle, active);
-        this.List.Add(active.Name, active);
-        this.References.Add(active.Name, new DxfObjectReferences());
+        Owner.AddedObjects.Add(active.Handle, active);
+        List.Add(active.Name, active);
+        References.Add(active.Name, new DxfObjectReferences());
         active.Owner = this;
     }
 
     /// <summary>
-    /// Adds an viewports to the list.
+    /// Adds a viewport to the list.
     /// </summary>
     /// <param name="vport"><see cref="VPort">VPort</see> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the viewport parameter.</param>
@@ -66,7 +68,9 @@ public sealed class VPorts :
     /// </returns>
     internal override VPort Add(VPort vport, bool assignHandle)
     {
-        throw new ArgumentException("VPorts cannot be added to the collection. There is only one VPort in the list the \"*Active\".", nameof(vport));
+        throw new ArgumentException(
+            "VPorts cannot be added to the collection. There is only one VPort in the list the \"*Active\".",
+            nameof(vport));
     }
 
     /// <summary>

@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -33,40 +35,28 @@ namespace netDxf.Tables;
 public class DimensionStyleTolerances :
     ICloneable
 {
-    private DimensionStyleTolerancesDisplayMethod dimtol;
-    private double dimtp;
-    private double dimtm;
-    private DimensionStyleTolerancesVerticalPlacement dimtolj;
     private short dimtdec;
-    private bool suppressLinearLeadingZeros;
-    private bool suppressLinearTrailingZeros;
-    private bool suppressZeroFeet;
-    private bool suppressZeroInches;
     private short dimalttd;
-    private bool altSuppressLinearLeadingZeros;
-    private bool altSuppressLinearTrailingZeros;
-    private bool altSuppressZeroFeet;
-    private bool altSuppressZeroInches;
 
     /// <summary>
     /// Initializes a new instance of the <c>TolerancesFormat</c> class.
     /// </summary>
     public DimensionStyleTolerances()
     {
-        this.dimtol = DimensionStyleTolerancesDisplayMethod.None;
-        this.dimtm = 0.0;
-        this.dimtp = 0.0;
-        this.dimtolj = DimensionStyleTolerancesVerticalPlacement.Middle;
-        this.dimtdec = 4;
-        this.suppressLinearLeadingZeros = false;
-        this.suppressLinearTrailingZeros = false;
-        this.suppressZeroFeet = true;
-        this.suppressZeroInches = true;
-        this.dimalttd = 2;
-        this.altSuppressLinearLeadingZeros = false;
-        this.altSuppressLinearTrailingZeros = false;
-        this.altSuppressZeroFeet = true;
-        this.altSuppressZeroInches = true;
+        DisplayMethod = DimensionStyleTolerancesDisplayMethod.None;
+        LowerLimit = 0.0;
+        UpperLimit = 0.0;
+        VerticalPlacement = DimensionStyleTolerancesVerticalPlacement.Middle;
+        dimtdec = 4;
+        SuppressLinearLeadingZeros = false;
+        SuppressLinearTrailingZeros = false;
+        SuppressZeroFeet = true;
+        SuppressZeroInches = true;
+        dimalttd = 2;
+        AlternateSuppressLinearLeadingZeros = false;
+        AlternateSuppressLinearTrailingZeros = false;
+        AlternateSuppressZeroFeet = true;
+        AlternateSuppressZeroInches = true;
     }
 
     /// <summary>
@@ -75,11 +65,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// Default: None
     /// </remarks>
-    public DimensionStyleTolerancesDisplayMethod DisplayMethod
-    {
-        get { return this.dimtol; }
-        set { this.dimtol = value; }
-    }
+    public DimensionStyleTolerancesDisplayMethod DisplayMethod { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum or upper tolerance value. When you select Symmetrical in DisplayMethod, this value is used for the tolerance. (DIMTP)
@@ -87,11 +73,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// Default: 0.0
     /// </remarks>
-    public double UpperLimit
-    {
-        get { return this.dimtp; }
-        set { this.dimtp = value; }
-    }
+    public double UpperLimit { get; set; }
 
     /// <summary>
     /// Gets or sets the minimum or lower tolerance value. (DIMTM)
@@ -99,11 +81,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// Default: 0.0
     /// </remarks>
-    public double LowerLimit
-    {
-        get { return this.dimtm; }
-        set { this.dimtm = value; }
-    }
+    public double LowerLimit { get; set; }
 
     /// <summary>
     /// Gets or sets the text vertical placement for symmetrical and deviation tolerances. (DIMTOLJ)
@@ -111,11 +89,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// Default: Middle
     /// </remarks>
-    public DimensionStyleTolerancesVerticalPlacement VerticalPlacement
-    {
-        get { return this.dimtolj; }
-        set { this.dimtolj = value; }
-    }
+    public DimensionStyleTolerancesVerticalPlacement VerticalPlacement { get; set; }
 
     /// <summary>
     /// Gets or sets the number of decimal places. (DIMTDEC)
@@ -126,14 +100,16 @@ public class DimensionStyleTolerances :
     /// </remarks>
     public short Precision
     {
-        get { return this.dimtdec; }
+        get => dimtdec;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The tolerance precision must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The tolerance precision must be equals or greater than zero.");
             }
-            this.dimtdec = value;
+
+            dimtdec = value;
         }
     }
 
@@ -143,11 +119,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// This value is part of the DIMTZIN variable.
     /// </remarks>
-    public bool SuppressLinearLeadingZeros
-    {
-        get { return this.suppressLinearLeadingZeros; }
-        set { this.suppressLinearLeadingZeros = value; }
-    }
+    public bool SuppressLinearLeadingZeros { get; set; }
 
     /// <summary>
     /// Suppresses trailing zeros in linear decimal tolerance units. (DIMTZIN)
@@ -155,11 +127,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// This value is part of the DIMTZIN variable.
     /// </remarks>
-    public bool SuppressLinearTrailingZeros
-    {
-        get { return this.suppressLinearTrailingZeros; }
-        set { this.suppressLinearTrailingZeros = value; }
-    }
+    public bool SuppressLinearTrailingZeros { get; set; }
 
     /// <summary>
     /// Suppresses zero feet in architectural tolerance units. (DIMTZIN)
@@ -167,11 +135,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// This value is part of the DIMTZIN variable.
     /// </remarks>
-    public bool SuppressZeroFeet
-    {
-        get { return this.suppressZeroFeet; }
-        set { this.suppressZeroFeet = value; }
-    }
+    public bool SuppressZeroFeet { get; set; }
 
     /// <summary>
     /// Suppresses zero inches in architectural tolerance units. (DIMTZIN)
@@ -179,11 +143,7 @@ public class DimensionStyleTolerances :
     /// <remarks>
     /// This value is part of the DIMTZIN variable.
     /// </remarks>
-    public bool SuppressZeroInches
-    {
-        get { return this.suppressZeroInches; }
-        set { this.suppressZeroInches = value; }
-    }
+    public bool SuppressZeroInches { get; set; }
 
     /// <summary>
     /// Gets or sets the number of decimal places of the tolerance alternate units. (DIMALTTD)
@@ -194,14 +154,16 @@ public class DimensionStyleTolerances :
     /// </remarks>
     public short AlternatePrecision
     {
-        get { return this.dimalttd; }
+        get => dimalttd;
         set
         {
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The alternate precision must be equals or greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The alternate precision must be equals or greater than zero.");
             }
-            this.dimalttd = value;
+
+            dimalttd = value;
         }
     }
 
@@ -209,41 +171,25 @@ public class DimensionStyleTolerances :
     /// Suppresses leading zeros in linear decimal alternate tolerance units. (DIMALTTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTTZ variable.</remarks>
-    public bool AlternateSuppressLinearLeadingZeros
-    {
-        get { return this.altSuppressLinearLeadingZeros; }
-        set { this.altSuppressLinearLeadingZeros = value; }
-    }
+    public bool AlternateSuppressLinearLeadingZeros { get; set; }
 
     /// <summary>
     /// Suppresses trailing zeros in linear decimal alternate tolerance units. (DIMALTTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTTZ variable.</remarks>
-    public bool AlternateSuppressLinearTrailingZeros
-    {
-        get { return this.altSuppressLinearTrailingZeros; }
-        set { this.altSuppressLinearTrailingZeros = value; }
-    }
+    public bool AlternateSuppressLinearTrailingZeros { get; set; }
 
     /// <summary>
     /// Suppresses zero feet in architectural alternate tolerance units. (DIMALTTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTTZ variable.</remarks>
-    public bool AlternateSuppressZeroFeet
-    {
-        get { return this.altSuppressZeroFeet; }
-        set { this.altSuppressZeroFeet = value; }
-    }
+    public bool AlternateSuppressZeroFeet { get; set; }
 
     /// <summary>
     /// Suppresses zero inches in architectural alternate tolerance units. (DIMALTTZ)
     /// </summary>
     /// <remarks>This value is part of the DIMALTTZ variable.</remarks>
-    public bool AlternateSuppressZeroInches
-    {
-        get { return this.altSuppressZeroInches; }
-        set { this.altSuppressZeroInches = value; }
-    }
+    public bool AlternateSuppressZeroInches { get; set; }
 
     /// <summary>
     /// Creates a new <c>DimensionStyle.TolerancesFormat</c> that is a copy of the current instance.
@@ -253,20 +199,20 @@ public class DimensionStyleTolerances :
     {
         return new DimensionStyleTolerances
         {
-            DisplayMethod = this.dimtol,
-            UpperLimit = this.dimtp,
-            LowerLimit = this.dimtm,
-            VerticalPlacement = this.dimtolj,
-            Precision = this.dimtdec,
-            SuppressLinearLeadingZeros = this.suppressLinearLeadingZeros,
-            SuppressLinearTrailingZeros = this.suppressLinearTrailingZeros,
-            SuppressZeroFeet = this.suppressZeroFeet,
-            SuppressZeroInches = this.suppressZeroInches,
-            AlternatePrecision = this.dimalttd,
-            AlternateSuppressLinearLeadingZeros = this.altSuppressLinearLeadingZeros,
-            AlternateSuppressLinearTrailingZeros = this.altSuppressLinearTrailingZeros,
-            AlternateSuppressZeroFeet = this.altSuppressZeroFeet,
-            AlternateSuppressZeroInches = this.altSuppressZeroInches,
+            DisplayMethod = DisplayMethod,
+            UpperLimit = UpperLimit,
+            LowerLimit = LowerLimit,
+            VerticalPlacement = VerticalPlacement,
+            Precision = dimtdec,
+            SuppressLinearLeadingZeros = SuppressLinearLeadingZeros,
+            SuppressLinearTrailingZeros = SuppressLinearTrailingZeros,
+            SuppressZeroFeet = SuppressZeroFeet,
+            SuppressZeroInches = SuppressZeroInches,
+            AlternatePrecision = dimalttd,
+            AlternateSuppressLinearLeadingZeros = AlternateSuppressLinearLeadingZeros,
+            AlternateSuppressLinearTrailingZeros = AlternateSuppressLinearTrailingZeros,
+            AlternateSuppressZeroFeet = AlternateSuppressZeroFeet,
+            AlternateSuppressZeroInches = AlternateSuppressZeroInches,
         };
     }
 }

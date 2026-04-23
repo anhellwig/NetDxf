@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -45,22 +47,22 @@ public class PolyfaceMeshFace :
     ICloneable
 {
     public delegate void LayerChangedEventHandler(PolyfaceMeshFace sender, TableObjectChangedEventArgs<Layer> e);
+
     public event LayerChangedEventHandler LayerChanged;
 
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        LayerChangedEventHandler ae = this.LayerChanged;
+        LayerChangedEventHandler ae = LayerChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<Layer> eventArgs = new TableObjectChangedEventArgs<Layer>(oldLayer, newLayer);
+            TableObjectChangedEventArgs<Layer> eventArgs = new(oldLayer, newLayer);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newLayer;
     }
 
-    private readonly short[] vertexIndexes;
-    private AciColor color;
     private Layer layer;
 
     /// <summary>
@@ -84,40 +86,35 @@ public class PolyfaceMeshFace :
         {
             throw new ArgumentNullException(nameof(vertexIndexes));
         }
-        this.vertexIndexes = vertexIndexes.ToArray();
-        if (this.vertexIndexes.Length < 1 || this.vertexIndexes.Length > 4)
+
+        VertexIndexes = vertexIndexes.ToArray();
+        if (VertexIndexes.Length is < 1 or > 4)
         {
-            throw new ArgumentOutOfRangeException(nameof(vertexIndexes), "The number of indexes per faces must be greater than 0, and a maximum of 4.");
+            throw new ArgumentOutOfRangeException(nameof(vertexIndexes),
+                "The number of indexes per faces must be greater than 0, and a maximum of 4.");
         }
 
-        this.color = null;
-        this.layer = null;
+        Color = null;
+        layer = null;
     }
 
     /// <summary>
     /// Gets the list of indexes to the vertex list of a polyface mesh that makes up the face.
     /// </summary>
-    public short[] VertexIndexes
-    {
-        get { return this.vertexIndexes; }
-    }
+    public short[] VertexIndexes { get; }
 
     /// <summary>
     /// Gets or sets the face color. Set to null to inherit from its parent polyface mesh.
     /// </summary>
-    public AciColor Color
-    {
-        get { return this.color; }
-        set { this.color = value; }
-    }
+    public AciColor Color { get; set; }
 
     /// <summary>
     /// Gets or sets the face layer. Set to null to inherit from its parent polyface mesh.
     /// </summary>
     public Layer Layer
     {
-        get { return this.layer; }
-        set { this.layer = this.OnLayerChangedEvent(this.layer, value); }
+        get => layer;
+        set => layer = OnLayerChangedEvent(layer, value);
     }
 
     /// <summary>
@@ -135,11 +132,10 @@ public class PolyfaceMeshFace :
     /// <returns>A new PolyfaceMeshFace that is a copy of this instance.</returns>
     public object Clone()
     {
-        return new PolyfaceMeshFace(this.vertexIndexes)
+        return new PolyfaceMeshFace(VertexIndexes)
         {
-            Layer = (Layer)this.layer.Clone(),
-            Color = (AciColor)this.color.Clone()
-
+            Layer = (Layer)layer.Clone(),
+            Color = (AciColor)Color.Clone()
         };
     }
 }

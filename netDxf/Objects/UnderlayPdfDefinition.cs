@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System.Collections.Generic;
@@ -36,7 +38,6 @@ namespace netDxf.Objects;
 public class UnderlayPdfDefinition :
     UnderlayDefinition
 {
-
     private string page;
 
     /// <summary>
@@ -62,7 +63,7 @@ public class UnderlayPdfDefinition :
     public UnderlayPdfDefinition(string name, string file)
         : base(name, file, UnderlayType.PDF)
     {
-        this.page = "1";
+        page = "1";
     }
 
     /// <summary>
@@ -70,8 +71,8 @@ public class UnderlayPdfDefinition :
     /// </summary>
     public string Page
     {
-        get { return this.page; }
-        set { this.page = string.IsNullOrEmpty(value) ? string.Empty : value; }
+        get => page;
+        set => page = string.IsNullOrEmpty(value) ? string.Empty : value;
     }
 
     /// <summary>
@@ -79,8 +80,8 @@ public class UnderlayPdfDefinition :
     /// </summary>
     public new UnderlayPdfDefinitions Owner
     {
-        get { return (UnderlayPdfDefinitions)base.Owner; }
-        internal set { base.Owner = value; }
+        get => (UnderlayPdfDefinitions)base.Owner;
+        internal set => base.Owner = value;
     }
 
     /// <summary>
@@ -95,7 +96,7 @@ public class UnderlayPdfDefinition :
     /// </remarks>
     public override bool HasReferences()
     {
-        return this.Owner != null && this.Owner.HasReferences(this.Name);
+        return Owner != null && Owner.HasReferences(Name);
     }
 
     /// <summary>
@@ -110,12 +111,12 @@ public class UnderlayPdfDefinition :
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
-        if (this.Owner == null)
+        if (Owner == null)
         {
             return null;
         }
 
-        return this.Owner.GetReferences(this.Name);
+        return Owner.GetReferences(Name);
     }
 
     /// <summary>
@@ -125,12 +126,12 @@ public class UnderlayPdfDefinition :
     /// <returns>A new UnderlayPdfDefinition that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
-        UnderlayPdfDefinition copy = new UnderlayPdfDefinition(newName, this.File)
+        UnderlayPdfDefinition copy = new(newName, File)
         {
-            Page = this.page
+            Page = page
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             copy.XData.Add((XData)data.Clone());
         }
@@ -144,6 +145,6 @@ public class UnderlayPdfDefinition :
     /// <returns>A new UnderlayPdfDefinition that is a copy of this instance.</returns>
     public override object Clone()
     {
-        return this.Clone(this.Name);
+        return Clone(Name);
     }
 }

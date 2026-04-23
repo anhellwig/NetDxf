@@ -1,4 +1,5 @@
 #region netDxf library licensed under the MIT License
+
 // 
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
@@ -21,6 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 // 
+
 #endregion
 
 using System;
@@ -37,30 +39,26 @@ namespace netDxf.Entities;
 public class Tolerance :
     EntityObject
 {
-    public delegate void ToleranceStyleChangedEventHandler(Tolerance sender, TableObjectChangedEventArgs<DimensionStyle> e);
+    public delegate void ToleranceStyleChangedEventHandler(Tolerance sender,
+        TableObjectChangedEventArgs<DimensionStyle> e);
+
     public event ToleranceStyleChangedEventHandler ToleranceStyleChanged;
 
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
-        ToleranceStyleChangedEventHandler ae = this.ToleranceStyleChanged;
+        ToleranceStyleChangedEventHandler ae = ToleranceStyleChanged;
         if (ae != null)
         {
-            TableObjectChangedEventArgs<DimensionStyle> eventArgs = new TableObjectChangedEventArgs<DimensionStyle>(oldStyle, newStyle);
+            TableObjectChangedEventArgs<DimensionStyle> eventArgs = new(oldStyle, newStyle);
             ae(this, eventArgs);
             return eventArgs.NewValue;
         }
+
         return newStyle;
     }
 
-    private ToleranceEntry entry1;
-    private ToleranceEntry entry2;
-    private string projectedToleranceZoneValue;
-    private bool showProjectedToleranceZoneSymbol;
-    private string datumIdentifier;
-
     private DimensionStyle style;
     private double textHeight;
-    private Vector3 position;
     private double rotation;
 
     /// <summary>
@@ -98,35 +96,27 @@ public class Tolerance :
     public Tolerance(ToleranceEntry tolerance, Vector3 position)
         : base(EntityType.Tolerance, DxfObjectCode.Tolerance)
     {
-        this.entry1 = tolerance;
-        this.entry2 = null;
-        this.projectedToleranceZoneValue = string.Empty;
-        this.showProjectedToleranceZoneSymbol = false;
-        this.datumIdentifier = string.Empty;
+        Entry1 = tolerance;
+        Entry2 = null;
+        ProjectedToleranceZoneValue = string.Empty;
+        ShowProjectedToleranceZoneSymbol = false;
+        DatumIdentifier = string.Empty;
 
-        this.style = DimensionStyle.Default;
-        this.textHeight = this.style.TextHeight;
-        this.position = position;
-        this.rotation = 0.0;
+        style = DimensionStyle.Default;
+        textHeight = style.TextHeight;
+        Position = position;
+        rotation = 0.0;
     }
 
     /// <summary>
     /// Gets or sets the first tolerance entry.
     /// </summary>
-    public ToleranceEntry Entry1
-    {
-        get { return this.entry1; }
-        set { this.entry1 = value; }
-    }
+    public ToleranceEntry Entry1 { get; set; }
 
     /// <summary>
     /// Gets or sets the second tolerance entry.
     /// </summary>
-    public ToleranceEntry Entry2
-    {
-        get { return this.entry2; }
-        set { this.entry2 = value; }
-    }
+    public ToleranceEntry Entry2 { get; set; }
 
     /// <summary>
     /// Gets or sets the text height.
@@ -137,14 +127,16 @@ public class Tolerance :
     /// </remarks>
     public double TextHeight
     {
-        get { return this.textHeight; }
+        get => textHeight;
         set
         {
             if (value <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "The tolerance text height must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(value), value,
+                    "The tolerance text height must be greater than zero.");
             }
-            this.textHeight = value;
+
+            textHeight = value;
         }
     }
 
@@ -155,20 +147,12 @@ public class Tolerance :
     /// A projected tolerance zone controls the variation in height of the extended portion of a fixed perpendicular part
     /// and refines the tolerance to that specified by positional tolerances.
     /// </remarks>
-    public string ProjectedToleranceZoneValue
-    {
-        get { return this.projectedToleranceZoneValue; }
-        set { this.projectedToleranceZoneValue = value; }
-    }
+    public string ProjectedToleranceZoneValue { get; set; }
 
     /// <summary>
     /// Gets or sets if the projected tolerance zone symbol will be shown after the projected tolerance zone value.
     /// </summary>
-    public bool ShowProjectedToleranceZoneSymbol
-    {
-        get { return this.showProjectedToleranceZoneSymbol; }
-        set { this.showProjectedToleranceZoneSymbol = value; }
-    }
+    public bool ShowProjectedToleranceZoneSymbol { get; set; }
 
     /// <summary>
     /// Gets or sets the datum identifying symbol.
@@ -177,44 +161,37 @@ public class Tolerance :
     /// A datum is a theoretically exact geometric reference from which you can establish the location and tolerance zones of other features.
     /// A point, line, plane, cylinder, or other geometry can serve as a datum.
     /// </remarks>
-    public string DatumIdentifier
-    {
-        get { return this.datumIdentifier; }
-        set { this.datumIdentifier = value; }
-    }
+    public string DatumIdentifier { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="DimensionStyle">leader style</see>.
     /// </summary>
     public DimensionStyle Style
     {
-        get { return this.style; }
+        get => style;
         set
         {
             if (value == null)
             {
                 throw new ArgumentNullException(nameof(value));
             }
-            this.style = this.OnDimensionStyleChangedEvent(this.style, value);
+
+            style = OnDimensionStyleChangedEvent(style, value);
         }
     }
 
     /// <summary>
     /// Gets or sets the leader <see cref="Vector3">position</see> in world coordinates.
     /// </summary>
-    public Vector3 Position
-    {
-        get { return this.position; }
-        set { this.position = value; }
-    }
+    public Vector3 Position { get; set; }
 
     /// <summary>
     /// Gets or sets the leader rotation in degrees.
     /// </summary>
     public double Rotation
     {
-        get { return this.rotation; }
-        set { this.rotation = MathHelper.NormalizeAngle(value); }
+        get => rotation;
+        set => rotation = MathHelper.NormalizeAngle(value);
     }
 
     /// <summary>
@@ -223,41 +200,41 @@ public class Tolerance :
     /// <returns>The tolerance string representation.</returns>
     public string ToStringRepresentation()
     {
-        StringBuilder value = new StringBuilder();
+        StringBuilder value = new();
         bool newLine = false;
 
-        if (this.entry1 != null)
+        if (Entry1 != null)
         {
-            value.Append(ToleranceEntryToString(this.entry1));
+            value.Append(ToleranceEntryToString(Entry1));
             newLine = true;
         }
 
-        if (this.entry2 != null)
+        if (Entry2 != null)
         {
             if (newLine)
                 value.Append("^J");
 
-            value.Append(ToleranceEntryToString(this.entry2));
+            value.Append(ToleranceEntryToString(Entry2));
             newLine = true;
         }
 
-        if (!(string.IsNullOrEmpty(this.projectedToleranceZoneValue) && !this.showProjectedToleranceZoneSymbol))
+        if (!(string.IsNullOrEmpty(ProjectedToleranceZoneValue) && !ShowProjectedToleranceZoneSymbol))
         {
             if (newLine)
                 value.Append("^J");
 
-            value.Append(this.projectedToleranceZoneValue);
-            if (this.showProjectedToleranceZoneSymbol)
+            value.Append(ProjectedToleranceZoneValue);
+            if (ShowProjectedToleranceZoneSymbol)
                 value.Append("{\\Fgdt;p}");
             newLine = true;
         }
 
-        if (!string.IsNullOrEmpty(this.datumIdentifier))
+        if (!string.IsNullOrEmpty(DatumIdentifier))
         {
             if (newLine)
                 value.Append("^J");
 
-            value.Append(this.datumIdentifier);
+            value.Append(DatumIdentifier);
         }
 
         return value.ToString();
@@ -301,7 +278,7 @@ public class Tolerance :
                 }
                 else
                 {
-                    StringBuilder value = new StringBuilder();
+                    StringBuilder value = new();
 
                     CharEnumerator chars = line.GetEnumerator();
                     while (chars.MoveNext())
@@ -318,12 +295,13 @@ public class Tolerance :
                             value.Append(token);
                         }
                     }
+
                     projValue = value.ToString();
                 }
             }
         }
 
-        Tolerance tolerance = new Tolerance
+        Tolerance tolerance = new()
         {
             Entry1 = t1,
             Entry2 = t2,
@@ -353,12 +331,13 @@ public class Tolerance :
             result = null;
             return false;
         }
+
         return true;
     }
 
     private static string ToleranceEntryToString(ToleranceEntry entry)
     {
-        StringBuilder value = new StringBuilder();
+        StringBuilder value = new();
         switch (entry.GeometricSymbol)
         {
             case ToleranceGeometricSymbol.None:
@@ -418,7 +397,7 @@ public class Tolerance :
 
     private static string ToleranceValueToString(ToleranceValue tolerance)
     {
-        StringBuilder value = new StringBuilder();
+        StringBuilder value = new();
         value.Append("%%v");
 
         if (tolerance != null)
@@ -447,7 +426,7 @@ public class Tolerance :
 
     private static string DatumValueToString(DatumReferenceValue datum)
     {
-        StringBuilder value = new StringBuilder();
+        StringBuilder value = new();
         value.Append("%%v");
 
         if (datum != null)
@@ -521,7 +500,7 @@ public class Tolerance :
             }
         }
 
-        ToleranceEntry t = new ToleranceEntry
+        ToleranceEntry t = new()
         {
             GeometricSymbol = geom,
             Tolerance1 = t1,
@@ -549,93 +528,57 @@ public class Tolerance :
                         {
                             return s;
                         }
+
                         Debug.Assert(false, "The tolerance string representation is not well formatted");
                         return '\0';
                     }
+
                     Debug.Assert(false, "The tolerance string representation is not well formatted");
                     return '\0';
                 }
+
                 Debug.Assert(false, "The tolerance string representation is not well formatted");
                 return '\0';
             }
         }
+
         Debug.Assert(false, "The tolerance string representation is not well formatted");
         return '\0';
     }
 
     private static ToleranceGeometricSymbol ParseGeometricSymbol(char symbol)
     {
-        ToleranceGeometricSymbol geom;
-        switch (symbol)
+        ToleranceGeometricSymbol geom = symbol switch
         {
-            case 'j':
-                geom = ToleranceGeometricSymbol.Position;
-                break;
-            case 'r':
-                geom = ToleranceGeometricSymbol.Concentricity;
-                break;
-            case 'i':
-                geom = ToleranceGeometricSymbol.Symmetry;
-                break;
-            case 'f':
-                geom = ToleranceGeometricSymbol.Parallelism;
-                break;
-            case 'b':
-                geom = ToleranceGeometricSymbol.Perpendicularity;
-                break;
-            case 'a':
-                geom = ToleranceGeometricSymbol.Angularity;
-                break;
-            case 'g':
-                geom = ToleranceGeometricSymbol.Cylindricity;
-                break;
-            case 'c':
-                geom = ToleranceGeometricSymbol.Flatness;
-                break;
-            case 'e':
-                geom = ToleranceGeometricSymbol.Roundness;
-                break;
-            case 'u':
-                geom = ToleranceGeometricSymbol.Straightness;
-                break;
-            case 'd':
-                geom = ToleranceGeometricSymbol.ProfileSurface;
-                break;
-            case 'k':
-                geom = ToleranceGeometricSymbol.ProfileLine;
-                break;
-            case 'h':
-                geom = ToleranceGeometricSymbol.CircularRunout;
-                break;
-            case 't':
-                geom = ToleranceGeometricSymbol.TotalRunOut;
-                break;
-            default:
-                geom = ToleranceGeometricSymbol.None;
-                break;
-        }
+            'j' => ToleranceGeometricSymbol.Position,
+            'r' => ToleranceGeometricSymbol.Concentricity,
+            'i' => ToleranceGeometricSymbol.Symmetry,
+            'f' => ToleranceGeometricSymbol.Parallelism,
+            'b' => ToleranceGeometricSymbol.Perpendicularity,
+            'a' => ToleranceGeometricSymbol.Angularity,
+            'g' => ToleranceGeometricSymbol.Cylindricity,
+            'c' => ToleranceGeometricSymbol.Flatness,
+            'e' => ToleranceGeometricSymbol.Roundness,
+            'u' => ToleranceGeometricSymbol.Straightness,
+            'd' => ToleranceGeometricSymbol.ProfileSurface,
+            'k' => ToleranceGeometricSymbol.ProfileLine,
+            'h' => ToleranceGeometricSymbol.CircularRunout,
+            't' => ToleranceGeometricSymbol.TotalRunOut,
+            _ => ToleranceGeometricSymbol.None
+        };
 
         return geom;
     }
 
     private static ToleranceMaterialCondition ParseMaterialCondition(char symbol)
     {
-        ToleranceMaterialCondition mat;
-        switch (symbol)
+        ToleranceMaterialCondition mat = symbol switch
         {
-            case 'm':
-                mat = ToleranceMaterialCondition.Maximum;
-                break;
-            case 'l':
-                mat = ToleranceMaterialCondition.Least;
-                break;
-            case 's':
-                mat = ToleranceMaterialCondition.Regardless;
-                break;
-            default:
-                mat = ToleranceMaterialCondition.None;
-                break;
-        }
+            'm' => ToleranceMaterialCondition.Maximum,
+            'l' => ToleranceMaterialCondition.Least,
+            's' => ToleranceMaterialCondition.Regardless,
+            _ => ToleranceMaterialCondition.None
+        };
 
         return mat;
     }
@@ -648,7 +591,7 @@ public class Tolerance :
         }
 
         bool hasDiameterSymbol = false;
-        StringBuilder value = new StringBuilder();
+        StringBuilder value = new();
         ToleranceMaterialCondition mat = ToleranceMaterialCondition.None;
 
         CharEnumerator chars = s.GetEnumerator();
@@ -673,7 +616,7 @@ public class Tolerance :
             }
         }
 
-        ToleranceValue t = new ToleranceValue
+        ToleranceValue t = new()
         {
             ShowDiameterSymbol = hasDiameterSymbol,
             Value = value.ToString(),
@@ -688,7 +631,7 @@ public class Tolerance :
         if (string.IsNullOrEmpty(s))
             return null;
 
-        StringBuilder value = new StringBuilder();
+        StringBuilder value = new();
         ToleranceMaterialCondition mat = ToleranceMaterialCondition.None;
 
         CharEnumerator chars = s.GetEnumerator();
@@ -706,7 +649,7 @@ public class Tolerance :
             }
         }
 
-        DatumReferenceValue d = new DatumReferenceValue
+        DatumReferenceValue d = new()
         {
             Value = value.ToString(),
             MaterialCondition = mat
@@ -726,15 +669,15 @@ public class Tolerance :
     /// </remarks>
     public override void TransformBy(Matrix3 transformation, Vector3 translation)
     {
-        Vector3 newPosition = transformation * this.Position + translation;
-        Vector3 newNormal = transformation * this.Normal;
+        Vector3 newPosition = transformation * Position + translation;
+        Vector3 newNormal = transformation * Normal;
         if (Vector3.Equals(Vector3.Zero, newNormal))
         {
-            newNormal = this.Normal;
+            newNormal = Normal;
         }
 
-        Matrix3 transOW = MathHelper.ArbitraryAxis(this.Normal);
-        transOW *= Matrix3.RotationZ(this.Rotation * MathHelper.DegToRad);
+        Matrix3 transOW = MathHelper.ArbitraryAxis(Normal);
+        transOW *= Matrix3.RotationZ(Rotation * MathHelper.DegToRad);
 
         Matrix3 transWO = MathHelper.ArbitraryAxis(newNormal);
         transWO = transWO.Transpose();
@@ -742,48 +685,48 @@ public class Tolerance :
         Vector3 v = transOW * Vector3.UnitX;
         v = transformation * v;
         v = transWO * v;
-        Vector2 axisPoint = new Vector2(v.X, v.Y);
+        Vector2 axisPoint = new(v.X, v.Y);
         double newRotation = Vector2.Angle(axisPoint) * MathHelper.RadToDeg;
 
         double scale = axisPoint.Modulus();
-        double newTextHeight = this.TextHeight * scale;
+        double newTextHeight = TextHeight * scale;
         if (MathHelper.IsZero(newTextHeight))
         {
             newTextHeight = MathHelper.Epsilon;
         }
 
-        this.TextHeight = newTextHeight;
-        this.Position = newPosition;
-        this.Rotation = newRotation;
-        this.Normal = newNormal;
+        TextHeight = newTextHeight;
+        Position = newPosition;
+        Rotation = newRotation;
+        Normal = newNormal;
     }
 
     public override object Clone()
     {
-        Tolerance entity = new Tolerance
+        Tolerance entity = new()
         {
             //EntityObject properties
-            Layer = (Layer)this.Layer.Clone(),
-            Linetype = (Linetype)this.Linetype.Clone(),
-            Color = (AciColor)this.Color.Clone(),
-            Lineweight = this.Lineweight,
-            Transparency = (Transparency)this.Transparency.Clone(),
-            LinetypeScale = this.LinetypeScale,
-            Normal = this.Normal,
-            IsVisible = this.IsVisible,
+            Layer = (Layer)Layer.Clone(),
+            Linetype = (Linetype)Linetype.Clone(),
+            Color = (AciColor)Color.Clone(),
+            Lineweight = Lineweight,
+            Transparency = (Transparency)Transparency.Clone(),
+            LinetypeScale = LinetypeScale,
+            Normal = Normal,
+            IsVisible = IsVisible,
             //Tolerance properties
-            Entry1 = (ToleranceEntry)this.entry1?.Clone(),
-            Entry2 = (ToleranceEntry)this.entry2?.Clone(),
-            ProjectedToleranceZoneValue = this.projectedToleranceZoneValue,
-            ShowProjectedToleranceZoneSymbol = this.showProjectedToleranceZoneSymbol,
-            DatumIdentifier = this.datumIdentifier,
-            Style = (DimensionStyle)this.style.Clone(),
-            TextHeight = this.textHeight,
-            Position = this.position,
-            Rotation = this.rotation
+            Entry1 = (ToleranceEntry)Entry1?.Clone(),
+            Entry2 = (ToleranceEntry)Entry2?.Clone(),
+            ProjectedToleranceZoneValue = ProjectedToleranceZoneValue,
+            ShowProjectedToleranceZoneSymbol = ShowProjectedToleranceZoneSymbol,
+            DatumIdentifier = DatumIdentifier,
+            Style = (DimensionStyle)style.Clone(),
+            TextHeight = textHeight,
+            Position = Position,
+            Rotation = rotation
         };
 
-        foreach (XData data in this.XData.Values)
+        foreach (XData data in XData.Values)
         {
             entity.XData.Add((XData)data.Clone());
         }
