@@ -57,7 +57,7 @@ public sealed class Layers :
     /// <summary>
     /// Adds a layer to the list.
     /// </summary>
-    /// <param name="layer"><see cref="Layer">Layer</see> to add to the list.</param>
+    /// <param name="layer">The <see cref="Layer"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the layer parameter.</param>
     /// <returns>
     /// If a layer already exists with the same name as the instance that is being added the method returns the existing layer,
@@ -99,7 +99,7 @@ public sealed class Layers :
     /// <summary>
     /// Removes a layer.
     /// </summary>
-    /// <param name="name"><see cref="Layer">Layer</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="Layer"/> name to remove from the document.</param>
     /// <returns>True if the layer has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved layers or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -110,7 +110,7 @@ public sealed class Layers :
     /// <summary>
     /// Removes a layer.
     /// </summary>
-    /// <param name="item"><see cref="Layer">Layer</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="Layer"/> to remove from the document.</param>
     /// <returns>True if the layer has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved layers or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(Layer item)

@@ -34,7 +34,7 @@ internal class EndSequence :
     DxfObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>EndSequence</c> class.
+    /// Initializes a new instance of the <see cref="EndSequence"/> class.
     /// </summary>
     public EndSequence()
         : base(DxfObjectCode.EndSequence)

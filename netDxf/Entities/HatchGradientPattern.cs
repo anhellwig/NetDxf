@@ -44,7 +44,7 @@ public class HatchGradientPattern :
     private double tint;
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a default linear gradient. 
+    /// Initializes a new instance of the <see cref="HatchGradientPattern"/> class as a default linear gradient. 
     /// </summary>
     public HatchGradientPattern()
         : this(string.Empty)
@@ -52,7 +52,7 @@ public class HatchGradientPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a default linear gradient. 
+    /// Initializes a new instance of the <see cref="HatchGradientPattern"/> class as a default linear gradient. 
     /// </summary>
     /// <param name="description">Description of the pattern (optional, this information is not saved in the DXF file). By default it will use the supplied name.</param>
     public HatchGradientPattern(string description)
@@ -67,7 +67,7 @@ public class HatchGradientPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a single color gradient. 
+    /// Initializes a new instance of the <see cref="HatchGradientPattern"/> class as a single color gradient. 
     /// </summary>
     /// <param name="color">Gradient <see cref="AciColor">color</see>.</param>
     /// <param name="tint">Gradient tint.</param>
@@ -78,7 +78,7 @@ public class HatchGradientPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a single color gradient. 
+    /// Initializes a new instance of the <see cref="HatchGradientPattern"/> class as a single color gradient. 
     /// </summary>
     /// <param name="color">Gradient <see cref="AciColor">color</see>.</param>
     /// <param name="tint">Gradient tint.</param>
@@ -96,7 +96,7 @@ public class HatchGradientPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a two color gradient. 
+    /// Initializes a new instance of the <see cref="HatchGradientPattern"/> class as a two color gradient. 
     /// </summary>
     /// <param name="color1">Gradient <see cref="AciColor">color</see> 1.</param>
     /// <param name="color2">Gradient <see cref="AciColor">color</see> 2.</param>
@@ -107,7 +107,7 @@ public class HatchGradientPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchGradientPattern</c> class as a two color gradient. 
+    /// Initializes a new instance of the <see cref="HatchGradientPattern"/> class as a two color gradient. 
     /// </summary>
     /// <param name="color1">Gradient <see cref="AciColor">color</see> 1.</param>
     /// <param name="color2">Gradient <see cref="AciColor">color</see> 2.</param>
@@ -198,6 +198,10 @@ public class HatchGradientPattern :
         return AciColor.FromHsl(h, s, value);
     }
 
+    /// <summary>
+    /// Creates a new AlignedDimension that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new AlignedDimension that is a copy of this instance.</returns>
     public override object Clone()
     {
         HatchGradientPattern copy = new()

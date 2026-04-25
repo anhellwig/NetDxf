@@ -39,7 +39,7 @@ public class UnderlayDwfDefinition :
     UnderlayDefinition
 {
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayDwfDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayDwfDefinition"/> class.
     /// </summary>
     /// <param name="file">Underlay file name with full or relative path.</param>
     /// <remarks>
@@ -51,7 +51,7 @@ public class UnderlayDwfDefinition :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayDwfDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayDwfDefinition"/> class.
     /// </summary>
     /// <param name="name">Underlay definition name.</param>
     /// <param name="file">Underlay file name with full or relative path.</param>
@@ -80,7 +80,7 @@ public class UnderlayDwfDefinition :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -95,7 +95,7 @@ public class UnderlayDwfDefinition :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -108,10 +108,10 @@ public class UnderlayDwfDefinition :
     }
 
     /// <summary>
-    /// Creates a new UnderlayDwfDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="UnderlayDwfDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">UnderlayDwfDefinition name of the copy.</param>
-    /// <returns>A new UnderlayDwfDefinition that is a copy of this instance.</returns>
+    /// <param name="newName">The <see cref="UnderlayDwfDefinition"/> name of the copy.</param>
+    /// <returns>A new <see cref="UnderlayDwfDefinition"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         UnderlayDwfDefinition copy = new(newName, File);
@@ -125,9 +125,9 @@ public class UnderlayDwfDefinition :
     }
 
     /// <summary>
-    /// Creates a new UnderlayDwfDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="UnderlayDwfDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new UnderlayDwfDefinition that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="UnderlayDwfDefinition"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

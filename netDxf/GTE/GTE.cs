@@ -27,7 +27,13 @@
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Helper struct.
+/// </summary>
 public struct GTE
 {
+    /// <summary>
+    /// Determine the order of the elements in the matrices.
+    /// </summary>
     public static bool UseRowMajor = true;
 }

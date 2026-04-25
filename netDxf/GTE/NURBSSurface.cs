@@ -36,19 +36,31 @@
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a non-uniform rational B-spline surface.
+/// </summary>
 public class NURBSSurface :
     ParametricSurface
 {
     private readonly BasisFunction[] basisFunctions;
     private readonly int[] numControls;
 
-    // Construction.  If the input controls is non-null, a copy is made of
-    // the controls.  To defer setting the control points or weights, pass
-    // null pointers and later access the control points or weights via
-    // GetControls(), GetWeights(), SetControl(), or SetWeight() member
-    // functions.  The 'controls' and 'weights' must be stored in
-    // row-major order, attribute[i0 + numControls0*i1].  As a 2D array,
-    // this corresponds to attribute2D[i1][i0].
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NURBSSurface"/> class.
+    /// </summary>
+    /// <param name="input0">The basis-function input for the u-direction.</param>
+    /// <param name="input1">The basis-function input for the v-direction.</param>
+    /// <param name="controls">The control points to copy, or <c>null</c> to defer initialization.</param>
+    /// <param name="weights">The control weights to copy, or <c>null</c> to defer initialization.</param>
+    /// <remarks>
+    /// If the input controls is non-null, a copy is made of
+    /// the controls. To defer setting the control points or weights, pass
+    /// <c>null</c> and later access the control points or weights via
+    /// GetControls(), GetWeights(), SetControl(), or SetWeight() member
+    /// functions. The <paramref name="controls"/> and <paramref name="weights"/> must be stored in
+    /// row-major order, attribute[i0 + numControls0*i1]. As a 2D array,
+    /// this corresponds to attribute2D[i1][i0].
+    /// </remarks>
     public NURBSSurface(BasisFunctionInput input0, BasisFunctionInput input1, Vector3[] controls, double[] weights)
         : base(0 - 0, 1.0, 0.0, 1.0, true)
     {
@@ -78,21 +90,42 @@ public class NURBSSurface :
         isConstructed = true;
     }
 
-    // Member access.  The index 'dim' must be in {0,1}.
+    /// <summary>
+    /// Gets the basis function for the specified parameter direction.
+    /// </summary>
+    /// <param name="dim">The parameter direction index: 0 for u, 1 for v. Must be in {0,1}.</param>
+    /// <returns>The basis function for the requested direction.</returns>
     public BasisFunction BasisFunction(int dim)
     {
         return basisFunctions[dim];
     }
 
+    /// <summary>
+    /// Gets the number of control points in the specified parameter direction.
+    /// </summary>
+    /// <param name="dim">The parameter direction index: 0 for u, 1 for v.</param>
+    /// <returns>The number of control points for the requested direction.</returns>
     public int NumControls(int dim)
     {
         return numControls[dim];
     }
 
+    /// <summary>
+    /// Gets the control points stored in row-major order.
+    /// </summary>
     public Vector3[] Controls { get; }
 
+    /// <summary>
+    /// Gets the control weights stored in row-major order.
+    /// </summary>
     public double[] Weights { get; }
 
+    /// <summary>
+    /// Sets the control point at the specified surface grid index.
+    /// </summary>
+    /// <param name="i0">The u-direction control index.</param>
+    /// <param name="i1">The v-direction control index.</param>
+    /// <param name="control">The control point value.</param>
     public void SetControl(int i0, int i1, Vector3 control)
     {
         if (0 <= i0 && i0 < NumControls(0) && 0 <= i1 && i1 < NumControls(1))
@@ -101,6 +134,12 @@ public class NURBSSurface :
         }
     }
 
+    /// <summary>
+    /// Gets the control point at the specified surface grid index.
+    /// </summary>
+    /// <param name="i0">The u-direction control index.</param>
+    /// <param name="i1">The v-direction control index.</param>
+    /// <returns>The requested control point, or the first control point when the indices are invalid.</returns>
     public Vector3 GetControl(int i0, int i1)
     {
         if (0 <= i0 && i0 < NumControls(0) && 0 <= i1 && i1 < NumControls(1))
@@ -111,6 +150,12 @@ public class NURBSSurface :
         return Controls[0];
     }
 
+    /// <summary>
+    /// Sets the control weight at the specified surface grid index.
+    /// </summary>
+    /// <param name="i0">The u-direction control index.</param>
+    /// <param name="i1">The v-direction control index.</param>
+    /// <param name="weight">The control weight value.</param>
     public void SetWeight(int i0, int i1, double weight)
     {
         if (0 <= i0 && i0 < NumControls(0) && 0 <= i1 && i1 < NumControls(1))
@@ -119,6 +164,12 @@ public class NURBSSurface :
         }
     }
 
+    /// <summary>
+    /// Gets the control weight at the specified surface grid index.
+    /// </summary>
+    /// <param name="i0">The u-direction control index.</param>
+    /// <param name="i1">The v-direction control index.</param>
+    /// <returns>The requested control weight, or the first weight when the indices are invalid.</returns>
     public double GetWeight(int i0, int i1)
     {
         if (0 <= i0 && i0 < NumControls(0) && 0 <= i1 && i1 < NumControls(1))
@@ -129,14 +180,7 @@ public class NURBSSurface :
         return Weights[0];
     }
 
-    // Evaluation of the surface.  The function supports derivative
-    // calculation through order 2; that is, order <= 2 is required.  If
-    // you want only the position, pass in order of 0.  If you want the
-    // position and first-order derivatives, pass in order of 1, and so
-    // on.  The output array 'jet' must have enough storage to support the
-    // maximum order.  The values are ordered as: position X; first-order
-    // derivatives dX/du, dX/dv; second-order derivatives d2X/du2,
-    // d2X/dudv, d2X/dv2.
+    /// <inheritdoc/>
     public override void Evaluate(double u, double v, int order, out Vector3[] jet)
     {
         const int supOrder = SUP_ORDER;
@@ -180,7 +224,18 @@ public class NURBSSurface :
         }
     }
 
-    // Support for Evaluate(...).
+    /// <summary>
+    /// Computes the weighted control-point sum and total weight for the specified derivative orders.
+    /// </summary>
+    /// <param name="uOrder">The derivative order in the u-direction.</param>
+    /// <param name="vOrder">The derivative order in the v-direction.</param>
+    /// <param name="iumin">The first active u-direction basis-function index.</param>
+    /// <param name="iumax">The last active u-direction basis-function index.</param>
+    /// <param name="ivmin">The first active v-direction basis-function index.</param>
+    /// <param name="ivmax">The last active v-direction basis-function index.</param>
+    /// <param name="x">Receives the weighted control-point sum.</param>
+    /// <param name="w">Receives the weighted basis-function sum.</param>
+    /// <remarks>Support for see <see cref="Evaluate"/>.</remarks>
     protected void Compute(int uOrder, int vOrder, int iumin, int iumax, int ivmin, int ivmax, out Vector3 x,
         out double w)
     {

@@ -40,7 +40,7 @@ public class HatchPatternLineDefinition :
     private double angle;
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchPatternLineDefinition</c> class.
+    /// Initializes a new instance of the <see cref="HatchPatternLineDefinition"/> class.
     /// </summary>
     public HatchPatternLineDefinition()
     {
@@ -82,9 +82,9 @@ public class HatchPatternLineDefinition :
     public List<double> DashPattern { get; }
 
     /// <summary>
-    /// Creates a new HatchPatternLineDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="HatchPatternLineDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new HatchPatternLineDefinition that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="HatchPatternLineDefinition"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         HatchPatternLineDefinition copy = new()

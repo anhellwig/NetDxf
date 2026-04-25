@@ -40,7 +40,7 @@ public class Trace :
     EntityObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>Trace</c> class.
+    /// Initializes a new instance of the <see cref="Trace"/> class.
     /// </summary>
     public Trace()
         : this(Vector2.Zero, Vector2.Zero, Vector2.Zero, Vector2.Zero)
@@ -48,7 +48,7 @@ public class Trace :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Trace</c> class.
+    /// Initializes a new instance of the <see cref="Trace"/> class.
     /// </summary>
     /// <param name="firstVertex">Trace <see cref="Vector2">first vertex</see> in OCS (object coordinate system).</param>
     /// <param name="secondVertex">Trace <see cref="Vector2">second vertex</see> in OCS (object coordinate system).</param>
@@ -62,7 +62,7 @@ public class Trace :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Trace</c> class.
+    /// Initializes a new instance of the <see cref="Trace"/> class.
     /// </summary>
     /// <param name="firstVertex">Trace <see cref="Vector2">first vertex</see> in OCS (object coordinate system).</param>
     /// <param name="secondVertex">Trace <see cref="Vector2">second vertex</see> in OCS (object coordinate system).</param>

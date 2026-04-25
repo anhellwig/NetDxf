@@ -30,14 +30,14 @@ using System;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represents the arguments thrown by the <c>ObservableCollection</c> events.
+/// Represents the arguments used by the <see cref="ObservableCollection{T}"/> events.
 /// </summary>
 /// <typeparam name="T">Type of items.</typeparam>
 public class ObservableCollectionEventArgs<T> :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>ObservableCollectionEventArgs</c>.
+    /// Initializes a new instance of the <see cref="ObservableCollectionEventArgs{T}"/> class.
     /// </summary>
     /// <param name="item">Item that is being added or removed from the collection.</param>
     public ObservableCollectionEventArgs(T item)
@@ -54,6 +54,7 @@ public class ObservableCollectionEventArgs<T> :
     /// <summary>
     /// Gets or sets if the operation must be canceled.
     /// </summary>
-    /// <remarks>This property is used by the OnBeforeAdd and OnBeforeRemove events to cancel the add or remove operation.</remarks>
+    /// <remarks>This property is used by the <see cref="ObservableCollection{T}.BeforeAddItem"/> and
+    /// <see cref="ObservableCollection{T}.BeforeRemoveItem"/> events to cancel the add or remove operation.</remarks>
     public bool Cancel { get; set; }
 }

@@ -640,7 +640,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="Dimension">Dimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="Dimension"/> from which the block will be created.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
     /// By the fault the block will have the name "DimBlock". The block's name is irrelevant when the dimension belongs to a document,
@@ -656,7 +656,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="Dimension">Dimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="Dimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -686,7 +686,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="AlignedDimension">AlignedDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="AlignedDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -776,7 +776,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="LinearDimension">LinearDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="LinearDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -877,7 +877,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="Angular2LineDimension">Angular2LineDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="Angular2LineDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -993,7 +993,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="Angular3PointDimension">Angular3PointDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="Angular3PointDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -1111,7 +1111,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="DiametricDimension">DiametricDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="DiametricDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -1231,7 +1231,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="RadialDimension">RadialDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="RadialDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -1343,7 +1343,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="OrdinateDimension">OrdinateDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="OrdinateDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>
@@ -1447,7 +1447,7 @@ public static class DimensionBlock
     /// <summary>
     /// Creates a block that represents the drawing of the specified dimension.
     /// </summary>
-    /// <param name="dim"><see cref="ArcLengthDimension">ArcLengthDimension</see> from which the block will be created.</param>
+    /// <param name="dim">The <see cref="ArcLengthDimension"/> from which the block will be created.</param>
     /// <param name="name">The blocks name.</param>
     /// <returns>A block that represents the specified dimension.</returns>
     /// <remarks>

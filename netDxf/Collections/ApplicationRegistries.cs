@@ -51,7 +51,7 @@ public sealed class ApplicationRegistries :
     /// <summary>
     /// Adds an application registry to the list.
     /// </summary>
-    /// <param name="appReg"><see cref="ApplicationRegistry">ApplicationRegistry</see> to add to the list.</param>
+    /// <param name="appReg">The <see cref="ApplicationRegistry"/> to add to the list.</param>
     /// <param name="assignHandle">Checks if the appReg parameter requires a handle.</param>
     /// <returns>
     /// If a an application registry already exists with the same name as the instance that is being added the method returns the existing application registry,
@@ -101,7 +101,7 @@ public sealed class ApplicationRegistries :
     /// <summary>
     /// Removes an application registry.
     /// </summary>
-    /// <param name="item"><see cref="ApplicationRegistry">ApplicationRegistry</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="ApplicationRegistry"/> to remove from the document.</param>
     /// <returns>True if the application registry has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved application registries or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(ApplicationRegistry item)

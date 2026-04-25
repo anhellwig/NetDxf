@@ -46,10 +46,24 @@ namespace netDxf.Entities;
 public class PolyfaceMeshFace :
     ICloneable
 {
+    /// <summary>
+    /// Represents the method that will handle layer change notifications for a <see cref="PolyfaceMeshFace"/>.
+    /// </summary>
+    /// <param name="sender">The polyface mesh face whose layer changed.</param>
+    /// <param name="e">The event data containing the old and new layers.</param>
     public delegate void LayerChangedEventHandler(PolyfaceMeshFace sender, TableObjectChangedEventArgs<Layer> e);
 
+    /// <summary>
+    /// Occurs when the face layer changes.
+    /// </summary>
     public event LayerChangedEventHandler LayerChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LayerChanged"/> event.
+    /// </summary>
+    /// <param name="oldLayer">The previous layer assigned to the face.</param>
+    /// <param name="newLayer">The new layer assigned to the face.</param>
+    /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = LayerChanged;
@@ -66,7 +80,7 @@ public class PolyfaceMeshFace :
     private Layer layer;
 
     /// <summary>
-    /// Initializes a new instance of the <c>PolyfaceMeshFace</c> class.
+    /// Initializes a new instance of the <see cref="PolyfaceMeshFace"/> class.
     /// </summary>
     /// <remarks>
     /// By default the face is made up of four vertexes.
@@ -77,7 +91,7 @@ public class PolyfaceMeshFace :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>PolyfaceMeshFace</c> class.
+    /// Initializes a new instance of the <see cref="PolyfaceMeshFace"/> class.
     /// </summary>
     /// <param name="vertexIndexes">Array of indexes to the vertex list of a polyface mesh that makes up the face.</param>
     public PolyfaceMeshFace(IEnumerable<short> vertexIndexes)

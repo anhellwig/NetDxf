@@ -46,19 +46,34 @@ public class HatchBoundaryPath :
     ICloneable
 {
     /// <summary>
-    /// Specifies the type of HatchBoundaryPath.Edge.
+    /// Specifies the type of <see cref="HatchBoundaryPath.Edge"/>.
     /// </summary>
     public enum EdgeType
     {
+        /// <summary>
+        /// Polyline.
+        /// </summary>
         Polyline = 0,
+        /// <summary>
+        /// Line.
+        /// </summary>
         Line = 1,
+        /// <summary>
+        /// Arc.
+        /// </summary>
         Arc = 2,
+        /// <summary>
+        /// Ellipse.
+        /// </summary>
         Ellipse = 3,
+        /// <summary>
+        /// Spline.
+        /// </summary>
         Spline = 4
     }
 
     /// <summary>
-    /// Base class for all types of HatchBoundaryPath edges.
+    /// Base class for all types of <see cref="HatchBoundaryPath"/> edges.
     /// </summary>
     public abstract class Edge :
         ICloneable
@@ -68,6 +83,10 @@ public class HatchBoundaryPath :
         /// </summary>
         public readonly EdgeType Type;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Edge"/> class.
+        /// </summary>
+        /// <param name="type">The type of the edge.</param>
         protected Edge(EdgeType type)
         {
             Type = type;
@@ -87,7 +106,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Represents a polyline edge of a HatchBoundaryPath.
+    /// Represents a polyline edge of a <see cref="HatchBoundaryPath"/>.
     /// </summary>
     public class Polyline :
         Edge
@@ -106,7 +125,7 @@ public class HatchBoundaryPath :
         public bool IsClosed;
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Polyline</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Polyline"/> class.
         /// </summary>
         public Polyline()
             : base(EdgeType.Polyline)
@@ -114,9 +133,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Polyline</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Polyline"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public Polyline(EntityObject entity)
             : base(EdgeType.Polyline)
         {
@@ -234,9 +253,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Polyline</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Polyline"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public static Polyline ConvertFrom(EntityObject entity)
         {
             return new Polyline(entity);
@@ -278,7 +297,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Represents a line edge of a HatchBoundaryPath.
+    /// Represents a line edge of a <see cref="HatchBoundaryPath"/>.
     /// </summary>
     public class Line :
         Edge
@@ -294,7 +313,7 @@ public class HatchBoundaryPath :
         public Vector2 End;
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Line</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Line"/> class.
         /// </summary>
         public Line()
             : base(EdgeType.Line)
@@ -302,9 +321,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Line</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Line"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public Line(EntityObject entity)
             : base(EdgeType.Line)
         {
@@ -360,7 +379,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Represents an arc edge of a HatchBoundaryPath.
+    /// Represents an arc edge of a <see cref="HatchBoundaryPath"/>.
     /// </summary>
     public class Arc :
         Edge
@@ -391,7 +410,7 @@ public class HatchBoundaryPath :
         public bool IsCounterclockwise;
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Arc</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Arc"/> class.
         /// </summary>
         public Arc()
             : base(EdgeType.Arc)
@@ -399,9 +418,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Arc</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Arc"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public Arc(EntityObject entity)
             : base(EdgeType.Arc)
         {
@@ -435,9 +454,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Arc</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Arc"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public static Arc ConvertFrom(EntityObject entity)
         {
             return new Arc(entity);
@@ -482,7 +501,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Represents a ellipse edge of a HatchBoundaryPath.
+    /// Represents a ellipse edge of a <see cref="HatchBoundaryPath"/>.
     /// </summary>
     public class Ellipse :
         Edge
@@ -518,7 +537,7 @@ public class HatchBoundaryPath :
         public bool IsCounterclockwise;
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Ellipse</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Ellipse"/> class.
         /// </summary>
         public Ellipse()
             : base(EdgeType.Ellipse)
@@ -526,9 +545,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Ellipse</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Ellipse"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public Ellipse(EntityObject entity)
             : base(EdgeType.Ellipse)
         {
@@ -563,9 +582,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Ellipse</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Ellipse"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public static Ellipse ConvertFrom(EntityObject entity)
         {
             return new Ellipse(entity);
@@ -614,7 +633,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Represents a spline edge of a HatchBoundaryPath.
+    /// Represents a spline edge of a <see cref="HatchBoundaryPath"/>.
     /// </summary>
     public class Spline :
         Edge
@@ -648,7 +667,7 @@ public class HatchBoundaryPath :
         public Vector3[] ControlPoints; // location: (x, y) weight: z
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Spline</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Spline"/> class.
         /// </summary>
         public Spline()
             : base(EdgeType.Spline)
@@ -656,9 +675,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Spline</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Spline"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public Spline(EntityObject entity)
             : base(EdgeType.Spline)
         {
@@ -699,9 +718,9 @@ public class HatchBoundaryPath :
         }
 
         /// <summary>
-        /// Initializes a new instance of the <c>HatchBoundaryPath.Spline</c> class.
+        /// Initializes a new instance of the <see cref="HatchBoundaryPath.Spline"/> class.
         /// </summary>
-        /// <param name="entity"><see cref="EntityObject">Entity</see> that represents the edge.</param>
+        /// <param name="entity">The <see cref="EntityObject">entity</see> that represents the edge.</param>
         public static Spline ConvertFrom(EntityObject entity)
         {
             return new Spline(entity);
@@ -758,7 +777,7 @@ public class HatchBoundaryPath :
     private readonly List<Edge> edges;
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchBoundaryPath</c> class.
+    /// Initializes a new instance of the <see cref="HatchBoundaryPath"/> class.
     /// </summary>
     /// <param name="edges">List of entities that makes a loop for the hatch boundary paths.</param>
     public HatchBoundaryPath(IEnumerable<EntityObject> edges)
@@ -775,7 +794,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchBoundaryPath</c> class.
+    /// Initializes a new instance of the <see cref="HatchBoundaryPath"/> class.
     /// </summary>
     /// <param name="edges">List of edges that makes a loop for the hatch boundary paths.</param>
     public HatchBoundaryPath(IEnumerable<Edge> edges)
@@ -843,7 +862,7 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Updates the internal HatchBoundaryPath data.
+    /// Updates the internal <see cref="HatchBoundaryPath"/> data.
     /// </summary>
     /// <remarks>
     /// It is necessary to manually call this method when changes to the boundary entities are made. This is only applicable to associative hatches,
@@ -934,10 +953,10 @@ public class HatchBoundaryPath :
     }
 
     /// <summary>
-    /// Creates a new HatchBoundaryPath that is a copy of the current instance.
+    /// Creates a new <see cref="HatchBoundaryPath"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new HatchBoundaryPath that is a copy of this instance.</returns>
-    /// <remarks>When cloning a HatchBoundaryPath, if it has entities that defines its contour, they will not be cloned.</remarks>
+    /// <returns>A new <see cref="HatchBoundaryPath"/> that is a copy of this instance.</returns>
+    /// <remarks>When cloning a <see cref="HatchBoundaryPath"/>, if it has entities that defines its contour, they will not be cloned.</remarks>
     public object Clone()
     {
         List<Edge> copyEdges = [];

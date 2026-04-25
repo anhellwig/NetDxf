@@ -35,11 +35,25 @@ namespace netDxf.Tables;
 public class LinetypeTextSegment :
     LinetypeSegment
 {
+    /// <summary>
+    /// Represents the method that will handle text style change notifications for a <see cref="LinetypeTextSegment"/>.
+    /// </summary>
+    /// <param name="sender">The linetype text segment whose style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void TextStyleChangedEventHandler(LinetypeTextSegment sender,
         TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the text style of the linetype segment changes.
+    /// </summary>
     public event TextStyleChangedEventHandler TextStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="TextStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style.</param>
+    /// <param name="newTextStyle">The new text style.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = TextStyleChanged;
@@ -58,7 +72,7 @@ public class LinetypeTextSegment :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeTextSegment"/> class.
     /// </summary>
     public LinetypeTextSegment() : this(string.Empty, TextStyle.Default, 1.0, Vector2.Zero,
         LinetypeSegmentRotationType.Relative, 0.0, 1.0)
@@ -66,10 +80,10 @@ public class LinetypeTextSegment :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeTextSegment"/> class.
     /// </summary>
     /// <param name="text">Text to display on the linetype segment.</param>
-    /// <param name="style">Name of the TextStyle.</param>
+    /// <param name="style">Name of the <see cref="TextStyle"/>.</param>
     /// <param name="length">Dash, dot, or space length of the linetype segment.</param>
     public LinetypeTextSegment(string text, TextStyle style, double length) : this(text, style, length, Vector2.Zero,
         LinetypeSegmentRotationType.Relative, 0.0, 1.0)
@@ -77,10 +91,10 @@ public class LinetypeTextSegment :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeTextSegment"/> class.
     /// </summary>
     /// <param name="text">Text to display on the linetype segment.</param>
-    /// <param name="style">Name of the TextStyle.</param>
+    /// <param name="style">Name of the <see cref="TextStyle"/>.</param>
     /// <param name="length">Dash, dot, or space length of the linetype segment.</param>
     /// <param name="offset">Shift of the shape along the line.</param>
     /// <param name="rotationType">Type of rotation defined by the rotation value.</param>
@@ -149,9 +163,9 @@ public class LinetypeTextSegment :
     public double Scale { get; set; }
 
     /// <summary>
-    /// Creates a new <c>LinetypeShapeSegment</c> that is a copy of the current instance.
+    /// Creates a new <see cref="LinetypeTextSegment"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new <c>LinetypeShapeSegment</c> that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="LinetypeTextSegment"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return new LinetypeTextSegment(text, (TextStyle)style.Clone(), Length, Offset, RotationType, rotation, Scale);

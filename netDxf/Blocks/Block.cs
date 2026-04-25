@@ -42,10 +42,25 @@ namespace netDxf.Blocks;
 public class Block :
     TableObject
 {
+    /// <summary>
+    /// Represents the method that will handle the <see cref="LayerChanged"/> event of a <see cref="Block"/>.
+    /// </summary>
+    /// <param name="sender">The block whose layer has changed.</param>
+    /// <param name="e">The event arguments containing the old and new layer values.</param>
     public delegate void LayerChangedEventHandler(Block sender, TableObjectChangedEventArgs<Layer> e);
 
+    /// <summary>
+    /// Occurs when the block layer is changed.
+    /// </summary>
     public event LayerChangedEventHandler LayerChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LayerChanged"/> event and returns the resulting <see cref="Layer"/> value.    
+    /// </summary>
+    /// <param name="oldLayer">The previous Layer instance before the change. Can be null if no prior layer exists.</param>
+    /// <param name="newLayer">The new Layer instance after the change. Cannot be null.</param>
+    /// <returns>The <see cref="Layer"/> value resulting from the event. This is typically the newLayer parameter, but may be modified by event
+    /// handlers.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = LayerChanged;
@@ -59,41 +74,88 @@ public class Block :
         return newLayer;
     }
 
+    /// <summary>
+    /// Represents the method that handles the event raised when an entity is added to a block.
+    /// </summary>
+    /// <param name="sender">The block to which the entity was added.</param>
+    /// <param name="e">An object that contains the event data for the entity addition.</param>
     public delegate void EntityAddedEventHandler(Block sender, BlockEntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a new entity is added to the collection.
+    /// </summary>
     public event EntityAddedEventHandler EntityAdded;
 
+    /// <summary>
+    /// Raises the <see cref="EntityAdded"/> event to notify subscribers that a new entity has been added.
+    /// </summary>
+    /// <param name="item">The entity object that was added and is associated with the event.</param>
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
         EntityAddedEventHandler ae = EntityAdded;
         ae?.Invoke(this, new BlockEntityChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that handles the event when an entity is removed from a block.
+    /// </summary>
+    /// <param name="sender">The block from which the entity was removed.</param>
+    /// <param name="e">An object that contains the event data for the entity removal.</param>
     public delegate void EntityRemovedEventHandler(Block sender, BlockEntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an entity is removed from the collection.
+    /// </summary>
     public event EntityRemovedEventHandler EntityRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="EntityRemoved"/> event to notify subscribers that an entity has been removed.
+    /// </summary>
+    /// <param name="item">The entity object that was removed and is associated with the event.</param>
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
         EntityRemovedEventHandler ae = EntityRemoved;
         ae?.Invoke(this, new BlockEntityChangeEventArgs(item));
     }
-
+    
+    /// <summary>
+    /// Represents the method that handles the event when an attribute definition is added to a block.
+    /// </summary>
+    /// <param name="sender">The block to which the attribute definition was added.</param>
+    /// <param name="e">An object that contains the event data for the attribute definition addition.</param>
     public delegate void AttributeDefinitionAddedEventHandler(Block sender, BlockAttributeDefinitionChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a new attribute definition is added to the block.
+    /// </summary>
     public event AttributeDefinitionAddedEventHandler AttributeDefinitionAdded;
 
+    /// <summary>
+    /// Raises the <see cref="AttributeDefinitionAdded"/> event to notify subscribers that a new attribute definition has been added.
+    /// </summary>
+    /// <param name="item">The attribute definition that was added and is associated with the event.</param>
     protected virtual void OnAttributeDefinitionAddedEvent(AttributeDefinition item)
     {
         AttributeDefinitionAddedEventHandler ae = AttributeDefinitionAdded;
         ae?.Invoke(this, new BlockAttributeDefinitionChangeEventArgs(item));
     }
 
-    public delegate void
-        AttributeDefinitionRemovedEventHandler(Block sender, BlockAttributeDefinitionChangeEventArgs e);
+    /// <summary>
+    /// Represents the method that handles the event raised when an attribute definition is removed from a block.
+    /// </summary>
+    /// <param name="sender">The block from which the attribute definition was removed.</param>
+    /// <param name="e">An object that contains the event data for the attribute definition removal.</param>
+    public delegate void AttributeDefinitionRemovedEventHandler(Block sender, BlockAttributeDefinitionChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an attribute definition is removed from the collection.
+    /// </summary>
     public event AttributeDefinitionRemovedEventHandler AttributeDefinitionRemoved;
 
+    /// <summary>
+    /// Raises the AttributeDefinitionRemoved event to notify subscribers that an attribute definition has been removed.
+    /// </summary>
+    /// <param name="item">The attribute definition that was removed. Cannot be null.</param>
     protected virtual void OnAttributeDefinitionRemovedEvent(AttributeDefinition item)
     {
         AttributeDefinitionRemovedEventHandler ae = AttributeDefinitionRemoved;
@@ -124,9 +186,9 @@ public class Block :
     public static Block PaperSpace => new(DefaultPaperSpaceName, null, null, false);
 
     /// <summary>
-    /// Initializes a new instance of the <c>Block</c> class as an external reference drawing.
+    /// Initializes a new instance of the <see cref="Block"/> class as an external reference drawing.
     /// </summary>
-    /// <param name="name">Block name.</param>
+    /// <param name="name">The block name.</param>
     /// <param name="xrefFile">External reference path name.</param>
     /// <remarks>Only DWG files can be used as externally referenced blocks.</remarks>
     public Block(string name, string xrefFile)
@@ -135,9 +197,9 @@ public class Block :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Block</c> class as an external reference drawing.
+    /// Initializes a new instance of the <see cref="Block"/> class as an external reference drawing.
     /// </summary>
-    /// <param name="name">Block name.</param>
+    /// <param name="name">The block name.</param>
     /// <param name="xrefFile">External reference path name.</param>
     /// <param name="overlay">Specifies if the external reference is an overlay, by default it is set to false.</param>
     /// <remarks>Only DWG files can be used as externally referenced blocks.</remarks>
@@ -163,18 +225,18 @@ public class Block :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Block</c> class.
+    /// Initializes a new instance of the <see cref="Block"/> class.
     /// </summary>
-    /// <param name="name">Block name.</param>
+    /// <param name="name">The block name.</param>
     public Block(string name)
         : this(name, null, null, true)
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Block</c> class.
+    /// Initializes a new instance of the <see cref="Block"/> class.
     /// </summary>
-    /// <param name="name">Block name.</param>
+    /// <param name="name">The block name.</param>
     /// <param name="entities">The list of entities that make the block.</param>
     public Block(string name, IEnumerable<EntityObject> entities)
         : this(name, entities, null, true)
@@ -182,9 +244,9 @@ public class Block :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Block</c> class.
+    /// Initializes a new instance of the <see cref="Block"/> class.
     /// </summary>
-    /// <param name="name">Block name.</param>
+    /// <param name="name">The block name.</param>
     /// <param name="entities">The list of entities that make the block.</param>
     /// <param name="attributes">The list of attribute definitions that make the block.</param>
     public Block(string name, IEnumerable<EntityObject> entities, IEnumerable<AttributeDefinition> attributes)
@@ -324,7 +386,7 @@ public class Block :
     public AttributeDefinitionDictionary AttributeDefinitions { get; }
 
     /// <summary>
-    /// Gets the owner of the actual DXF object.
+    /// Gets the owner of the DXF object.
     /// </summary>
     public new BlockRecord Owner
     {
@@ -538,7 +600,7 @@ public class Block :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -553,7 +615,7 @@ public class Block :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -621,9 +683,9 @@ public class Block :
     }
 
     /// <summary>
-    /// Creates a new Block that is a copy of the current instance.
+    /// Creates a new <see cref="Block"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Block that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Block"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(this, Name, !Flags.HasFlag(BlockTypeFlags.AnonymousBlock));

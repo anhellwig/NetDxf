@@ -37,10 +37,24 @@ namespace netDxf.Entities;
 public class Text :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle text style change notifications for a <see cref="Text"/>.
+    /// </summary>
+    /// <param name="sender">The text entity whose style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void TextStyleChangedEventHandler(Text sender, TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the text style changes.
+    /// </summary>
     public event TextStyleChangedEventHandler TextStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="TextStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style.</param>
+    /// <param name="newTextStyle">The new text style.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = TextStyleChanged;
@@ -62,7 +76,7 @@ public class Text :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Text</c> class.
+    /// Initializes a new instance of the <see cref="Text"/> class.
     /// </summary>
     public Text()
         : this(string.Empty, Vector3.Zero, 1.0, TextStyle.Default)
@@ -70,7 +84,7 @@ public class Text :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Text</c> class.
+    /// Initializes a new instance of the <see cref="Text"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     public Text(string text)
@@ -79,7 +93,7 @@ public class Text :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Text</c> class.
+    /// Initializes a new instance of the <see cref="Text"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -90,7 +104,7 @@ public class Text :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Text</c> class.
+    /// Initializes a new instance of the <see cref="Text"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector3">position</see> in world coordinates.</param>
@@ -101,7 +115,7 @@ public class Text :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Text</c> class.
+    /// Initializes a new instance of the <see cref="Text"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -113,7 +127,7 @@ public class Text :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Text</c> class.
+    /// Initializes a new instance of the <see cref="Text"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector3">position</see> in world coordinates.</param>

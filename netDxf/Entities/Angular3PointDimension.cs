@@ -38,7 +38,7 @@ public class Angular3PointDimension :
     Dimension
 {
     /// <summary>
-    /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular3PointDimension"/> class.
     /// </summary>
     public Angular3PointDimension()
         : this(Vector2.Zero, Vector2.UnitX, Vector2.UnitY, 0.1)
@@ -46,7 +46,7 @@ public class Angular3PointDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular3PointDimension"/> class.
     /// </summary>
     /// <param name="arc"><see cref="Arc">Arc</see> to measure.</param>
     /// <param name="offset">Distance between the center of the arc and the dimension line.</param>
@@ -56,7 +56,7 @@ public class Angular3PointDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular3PointDimension"/> class.
     /// </summary>
     /// <param name="arc">Angle <see cref="Arc">arc</see> to measure.</param>
     /// <param name="offset">Distance between the center of the arc and the dimension line.</param>
@@ -82,7 +82,7 @@ public class Angular3PointDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular3PointDimension"/> class.
     /// </summary>
     /// <param name="centerPoint">Center of the angle arc to measure.</param>
     /// <param name="startPoint">Angle start point.</param>
@@ -94,7 +94,7 @@ public class Angular3PointDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular3PointDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular3PointDimension"/> class.
     /// </summary>
     /// <param name="centerPoint">Center of the angle arc to measure.</param>
     /// <param name="startPoint">Angle start point.</param>

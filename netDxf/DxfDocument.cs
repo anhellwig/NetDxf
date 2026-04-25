@@ -43,7 +43,7 @@ namespace netDxf;
 /// Represents a document to read and write DXF files.
 /// </summary>
 /// <remarks>
-/// The DxfDocument class derives from DxfObject for convenience of this library not because of the DXF structure.
+/// The <see cref="DxfDocument"/> class derives from <see cref="DxfObject"/> for convenience of this library not because of the DXF structure.
 /// It can contain external data (XData) information, but it is not saved in the DXF.
 /// </remarks>
 public sealed class DxfDocument :
@@ -223,7 +223,7 @@ public sealed class DxfDocument :
     }
 
     /// <summary>
-    /// Gets or sets the name of the document, once a file is saved or loaded this field is equals the file name without extension.
+    /// Gets the comments.
     /// </summary>
     public List<string> Comments { get; }
 
@@ -338,7 +338,7 @@ public sealed class DxfDocument :
     /// Loads a DXF file.
     /// </summary>
     /// <param name="file">File name.</param>
-    /// <returns>Returns a DxfDocument. It will return null if the file has not been able to load.</returns>
+    /// <returns>Returns a <see cref="DxfDocument"/>. It will return null if the file has not been able to load.</returns>
     /// <exception cref="DxfVersionNotSupportedException"></exception>
     /// <remarks>
     /// Loading DXF files prior to AutoCad 2000 is not supported.<br />
@@ -355,7 +355,7 @@ public sealed class DxfDocument :
     /// </summary>
     /// <param name="file">File name.</param>
     /// <param name="supportFolders">List of the document support folders.</param>
-    /// <returns>Returns a DxfDocument. It will return null if the file has not been able to load.</returns>
+    /// <returns>Returns a <see cref="DxfDocument"/>. It will return null if the file has not been able to load.</returns>
     /// <exception cref="DxfVersionNotSupportedException"></exception>
     /// <remarks>
     /// Loading DXF files prior to AutoCad 2000 is not supported.<br />
@@ -402,7 +402,7 @@ public sealed class DxfDocument :
     /// Loads a DXF file.
     /// </summary>
     /// <param name="stream">Stream.</param>
-    /// <returns>Returns a DxfDocument. It will return null if the file has not been able to load.</returns>
+    /// <returns>Returns a <see cref="DxfDocument"/>. It will return null if the file has not been able to load.</returns>
     /// <exception cref="DxfVersionNotSupportedException"></exception>
     /// <remarks>
     /// Loading DXF files prior to AutoCad 2000 is not supported.<br />
@@ -419,7 +419,7 @@ public sealed class DxfDocument :
     /// </summary>
     /// <param name="stream">Stream.</param>
     /// <param name="supportFolders">List of the document support folders.</param>
-    /// <returns>Returns a DxfDocument. It will return null if the file has not been able to load.</returns>
+    /// <returns>Returns a <see cref="DxfDocument"/>. It will return null if the file has not been able to load.</returns>
     /// <exception cref="DxfVersionNotSupportedException"></exception>
     /// <remarks>
     /// Loading DXF files prior to AutoCad 2000 is not supported.<br />
@@ -572,7 +572,7 @@ public sealed class DxfDocument :
     /// Checks the AutoCAD DXF file database version.
     /// </summary>
     /// <param name="file">File name.</param>
-    /// <returns>String that represents the DXF file version.</returns>
+    /// <returns>A value that represents the DXF file version.</returns>
     public static DxfVersion CheckDxfFileVersion(string file)
     {
         return CheckDxfFileVersion(file, out bool _);
@@ -583,7 +583,7 @@ public sealed class DxfDocument :
     /// </summary>
     /// <param name="file">File name.</param>
     /// <param name="isBinary">Returns true if the DXF is a binary file.</param>
-    /// <returns>String that represents the DXF file version.</returns>
+    /// <returns>A value that represents the DXF file version.</returns>
     public static DxfVersion CheckDxfFileVersion(string file, out bool isBinary)
     {
         Stream stream = File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
@@ -596,7 +596,7 @@ public sealed class DxfDocument :
     /// Checks the AutoCAD DXF file database version.
     /// </summary>
     /// <param name="stream">Stream</param>
-    /// <returns>String that represents the DXF file version.</returns>
+    /// <returns>A value that represents the DXF file version.</returns>
     /// <remarks>The caller will be responsible for closing the stream.</remarks>
     public static DxfVersion CheckDxfFileVersion(Stream stream)
     {
@@ -608,7 +608,7 @@ public sealed class DxfDocument :
     /// </summary>
     /// <param name="stream">Stream</param>
     /// <param name="isBinary">Returns true if the DXF is a binary file.</param>
-    /// <returns>String that represents the DXF file version.</returns>
+    /// <returns>A value that represents the DXF file version.</returns>
     /// <remarks>The caller will be responsible for closing the stream.</remarks>
     public static DxfVersion CheckDxfFileVersion(Stream stream, out bool isBinary)
     {

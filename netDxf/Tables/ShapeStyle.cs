@@ -53,7 +53,7 @@ public class ShapeStyle :
     internal static ShapeStyle Default => new("ltypeshp", DefaultShapeFile);
 
     /// <summary>
-    /// Initializes a new instance of the <c>ShapeStyle</c> class.
+    /// Initializes a new instance of the <see cref="ShapeStyle"/> class.
     /// </summary>
     /// <param name="name">Shape style name.</param>
     /// <param name="file">Shape definitions SHX file.</param>
@@ -410,6 +410,7 @@ public class ShapeStyle :
 
         return encoding.GetString(bytes.ToArray(), 0, bytes.Count);
     }
+
     ///// <summary>
     ///// Gets the list of shapes names defined in a SHP file.
     ///// </summary>
@@ -692,6 +693,7 @@ public class ShapeStyle :
 
     //    return string.Empty;
     //}
+
     /// <summary>
     /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
@@ -700,7 +702,7 @@ public class ShapeStyle :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -715,7 +717,7 @@ public class ShapeStyle :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -723,10 +725,10 @@ public class ShapeStyle :
     }
 
     /// <summary>
-    /// Creates a new TextStyle that is a copy of the current instance.
+    /// Creates a new <see cref="ShapeStyle"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">TextStyle name of the copy.</param>
-    /// <returns>A new TextStyle that is a copy of this instance.</returns>
+    /// <param name="newName"><see cref="ShapeStyle"/> name of the copy.</param>
+    /// <returns>A new <see cref="ShapeStyle"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         ShapeStyle copy = new(newName, shapeFile, Size, WidthFactor, ObliqueAngle);
@@ -740,9 +742,9 @@ public class ShapeStyle :
     }
 
     /// <summary>
-    /// Creates a new TextStyle that is a copy of the current instance.
+    /// Creates a new <see cref="ShapeStyle"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new TextStyle that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="ShapeStyle"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

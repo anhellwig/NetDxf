@@ -35,22 +35,47 @@ namespace netDxf;
 /// </summary>
 public abstract class DxfObject
 {
+    /// <summary>
+    /// Represents the method that handles events when an application registry name is added to a DXF object's XData
+    /// collection.
+    /// </summary>
+    /// <param name="sender">The DXF object to which the application registry name is being added.</param>
+    /// <param name="e">An event data object that contains information about the application registry name being added.</param>
     public delegate void XDataAddAppRegEventHandler(DxfObject sender,
         ObservableCollectionEventArgs<ApplicationRegistry> e);
 
+    /// <summary>
+    /// Occurs when an application registry name is added to the XData collection.
+    /// </summary>
     public event XDataAddAppRegEventHandler XDataAddAppReg;
 
+    /// <summary>
+    /// Raises the <see cref="XDataAddAppReg"/> event to notify subscribers that a new application registry name has been added.
+    /// </summary>
+    /// <param name="item">The application registry name that was added and is associated with the event.</param>
     protected virtual void OnXDataAddAppRegEvent(ApplicationRegistry item)
     {
         XDataAddAppRegEventHandler ae = XDataAddAppReg;
         ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
+    /// <summary>
+    /// Represents the method that handles events when an application registry name is removed from the XData collection.
+    /// </summary>
+    /// <param name="sender">The source <see cref="DxfObject"/> that triggered the event.</param>
+    /// <param name="e">An event data object that contains information about the removed application registry name.</param>
     public delegate void XDataRemoveAppRegEventHandler(DxfObject sender,
         ObservableCollectionEventArgs<ApplicationRegistry> e);
 
+    /// <summary>
+    /// Occurs when an application registry name is removed from the XData collection.
+    /// </summary>
     public event XDataRemoveAppRegEventHandler XDataRemoveAppReg;
 
+    /// <summary>
+    /// Raises the <see cref="XDataRemoveAppReg"/> event to notify subscribers that an application registry name has been removed.
+    /// </summary>
+    /// <param name="item">The application registry name that was removed and is associated with the event.</param>
     protected virtual void OnXDataRemoveAppRegEvent(ApplicationRegistry item)
     {
         XDataRemoveAppRegEventHandler ae = XDataRemoveAppReg;
@@ -58,7 +83,7 @@ public abstract class DxfObject
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>DxfObject</c> class.
+    /// Initializes a new instance of the <see cref="DxfObject"/> class.
     /// </summary>
     /// <param name="codename"><see cref="DxfObjectCode">DXF object name</see>.</param>
     protected DxfObject(string codename)
@@ -81,12 +106,12 @@ public abstract class DxfObject
     /// </summary>
     /// <remarks>
     /// The handle is a unique hexadecimal number assigned automatically to every DXF object,
-    /// that has been added to a <see cref="DxfDocument">DxfDocument</see>.
+    /// that has been added to a <see cref="DxfDocument"/>.
     /// </remarks>
     public string Handle { get; internal set; }
 
     /// <summary>
-    /// Gets the owner of the actual <see cref="DxfObject">DxfObject</see>.
+    /// Gets the owner of the <see cref="DxfObject"/>.
     /// </summary>
     public DxfObject Owner { get; internal set; }
 
@@ -101,8 +126,8 @@ public abstract class DxfObject
     /// <param name="entityNumber">Number to assign to the actual object.</param>
     /// <returns>Next available entity number.</returns>
     /// <remarks>
-    /// Some objects might consume more than one, this is the case, for example, of polylines that will assign
-    /// automatically a handle to its vertexes. The entity number will be converted to an hexadecimal number.
+    /// Some objects might consume more than one handle. This is the case, for example, for polylines that will assign
+    /// automatically a handle to each of its vertexes. The entity number will be converted to an hexadecimal number.
     /// </remarks>
     internal virtual long AssignHandle(long entityNumber)
     {
@@ -113,7 +138,7 @@ public abstract class DxfObject
     /// <summary>
     /// Obtains a string that represents the DXF object.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         return CodeName;

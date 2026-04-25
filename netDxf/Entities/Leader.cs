@@ -39,10 +39,24 @@ namespace netDxf.Entities;
 public class Leader :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle leader style change notifications for a <see cref="Leader"/>.
+    /// </summary>
+    /// <param name="sender">The leader whose style changed.</param>
+    /// <param name="e">The event data containing the old and new styles.</param>
     public delegate void LeaderStyleChangedEventHandler(Leader sender, TableObjectChangedEventArgs<DimensionStyle> e);
 
+    /// <summary>
+    /// Occurs when the leader style changes.
+    /// </summary>
     public event LeaderStyleChangedEventHandler LeaderStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LeaderStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldStyle">The previous leader style.</param>
+    /// <param name="newStyle">The new leader style.</param>
+    /// <returns>The style to assign after the event has been handled.</returns>
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
         LeaderStyleChangedEventHandler ae = LeaderStyleChanged;
@@ -56,42 +70,90 @@ public class Leader :
         return newStyle;
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when an annotation is added to a <see cref="Leader"/>.
+    /// </summary>
+    /// <param name="sender">The leader whose annotation changed.</param>
+    /// <param name="e">The event data containing the added annotation.</param>
     public delegate void AnnotationAddedEventHandler(Leader sender, EntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an annotation is added to the leader.
+    /// </summary>
     public event AnnotationAddedEventHandler AnnotationAdded;
 
+    /// <summary>
+    /// Raises the <see cref="AnnotationAdded"/> event.
+    /// </summary>
+    /// <param name="item">The annotation that was added.</param>
     protected virtual void OnAnnotationAddedEvent(EntityObject item)
     {
         AnnotationAddedEventHandler ae = AnnotationAdded;
         ae?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when an annotation is removed from a <see cref="Leader"/>.
+    /// </summary>
+    /// <param name="sender">The leader whose annotation changed.</param>
+    /// <param name="e">The event data containing the removed annotation.</param>
     public delegate void AnnotationRemovedEventHandler(Leader sender, EntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an annotation is removed from the leader.
+    /// </summary>
     public event AnnotationRemovedEventHandler AnnotationRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="AnnotationRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The annotation that was removed.</param>
     protected virtual void OnAnnotationRemovedEvent(EntityObject item)
     {
         AnnotationRemovedEventHandler ae = AnnotationRemoved;
         ae?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a style override is added to a <see cref="Leader"/>.
+    /// </summary>
+    /// <param name="sender">The leader whose style override collection changed.</param>
+    /// <param name="e">The event data containing the added override.</param>
     public delegate void
         DimensionStyleOverrideAddedEventHandler(Leader sender, DimensionStyleOverrideChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a leader style override is added.
+    /// </summary>
     public event DimensionStyleOverrideAddedEventHandler DimensionStyleOverrideAdded;
 
+    /// <summary>
+    /// Raises the <see cref="DimensionStyleOverrideAdded"/> event.
+    /// </summary>
+    /// <param name="item">The override that was added.</param>
     protected virtual void OnDimensionStyleOverrideAddedEvent(DimensionStyleOverride item)
     {
         DimensionStyleOverrideAddedEventHandler ae = DimensionStyleOverrideAdded;
         ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a style override is removed from a <see cref="Leader"/>.
+    /// </summary>
+    /// <param name="sender">The leader whose style override collection changed.</param>
+    /// <param name="e">The event data containing the removed override.</param>
     public delegate void DimensionStyleOverrideRemovedEventHandler(Leader sender,
         DimensionStyleOverrideChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a leader style override is removed.
+    /// </summary>
     public event DimensionStyleOverrideRemovedEventHandler DimensionStyleOverrideRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="DimensionStyleOverrideRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The override that was removed.</param>
     protected virtual void OnDimensionStyleOverrideRemovedEvent(DimensionStyleOverride item)
     {
         DimensionStyleOverrideRemovedEventHandler ae = DimensionStyleOverrideRemoved;
@@ -105,7 +167,7 @@ public class Leader :
     private Vector2 direction;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
     public Leader(IEnumerable<Vector2> vertexes)
@@ -114,7 +176,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
     /// <param name="style">Leader style.</param>
@@ -155,7 +217,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="text">Leader text annotation.</param>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
@@ -165,7 +227,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="text">Leader text annotation.</param>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
@@ -178,7 +240,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="tolerance">Leader tolerance annotation.</param>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
@@ -188,7 +250,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="tolerance">Leader tolerance annotation.</param>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
@@ -200,7 +262,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="block">Leader block annotation.</param>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
@@ -210,7 +272,7 @@ public class Leader :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Leader</c> class.
+    /// Initializes a new instance of the <see cref="Leader"/> class.
     /// </summary>
     /// <param name="block">Leader block annotation.</param>
     /// <param name="vertexes">List of leader vertexes in local coordinates.</param>
@@ -403,7 +465,8 @@ public class Leader :
     /// otherwise the leader hook will be moved according to the actual annotation position.
     /// </param>
     /// <remarks>
-    /// This method should be manually called if the annotation position is modified, or the leader properties like Style, Annotation, TextVerticalPosition, and/or Offset.
+    /// This method should be manually called if the annotation position is modified, or the leader properties like
+    /// <see cref="Style"/>, <see cref="Annotation"/>, and/or <see cref="Offset"/>.
     /// </remarks>
     public void Update(bool resetAnnotationPosition)
     {
@@ -879,9 +942,9 @@ public class Leader :
     }
 
     /// <summary>
-    /// Creates a new Leader that is a copy of the current instance.
+    /// Creates a new <see cref="Leader"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Leader that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Leader"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         Leader entity = new(Vertexes)

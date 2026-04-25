@@ -45,10 +45,24 @@ public class Attribute :
     DxfObject,
     ICloneable
 {
+    /// <summary>
+    /// Represents the method that will handle layer change notifications for an <see cref="Attribute"/>.
+    /// </summary>
+    /// <param name="sender">The attribute whose layer changed.</param>
+    /// <param name="e">The event data containing the old and new layers.</param>
     public delegate void LayerChangedEventHandler(Attribute sender, TableObjectChangedEventArgs<Layer> e);
 
+    /// <summary>
+    /// Occurs when the attribute layer changes.
+    /// </summary>
     public event LayerChangedEventHandler LayerChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LayerChanged"/> event.
+    /// </summary>
+    /// <param name="oldLayer">The previous layer assigned to the attribute.</param>
+    /// <param name="newLayer">The new layer assigned to the attribute.</param>
+    /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = LayerChanged;
@@ -62,10 +76,24 @@ public class Attribute :
         return newLayer;
     }
 
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for an <see cref="Attribute"/>.
+    /// </summary>
+    /// <param name="sender">The attribute whose linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void LinetypeChangedEventHandler(Attribute sender, TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when the attribute linetype changes.
+    /// </summary>
     public event LinetypeChangedEventHandler LinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype assigned to the attribute.</param>
+    /// <param name="newLinetype">The new linetype assigned to the attribute.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = LinetypeChanged;
@@ -79,10 +107,24 @@ public class Attribute :
         return newLinetype;
     }
 
+    /// <summary>
+    /// Represents the method that will handle text style change notifications for an <see cref="Attribute"/>.
+    /// </summary>
+    /// <param name="sender">The attribute whose text style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void TextStyleChangedEventHandler(Attribute sender, TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the attribute text style changes.
+    /// </summary>
     public event TextStyleChangedEventHandler TextStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="TextStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style assigned to the attribute.</param>
+    /// <param name="newTextStyle">The new text style assigned to the attribute.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = TextStyleChanged;
@@ -118,9 +160,9 @@ public class Attribute :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Attribute</c> class.
+    /// Initializes a new instance of the <see cref="Attribute"/> class.
     /// </summary>
-    /// <param name="definition"><see cref="AttributeDefinition">Attribute definition</see>.</param>
+    /// <param name="definition">The <see cref="AttributeDefinition">attribute definition</see>.</param>
     public Attribute(AttributeDefinition definition)
         : base(DxfObjectCode.Attribute)
     {

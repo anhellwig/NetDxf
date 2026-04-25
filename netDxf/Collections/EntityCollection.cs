@@ -38,10 +38,23 @@ namespace netDxf.Collections;
 public class EntityCollection :
     IList<EntityObject>
 {
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be added to the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void BeforeAddItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
 
+    /// <summary>
+    /// Occurs before an item is added, allowing handlers to inspect or cancel the operation.
+    /// </summary>
     public event BeforeAddItemEventHandler BeforeAddItem;
 
+    /// <summary>
+    /// Raises the <see cref="BeforeAddItem"/> event and determines whether the addition of the specified item should be canceled.
+    /// </summary>
+    /// <param name="item">The entity object that is about to be added to the collection.</param>
+    /// <returns>true if the addition of the item is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeAddItemEvent(EntityObject item)
     {
         BeforeAddItemEventHandler ae = BeforeAddItem;
@@ -55,20 +68,45 @@ public class EntityCollection :
         return false;
     }
 
+    /// <summary>
+    /// Represents the method that handles the addition of an item to the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event.</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void AddItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
 
+    /// <summary>
+    /// Occurs when a new item is added to the collection.
+    /// </summary>
     public event AddItemEventHandler AddItem;
 
+    /// <summary>
+    /// Raises the <see cref="AddItem"/> event to notify subscribers that a new item has been added to the collection.
+    /// </summary>
+    /// <param name="item">The entity object that was added to the collection. Cannot be null.</param>
     protected virtual void OnAddItemEvent(EntityObject item)
     {
         AddItemEventHandler ae = AddItem;
         ae?.Invoke(this, new EntityCollectionEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that handles the removal of an item from the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void RemoveItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
 
+    /// <summary>
+    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
+    /// </summary>
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
 
+    /// <summary>
+    /// Raises the <see cref="BeforeRemoveItem"/> event and determines whether the removal of the specified item should be canceled.
+    /// </summary>
+    /// <param name="item">The entity object that is about to be removed from the collection.</param>
+    /// <returns>true if the removal operation is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeRemoveItemEvent(EntityObject item)
     {
         BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
@@ -82,10 +120,22 @@ public class EntityCollection :
         return false;
     }
 
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be removed from the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void BeforeRemoveItemEventHandler(EntityCollection sender, EntityCollectionEventArgs e);
 
+    /// <summary>
+    /// Occurs when an item is about to be removed from the collection.
+    /// </summary>
     public event RemoveItemEventHandler RemoveItem;
 
+    /// <summary>
+    /// Raises the <see cref="RemoveItem"/> event to notify subscribers that an item has been removed from the collection.
+    /// </summary>
+    /// <param name="item">The entity object that was removed from the collection. Cannot be null.</param>
     protected virtual void OnRemoveItemEvent(EntityObject item)
     {
         RemoveItemEventHandler ae = RemoveItem;
@@ -95,7 +145,7 @@ public class EntityCollection :
     private readonly List<EntityObject> innerArray;
 
     /// <summary>
-    /// Initializes a new instance of <c>EntityCollection</c>.
+    /// Initializes a new instance of the <see cref="EntityCollection"/> class.
     /// </summary>
     public EntityCollection()
     {
@@ -103,7 +153,7 @@ public class EntityCollection :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>EntityCollection</c> and has the specified initial capacity.
+    /// Initializes a new instance of the <see cref="EntityCollection"/> class that has the specified initial capacity.
     /// </summary>
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public EntityCollection(int capacity)

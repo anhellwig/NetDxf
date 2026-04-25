@@ -38,6 +38,9 @@ namespace netDxf.Entities;
 public class Spline :
     EntityObject
 {
+    /// <summary>
+    /// The maximum curve degree.
+    /// </summary>
     public const short MaxDegree = 10;
 
     private readonly Vector3[] fitPoints;
@@ -48,7 +51,7 @@ public class Spline :
     private double fitTolerance = 0.0000000001;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="fitPoints">Spline fit points.</param>
     /// <remarks>
@@ -62,7 +65,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="curves">List of cubic bezier curves.</param>
     public Spline(IEnumerable<BezierCurveQuadratic> curves)
@@ -71,7 +74,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="curves">List of cubic bezier curves.</param>
     public Spline(IEnumerable<BezierCurveCubic> curves)
@@ -105,7 +108,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="controlPoints">Spline control points.</param>
     /// <param name="weights">Spline control weights. Pass null to set the default weights as 1.0.</param>
@@ -116,7 +119,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="controlPoints">Spline control points.</param>
     /// <param name="weights">Spline control weights. Pass null to set the default weights as 1.0.</param>
@@ -127,7 +130,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="controlPoints">Spline control points.</param>
     /// <param name="weights">Spline control weights.  If null the weights vector will be automatically initialized with 1.0.</param>
@@ -139,7 +142,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="controlPoints">Spline control points.</param>
     /// <param name="weights">Spline control weights.  If null the weights vector will be automatically initialized with 1.0.</param>
@@ -202,7 +205,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="controlPoints">Spline control points.</param>
     /// <param name="weigths">Spline control weights.  If null the weights vector will be automatically initialized with 1.0.</param>
@@ -216,7 +219,7 @@ public class Spline :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Spline</c> class.
+    /// Initializes a new instance of the <see cref="Spline"/> class.
     /// </summary>
     /// <param name="controlPoints">Spline control points.</param>
     /// <param name="weights">Spline control weights.  If null the weights vector will be automatically initialized with 1.0.</param>
@@ -523,10 +526,10 @@ public class Spline :
     }
 
     /// <summary>
-    /// Converts the spline in a Polyline2D.
+    /// Converts the spline to a <see cref="Polyline2D"/>.
     /// </summary>
     /// <param name="precision">Number of vertexes generated.</param>
-    /// <returns>A new instance of <see cref="Polyline2D">Polyline2D</see> that represents the spline.</returns>
+    /// <returns>A new instance of <see cref="Polyline2D"/> that represents the spline.</returns>
     /// <remarks>
     /// The resulting polyline will be a projection of the actual spline into the plane defined by its normal vector.
     /// </remarks>

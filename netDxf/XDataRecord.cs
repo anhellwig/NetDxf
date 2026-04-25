@@ -50,7 +50,7 @@ public class XDataRecord
     public static XDataRecord CloseControlString => new(XDataCode.ControlString, "}");
 
     /// <summary>
-    /// Initializes a new XDataRecord.
+    /// Initializes a new instance of the <see cref="XDataRecord"/> class.
     /// </summary>
     /// <param name="code">XData code.</param>
     /// <param name="value">XData value.</param>
@@ -170,7 +170,7 @@ public class XDataRecord
     /// <summary>
     /// Gets the XData code.
     /// </summary>
-    /// <remarks>The only valid values are the ones defined in the <see cref="XDataCode">XDataCode</see> class.</remarks>
+    /// <remarks>The only valid values are the ones defined in the <see cref="XDataCode"/> class.</remarks>
     public XDataCode Code { get; }
 
     /// <summary>
@@ -179,9 +179,9 @@ public class XDataRecord
     public object Value { get; }
 
     /// <summary>
-    /// Obtains a string that represents the XDataRecord.
+    /// Obtains a string that represents the <see cref="XDataRecord"/> object.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         return $"{Code} - {Value}";

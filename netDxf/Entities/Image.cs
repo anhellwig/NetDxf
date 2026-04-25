@@ -38,11 +38,25 @@ namespace netDxf.Entities;
 public class Image :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle image definition change notifications for an <see cref="Image"/>.
+    /// </summary>
+    /// <param name="sender">The image whose definition changed.</param>
+    /// <param name="e">The event data containing the old and new image definitions.</param>
     public delegate void ImageDefinitionChangedEventHandler(Image sender,
         TableObjectChangedEventArgs<ImageDefinition> e);
 
+    /// <summary>
+    /// Occurs when the image definition changes.
+    /// </summary>
     public event ImageDefinitionChangedEventHandler ImageDefinitionChanged;
 
+    /// <summary>
+    /// Raises the <see cref="ImageDefinitionChanged"/> event.
+    /// </summary>
+    /// <param name="oldImageDefinition">The previous image definition.</param>
+    /// <param name="newImageDefinition">The new image definition.</param>
+    /// <returns>The image definition to assign after the event has been handled.</returns>
     protected virtual ImageDefinition OnImageDefinitionChangedEvent(ImageDefinition oldImageDefinition,
         ImageDefinition newImageDefinition)
     {
@@ -73,7 +87,7 @@ public class Image :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Image</c> class.
+    /// Initializes a new instance of the <see cref="Image"/> class.
     /// </summary>
     /// <param name="imageDefinition">Image definition.</param>
     /// <param name="position">Image <see cref="Vector2">position</see> in world coordinates.</param>
@@ -84,7 +98,7 @@ public class Image :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Image</c> class.
+    /// Initializes a new instance of the <see cref="Image"/> class.
     /// </summary>
     /// <param name="imageDefinition">Image definition.</param>
     /// <param name="position">Image <see cref="Vector3">position</see> in world coordinates.</param>
@@ -95,7 +109,7 @@ public class Image :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Image</c> class.
+    /// Initializes a new instance of the <see cref="Image"/> class.
     /// </summary>
     /// <param name="imageDefinition">Image definition.</param>
     /// <param name="position">Image <see cref="Vector2">position</see> in world coordinates.</param>
@@ -107,7 +121,7 @@ public class Image :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Image</c> class.
+    /// Initializes a new instance of the <see cref="Image"/> class.
     /// </summary>
     /// <param name="imageDefinition">Image definition.</param>
     /// <param name="position">Image <see cref="Vector3">position</see> in world coordinates.</param>
@@ -390,9 +404,9 @@ public class Image :
     }
 
     /// <summary>
-    /// Creates a new Image that is a copy of the current instance.
+    /// Creates a new <see cref="Image"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Image that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Image"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         Image entity = new()

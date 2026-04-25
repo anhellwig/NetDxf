@@ -38,20 +38,44 @@ namespace netDxf.Objects;
 public class Group :
     TableObject
 {
+    /// <summary>
+    /// Represents the method that will handle notifications when an entity is added to a <see cref="Group"/>.
+    /// </summary>
+    /// <param name="sender">The group whose entity collection changed.</param>
+    /// <param name="e">The event data containing the added entity.</param>
     public delegate void EntityAddedEventHandler(Group sender, GroupEntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an entity is added to the group.
+    /// </summary>
     public event EntityAddedEventHandler EntityAdded;
 
+    /// <summary>
+    /// Raises the <see cref="EntityAdded"/> event.
+    /// </summary>
+    /// <param name="item">The entity that was added.</param>
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
         EntityAddedEventHandler ae = EntityAdded;
         ae?.Invoke(this, new GroupEntityChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when an entity is removed from a <see cref="Group"/>.
+    /// </summary>
+    /// <param name="sender">The group whose entity collection changed.</param>
+    /// <param name="e">The event data containing the removed entity.</param>
     public delegate void EntityRemovedEventHandler(Group sender, GroupEntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an entity is removed from the group.
+    /// </summary>
     public event EntityRemovedEventHandler EntityRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="EntityRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The entity that was removed.</param>
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
         EntityRemovedEventHandler ae = EntityRemoved;
@@ -186,7 +210,7 @@ public class Group :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -201,7 +225,7 @@ public class Group :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -214,10 +238,10 @@ public class Group :
     }
 
     /// <summary>
-    /// Creates a new Group that is a copy of the current instance.
+    /// Creates a new <see cref="Group"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">Group name of the copy.</param>
-    /// <returns>A new Group that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Group"/> that is a copy of this instance.</returns>
     /// <remarks>The entities that belong to the group will also be cloned.</remarks>
     public override TableObject Clone(string newName)
     {
@@ -242,9 +266,9 @@ public class Group :
     }
 
     /// <summary>
-    /// Creates a new Group that is a copy of the current instance.
+    /// Creates a new <see cref="Group"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Group that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Group"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(IsUnnamed ? string.Empty : Name);

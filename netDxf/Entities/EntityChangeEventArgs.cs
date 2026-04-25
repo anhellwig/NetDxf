@@ -30,13 +30,13 @@ using System;
 namespace netDxf.Entities;
 
 /// <summary>
-/// Represents the arguments thrown when the reference of an entity is added ore removed from another entity.
+/// Represents the arguments used when the reference of an entity is added ore removed from another entity.
 /// </summary>
 public class EntityChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>EntityChangeEventArgs</c>.
+    /// Initializes a new instance of <see cref="EntityChangeEventArgs"/>.
     /// </summary>
     /// <param name="item">The entity that is being added or removed from another entity.</param>
     public EntityChangeEventArgs(EntityObject item)

@@ -40,7 +40,7 @@ public class XLine :
     private Vector3 direction;
 
     /// <summary>
-    /// Initializes a new instance of the <c>XLine</c> class.
+    /// Initializes a new instance of the <see cref="XLine"/> class.
     /// </summary>
     public XLine()
         : this(Vector3.Zero, Vector3.UnitX)
@@ -48,7 +48,7 @@ public class XLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>XLine</c> class.
+    /// Initializes a new instance of the <see cref="XLine"/> class.
     /// </summary>
     /// <param name="origin">XLine <see cref="Vector2">origin.</see></param>
     /// <param name="direction">XLine <see cref="Vector2">direction.</see></param>
@@ -58,7 +58,7 @@ public class XLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>XLine</c> class.
+    /// Initializes a new instance of the <see cref="XLine"/> class.
     /// </summary>
     /// <param name="origin">XLine <see cref="Vector3">origin.</see></param>
     /// <param name="direction">XLine <see cref="Vector3">direction.</see></param>
@@ -74,12 +74,12 @@ public class XLine :
     }
 
     /// <summary>
-    /// Gets or sets the extension line <see cref="netDxf.Vector3">origin</see>.
+    /// Gets or sets the extension line <see cref="Vector3">origin</see>.
     /// </summary>
     public Vector3 Origin { get; set; }
 
     /// <summary>
-    /// Gets or sets the extension line <see cref="netDxf.Vector3">direction</see>.
+    /// Gets or sets the extension line <see cref="Vector3">direction</see>.
     /// </summary>
     public Vector3 Direction
     {

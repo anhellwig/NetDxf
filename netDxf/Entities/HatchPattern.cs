@@ -43,7 +43,7 @@ public class HatchPattern :
     private double scale;
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchPattern</c> class.
+    /// Initializes a new instance of the <see cref="HatchPattern"/> class.
     /// </summary>
     /// <param name="name">Pattern name, always stored as uppercase.</param>
     public HatchPattern(string name)
@@ -52,7 +52,7 @@ public class HatchPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchPattern</c> class.
+    /// Initializes a new instance of the <see cref="HatchPattern"/> class.
     /// </summary>
     /// <param name="name">Pattern name, always stored as uppercase.</param>
     /// <param name="description">Description of the pattern (optional, this information is not saved in the DXF file). By default it will use the supplied name.</param>
@@ -62,7 +62,7 @@ public class HatchPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchPattern</c> class.
+    /// Initializes a new instance of the <see cref="HatchPattern"/> class.
     /// </summary>
     /// <param name="name">Pattern name, always stored as uppercase.</param>
     /// <param name="lineDefinitions">The definition of the lines that make up the pattern (not applicable in Solid fills).</param>
@@ -72,7 +72,7 @@ public class HatchPattern :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>HatchPattern</c> class.
+    /// Initializes a new instance of the <see cref="HatchPattern"/> class.
     /// </summary>
     /// <param name="name">Pattern name, always stored as uppercase.</param>
     /// <param name="lineDefinitions">The definition of the lines that make up the pattern (not applicable in Solid fills).</param>
@@ -405,6 +405,10 @@ public class HatchPattern :
         File.AppendAllText(file, sb.ToString());
     }
 
+    /// <summary>
+    /// Creates a new <see cref="HatchPattern"/> that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new <see cref="HatchPattern"/> that is a copy of this instance.</returns>
     public virtual object Clone()
     {
         HatchPattern copy = new(Name, Description)

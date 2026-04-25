@@ -35,13 +35,13 @@ namespace netDxf.Collections;
 /// <summary>
 /// Represents a list of table objects
 /// </summary>
-/// <typeparam name="T"><see cref="TableObject">TableObject</see>.</typeparam>
+/// <typeparam name="T"><see cref="TableObject"/>.</typeparam>
 public abstract class TableObjects<T> :
     DxfObject,
     IEnumerable<T> where T : TableObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>TableObjects</c> class.
+    /// Initializes a new instance of the <see cref="TableObjects{T}"/> class.
     /// </summary>
     /// <param name="document">DxfDocument associated with this instance.</param>
     /// <param name="codeName">DxfCode assigned to this instance.</param>
@@ -102,11 +102,11 @@ public abstract class TableObjects<T> :
     internal Dictionary<string, DxfObjectReferences> References { get; }
 
     /// <summary>
-    /// Checks if the specified TableObject has been referenced by other DxfObjects. 
+    /// Checks if the specified <see cref="TableObject"/> has been referenced by other DxfObjects. 
     /// </summary>
     /// <param name="name">Table object name.</param>
     /// <returns>
-    /// Returns true if the specified TableObject has been referenced by other DxfObjects, false otherwise.
+    /// Returns true if the specified <see cref="TableObject"/> has been referenced by other DxfObjects, false otherwise.
     /// </returns>
     public bool HasReferences(string name)
     {
@@ -114,11 +114,11 @@ public abstract class TableObjects<T> :
     }
 
     /// <summary>
-    /// Checks if the specified TableObject has been referenced by other DxfObjects. 
+    /// Checks if the specified <see cref="TableObject"/> has been referenced by other DxfObjects. 
     /// </summary>
     /// <param name="item">Table object.</param>
     /// <returns>
-    /// Returns true if the specified TableObject has been referenced by other DxfObjects, false otherwise.
+    /// Returns true if the specified <see cref="TableObject"/> has been referenced by other DxfObjects, false otherwise.
     /// </returns>
     public bool HasReferences(T item)
     {
@@ -140,13 +140,13 @@ public abstract class TableObjects<T> :
     }
 
     /// <summary>
-    /// Gets the <see cref="DxfObject">dxf objects</see> referenced by a T.
+    /// Gets the <see cref="DxfObject">DXF objects</see> referenced by a T.
     /// </summary>
     /// <param name="item">Table object.</param>
     /// <returns>The list of DxfObjects that reference the specified table object.</returns>
     /// <remarks>
     /// If there is no table object with the specified name in the list the method an empty list.<br />
-    /// The Groups collection method GetReferences will always return an empty list since there are no DxfObjects that references them.
+    /// The <see cref="Groups"/> collection method GetReferences will always return an empty list since there are no DxfObjects that references them.
     /// </remarks>
     public List<DxfObjectReference> GetReferences(T item)
     {

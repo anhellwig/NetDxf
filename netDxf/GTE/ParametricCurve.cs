@@ -38,28 +38,70 @@ using System;
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a parameterized curve that can be evaluated over a time interval.
+/// </summary>
+/// <remarks>
+/// Abstract base class for a parameterized curve X(t), where t is the
+/// parameter in [tmin,tmax] and X is an N-tuple position.  The first
+/// constructor is for single-segment curves. The second constructor is
+/// for multiple-segment curves. The times must be strictly increasing.
+/// </remarks>
 public abstract class ParametricCurve
 {
+    /// <summary>
+    /// The default Romberg integration order.
+    /// </summary>
     protected const int DEFAULT_ROMBERG_ORDER = 8;
+    /// <summary>
+    /// The default maximum number of bisection iterations.
+    /// </summary>
     protected const int DEFAULT_MAX_BISECTIONS = 1024;
+    /// <summary>
+    /// The maximum supported derivative order plus one.
+    /// </summary>
     protected const int SUP_ORDER = 4;
 
+    /// <summary>
+    /// The segment boundary times for the curve domain.
+    /// </summary>
     protected readonly double[] times;
+    /// <summary>
+    /// The cached lengths of the curve segments.
+    /// </summary>
     protected readonly double[] segmentLength;
+    /// <summary>
+    /// The cached accumulated lengths of the curve segments.
+    /// </summary>
     protected readonly double[] acumulatedLength;
+    /// <summary>
+    /// The Romberg integration order used for length calculations.
+    /// </summary>
     protected int rombergOrder;
+    /// <summary>
+    /// The maximum number of bisection iterations used for inverse length queries.
+    /// </summary>
     protected int maxBisections;
+    /// <summary>
+    /// Indicates whether construction completed successfully.
+    /// </summary>
     protected bool isConstructed;
 
-    // Abstract base class for a parameterized curve X(t), where t is the
-    // parameter in [tmin,tmax] and X is an N-tuple position.  The first
-    // constructor is for single-segment curves. The second constructor is
-    // for multiple-segment curves. The times must be strictly increasing.
+    /// <summary>
+    /// Initializes a single-segment curve over the specified time interval.
+    /// </summary>
+    /// <param name="tmin">The minimum time value.</param>
+    /// <param name="tmax">The maximum time value.</param>
     protected ParametricCurve(double tmin, double tmax) :
         this(1, [tmin, tmax])
     {
     }
 
+    /// <summary>
+    /// Initializes a multi-segment curve using the specified segment boundary times.
+    /// </summary>
+    /// <param name="numSegments">The number of curve segments.</param>
+    /// <param name="times">The strictly increasing segment boundary times.</param>
     protected ParametricCurve(int numSegments, double[] times)
     {
         this.times = new double[numSegments + 1];
@@ -71,24 +113,36 @@ public abstract class ParametricCurve
         isConstructed = false;
     }
 
-    // To validate construction, create an object as shown:
-    // DerivedClassCurve<N, Real> curve(parameters);
-    // if (!curve) { <constructor failed, handle accordingly>; }
+    /// <summary>
+    /// Gets a value indicating whether construction completed successfully.
+    /// </summary>
     public bool IsConstructed => isConstructed;
 
     // Member access.
+    /// <summary>
+    /// Gets the minimum time value in the curve domain.
+    /// </summary>
     public double TMin => times[0];
 
+    /// <summary>
+    /// Gets the maximum time value in the curve domain.
+    /// </summary>
     public double TMax => times[times.Length - 1];
 
+    /// <summary>
+    /// Gets the number of curve segments.
+    /// </summary>
     public int NumSegments => segmentLength.Length;
 
+    /// <summary>
+    /// Gets the segment boundary times.
+    /// </summary>
     public double[] Times => times;
 
-    // Parameters used in GetLength(...), GetTotalLength() and
-    // GetTime(...).
-
     // The default value is 8.
+    /// <summary>
+    /// Gets or sets the Romberg integration order used for length calculations.
+    /// </summary>
     public int RombergOrder
     {
         get => rombergOrder;
@@ -96,14 +150,24 @@ public abstract class ParametricCurve
     }
 
     // The default value is 1024.
+    /// <summary>
+    /// Gets or sets the maximum number of bisection iterations used for inverse length queries.
+    /// </summary>
     public int MaxBisections
     {
         get => maxBisections;
         set => maxBisections = Math.Max(value, 1);
     }
 
-    // This function applies only when the first constructor is used(two
-    // times rather than a sequence of three or more times).
+    /// <summary>
+    /// Sets the time interval for a single-segment curve.
+    /// </summary>
+    /// <param name="tmin">The minimum time value.</param>
+    /// <param name="tmax">The maximum time value.</param>
+    /// <remarks>
+    /// This method applies only when the <see cref="ParametricCurve(double, double)"/> constructor is used (two
+    /// times rather than a sequence of three or more times).
+    /// </remarks>
     public void SetTimeInterval(double tmin, double tmax)
     {
         if (times.Length == 2)
@@ -113,22 +177,37 @@ public abstract class ParametricCurve
         }
     }
 
-    // Evaluation of the curve.  The function supports derivative
-    // calculation through order 3; that is, order <= 3 is required.  If
-    // you want/ only the position, pass in order of 0.  If you want the
-    // position and first derivative, pass in order of 1, and so on.  The
-    // output array 'jet' must have enough storage to support the maximum
-    // order.  The values are ordered as: position, first derivative,
-    // second derivative, third derivative.
+    /// <summary>
+    /// Evaluates the curve and its derivatives at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The parameter at which to evaluate the curve.</param>
+    /// <param name="order">The highest derivative order to compute, from 0 through 3.</param>
+    /// <param name="jet">Receives the position and derivatives up to the requested order.</param>
+    /// <remarks>
+    /// Evaluation of the curve. The function supports derivative
+    /// calculation through order 3; that is, order &lt;= 3 is required. If
+    /// you want only the position, pass in order of 0. If you want the
+    /// position and first derivative, pass in order of 1, and so on.
+    /// The values are ordered as: position, first derivative, second derivative, third derivative.
+    /// </remarks>
     public abstract void Evaluate(double t, int order, out Vector3[] jet);
 
-    // Differential geometric quantities.
+    /// <summary>
+    /// Gets the position on the curve at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The parameter at which to evaluate the position.</param>
+    /// <returns>The curve position at <paramref name="t"/>.</returns>
     public Vector3 GetPosition(double t)
     {
         Evaluate(t, 0, out Vector3[] position);
         return position[0];
     }
 
+    /// <summary>
+    /// Gets the unit-length tangent vector on the curve at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The parameter at which to evaluate the tangent.</param>
+    /// <returns>The normalized tangent vector at <paramref name="t"/>.</returns>
     public Vector3 GetTangent(double t)
     {
         // (position, tangent)
@@ -136,6 +215,11 @@ public abstract class ParametricCurve
         return Vector3.Normalize(jet[1]);
     }
 
+    /// <summary>
+    /// Gets the speed of the curve at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The parameter at which to evaluate the speed.</param>
+    /// <returns>The magnitude of the first derivative at <paramref name="t"/>.</returns>
     public double GetSpeed(double t)
     {
         // (position, tangent)
@@ -143,6 +227,12 @@ public abstract class ParametricCurve
         return jet[1].Modulus();
     }
 
+    /// <summary>
+    /// Computes the arc length of the curve between two parameter values.
+    /// </summary>
+    /// <param name="t0">The starting parameter value.</param>
+    /// <param name="t1">The ending parameter value.</param>
+    /// <returns>The arc length between <paramref name="t0"/> and <paramref name="t1"/>.</returns>
     public double GetLength(double t0, double t1)
     {
         double LowerBound(double[] array, int first, int last, double val)
@@ -217,6 +307,10 @@ public abstract class ParametricCurve
         return length;
     }
 
+    /// <summary>
+    /// Gets the total arc length of the curve over its full domain.
+    /// </summary>
+    /// <returns>The total curve length.</returns>
     public double GetTotalLength()
     {
         double lastLength = acumulatedLength[acumulatedLength.Length - 1];
@@ -229,15 +323,22 @@ public abstract class ParametricCurve
         return lastLength;
     }
 
-    // Inverse mapping of s = Length(t) given by t = Length^{-1}(s).  The
-    // inverse length function generally cannot be written in closed form,
-    // in which case it is not directly computable.  Instead, we can
-    // specify s and estimate the root t for F(t) = Length(t) - s.  The
-    // derivative is F'(t) = Speed(t) >= 0, so F(t) is non decreasing.  To
-    // be robust, we use bisection to locate the root, although it is
-    // possible to use a hybrid of Newton's method and bisection.  For
-    // details, see the document
-    // https://www.geometrictools.com/Documentation/MovingAlongCurveSpecifiedSpeed.pdf
+    /// <summary>
+    /// Computes the parameter value corresponding to the specified arc length from <see cref="TMin"/>.
+    /// </summary>
+    /// <param name="length">The arc length measured from the start of the curve.</param>
+    /// <returns>The parameter value whose accumulated length matches <paramref name="length"/>.</returns>
+    /// <remarks>
+    /// Inverse mapping of s = Length(t) given by t = Length^{-1}(s).  The
+    /// inverse length function generally cannot be written in closed form,
+    /// in which case it is not directly computable.  Instead, we can
+    /// specify s and estimate the root t for F(t) = Length(t) - s.  The
+    /// derivative is F'(t) = Speed(t) &gt;= 0, so F(t) is non decreasing.  To
+    /// be robust, we use bisection to locate the root, although it is
+    /// possible to use a hybrid of Newton's method and bisection.  For
+    /// details, see the document
+    /// https://www.geometrictools.com/Documentation/MovingAlongCurveSpecifiedSpeed.pdf
+    /// </remarks>
     public double GetTime(double length)
     {
         if (length > 0)
@@ -279,9 +380,17 @@ public abstract class ParametricCurve
         return times[0];
     }
 
-    // Compute a subset of curve points according to the specified attribute.
-    // The input 'numPoints' must be two or larger.
-    // The array ts returns the 't' values for each point
+    /// <summary>
+    /// Subdivides the curve uniformly in parameter space.
+    /// </summary>
+    /// <param name="numPoints">The number of sample points to generate. Must be two or larger.</param>
+    /// <param name="ts">Receives the parameter value associated with each point.</param>
+    /// <returns>The sampled curve points.</returns>
+    /// <remarks>
+    /// Compute a subset of curve points according to the specified attribute.
+    /// The input <paramref name="numPoints"/> must be two or larger.
+    /// The array <paramref name="ts"/> returns the 't' values for each point.
+    /// </remarks>
     public Vector3[] SubdivideByTime(int numPoints, out double[] ts)
     {
         Vector3[] points = new Vector3[numPoints];
@@ -297,6 +406,12 @@ public abstract class ParametricCurve
         return points;
     }
 
+    /// <summary>
+    /// Subdivides the curve uniformly by arc length.
+    /// </summary>
+    /// <param name="numPoints">The number of sample points to generate.</param>
+    /// <param name="ts">Receives the parameter value associated with each point.</param>
+    /// <returns>The sampled curve points.</returns>
     public Vector3[] SubdivideByLength(int numPoints, out double[] ts)
     {
         Vector3[] points = new Vector3[numPoints];

@@ -38,22 +38,46 @@ namespace netDxf.Entities;
 public class Hatch :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle notifications when a boundary path is added to a <see cref="Hatch"/>.
+    /// </summary>
+    /// <param name="sender">The hatch whose boundary paths changed.</param>
+    /// <param name="e">The event data containing the added boundary path.</param>
     public delegate void HatchBoundaryPathAddedEventHandler(Hatch sender,
         ObservableCollectionEventArgs<HatchBoundaryPath> e);
 
+    /// <summary>
+    /// Occurs when a boundary path is added to the hatch.
+    /// </summary>
     public event HatchBoundaryPathAddedEventHandler HatchBoundaryPathAdded;
 
+    /// <summary>
+    /// Raises the <see cref="HatchBoundaryPathAdded"/> event.
+    /// </summary>
+    /// <param name="item">The boundary path that was added.</param>
     protected virtual void OnHatchBoundaryPathAddedEvent(HatchBoundaryPath item)
     {
         HatchBoundaryPathAddedEventHandler ae = HatchBoundaryPathAdded;
         ae?.Invoke(this, new ObservableCollectionEventArgs<HatchBoundaryPath>(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a boundary path is removed from a <see cref="Hatch"/>.
+    /// </summary>
+    /// <param name="sender">The hatch whose boundary paths changed.</param>
+    /// <param name="e">The event data containing the removed boundary path.</param>
     public delegate void HatchBoundaryPathRemovedEventHandler(Hatch sender,
         ObservableCollectionEventArgs<HatchBoundaryPath> e);
 
+    /// <summary>
+    /// Occurs when a boundary path is removed from the hatch.
+    /// </summary>
     public event HatchBoundaryPathRemovedEventHandler HatchBoundaryPathRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="HatchBoundaryPathRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The boundary path that was removed.</param>
     protected virtual void OnHatchBoundaryPathRemovedEvent(HatchBoundaryPath item)
     {
         HatchBoundaryPathRemovedEventHandler ae = HatchBoundaryPathRemoved;
@@ -63,7 +87,7 @@ public class Hatch :
     private HatchPattern pattern;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Hatch</c> class.
+    /// Initializes a new instance of the <see cref="Hatch"/> class.
     /// </summary>
     /// <remarks>
     /// This constructor is initialized with an empty list of boundary paths, remember a hatch without boundaries will be discarded when saving the file.<br/>
@@ -87,7 +111,7 @@ public class Hatch :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Hatch</c> class.
+    /// Initializes a new instance of the <see cref="Hatch"/> class.
     /// </summary>
     /// <remarks>
     /// The hatch boundary paths must be on the same plane as the hatch.
@@ -149,7 +173,7 @@ public class Hatch :
     /// Gets the hatch boundary paths.
     /// </summary>
     /// <remarks>
-    /// The hatch must contain at least on valid boundary path to be able to add it to the DxfDocument, otherwise it will be rejected.
+    /// The hatch must contain at least on valid boundary path to be able to add it to the <see cref="DxfDocument"/>, otherwise it will be rejected.
     /// </remarks>
     public ObservableCollection<HatchBoundaryPath> BoundaryPaths { get; }
 
@@ -462,12 +486,12 @@ public class Hatch :
     }
 
     /// <summary>
-    /// Creates a new Hatch that is a copy of the current instance.
+    /// Creates a new <see cref="Hatch"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Hatch that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Hatch"/> that is a copy of this instance.</returns>
     /// <remarks>
     /// If the hatch is associative the referenced boundary entities will not be automatically cloned, its associative property will be set to false.
-    /// Use CreateBoundary if required after cloning.
+    /// Use <see cref="CreateBoundary"/> if required after cloning.
     /// </remarks>
     public override object Clone()
     {

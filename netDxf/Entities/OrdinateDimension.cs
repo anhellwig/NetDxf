@@ -40,7 +40,7 @@ public class OrdinateDimension :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     public OrdinateDimension()
         : this(Vector2.Zero, new Vector2(0.5, 0), new Vector2(1.0, 0), OrdinateDimensionAxis.Y, DimensionStyle.Default)
@@ -48,7 +48,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -63,7 +63,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -87,7 +87,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -108,7 +108,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector2">point</see> of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -121,7 +121,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector2">point</see> of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -136,7 +136,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector2">point</see> of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -151,7 +151,7 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>OrdinateDimension</c> class.
+    /// Initializes a new instance of the <see cref="OrdinateDimension"/> class.
     /// </summary>
     /// <param name="origin">Origin <see cref="Vector3">point</see> in world coordinates of the ordinate dimension.</param>
     /// <param name="featurePoint">Base location <see cref="Vector2">point</see> in local coordinates of the ordinate dimension.</param>
@@ -313,9 +313,9 @@ public class OrdinateDimension :
     }
 
     /// <summary>
-    /// Creates a new OrdinateDimension that is a copy of the current instance.
+    /// Creates a new <see cref="OrdinateDimension"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new OrdinateDimension that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="OrdinateDimension"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         OrdinateDimension entity = new()

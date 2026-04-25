@@ -36,15 +36,25 @@
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a non-uniform B-spline curve.
+/// </summary>
 public class BSplineCurve :
     ParametricCurve
 {
-    // Construction.  If the input controls is non-null, a copy is made of
-    // the controls.  To defer setting the control points, pass a null
-    // pointer and later access the control points via GetControls() or
-    // SetControl() member functions.  The domain is t in [t[d],t[n]],
-    // where t[d] and t[n] are knots with d the degree and n the number of
-    // control points.
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BSplineCurve"/> class.
+    /// </summary>
+    /// <param name="input">The basis function input that defines the knot vector and degree.</param>
+    /// <param name="controls">The control points to copy, or <c>null</c> to defer initialization.</param>
+    /// <remarks>
+    /// If the input controls is non-null, a copy is made of
+    /// the controls. To defer setting the control points, pass <c>null</c>
+    /// and later access the control points via GetControls() or
+    /// SetControl() member functions. The domain is t in [t[d],t[n]],
+    /// where t[d] and t[n] are knots with d the degree and n the number of
+    /// control points.
+    /// </remarks>
     public BSplineCurve(BasisFunctionInput input, Vector3[] controls)
         : base(0.0, 1.0)
     {
@@ -65,19 +75,22 @@ public class BSplineCurve :
     }
 
     // Member access.
+    /// <summary>
+    /// Gets the basis function used to evaluate the curve.
+    /// </summary>
     public BasisFunction BasisFunction { get; }
 
+    /// <summary>
+    /// Gets the number of control points.
+    /// </summary>
     public int NumControls => Controls.Length;
 
+    /// <summary>
+    /// Gets the control points.
+    /// </summary>
     public Vector3[] Controls { get; }
 
-    // Evaluation of the curve.  The function supports derivative
-    // calculation through order 3; that is, order <= 3 is required.  If
-    // you want/ only the position, pass in order of 0.  If you want the
-    // position and first derivative, pass in order of 1, and so on.  The
-    // output array 'jet' must have enough storage to support the maximum
-    // order.  The values are ordered as: position, first derivative,
-    // second derivative, third derivative.
+    /// <inheritdoc/>
     public override void Evaluate(double t, int order, out Vector3[] jet)
     {
         int supOrder = SUP_ORDER;

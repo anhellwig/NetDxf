@@ -28,7 +28,7 @@
 namespace netDxf;
 
 /// <summary>
-/// Symbols for dxf text strings.
+/// Symbols for DXF text strings.
 /// </summary>
 /// <remarks>
 /// These special strings translates to symbols in AutoCad. They are obsolete since Unicode characters are supported.

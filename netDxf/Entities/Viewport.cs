@@ -41,20 +41,44 @@ namespace netDxf.Entities;
 public class Viewport :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle notifications when a clipping boundary is added to a <see cref="Viewport"/>.
+    /// </summary>
+    /// <param name="sender">The viewport whose clipping boundary changed.</param>
+    /// <param name="e">The event data containing the added clipping boundary.</param>
     public delegate void ClippingBoundaryAddedEventHandler(Viewport sender, EntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a clipping boundary is added to the viewport.
+    /// </summary>
     public event ClippingBoundaryAddedEventHandler ClippingBoundaryAdded;
 
+    /// <summary>
+    /// Raises the <see cref="ClippingBoundaryAdded"/> event.
+    /// </summary>
+    /// <param name="item">The clipping boundary that was added.</param>
     protected virtual void OnClippingBoundaryAddedEvent(EntityObject item)
     {
         ClippingBoundaryAddedEventHandler ae = ClippingBoundaryAdded;
         ae?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a clipping boundary is removed from a <see cref="Viewport"/>.
+    /// </summary>
+    /// <param name="sender">The viewport whose clipping boundary changed.</param>
+    /// <param name="e">The event data containing the removed clipping boundary.</param>
     public delegate void ClippingBoundaryRemovedEventHandler(Viewport sender, EntityChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a clipping boundary is removed from the viewport.
+    /// </summary>
     public event ClippingBoundaryRemovedEventHandler ClippingBoundaryRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="ClippingBoundaryRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The clipping boundary that was removed.</param>
     protected virtual void OnClippingBoundaryRemovedEvent(EntityObject item)
     {
         ClippingBoundaryRemovedEventHandler ae = ClippingBoundaryRemoved;
@@ -74,6 +98,11 @@ public class Viewport :
         Status |= ViewportStatusFlags.GridMode;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Viewport"/> class with the specified corners.
+    /// </summary>
+    /// <param name="bottomLeftCorner">The bottom-left corner of the viewport.</param>
+    /// <param name="topRightCorner">The top-right corner of the viewport.</param>
     public Viewport(Vector2 bottomLeftCorner, Vector2 topRightCorner)
         : this(2)
     {
@@ -83,6 +112,12 @@ public class Viewport :
         Height = (topRightCorner.Y - bottomLeftCorner.Y) * 0.5;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Viewport"/> class with the specified center, width, and height.
+    /// </summary>
+    /// <param name="center">The center point of the viewport.</param>
+    /// <param name="width">The width of the viewport.</param>
+    /// <param name="height">The height of the viewport.</param>
     public Viewport(Vector2 center, double width, double height)
         : this(2)
     {
@@ -91,6 +126,10 @@ public class Viewport :
         Height = height;
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Viewport"/> class with the specified clipping boundary.
+    /// </summary>
+    /// <param name="clippingBoundary">The clipping boundary of the viewport.</param>
     public Viewport(EntityObject clippingBoundary)
         : this(2)
     {

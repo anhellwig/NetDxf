@@ -54,7 +54,7 @@ public sealed class Linetypes :
     /// <param name="file">Linetype definitions file.</param>
     /// <returns>List of linetype names contained in the specified LIN file.</returns>
     /// <remarks>
-    /// If the file is not found in the specified folder, it will try to find them in the list of supported folders defined in the DxfDocument.<br />
+    /// If the file is not found in the specified folder, it will try to find them in the list of supported folders defined in the <see cref="DxfDocument"/>.<br />
     /// </remarks>
     public List<string> NamesFromFile(string file)
     {
@@ -73,8 +73,8 @@ public sealed class Linetypes :
     /// <param name="file">File where the definition is located.</param>
     /// <param name="reload">Specifies if the linetype definitions of the file will overwrite the existing ones, in case another with the same name exists in the file.</param>
     /// <remarks>
-    /// If the file is not found in the specified folder, it will try to find them in the list of supported folders defined in the DxfDocument.<br />
-    /// Any text style or shape present in the linetype definition must be previously defined in the DxfDocument, if not an exception will be generated.
+    /// If the file is not found in the specified folder, it will try to find them in the list of supported folders defined in the <see cref="DxfDocument"/>.<br />
+    /// Any text style or shape present in the linetype definition must be previously defined in the <see cref="DxfDocument"/>, if not an exception will be generated.
     /// </remarks>
     public void AddFromFile(string file, bool reload)
     {
@@ -102,8 +102,8 @@ public sealed class Linetypes :
     /// It will return false if the linetype is present in the file and the reload argument is false.
     /// </returns>
     /// <remarks>
-    /// If the file is not found in the specified folder, it will try to find them in the list of supported folders defined in the DxfDocument.<br />
-    /// Any text style or shape present in the linetype definition must be previously defined in the DxfDocument, if not an exception will be generated.
+    /// If the file is not found in the specified folder, it will try to find them in the list of supported folders defined in the <see cref="DxfDocument"/>.<br />
+    /// Any text style or shape present in the linetype definition must be previously defined in the <see cref="DxfDocument"/>, if not an exception will be generated.
     /// </remarks>
     public bool AddFromFile(string file, string linetypeName, bool reload)
     {
@@ -142,7 +142,10 @@ public sealed class Linetypes :
     /// </summary>
     /// <param name="file">File where the linetype definitions will be saved.</param>
     /// <param name="overwrite">Defines if the file will be overwritten in case exits another one.</param>
-    /// <remarks>Only non reserved linetypes will be saved, therefore Continuous, ByLayer, and ByBlock will be excluded.</remarks>
+    /// <remarks>
+    /// Only non reserved linetypes will be saved, therefore <see cref="Linetype.Continuous"/>,
+    /// <see cref="Linetype.ByLayer"/>, and <see cref="Linetype.ByBlock"/> will be excluded.
+    /// </remarks>
     public void Save(string file, bool overwrite)
     {
         if (overwrite) File.Delete(file);
@@ -158,7 +161,7 @@ public sealed class Linetypes :
     /// <summary>
     /// Adds a line type to the list.
     /// </summary>
-    /// <param name="linetype"><see cref="Linetype">Linetype</see> to add to the list.</param>
+    /// <param name="linetype">The <see cref="Linetype"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the line type parameter.</param>
     /// <returns>
     /// If a line type already exists with the same name as the instance that is being added the method returns the existing line type,
@@ -222,7 +225,7 @@ public sealed class Linetypes :
     /// <summary>
     /// Removes a line type.
     /// </summary>
-    /// <param name="name"><see cref="Linetype">Linetype</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="Linetype"/> name to remove from the document.</param>
     /// <returns>True if the line type has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved line types or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -233,7 +236,7 @@ public sealed class Linetypes :
     /// <summary>
     /// Removes a line type.
     /// </summary>
-    /// <param name="item"><see cref="Linetype">Linetype</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="Linetype"/> to remove from the document.</param>
     /// <returns>True if the line type has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved line types or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(Linetype item)

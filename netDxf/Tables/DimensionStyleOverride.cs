@@ -37,7 +37,7 @@ namespace netDxf.Tables;
 public class DimensionStyleOverride
 {
     /// <summary>
-    /// Initializes a new instance of <c>DimensionStyleOverride</c>.
+    /// Initializes a new instance of the <see cref="DimensionStyleOverride"/> class.
     /// </summary>
     /// <param name="type">Type of the dimension style to override.</param>
     /// <param name="value">Value of the dimension style to override.</param>

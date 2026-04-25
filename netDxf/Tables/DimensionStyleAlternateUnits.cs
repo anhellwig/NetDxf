@@ -44,7 +44,7 @@ public class DimensionStyleAlternateUnits :
     private string dimSuffix;
 
     /// <summary>
-    /// Initializes a new instance of the <c>DimensionStyleUnitsFormat</c> class.
+    /// Initializes a new instance of the <see cref="DimensionStyleAlternateUnits"/> class.
     /// </summary>
     public DimensionStyleAlternateUnits()
     {
@@ -201,9 +201,9 @@ public class DimensionStyleAlternateUnits :
     }
 
     /// <summary>
-    /// Creates a new <c>DimensionStyle.DimensionStyleAlternateUnits</c> that is a copy of the current instance.
+    /// Creates a new <see cref="DimensionStyleAlternateUnits"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new <c>DimensionStyle.DimensionStyleAlternateUnits</c> that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="DimensionStyleAlternateUnits"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         DimensionStyleAlternateUnits copy = new()

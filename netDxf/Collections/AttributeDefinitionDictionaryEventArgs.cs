@@ -31,13 +31,13 @@ using netDxf.Entities;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represents the arguments thrown by the <see cref="AttributeDefinitionDictionary">AttributeDefinitionDictionary</see> events.
+/// Represents the arguments used by the <see cref="AttributeDefinitionDictionary"/> events.
 /// </summary>
 public class AttributeDefinitionDictionaryEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>AttributeDefinitionDictionaryEventArgs</c>.
+    /// Initializes a new instance of the <see cref="AttributeDefinitionDictionaryEventArgs"/> class.
     /// </summary>
     /// <param name="item">Item that is being added or removed from the dictionary.</param>
     public AttributeDefinitionDictionaryEventArgs(AttributeDefinition item)
@@ -54,6 +54,7 @@ public class AttributeDefinitionDictionaryEventArgs :
     /// <summary>
     /// Gets or sets if the operation must be canceled.
     /// </summary>
-    /// <remarks>This property is used by the BeforeAddItem and BeforeRemoveItem events to cancel the add or remove operations.</remarks>
+    /// <remarks>This property is used by the <see cref="AttributeDefinitionDictionary.BeforeAddItem"/> and
+    /// <see cref="AttributeDefinitionDictionary.BeforeRemoveItem"/> events to cancel the add or remove operations.</remarks>
     public bool Cancel { get; set; }
 }

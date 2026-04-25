@@ -51,7 +51,7 @@ public sealed class UCSs :
     /// <summary>
     /// Adds a user coordinate system to the list.
     /// </summary>
-    /// <param name="ucs"><see cref="UCS">User coordinate system</see> to add to the list.</param>
+    /// <param name="ucs">The <see cref="UCS">user coordinate system</see> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the user coordinate system parameter.</param>
     /// <returns>
     /// If a user coordinate system already exists with the same name as the instance that is being added the method returns the existing user coordinate system,
@@ -89,7 +89,7 @@ public sealed class UCSs :
     /// <summary>
     /// Removes a user coordinate system.
     /// </summary>
-    /// <param name="name"><see cref="UCS">User coordinate system</see> name to remove from the document.</param>
+    /// <param name="name"><see cref="UCS">user coordinate system</see> name to remove from the document.</param>
     /// <returns>True if the user coordinate system has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved user coordinate system or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -100,7 +100,7 @@ public sealed class UCSs :
     /// <summary>
     /// Removes a user coordinate system.
     /// </summary>
-    /// <param name="item"><see cref="UCS">User coordinate system</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="UCS">user coordinate system</see> to remove from the document.</param>
     /// <returns>True if the user coordinate system has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved user coordinate system or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(UCS item)

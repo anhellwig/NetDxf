@@ -41,7 +41,7 @@ public class UnderlayPdfDefinition :
     private string page;
 
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayPdfDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayPdfDefinition"/> class.
     /// </summary>
     /// <param name="file">Underlay file name with full or relative path.</param>
     /// <remarks>
@@ -53,7 +53,7 @@ public class UnderlayPdfDefinition :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayPdfDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayPdfDefinition"/> class.
     /// </summary>
     /// <param name="name">Underlay definition name.</param>
     /// <param name="file">Underlay file name with full or relative path.</param>
@@ -92,7 +92,7 @@ public class UnderlayPdfDefinition :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -103,11 +103,11 @@ public class UnderlayPdfDefinition :
     /// Gets the list of DxfObjects referenced by this instance.
     /// </summary>
     /// <returns>
-    /// A list of DxfObjectReference that contains the DxfObject referenced by this instance and the number of times it does.
+    /// A list of <see cref="DxfObjectReference"/> that contains the <see cref="DxfObject"/> referenced by this instance and the number of times it does.
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -120,10 +120,10 @@ public class UnderlayPdfDefinition :
     }
 
     /// <summary>
-    /// Creates a new UnderlayPdfDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="UnderlayPdfDefinition"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">UnderlayPdfDefinition name of the copy.</param>
-    /// <returns>A new UnderlayPdfDefinition that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="UnderlayPdfDefinition"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         UnderlayPdfDefinition copy = new(newName, File)
@@ -140,9 +140,9 @@ public class UnderlayPdfDefinition :
     }
 
     /// <summary>
-    /// Creates a new UnderlayPdfDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="UnderlayPdfDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new UnderlayPdfDefinition that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="UnderlayPdfDefinition"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

@@ -49,49 +49,61 @@ using System.Linq;
 
 namespace netDxf.GTE;
 
-// The Find functions return the number of roots, if any, and this number
-// of elements of the outputs are valid.  If the polynomial is identically
-// zero, Find returns 1.
-//
-// Some root-bounding algorithms for real-valued roots are mentioned next for
-// the polynomial p(t) = c[0] + c[1]*t + ... + c[d-1]*t^{d-1} + c[d]*t^d.
-//
-// 1. The roots must be contained by the interval [-M,M] where
-//   M = 1 + max{|c[0]|, ..., |c[d-1]|}/|c[d]| >= 1
-// is called the Cauchy bound.
-//
-// 2. You may search for roots in the interval [-1,1].  Define
-//   q(t) = t^d*p(1/t) = c[0]*t^d + c[1]*t^{d-1} + ... + c[d-1]*t + c[d]
-// The roots of p(t) not in [-1,1] are the roots of q(t) in [-1,1].
-//
-// 3. Between two consecutive roots of the derivative p'(t), say, r0 < r1,
-// the function p(t) is strictly monotonic on the open interval (r0,r1).
-// If additionally, p(r0) * p(r1) <= 0, then p(x) has a unique root on
-// the closed interval [r0,r1].  Thus, one can compute the derivatives
-// through order d for p(t), find roots for the derivative of order k+1,
-// then use these to bound roots for the derivative of order k.
-//
-// 4. Sturm sequences of polynomials may be used to determine bounds on the
-// roots.  This is a more sophisticated approach to root bounding than item 3.
-// Moreover, a Sturm sequence allows you to compute the number of real-valued
-// roots on a specified interval.
-//
-// 5. For the low-degree Solve* functions, see
-// https://www.geometrictools.com/Documentation/LowDegreePolynomialRoots.pdf
-
+/// <summary>
+/// Provides algorithms for finding real roots of low-degree and general polynomials.
+/// </summary>
+/// <remarks>
+/// The Find functions return the number of roots, if any, and this number
+/// of elements of the outputs are valid.  If the polynomial is identically
+/// zero, Find returns 1.
+///
+/// Some root-bounding algorithms for real-valued roots are mentioned next for
+/// the polynomial p(t) = c[0] + c[1]*t + ... + c[d-1]*t^{d-1} + c[d]*t^d.
+///
+/// 1. The roots must be contained by the interval [-M,M] where
+///   M = 1 + max{|c[0]|, ..., |c[d-1]|}/|c[d]| >= 1
+/// is called the Cauchy bound.
+///
+/// 2. You may search for roots in the interval [-1,1].  Define
+///   q(t) = t^d*p(1/t) = c[0]*t^d + c[1]*t^{d-1} + ... + c[d-1]*t + c[d]
+/// The roots of p(t) not in [-1,1] are the roots of q(t) in [-1,1].
+///
+/// 3. Between two consecutive roots of the derivative p'(t), say, r0 &lt; r1,
+/// the function p(t) is strictly monotonic on the open interval (r0,r1).
+/// If additionally, p(r0) * p(r1) &lt;= 0, then p(x) has a unique root on
+/// the closed interval [r0,r1].  Thus, one can compute the derivatives
+/// through order d for p(t), find roots for the derivative of order k+1,
+/// then use these to bound roots for the derivative of order k.
+///
+/// 4. Sturm sequences of polynomials may be used to determine bounds on the
+/// roots.  This is a more sophisticated approach to root bounding than item 3.
+/// Moreover, a Sturm sequence allows you to compute the number of real-valued
+/// roots on a specified interval.
+///
+/// 5. For the low-degree Solve* functions, see
+/// https://www.geometrictools.com/Documentation/LowDegreePolynomialRoots.pdf
+/// </remarks>
 public static class RootsPolynomial
 {
-    // Low-degree root finders.  These use exact rational arithmetic for
-    // theoretically correct root classification.  The roots themselves
-    // are computed with mixed types (rational and floating-point
-    // arithmetic).  The Rational type must support rational arithmetic
-    // (+, -, *, /); for example, BSRational<UIntegerAP32> suffices.  The
-    // Rational class must have single-input constructors where the input
-    // is type Real.  This ensures you can call the Solve* functions with
-    // floating-point inputs; they will be converted to Rational
-    // implicitly.  The highest-order coefficients must be nonzero
-    // (p2 != 0 for quadratic, p3 != 0 for cubic, and p4 != 0 for
-    // quartic).
+    /// <summary>
+    /// Solves a quadratic polynomial and returns its distinct real roots with multiplicities.
+    /// </summary>
+    /// <param name="p0">The constant coefficient.</param>
+    /// <param name="p1">The linear coefficient.</param>
+    /// <param name="p2">The quadratic coefficient.</param>
+    /// <param name="rmMap">When this method returns, contains the real roots mapped to their multiplicities.</param>
+    /// <remarks>
+    /// The low-degree root finders use exact rational arithmetic for
+    /// theoretically correct root classification.  The roots themselves
+    /// are computed with mixed types (rational and floating-point
+    /// arithmetic).  The Rational type must support rational arithmetic
+    /// (+, -, *, /); for example, BSRational&lt;UIntegerAP32&gt; suffices.  The
+    /// Rational class must have single-input constructors where the input
+    /// is type Real.  This ensures you can call the Solve* functions with
+    /// floating-point inputs; they will be converted to Rational
+    /// implicitly.  The highest-order coefficients must be nonzero
+    /// (p2 != 0 for quadratic, p3 != 0 for cubic, and p4 != 0 for quartic).
+    /// </remarks>
     public static void SolveQuadratic(double p0, double p1, double p2, out SortedDictionary<double, int> rmMap)
     {
         const double rat2 = 2.0;
@@ -111,6 +123,26 @@ public static class RootsPolynomial
         }
     }
 
+    /// <summary>
+    /// Solves a cubic polynomial and returns its distinct real roots with multiplicities.
+    /// </summary>
+    /// <param name="p0">The constant coefficient.</param>
+    /// <param name="p1">The linear coefficient.</param>
+    /// <param name="p2">The quadratic coefficient.</param>
+    /// <param name="p3">The cubic coefficient.</param>
+    /// <param name="rmMap">When this method returns, contains the real roots mapped to their multiplicities.</param>
+    /// <remarks>
+    /// The low-degree root finders use exact rational arithmetic for
+    /// theoretically correct root classification.  The roots themselves
+    /// are computed with mixed types (rational and floating-point
+    /// arithmetic).  The Rational type must support rational arithmetic
+    /// (+, -, *, /); for example, BSRational&lt;UIntegerAP32&gt; suffices.  The
+    /// Rational class must have single-input constructors where the input
+    /// is type Real.  This ensures you can call the Solve* functions with
+    /// floating-point inputs; they will be converted to Rational
+    /// implicitly.  The highest-order coefficients must be nonzero
+    /// (p2 != 0 for quadratic, p3 != 0 for cubic, and p4 != 0 for quartic).
+    /// </remarks>
     public static void SolveCubic(double p0, double p1, double p2, double p3, out SortedDictionary<double, int> rmMap)
     {
         const double rat2 = 2.0, rat3 = 3.0;
@@ -132,6 +164,27 @@ public static class RootsPolynomial
         }
     }
 
+    /// <summary>
+    /// Solves a quartic polynomial and returns its distinct real roots with multiplicities.
+    /// </summary>
+    /// <param name="p0">The constant coefficient.</param>
+    /// <param name="p1">The linear coefficient.</param>
+    /// <param name="p2">The quadratic coefficient.</param>
+    /// <param name="p3">The cubic coefficient.</param>
+    /// <param name="p4">The quartic coefficient.</param>
+    /// <param name="rmMap">When this method returns, contains the real roots mapped to their multiplicities.</param>
+    /// <remarks>
+    /// The low-degree root finders use exact rational arithmetic for
+    /// theoretically correct root classification.  The roots themselves
+    /// are computed with mixed types (rational and floating-point
+    /// arithmetic).  The Rational type must support rational arithmetic
+    /// (+, -, *, /); for example, BSRational&lt;UIntegerAP32&gt; suffices.  The
+    /// Rational class must have single-input constructors where the input
+    /// is type Real.  This ensures you can call the Solve* functions with
+    /// floating-point inputs; they will be converted to Rational
+    /// implicitly.  The highest-order coefficients must be nonzero
+    /// (p2 != 0 for quadratic, p3 != 0 for cubic, and p4 != 0 for quartic).
+    /// </remarks>
     public static void SolveQuartic(double p0, double p1, double p2, double p3, double p4,
         out SortedDictionary<double, int> rmMap)
     {
@@ -157,9 +210,18 @@ public static class RootsPolynomial
         }
     }
 
-    // Return only the number of real-valued roots and their
-    // multiplicities.  info.size() is the number of real-valued roots
-    // and info[i] is the multiplicity of root corresponding to index i.
+    /// <summary>
+    /// Gets multiplicity information for the real roots of a quadratic polynomial.
+    /// </summary>
+    /// <param name="p0">The constant coefficient.</param>
+    /// <param name="p1">The linear coefficient.</param>
+    /// <param name="p2">The quadratic coefficient.</param>
+    /// <param name="info">When this method returns, contains the multiplicities of the distinct real roots.</param>
+    /// <remarks>
+    /// Return only the number of real-valued roots and their multiplicities.
+    /// The length of <paramref name="info"/> is the number of real-valued roots
+    /// and info[i] is the multiplicity of root corresponding to index i.
+    /// </remarks>
     public static void GetRootInfoQuadratic(double p0, double p1, double p2, out List<int> info)
     {
         const double rat2 = 2.0;
@@ -172,6 +234,14 @@ public static class RootsPolynomial
         GetRootInfoDepressedQuadratic(c0, ref info);
     }
 
+    /// <summary>
+    /// Gets multiplicity information for the real roots of a cubic polynomial.
+    /// </summary>
+    /// <param name="p0">The constant coefficient.</param>
+    /// <param name="p1">The linear coefficient.</param>
+    /// <param name="p2">The quadratic coefficient.</param>
+    /// <param name="p3">The cubic coefficient.</param>
+    /// <param name="info">When this method returns, contains the multiplicities of the distinct real roots.</param>
     public static void GetRootInfoCubic(double p0, double p1, double p2, double p3, out List<int> info)
     {
         const double rat2 = 2.0, rat3 = 3.0;
@@ -186,6 +256,15 @@ public static class RootsPolynomial
         GetRootInfoDepressedCubic(c0, c1, ref info);
     }
 
+    /// <summary>
+    /// Gets multiplicity information for the real roots of a quartic polynomial.
+    /// </summary>
+    /// <param name="p0">The constant coefficient.</param>
+    /// <param name="p1">The linear coefficient.</param>
+    /// <param name="p2">The quadratic coefficient.</param>
+    /// <param name="p3">The cubic coefficient.</param>
+    /// <param name="p4">The quartic coefficient.</param>
+    /// <param name="info">When this method returns, contains the multiplicities of the distinct real roots.</param>
     public static void GetRootInfoQuartic(double p0, double p1, double p2, double p3, double p4, out List<int> info)
     {
         const double rat2 = 2.0, rat3 = 3.0, rat4 = 4.0, rat6 = 6.0;
@@ -203,11 +282,18 @@ public static class RootsPolynomial
         GetRootInfoDepressedQuartic(c0, c1, c2, ref info);
     }
 
-    // General equations: sum_{i=0}^{d} c(i)*t^i = 0.  The input array 'c'
-    // must have at least d+1 elements and the output array 'root' must
-    // have at least d elements.
-
-    // Find the roots on (-infinity,+infinity).
+    /// <summary>
+    /// Finds the real roots of a polynomial on the entire real line.
+    /// </summary>
+    /// <param name="degree">The degree of the polynomial.</param>
+    /// <param name="c">The polynomial coefficients in ascending power order.</param>
+    /// <param name="maxIterations">The maximum number of iterations used by interval root refinement.</param>
+    /// <param name="roots">When this method returns, contains the real roots that were found.</param>
+    /// <returns>The number of valid roots stored in <paramref name="roots"/>.</returns>
+    /// <remarks>
+    /// General equations: sum_{i=0}^{d} c(i)*t^i = 0.
+    /// The input array <paramref name="c"/> must have at least d+1 elements.
+    /// </remarks>
     public static int Find(int degree, double[] c, int maxIterations, out double[] roots)
     {
         roots = new double[degree];
@@ -255,8 +341,23 @@ public static class RootsPolynomial
         return 0;
     }
 
-    // If you know that p(tmin) * p(tmax) <= 0, then there must be at
-    // least one root in [tmin, tmax].  Compute it using bisection.
+    /// <summary>
+    /// Finds a real root of a polynomial in a specified interval.
+    /// </summary>
+    /// <param name="degree">The degree of the polynomial.</param>
+    /// <param name="c">The polynomial coefficients in ascending power order.</param>
+    /// <param name="tmin">The lower endpoint of the interval.</param>
+    /// <param name="tmax">The upper endpoint of the interval.</param>
+    /// <param name="maxIterations">The maximum number of bisection iterations to perform.</param>
+    /// <param name="root">When this method returns, contains the computed root if one is found.</param>
+    /// <returns><c>true</c> if a root was found or confirmed in the interval; otherwise, <c>false</c>.</returns>
+    /// <remarks>
+    /// General equations: sum_{i=0}^{d} c(i)*t^i = 0.
+    /// The input array <paramref name="c"/> must have at least d+1 elements.
+    /// 
+    /// If you know that p(tmin) * p(tmax) &lt;= 0, then there must be at
+    /// least one root in [tmin, tmax]. Compute it using bisection.
+    /// </remarks>
     public static bool Find(int degree, double[] c, double tmin, double tmax, int maxIterations, out double root)
     {
         const double zero = 0.0;
@@ -321,7 +422,7 @@ public static class RootsPolynomial
         return true;
     }
 
-    // Support for the Solve* functions.
+    // Support for the Solve* methods.
     private static void SolveDepressedQuadratic(double c0, ref SortedDictionary<double, int> rmMap)
     {
         const double zero = 0.0;

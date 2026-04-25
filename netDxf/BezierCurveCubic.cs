@@ -32,13 +32,13 @@ using System.Linq;
 namespace netDxf;
 
 /// <summary>
-/// Represent a cubic bezier curve.
+/// Represents a cubic Bézier curve.
 /// </summary>
 public class BezierCurveCubic :
     BezierCurve
 {
     /// <summary>
-    /// Initializes a new instance of the <c>BezierCurve</c> class.
+    /// Initializes a new instance of the <see cref="BezierCurveCubic"/> class.
     /// </summary>
     /// <param name="controlPoints">A list of four control points.</param>
     /// <remarks>
@@ -54,7 +54,7 @@ public class BezierCurveCubic :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>BezierCurve</c> class.
+    /// Initializes a new instance of the <see cref="BezierCurveCubic"/> class.
     /// </summary>
     /// <param name="startPoint">Start anchor point.</param>
     /// <param name="firstControlPoint">First control point.</param>
@@ -304,7 +304,7 @@ public class BezierCurveCubic :
     }
 
     /// <summary>
-    /// Solves a tri-diagonal system for one of coordinates (X, Y, or Z) of first Bezier control points.
+    /// Solves a tri-diagonal system for one of coordinates (X, Y, or Z) of first Bézier control points.
     /// </summary>
     /// <param name="rhs">Right hand side vector.</param>
     /// <returns>Solution vector.</returns>

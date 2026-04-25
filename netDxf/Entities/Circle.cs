@@ -40,7 +40,7 @@ public class Circle :
     private double radius;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Circle</c> class.
+    /// Initializes a new instance of the <see cref="Circle"/> class.
     /// </summary>
     public Circle()
         : this(Vector3.Zero, 1.0)
@@ -48,7 +48,7 @@ public class Circle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Circle</c> class.
+    /// Initializes a new instance of the <see cref="Circle"/> class.
     /// </summary>
     /// <param name="center">Circle <see cref="Vector3">center</see> in world coordinates.</param>
     /// <param name="radius">Circle radius.</param>
@@ -67,7 +67,7 @@ public class Circle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Circle</c> class.
+    /// Initializes a new instance of the <see cref="Circle"/> class.
     /// </summary>
     /// <param name="center">Circle <see cref="Vector2">center</see> in world coordinates.</param>
     /// <param name="radius">Circle radius.</param>
@@ -133,10 +133,10 @@ public class Circle :
     }
 
     /// <summary>
-    /// Converts the circle in a Polyline2D.
+    /// Converts the circle to a <see cref="Polyline2D"/>.
     /// </summary>
     /// <param name="precision">Number of vertexes generated.</param>
-    /// <returns>A new instance of <see cref="Polyline2D">Polyline2D</see> that represents the circle.</returns>
+    /// <returns>A new instance of <see cref="Polyline2D"/> that represents the circle.</returns>
     public Polyline2D ToPolyline2D(int precision)
     {
         IEnumerable<Vector2> vertexes = PolygonalVertexes(precision);

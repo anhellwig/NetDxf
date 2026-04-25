@@ -101,7 +101,7 @@ public sealed class Layouts :
     /// <summary>
     /// Adds a layout to the list.
     /// </summary>
-    /// <param name="layout"><see cref="Layout">Layout</see> to add to the list.</param>
+    /// <param name="layout">The <see cref="Layout"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the layout parameter.</param>
     /// <returns>
     /// You can add a maximum of 255 layouts to your drawing, the "Model" layout is always present what limits the maximum number of layouts to 256.
@@ -173,7 +173,7 @@ public sealed class Layouts :
     /// <summary>
     /// Deletes a layout and removes the layout entities from the document.
     /// </summary>
-    /// <param name="name"><see cref="Layout">Layout</see> name to remove from the document.</param>
+    /// <param name="name">The layout name to remove from the document.</param>
     /// <returns>True if the layout has been successfully removed, or false otherwise.</returns>
     /// <remarks>
     /// The ModelSpace layout cannot be removed. If all PaperSpace layouts have been removed a default PaperSpace will be created since it is required by the DXF implementation.<br />
@@ -188,7 +188,7 @@ public sealed class Layouts :
     /// <summary>
     /// Deletes a layout and removes the layout entities from the document.
     /// </summary>
-    /// <param name="item"><see cref="Layout">Layout</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="Layout"/> to remove from the document.</param>
     /// <returns>True if the layout has been successfully removed, or false otherwise.</returns>
     /// <remarks>
     /// Removing a layout will also remove all entities and attribute definition that may contain.

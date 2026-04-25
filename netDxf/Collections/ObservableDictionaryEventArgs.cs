@@ -31,15 +31,15 @@ using System.Collections.Generic;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represents the arguments thrown by the <c>ObservableDictionaryEventArgs</c> events.
+/// Represents the arguments used by the <see cref="ObservableDictionary{TKey, TValue}"/> events.
 /// </summary>
-/// <typeparam name="TKey">Type of items.</typeparam>
-/// <typeparam name="TValue">Type of items.</typeparam>
+/// <typeparam name="TKey">Type of key.</typeparam>
+/// <typeparam name="TValue">Type of value.</typeparam>
 public class ObservableDictionaryEventArgs<TKey, TValue> :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>ObservableDictionaryEventArgs</c>.
+    /// Initializes a new instance of the <see cref="ObservableDictionaryEventArgs{TKey, TValue}"/> class.
     /// </summary>
     /// <param name="item">Item that is being added or removed from the dictionary.</param>
     public ObservableDictionaryEventArgs(KeyValuePair<TKey, TValue> item)
@@ -56,6 +56,7 @@ public class ObservableDictionaryEventArgs<TKey, TValue> :
     /// <summary>
     /// Gets or sets if the operation must be canceled.
     /// </summary>
-    /// <remarks>This property is used by the OnBeforeAdd and OnBeforeRemove events to cancel the add or remove operations.</remarks>
+    /// <remarks>This property is used by the <see cref="ObservableDictionary{TKey, TValue}.BeforeAddItem"/> and
+    /// <see cref="ObservableDictionary{TKey, TValue}.BeforeRemoveItem"/> events to cancel the add or remove operations.</remarks>
     public bool Cancel { get; set; }
 }

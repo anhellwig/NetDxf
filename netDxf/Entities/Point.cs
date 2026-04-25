@@ -38,7 +38,7 @@ public class Point :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Point</c> class.
+    /// Initializes a new instance of the <see cref="Point"/> class.
     /// </summary>
     /// <param name="position">Point <see cref="Vector3">position</see>.</param>
     public Point(Vector3 position)
@@ -50,7 +50,7 @@ public class Point :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Point</c> class.
+    /// Initializes a new instance of the <see cref="Point"/> class.
     /// </summary>
     /// <param name="position">Point <see cref="Vector2">position</see>.</param>
     public Point(Vector2 position)
@@ -59,7 +59,7 @@ public class Point :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Point</c> class.
+    /// Initializes a new instance of the <see cref="Point"/> class.
     /// </summary>
     /// <param name="x">X coordinate.</param>
     /// <param name="y">Y coordinate.</param>
@@ -70,7 +70,7 @@ public class Point :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Point</c> class.
+    /// Initializes a new instance of the <see cref="Point"/> class.
     /// </summary>
     public Point()
         : this(Vector3.Zero)
@@ -126,9 +126,9 @@ public class Point :
     }
 
     /// <summary>
-    /// Creates a new Point that is a copy of the current instance.
+    /// Creates a new <see cref="Point"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Point that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Point"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         Point entity = new()

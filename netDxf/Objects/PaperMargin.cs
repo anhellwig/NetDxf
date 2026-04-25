@@ -33,7 +33,7 @@ namespace netDxf.Objects;
 public struct PaperMargin
 {
     /// <summary>
-    /// Initializes a new instance of <c>PaperMargin</c>.
+    /// Initializes a new instance of the <see cref="PaperMargin"/> class.
     /// </summary>
     /// <param name="left">Margin on left side of paper.</param>
     /// <param name="bottom">Margin on bottom side of paper.</param>

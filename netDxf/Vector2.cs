@@ -31,7 +31,7 @@ using System.Threading;
 namespace netDxf;
 
 /// <summary>
-/// Represent a two component vector of double precision.
+/// Represent a two-component vector of double precision.
 /// </summary>
 public struct Vector2 :
     IEquatable<Vector2>
@@ -40,7 +40,7 @@ public struct Vector2 :
     private double y;
 
     /// <summary>
-    /// Initializes a new instance of Vector2.
+    /// Initializes a new instance of the <see cref="Vector2"/> struct.
     /// </summary>
     /// <param name="value">X, Y component.</param>
     public Vector2(double value)
@@ -51,7 +51,7 @@ public struct Vector2 :
     }
 
     /// <summary>
-    /// Initializes a new instance of Vector2.
+    /// Initializes a new instance of the <see cref="Vector2"/> struct.
     /// </summary>
     /// <param name="x">X component.</param>
     /// <param name="y">Y component.</param>
@@ -63,7 +63,7 @@ public struct Vector2 :
     }
 
     /// <summary>
-    /// Initializes a new instance of Vector2.
+    /// Initializes a new instance of the <see cref="Vector2"/> struct.
     /// </summary>
     /// <param name="array">Array of two elements that represents the vector.</param>
     public Vector2(double[] array)
@@ -170,7 +170,7 @@ public struct Vector2 :
     /// <summary>
     /// Returns a value indicating if any component of the specified vector evaluates to a value that is not a number <see cref="System.Double.NaN"/>.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector to check.</param>
     /// <returns>Returns true if any component of the specified vector evaluates to <see cref="System.Double.NaN"/>; otherwise, false.</returns>
     public static bool IsNaN(Vector2 u)
     {
@@ -180,7 +180,7 @@ public struct Vector2 :
     /// <summary>
     ///  Returns a value indicating if all components of the specified vector evaluates to zero.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector to check.</param>
     /// <returns>Returns true if all components of the specified vector evaluates to zero; otherwise, false.</returns>
     public static bool IsZero(Vector2 u)
     {
@@ -190,8 +190,8 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the dot product of two vectors.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The dot product.</returns>
     public static double DotProduct(Vector2 u, Vector2 v)
     {
@@ -201,8 +201,8 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the cross product of two vectors.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The cross product.</returns>
     public static double CrossProduct(Vector2 u, Vector2 v)
     {
@@ -212,7 +212,7 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the counterclockwise perpendicular vector.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>The perpendicular vector.</returns>
     public static Vector2 Perpendicular(Vector2 u)
     {
@@ -222,7 +222,7 @@ public struct Vector2 :
     /// <summary>
     /// Rotates a vector.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector to rotate.</param>
     /// <param name="angle">Rotation angles in radians.</param>
     /// <returns>The rotated vector.</returns>
     public static Vector2 Rotate(Vector2 u, double angle)
@@ -248,8 +248,8 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the square distance between two points.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first point.</param>
+    /// <param name="v">The second point.</param>
     /// <returns>Square distance.</returns>
     public static double SquareDistance(Vector2 u, Vector2 v)
     {
@@ -259,8 +259,8 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the distance between two points.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first point.</param>
+    /// <param name="v">The second point.</param>
     /// <returns>Distance.</returns>
     public static double Distance(Vector2 u, Vector2 v)
     {
@@ -270,7 +270,7 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the angle of a vector.
     /// </summary>
-    /// <param name="u">A Vector2.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>Angle in radians.</returns>
     public static double Angle(Vector2 u)
     {
@@ -286,8 +286,8 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the angle of a line defined by two points.
     /// </summary>
-    /// <param name="u">A Vector2.</param>
-    /// <param name="v">A Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>Angle in radians.</returns>
     public static double Angle(Vector2 u, Vector2 v)
     {
@@ -298,8 +298,8 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the angle between two vectors.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>Angle in radians.</returns>
     public static double AngleBetween(Vector2 u, Vector2 v)
     {
@@ -320,9 +320,9 @@ public struct Vector2 :
     /// <summary>
     /// Obtains the midpoint.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
-    /// <returns>Vector2.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>The midpoint vector.</returns>
     public static Vector2 MidPoint(Vector2 u, Vector2 v)
     {
         return new Vector2((v.X + u.X) * 0.5, (v.Y + u.Y) * 0.5);
@@ -331,9 +331,9 @@ public struct Vector2 :
     /// <summary>
     /// Checks if two vectors are perpendicular.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
-    /// <returns>True if are perpendicular or false in any other case.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>True if the vectors are perpendicular or false in any other case.</returns>
     public static bool ArePerpendicular(Vector2 u, Vector2 v)
     {
         return ArePerpendicular(u, v, MathHelper.Epsilon);
@@ -342,10 +342,10 @@ public struct Vector2 :
     /// <summary>
     /// Checks if two vectors are perpendicular.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <param name="threshold">Tolerance used.</param>
-    /// <returns>True if are perpendicular or false in any other case.</returns>
+    /// <returns>True if the vectors are perpendicular or false in any other case.</returns>
     public static bool ArePerpendicular(Vector2 u, Vector2 v, double threshold)
     {
         return MathHelper.IsZero(DotProduct(u, v), threshold);
@@ -354,9 +354,9 @@ public struct Vector2 :
     /// <summary>
     /// Checks if two vectors are parallel.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
-    /// <returns>True if are parallel or false in any other case.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>True if the vectors are parallel or false in any other case.</returns>
     public static bool AreParallel(Vector2 u, Vector2 v)
     {
         return AreParallel(u, v, MathHelper.Epsilon);
@@ -365,10 +365,10 @@ public struct Vector2 :
     /// <summary>
     /// Checks if two vectors are parallel.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <param name="threshold">Tolerance used.</param>
-    /// <returns>True if are parallel or false in any other case.</returns>
+    /// <returns>True if the vectors are parallel or false in any other case.</returns>
     public static bool AreParallel(Vector2 u, Vector2 v, double threshold)
     {
         return MathHelper.IsZero(CrossProduct(u, v), threshold);
@@ -377,9 +377,9 @@ public struct Vector2 :
     /// <summary>
     /// Rounds the components of a vector.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector to round.</param>
     /// <param name="numDigits">Number of decimal places in the return value.</param>
-    /// <returns>Vector2.</returns>
+    /// <returns>The rounded vector.</returns>
     public static Vector2 Round(Vector2 u, int numDigits)
     {
         return new Vector2(Math.Round(u.X, numDigits), Math.Round(u.Y, numDigits));
@@ -388,8 +388,8 @@ public struct Vector2 :
     /// <summary>
     /// Normalizes the vector.
     /// </summary>
-    /// <param name="u">Vector to normalize</param>
-    /// <returns>A normalized vector.</returns>
+    /// <param name="u">The vector to normalize</param>
+    /// <returns>The normalized vector.</returns>
     public static Vector2 Normalize(Vector2 u)
     {
         if (u.IsNormalized)
@@ -410,8 +410,8 @@ public struct Vector2 :
     /// <summary>
     /// Check if the components of two vectors are equal.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>True if the two components are equal or false in any other case.</returns>
     public static bool operator ==(Vector2 u, Vector2 v)
     {
@@ -421,8 +421,8 @@ public struct Vector2 :
     /// <summary>
     /// Check if the components of two vectors are different.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>True if the two components are different or false in any other case.</returns>
     public static bool operator !=(Vector2 u, Vector2 v)
     {
@@ -432,8 +432,8 @@ public struct Vector2 :
     /// <summary>
     /// Adds two vectors.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The addition of u plus v.</returns>
     public static Vector2 operator +(Vector2 u, Vector2 v)
     {
@@ -443,8 +443,8 @@ public struct Vector2 :
     /// <summary>
     /// Adds two vectors.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The addition of u plus v.</returns>
     public static Vector2 Add(Vector2 u, Vector2 v)
     {
@@ -454,8 +454,8 @@ public struct Vector2 :
     /// <summary>
     /// Subtracts two vectors.
     /// </summary>
-    /// <param name="u">Vector3.</param>
-    /// <param name="v">Vector3.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The subtraction of u minus v.</returns>
     public static Vector2 operator -(Vector2 u, Vector2 v)
     {
@@ -465,8 +465,8 @@ public struct Vector2 :
     /// <summary>
     /// Subtracts two vectors.
     /// </summary>
-    /// <param name="u">Vector3.</param>
-    /// <param name="v">Vector3.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The subtraction of u minus v.</returns>
     public static Vector2 Subtract(Vector2 u, Vector2 v)
     {
@@ -476,7 +476,7 @@ public struct Vector2 :
     /// <summary>
     /// Negates a vector.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector to negate.</param>
     /// <returns>The negative vector of u.</returns>
     public static Vector2 operator -(Vector2 u)
     {
@@ -486,7 +486,7 @@ public struct Vector2 :
     /// <summary>
     /// Negates a vector.
     /// </summary>
-    /// <param name="u">Vector2.</param>
+    /// <param name="u">The vector to negate.</param>
     /// <returns>The negative vector of u.</returns>
     public static Vector2 Negate(Vector2 u)
     {
@@ -496,8 +496,8 @@ public struct Vector2 :
     /// <summary>
     /// Multiplies a vector with an scalar.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="a">Scalar.</param>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector2 operator *(Vector2 u, double a)
     {
@@ -507,8 +507,8 @@ public struct Vector2 :
     /// <summary>
     /// Multiplies a vector with a scalar.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="a">Scalar.</param>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector2 Multiply(Vector2 u, double a)
     {
@@ -518,8 +518,8 @@ public struct Vector2 :
     /// <summary>
     /// Multiplies a scalar with a vector.
     /// </summary>
-    /// <param name="a">Scalar.</param>
-    /// <param name="u">Vector3.</param>
+    /// <param name="a">The scalar.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector2 operator *(double a, Vector2 u)
     {
@@ -529,8 +529,8 @@ public struct Vector2 :
     /// <summary>
     /// Multiplies a scalar with a vector.
     /// </summary>
-    /// <param name="a">Scalar.</param>
-    /// <param name="u">Vector3.</param>
+    /// <param name="a">The scalar.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector2 Multiply(double a, Vector2 u)
     {
@@ -540,8 +540,8 @@ public struct Vector2 :
     /// <summary>
     /// Multiplies two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The multiplication of u times v.</returns>
     public static Vector2 operator *(Vector2 u, Vector2 v)
     {
@@ -551,8 +551,8 @@ public struct Vector2 :
     /// <summary>
     /// Multiplies two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The multiplication of u times v.</returns>
     public static Vector2 Multiply(Vector2 u, Vector2 v)
     {
@@ -562,9 +562,9 @@ public struct Vector2 :
     /// <summary>
     /// Divides a vector with a scalar.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>The division of u times a.</returns>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The division of u by a.</returns>
     public static Vector2 operator /(Vector2 u, double a)
     {
         double invScalar = 1 / a;
@@ -574,9 +574,9 @@ public struct Vector2 :
     /// <summary>
     /// Divides a vector with a scalar.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>The division of u times a.</returns>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The division of u by a.</returns>
     public static Vector2 Divide(Vector2 u, double a)
     {
         double invScalar = 1 / a;
@@ -586,9 +586,9 @@ public struct Vector2 :
     /// <summary>
     /// Divides two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
-    /// <returns>The multiplication of u times v.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>The division of u by v component by component.</returns>
     public static Vector2 operator /(Vector2 u, Vector2 v)
     {
         return new Vector2(u.X / v.X, u.Y / v.Y);
@@ -597,9 +597,9 @@ public struct Vector2 :
     /// <summary>
     /// Divides two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector2.</param>
-    /// <param name="v">Vector2.</param>
-    /// <returns>The multiplication of u times v.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>The division of u by v component by component.</returns>
     public static Vector2 Divide(Vector2 u, Vector2 v)
     {
         return new Vector2(u.X / v.X, u.Y / v.Y);
@@ -641,7 +641,7 @@ public struct Vector2 :
     /// <summary>
     /// Returns an array that represents the vector.
     /// </summary>
-    /// <returns>Array.</returns>
+    /// <returns>An array.</returns>
     public double[] ToArray()
     {
         return [x, y];
@@ -650,8 +650,8 @@ public struct Vector2 :
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
     /// </summary>
-    /// <param name="a">Vector2.</param>
-    /// <param name="b">Vector2.</param>
+    /// <param name="a">The first vector.</param>
+    /// <param name="b">The second vector.</param>
     /// <returns>True if the two components are almost equal or false in any other case.</returns>
     public static bool Equals(Vector2 a, Vector2 b)
     {
@@ -661,8 +661,8 @@ public struct Vector2 :
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
     /// </summary>
-    /// <param name="a">Vector2.</param>
-    /// <param name="b">Vector2.</param>
+    /// <param name="a">The first vector.</param>
+    /// <param name="b">The second vector.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the two components are almost equal or false in any other case.</returns>
     public static bool Equals(Vector2 a, Vector2 b, double threshold)
@@ -673,7 +673,7 @@ public struct Vector2 :
     /// <summary>
     /// Check if the components of two vectors are approximate equals.
     /// </summary>
-    /// <param name="other">Another Vector2 to compare to.</param>
+    /// <param name="other">The vector to compare with</param>
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
     public bool Equals(Vector2 other)
     {
@@ -683,7 +683,7 @@ public struct Vector2 :
     /// <summary>
     /// Check if the components of two vectors are approximate equals.
     /// </summary>
-    /// <param name="other">Another Vector2 to compare to.</param>
+    /// <param name="other">The vector to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
     public bool Equals(Vector2 other, double threshold)
@@ -694,7 +694,7 @@ public struct Vector2 :
     /// <summary>
     /// Indicates whether this instance and a specified object are equal.
     /// </summary>
-    /// <param name="other">Another object to compare to.</param>
+    /// <param name="other">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
     public override bool Equals(object other)
     {
@@ -718,7 +718,7 @@ public struct Vector2 :
     /// <summary>
     /// Obtains a string that represents the vector.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         return string.Format("{0}{2} {1}", x, y, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
@@ -728,7 +728,7 @@ public struct Vector2 :
     /// Obtains a string that represents the vector.
     /// </summary>
     /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information. </param>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public string ToString(IFormatProvider provider)
     {
         return string.Format("{0}{2} {1}", x.ToString(provider), y.ToString(provider),

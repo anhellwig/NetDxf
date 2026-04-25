@@ -48,7 +48,7 @@ public class ImageDefinition :
     private double verticalResolution;
 
     /// <summary>
-    /// Initializes a new instance of the <c>ImageDefinition</c> class.
+    /// Initializes a new instance of the <see cref="ImageDefinition"/> class.
     /// </summary>
     /// <param name="file">Image file name with full or relative path.</param>
     /// <param name="width">Image width in pixels.</param>
@@ -78,7 +78,7 @@ public class ImageDefinition :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ImageDefinition</c> class.
+    /// Initializes a new instance of the <see cref="ImageDefinition"/> class.
     /// </summary>
     /// <param name="name">Image definition name.</param>
     /// <param name="file">Image file name with full or relative path.</param>
@@ -155,7 +155,7 @@ public class ImageDefinition :
 #if NETFRAMEWORK
 
     ///  <summary>
-    ///  Initializes a new instance of the <c>ImageDefinition</c> class. Only available for Net Framework 4.5 builds.
+    ///  Initializes a new instance of the <see cref="ImageDefinition"/> class. Only available for .NET Framework builds.
     ///  </summary>
     ///  <param name="file">Image file name with full or relative path.</param>
     /// <remarks>
@@ -164,7 +164,7 @@ public class ImageDefinition :
     ///  </para>
     ///  <para>
     ///  Supported image formats: BMP, JPG, PNG, TIFF.<br />
-    ///  Even thought AutoCAD supports more image formats, this constructor is restricted to the ones the net framework supports in common with AutoCAD.
+    ///  Even though AutoCAD supports more image formats, this constructor is restricted to the ones the .NET framework supports in common with AutoCAD.
     ///  Use the generic constructor instead.
     ///  </para>
     ///  <para>
@@ -180,7 +180,7 @@ public class ImageDefinition :
     }
 
     ///  <summary>
-    ///  Initializes a new instance of the <c>ImageDefinition</c> class. Only available for Net Framework 4.5 builds.
+    ///  Initializes a new instance of the <see cref="ImageDefinition"/> class. Only available for .NET Framework builds.
     ///  </summary>
     /// <param name="name">Image definition name.</param>
     /// <param name="file">Image file name with full or relative path.</param>
@@ -190,7 +190,7 @@ public class ImageDefinition :
     ///  </para>
     ///  <para>
     ///  Supported image formats: BMP, JPG, PNG, TIFF.<br />
-    ///  Even thought AutoCAD supports more image formats, this constructor is restricted to the ones the .net library supports in common with AutoCAD.
+    ///  Even though AutoCAD supports more image formats, this constructor is restricted to the ones the .NET library supports in common with AutoCAD.
     ///  Use the generic constructor instead.
     ///  </para>
     ///  <para>
@@ -378,7 +378,7 @@ public class ImageDefinition :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -393,7 +393,7 @@ public class ImageDefinition :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -406,10 +406,10 @@ public class ImageDefinition :
     }
 
     /// <summary>
-    /// Creates a new ImageDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="ImageDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">ImageDefinition name of the copy.</param>
-    /// <returns>A new ImageDefinition that is a copy of this instance.</returns>
+    /// <param name="newName"><see cref="ImageDefinition"/> name of the copy.</param>
+    /// <returns>A new <see cref="ImageDefinition"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         ImageDefinition copy = new(newName, file, width, horizontalResolution, height, verticalResolution,
@@ -424,9 +424,9 @@ public class ImageDefinition :
     }
 
     /// <summary>
-    /// Creates a new ImageDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="ImageDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new ImageDefinition that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="ImageDefinition"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

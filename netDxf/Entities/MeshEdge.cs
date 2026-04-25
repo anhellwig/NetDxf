@@ -41,7 +41,7 @@ public class MeshEdge :
     private double crease;
 
     /// <summary>
-    /// Initializes a new instance of the <c>MeshEdge</c> class.
+    /// Initializes a new instance of the <see cref="MeshEdge"/> class.
     /// </summary>
     /// <param name="startVertexIndex">The edge start vertex index.</param>
     /// <param name="endVertexIndex">The edge end vertex index.</param>
@@ -51,7 +51,7 @@ public class MeshEdge :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MeshEdge</c> class.
+    /// Initializes a new instance of the <see cref="MeshEdge"/> class.
     /// </summary>
     /// <param name="startVertexIndex">The edge start vertex index.</param>
     /// <param name="endVertexIndex">The edge end vertex index.</param>
@@ -139,9 +139,9 @@ public class MeshEdge :
     }
 
     /// <summary>
-    /// Creates a new MeshEdge that is a copy of the current instance.
+    /// Creates a new <see cref="MeshEdge"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new MeshEdge that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="MeshEdge"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         return new MeshEdge(startVertexIndex, endVertexIndex, crease);

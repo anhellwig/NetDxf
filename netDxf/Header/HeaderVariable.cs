@@ -35,7 +35,7 @@ namespace netDxf.Header;
 public class HeaderVariable
 {
     /// <summary>
-    /// Initializes a new instance of the <c>HeaderVariable</c> class.
+    /// Initializes a new instance of the <see cref="HeaderVariable"/> class.
     /// </summary>
     /// <param name="name">Header variable name.</param>
     /// <param name="groupCode">Header variable group code.</param>
@@ -82,7 +82,7 @@ public class HeaderVariable
     /// <summary>
     /// Obtains a string that represents the header variable.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         return $"{Name}:{Value}";

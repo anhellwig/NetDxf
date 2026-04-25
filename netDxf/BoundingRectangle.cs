@@ -96,7 +96,7 @@ public class BoundingRectangle
     /// <summary>
     /// Initializes a new axis aligned bounding rectangle.
     /// </summary>
-    /// <param name="points">A list of Vector2.</param>
+    /// <param name="points">A list of <see cref="Vector2">vectors</see>see>.</param>
     public BoundingRectangle(IEnumerable<Vector2> points)
     {
         if (points == null)
@@ -187,7 +187,7 @@ public class BoundingRectangle
     /// <summary>
     /// Checks if a point is inside the bounding rectangle.
     /// </summary>
-    /// <param name="point">Vector2 to check.</param>
+    /// <param name="point"><see cref="Vector2"/> to check.</param>
     /// <returns>True if the point is inside the bounding rectangle, false otherwise.</returns>
     /// <remarks></remarks>
     public bool PointInside(Vector2 point)

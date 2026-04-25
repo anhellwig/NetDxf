@@ -34,7 +34,7 @@ internal class EndBlock :
     DxfObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>BlockEnd</c> class.
+    /// Initializes a new instance of the <see cref="EndBlock"/> class.
     /// </summary>
     public EndBlock(DxfObject owner)
         : base(DxfObjectCode.BlockEnd)

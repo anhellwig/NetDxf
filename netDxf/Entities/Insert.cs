@@ -54,20 +54,44 @@ public class Insert :
     //    return newBlock;
     //}
 
+    /// <summary>
+    /// Represents the method that will handle notifications when an attribute is added to an <see cref="Insert"/>.
+    /// </summary>
+    /// <param name="sender">The insert whose attribute collection changed.</param>
+    /// <param name="e">The event data containing the added attribute.</param>
     public delegate void AttributeAddedEventHandler(Insert sender, AttributeChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an attribute is added to the insert.
+    /// </summary>
     public event AttributeAddedEventHandler AttributeAdded;
 
+    /// <summary>
+    /// Raises the <see cref="AttributeAdded"/> event.
+    /// </summary>
+    /// <param name="item">The attribute that was added.</param>
     protected virtual void OnAttributeAddedEvent(Attribute item)
     {
         AttributeAddedEventHandler ae = AttributeAdded;
         ae?.Invoke(this, new AttributeChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when an attribute is removed from an <see cref="Insert"/>.
+    /// </summary>
+    /// <param name="sender">The insert whose attribute collection changed.</param>
+    /// <param name="e">The event data containing the removed attribute.</param>
     public delegate void AttributeRemovedEventHandler(Insert sender, AttributeChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an attribute is removed from the insert.
+    /// </summary>
     public event AttributeRemovedEventHandler AttributeRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="AttributeRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The attribute that was removed.</param>
     protected virtual void OnAttributeRemovedEvent(Attribute item)
     {
         AttributeRemovedEventHandler ae = AttributeRemoved;
@@ -105,7 +129,7 @@ public class Insert :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Insert</c> class.
+    /// Initializes a new instance of the <see cref="Insert"/> class.
     /// </summary>
     /// <param name="block">Insert <see cref="Block">block definition</see>.</param>
     public Insert(Block block)
@@ -114,7 +138,7 @@ public class Insert :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Insert</c> class.
+    /// Initializes a new instance of the <see cref="Insert"/> class.
     /// </summary>
     /// <param name="block">Insert block definition.</param>
     /// <param name="position">Insert <see cref="Vector2">position</see> in world coordinates.</param>
@@ -124,7 +148,7 @@ public class Insert :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Insert</c> class.
+    /// Initializes a new instance of the <see cref="Insert"/> class.
     /// </summary>
     /// <param name="block">Insert block definition.</param>
     /// <param name="position">Insert <see cref="Vector3">point</see> in world coordinates.</param>
@@ -604,9 +628,9 @@ public class Insert :
     }
 
     /// <summary>
-    /// Creates a new Insert that is a copy of the current instance.
+    /// Creates a new <see cref="Insert"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Insert that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Insert"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         // copy attributes

@@ -36,7 +36,7 @@ public class Face3D :
     EntityObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>Face3D</c> class.
+    /// Initializes a new instance of the <see cref="Face3D"/> class.
     /// </summary>
     public Face3D()
         : this(Vector3.Zero, Vector3.Zero, Vector3.Zero, Vector3.Zero)
@@ -44,7 +44,7 @@ public class Face3D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Face3D</c> class.
+    /// Initializes a new instance of the <see cref="Face3D"/> class.
     /// </summary>
     /// <param name="firstVertex">Face3D <see cref="Vector2">first vertex</see>.</param>
     /// <param name="secondVertex">Face3D <see cref="Vector2">second vertex</see>.</param>
@@ -58,7 +58,7 @@ public class Face3D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Face3D</c> class.
+    /// Initializes a new instance of the <see cref="Face3D"/> class.
     /// </summary>
     /// <param name="firstVertex">Face3D <see cref="Vector2">first vertex</see>.</param>
     /// <param name="secondVertex">Face3D <see cref="Vector2">second vertex</see>.</param>
@@ -73,7 +73,7 @@ public class Face3D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Face3D</c> class.
+    /// Initializes a new instance of the <see cref="Face3D"/> class.
     /// </summary>
     /// <param name="firstVertex">Face3D <see cref="Vector3">first vertex</see>.</param>
     /// <param name="secondVertex">Face3D <see cref="Vector3">second vertex</see>.</param>
@@ -84,7 +84,7 @@ public class Face3D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Face3D</c> class.
+    /// Initializes a new instance of the <see cref="Face3D"/> class.
     /// </summary>
     /// <param name="firstVertex">Face3D <see cref="Vector3">first vertex</see>.</param>
     /// <param name="secondVertex">Face3D <see cref="Vector3">second vertex</see>.</param>
@@ -148,9 +148,9 @@ public class Face3D :
     }
 
     /// <summary>
-    /// Creates a new Face3D that is a copy of the current instance.
+    /// Creates a new <see cref="Face3D"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Face3D that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Face3D"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         Face3D entity = new()

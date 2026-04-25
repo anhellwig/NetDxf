@@ -36,15 +36,26 @@
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a non-uniform rational B-spline curve.
+/// </summary>
 public class NURBSCurve :
     ParametricCurve
 {
-    // Construction.  If the input controls is non-null, a copy is made of
-    // the controls.  To defer setting the control points or weights, pass
-    // null pointers and later access the control points or weights via
-    // GetControls(), GetWeights(), SetControl(), or SetWeight() member
-    // functions.  The domain is t in [t[d],t[n]], where t[d] and t[n] are
-    // knots with d the degree and n the number of control points.
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NURBSCurve"/> class.
+    /// </summary>
+    /// <param name="input">The basis function input that defines the knot vector and degree.</param>
+    /// <param name="controls">The control points to copy, or <c>null</c> to defer initialization.</param>
+    /// <param name="weights">The control weights to copy, or <c>null</c> to defer initialization.</param>
+    /// <remarks>
+    /// If the input controls is non-null, a copy is made of
+    /// the controls. To defer setting the control points or weights, pass
+    /// <c>null</c> and later access the control points or weights via
+    /// GetControls(), GetWeights(), SetControl(), or SetWeight() member
+    /// functions. The domain is t in [t[d],t[n]], where t[d] and t[n] are
+    /// knots with d the degree and n the number of control points.
+    /// </remarks>
     public NURBSCurve(BasisFunctionInput input, Vector3[] controls, double[] weights)
         : base(0.0, 1.0)
     {
@@ -70,15 +81,31 @@ public class NURBSCurve :
         isConstructed = true;
     }
 
-    // Member access.
+    /// <summary>
+    /// Gets the basis function used to evaluate the curve.
+    /// </summary>
     public BasisFunction BasisFunction { get; }
 
+    /// <summary>
+    /// Gets the number of control points.
+    /// </summary>
     public int NumControls => Controls.Length;
 
+    /// <summary>
+    /// Gets the control points.
+    /// </summary>
     public Vector3[] Controls { get; }
 
+    /// <summary>
+    /// Gets the control weights.
+    /// </summary>
     public double[] Weights { get; }
 
+    /// <summary>
+    /// Sets the control point at the specified index.
+    /// </summary>
+    /// <param name="i">The control point index.</param>
+    /// <param name="control">The control point value.</param>
     public void SetControl(int i, Vector3 control)
     {
         if (0 <= i && i < NumControls)
@@ -87,6 +114,11 @@ public class NURBSCurve :
         }
     }
 
+    /// <summary>
+    /// Gets the control point at the specified index.
+    /// </summary>
+    /// <param name="i">The control point index.</param>
+    /// <returns>The control point at the specified index, or the first control point when the index is invalid.</returns>
     public Vector3 GetControl(int i)
     {
         if (0 <= i && i < NumControls)
@@ -98,6 +130,11 @@ public class NURBSCurve :
         return Controls[0];
     }
 
+    /// <summary>
+    /// Sets the weight at the specified index.
+    /// </summary>
+    /// <param name="i">The control weight index.</param>
+    /// <param name="weight">The weight value.</param>
     public void SetWeight(int i, double weight)
     {
         if (0 <= i && i < NumControls)
@@ -106,6 +143,11 @@ public class NURBSCurve :
         }
     }
 
+    /// <summary>
+    /// Gets the weight at the specified index.
+    /// </summary>
+    /// <param name="i">The control weight index.</param>
+    /// <returns>The weight at the specified index, or the first weight when the index is invalid.</returns>
     public double GetWeight(int i)
     {
         if (0 <= i && i < NumControls)
@@ -117,13 +159,7 @@ public class NURBSCurve :
         return Weights[0];
     }
 
-    // Evaluation of the curve.  The function supports derivative
-    // calculation through order 3; that is, order <= 3 is required.  If
-    // you want/ only the position, pass in order of 0.  If you want the
-    // position and first derivative, pass in order of 1, and so on.  The
-    // output array 'jet' must have enough storage to support the maximum
-    // order.  The values are ordered as: position, first derivative,
-    // second derivative, third derivative.
+    /// <inheritdoc/>
     public override void Evaluate(double t, int order, out Vector3[] jet)
     {
         const int supOrder = SUP_ORDER;
@@ -164,7 +200,15 @@ public class NURBSCurve :
         }
     }
 
-    // Support for Evaluate(...).
+    /// <summary>
+    /// Computes the weighted control-point sum and total weight for the specified derivative order.
+    /// </summary>
+    /// <param name="order">The derivative order to evaluate.</param>
+    /// <param name="imin">The first basis-function index in the active support.</param>
+    /// <param name="imax">The last basis-function index in the active support.</param>
+    /// <param name="x">Receives the weighted control-point sum.</param>
+    /// <param name="w">Receives the weighted basis-function sum.</param>
+    /// <remarks>Support for <see cref="Evaluate(double, int, out Vector3[])"/>.</remarks>
     protected void Compute(int order, int imin, int imax, out Vector3 x, out double w)
     {
         // The j-index introduces a tiny amount of overhead in order to

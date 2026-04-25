@@ -39,22 +39,43 @@ using System.Diagnostics;
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a distinct knot value and its multiplicity in a knot vector.
+/// </summary>
 public struct UniqueKnot
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UniqueKnot"/> struct.
+    /// </summary>
+    /// <param name="t">The knot value.</param>
+    /// <param name="multiplicity">The multiplicity of the knot.</param>
     public UniqueKnot(double t, int multiplicity)
     {
         T = t;
         Multiplicity = multiplicity;
     }
 
+    /// <summary>
+    /// Gets or sets the knot value.
+    /// </summary>
     public double T { get; set; }
 
+    /// <summary>
+    /// Gets or sets the multiplicity of the knot.
+    /// </summary>
     public int Multiplicity { get; set; }
 }
 
+/// <summary>
+/// Stores the input parameters used to construct a <see cref="BasisFunction"/>.
+/// </summary>
 public struct BasisFunctionInput
 {
-    // Construct an open uniform curve with t in [0,1].
+    /// <summary>
+    /// Initializes an open uniform curve with t in [0,1].
+    /// </summary>
+    /// <param name="inNumControls">The number of control points.</param>
+    /// <param name="inDegree">The spline degree.</param>
     public BasisFunctionInput(int inNumControls, int inDegree)
     {
         NumControls = inNumControls;
@@ -72,70 +93,104 @@ public struct BasisFunctionInput
         UniqueKnots[UniqueKnots.Length - 1] = new UniqueKnot(1, Degree + 1);
     }
 
+    /// <summary>
+    /// Gets or sets the number of control points.
+    /// </summary>
     public int NumControls { get; set; }
 
+    /// <summary>
+    /// Gets or sets the spline degree.
+    /// </summary>
     public int Degree { get; set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the knot sequence is uniform.
+    /// </summary>
     public bool Uniform { get; set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the spline is periodic.
+    /// </summary>
     public bool Periodic { get; set; }
 
+    /// <summary>
+    /// Gets or sets the number of unique knots.
+    /// </summary>
     public int NumUniqueKnots { get; set; }
 
+    /// <summary>
+    /// Gets or sets the array of unique knots and their multiplicities.
+    /// </summary>
     public UniqueKnot[] UniqueKnots { get; set; }
 }
 
-// Let n be the number of control points. Let d be the degree, where
-// 1 <= d <= n-1.  The number of knots is k = n + d + 1.  The knots
-// are t[i] for 0 <= i < k and must be non decreasing, t[i] <= t[i+1],
-// but a knot value can be repeated.  Let s be the number of distinct
-// knots.  Let the distinct knots be u[j] for 0 <= j < s, so u[j] <
-// u[j+1] for all j.  The set of u[j] is called a 'breakpoint
-// sequence'.  Let m[j] >= 1 be the multiplicity; that is, if t[i] is
-// the first occurrence of u[j], then t[i+r] = t[i] for 1 <= r < m[j].
-// The multiplicities have the constraints m[0] <= d+1, m[s-1] <= d+1,
-// and m[j] <= d for 1 <= j <= s-2.  Also, k = sum_{j=0}^{s-1} m[j],
-// which says the multiplicities account for all k knots.
-//
-// Given a knot vector (t[0],...,t[n+d]), the domain of the
-// corresponding B-spline curve is the interval [t[d],t[n]].
-//
-// The corresponding B-spline or NURBS curve is characterized as
-// follows.  See "Geometric Modeling with Splines: An Introduction" by
-// Elaine Cohen, Richard F. Riesenfeld and Gershon Elber, AK Peters,
-// 2001, Natick MA.  The curve is 'open' when m[0] = m[s-1] = d+1;
-// otherwise, it is 'floating'.  An open curve is uniform when the
-// knots t[d] through t[n] are equally spaced; that is, t[i+1] - t[i]
-// are a common value for d <= i <= n-1.  By implication, s = n-d+1
-// and m[j] = 1 for 1 <= j <= s-2.  An open curve that does not
-// satisfy these conditions is said to be nonuniform.  A floating
-// curve is uniform when m[j] = 1 for 0 <= j <= s-1 and t[i+1] - t[i]
-// are a common value for 0 <= i <= k-2; otherwise, the floating curve
-// is nonuniform.
-//
-// A special case of a floating curve is a periodic curve.  The intent
-// is that the curve is closed, so the first and last control points
-// should be the same, which ensures C^{0} continuity.  Higher-order
-// continuity is obtained by repeating more control points.  If the
-// control points are P[0] through P[n-1], append the points P[0]
-// through P[d-1] to ensure C^{d-1} continuity.  Additionally, the
-// knots must be chosen properly.  You may choose t[d] through t[n] as
-// you wish.  The other knots are defined by
-//   t[i] - t[i-1] = t[n-d+i] - t[n-d+i-1]
-//   t[n+i] - t[n+i-1] = t[d+i] - t[d+i-1]
-// for 1 <= i <= d.
+/// <summary>
+/// Represents a B-spline basis function and provides evaluation of its values and derivatives.
+/// </summary>
+/// <remarks>
+/// Let n be the number of control points. Let d be the degree, where
+/// 1 &lt;= d &lt;= n-1.  The number of knots is k = n + d + 1.  The knots
+/// are t[i] for 0 &lt;= i &lt; k and must be non decreasing, t[i] &lt;= t[i+1],
+/// but a knot value can be repeated.  Let s be the number of distinct
+/// knots.  Let the distinct knots be u[j] for 0 &lt;= j &lt; s, so u[j] &lt;
+/// u[j+1] for all j.  The set of u[j] is called a 'breakpoint
+/// sequence'.  Let m[j] >= 1 be the multiplicity; that is, if t[i] is
+/// the first occurrence of u[j], then t[i+r] = t[i] for 1 &lt;= r &lt; m[j].
+/// The multiplicities have the constraints m[0] &lt;= d+1, m[s-1] &lt;= d+1,
+/// and m[j] &lt;= d for 1 &lt;= j &lt;= s-2.  Also, k = sum_{j=0}^{s-1} m[j],
+/// which says the multiplicities account for all k knots.
+///
+/// Given a knot vector (t[0],...,t[n+d]), the domain of the
+/// corresponding B-spline curve is the interval [t[d],t[n]].
+///
+/// The corresponding B-spline or NURBS curve is characterized as
+/// follows.  See "Geometric Modeling with Splines: An Introduction" by
+/// Elaine Cohen, Richard F. Riesenfeld and Gershon Elber, AK Peters,
+/// 2001, Natick MA.  The curve is 'open' when m[0] = m[s-1] = d+1;
+/// otherwise, it is 'floating'.  An open curve is uniform when the
+/// knots t[d] through t[n] are equally spaced; that is, t[i+1] - t[i]
+/// are a common value for d &lt;= i &lt;= n-1.  By implication, s = n-d+1
+/// and m[j] = 1 for 1 &lt;= j &lt;= s-2.  An open curve that does not
+/// satisfy these conditions is said to be nonuniform.  A floating
+/// curve is uniform when m[j] = 1 for 0 &lt;= j &lt;= s-1 and t[i+1] - t[i]
+/// are a common value for 0 &lt;= i &lt;= k-2; otherwise, the floating curve
+/// is nonuniform.
+///
+/// A special case of a floating curve is a periodic curve.  The intent
+/// is that the curve is closed, so the first and last control points
+/// should be the same, which ensures C^{0} continuity.  Higher-order
+/// continuity is obtained by repeating more control points.  If the
+/// control points are P[0] through P[n-1], append the points P[0]
+/// through P[d-1] to ensure C^{d-1} continuity.  Additionally, the
+/// knots must be chosen properly.  You may choose t[d] through t[n] as
+/// you wish.  The other knots are defined by
+///   t[i] - t[i-1] = t[n-d+i] - t[n-d+i-1]
+///   t[n+i] - t[n+i-1] = t[d+i] - t[d+i-1]
+/// for 1 &lt;= i &lt;= d.
+/// </remarks>
 public class BasisFunction
 {
     private readonly struct Key
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Key"/> struct.
+        /// </summary>
+        /// <param name="knotValue">The unique knot value.</param>
+        /// <param name="knotIndex">The knot index associated with the value.</param>
         public Key(double knotValue, int knotIndex)
         {
             KnotValue = knotValue;
             KnotIndex = knotIndex;
         }
 
+        /// <summary>
+        /// Gets the unique knot value.
+        /// </summary>
         public double KnotValue { get; }
 
+        /// <summary>
+        /// Gets the knot index associated with the value.
+        /// </summary>
         public int KnotIndex { get; }
     }
 
@@ -151,22 +206,33 @@ public class BasisFunction
     // mJet[i] is array[d+1][n+d].
     private double[][][] jet;
 
-    // Construction and destruction.  The determination that the curve is
-    // open or floating is based on the multiplicities.  The 'uniform'
-    // input is used to avoid misclassifications due to floating-point
-    // rounding errors.  Specifically, the breakpoints might be equally
-    // spaced (uniform) as real numbers, but the floating-point
-    // representations can have rounding errors that cause the knot
-    // differences not to be exactly the same constant.  A periodic curve
-    // can have uniform or nonuniform knots.  This object makes copies of
-    // the input arrays.
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BasisFunction"/> class.
+    /// </summary>
+    /// <param name="input">The basis-function construction parameters.</param>
+    /// <remarks>
+    /// The determination that the curve is open or floating is based on the multiplicities.
+    /// The <see cref="BasisFunctionInput.Uniform"/> input is used to avoid misclassifications
+    /// due to floating-point rounding errors. Specifically, the breakpoints might be equally
+    /// spaced (uniform) as real numbers, but the floating-point
+    /// representations can have rounding errors that cause the knot
+    /// differences not to be exactly the same constant. A periodic curve
+    /// can have uniform or nonuniform knots. This object makes copies of
+    /// the input arrays.
+    /// </remarks>
     public BasisFunction(BasisFunctionInput input)
     {
         Create(input);
     }
 
-    // Support for explicit creation in classes that have std::array
-    // members involving BasisFunction.  This is a call-once function.
+    /// <summary>
+    /// Initializes the basis function from the specified input data.
+    /// </summary>
+    /// <param name="input">The basis-function construction parameters.</param>
+    /// <remarks>
+    /// Support for explicit creation in classes that have array
+    /// members involving BasisFunction. This is a call-once function.
+    /// </remarks>
     public void Create(BasisFunctionInput input)
     {
         Debug.Assert(input.NumControls >= 2, "Invalid number of control points.");
@@ -240,32 +306,73 @@ public class BasisFunction
         }
     }
 
-    // Member access.
+    /// <summary>
+    /// Gets the number of control points.
+    /// </summary>
     public int NumControls { get; private set; }
 
+    /// <summary>
+    /// Gets the spline degree.
+    /// </summary>
     public int Degree { get; private set; }
 
+    /// <summary>
+    /// Gets the number of unique knots.
+    /// </summary>
     public int NumUniqueKnots => UniqueKnots.Length;
 
+    /// <summary>
+    /// Gets the total number of knots in the expanded knot vector.
+    /// </summary>
     public int NumKnots => Knots.Length;
 
+    /// <summary>
+    /// Gets the minimum parameter value in the spline domain.
+    /// </summary>
     public double MinDomain { get; private set; }
 
+    /// <summary>
+    /// Gets the maximum parameter value in the spline domain.
+    /// </summary>
     public double MaxDomain { get; private set; }
 
+    /// <summary>
+    /// Gets a value indicating whether the spline is open.
+    /// </summary>
     public bool IsOpen { get; private set; }
 
+    /// <summary>
+    /// Gets a value indicating whether the knot sequence is uniform.
+    /// </summary>
     public bool IsUniform { get; private set; }
 
+    /// <summary>
+    /// Gets a value indicating whether the spline is periodic.
+    /// </summary>
     public bool IsPeriodic { get; private set; }
 
+    /// <summary>
+    /// Gets the unique knot values and their multiplicities.
+    /// </summary>
     public UniqueKnot[] UniqueKnots { get; private set; }
 
+    /// <summary>
+    /// Gets the expanded knot vector.
+    /// </summary>
     public double[] Knots { get; private set; }
 
-    // Evaluation of the basis function and its derivatives through 
-    // order 3.  For the function value only, pass order 0.  For the
-    // function and first derivative, pass order 1, and so on.
+    /// <summary>
+    /// Evaluates the basis function and its derivatives through order 3 at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The parameter value at which to evaluate.</param>
+    /// <param name="order">The highest derivative order to compute.</param>
+    /// <param name="minIndex">Receives the first index of the nonzero basis-function support.</param>
+    /// <param name="maxIndex">Receives the last index of the nonzero basis-function support.</param>
+    /// <remarks>
+    /// Evaluation of the basis function and its derivatives through 
+    /// order 3. For the function value only, pass order 0. For the
+    /// function and first derivative, pass order 1, and so on.
+    /// </remarks>
     public void Evaluate(double t, int order, out int minIndex, out int maxIndex)
     {
         Debug.Assert(order <= 3, "Invalid order.");
@@ -368,11 +475,19 @@ public class BasisFunction
         maxIndex = i;
     }
 
-    // Access the results of the call to Evaluate(...).  The index i must
-    // satisfy minIndex <= i <= maxIndex.  If it is not, the function
-    // returns zero.  The separation of evaluation and access is based on
-    // local control of the basis function; that is, only the accessible
-    // values are (potentially) not zero.
+    /// <summary>
+    /// Gets a basis-function value or derivative computed by the most recent call to <see cref="Evaluate"/>.
+    /// </summary>
+    /// <param name="order">The derivative order, from 0 through 3.</param>
+    /// <param name="i">The basis-function index.</param>
+    /// <returns>The evaluated value for the specified order and index.</returns>
+    /// <remarks>
+    /// Access the results of the call to <see cref="Evaluate"/>. The index <paramref name="i"/> must
+    /// satisfy minIndex &lt;= i &lt;= maxIndex. If it is not, the function
+    /// returns zero. The separation of evaluation and access is based on
+    /// local control of the basis function; that is, only the accessible
+    /// values are (potentially) not zero.
+    /// </remarks>
     public double GetValue(int order, int i)
     {
         if (order < 4)

@@ -48,7 +48,7 @@ public class PolygonMesh :
     private PolylineSmoothType smoothType;
 
     /// <summary>
-    /// Initializes a new instance of the <c>PolygonMesh</c> class.
+    /// Initializes a new instance of the <see cref="PolygonMesh"/> class.
     /// </summary>
     /// <param name="u">Number of vertexes along the U direction (local X axis).</param>
     /// <param name="v">Number of vertexes along the V direction (local Y axis).</param>
@@ -623,9 +623,9 @@ public class PolygonMesh :
     }
 
     /// <summary>
-    /// Creates a new PolygonMesh that is a copy of the current instance.
+    /// Creates a new <see cref="PolygonMesh"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new PolygonMesh that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="PolygonMesh"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         PolygonMesh entity = new(u, v, Vertexes)

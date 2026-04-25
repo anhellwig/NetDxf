@@ -42,7 +42,7 @@ public class Angular2LineDimension :
     private double offset;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     public Angular2LineDimension()
         : this(Vector2.Zero, Vector2.UnitX, Vector2.Zero, Vector2.UnitY, 0.1)
@@ -50,7 +50,7 @@ public class Angular2LineDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     /// <param name="firstLine">First <see cref="Line">line</see> that defines the angle to measure.</param>
     /// <param name="secondLine">Second <see cref="Line">line</see> that defines the angle to measure.</param>
@@ -61,7 +61,7 @@ public class Angular2LineDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     /// <param name="firstLine">First <see cref="Line">line</see> that defines the angle to measure.</param>
     /// <param name="secondLine">Second <see cref="Line">line</see> that defines the angle to measure.</param>
@@ -73,7 +73,7 @@ public class Angular2LineDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     /// <param name="firstLine">First <see cref="Line">line</see> that defines the angle to measure.</param>
     /// <param name="secondLine">Second <see cref="Line">line</see> that defines the angle to measure.</param>
@@ -85,7 +85,7 @@ public class Angular2LineDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     /// <param name="firstLine">First <see cref="Line">line</see> that defines the angle to measure.</param>
     /// <param name="secondLine">Second <see cref="Line">line</see> that defines the angle to measure.</param>
@@ -138,7 +138,7 @@ public class Angular2LineDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     /// <param name="startFirstLine">Start <see cref="Vector2">point</see> of the first line that defines the angle to measure.</param>
     /// <param name="endFirstLine">End <see cref="Vector2">point</see> of the first line that defines the angle to measure.</param>
@@ -152,7 +152,7 @@ public class Angular2LineDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Angular2LineDimension</c> class.
+    /// Initializes a new instance of the <see cref="Angular2LineDimension"/> class.
     /// </summary>
     /// <param name="startFirstLine">Start <see cref="Vector2">point</see> of the first line that defines the angle to measure.</param>
     /// <param name="endFirstLine">End <see cref="Vector2">point</see> of the first line that defines the angle to measure.</param>

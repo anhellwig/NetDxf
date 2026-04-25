@@ -28,15 +28,15 @@
 namespace netDxf;
 
 /// <summary>
-/// Represent a reference to a TableObject.
+/// Represents a reference to a <see cref="DxfObject"/>.
 /// </summary>
 public class DxfObjectReference
 {
     /// <summary>
-    /// Initializes a new instance of the <c>DxfObjectReference</c> class.
+    /// Initializes a new instance of the <see cref="DxfObjectReference"/> class.
     /// </summary>
-    /// <param name="reference">DxfObject reference.</param>
-    /// <param name="uses">Number of times the specified reference uses the table object.</param>
+    /// <param name="reference">A <see cref="DxfObject"/> reference.</param>
+    /// <param name="uses">The number of times the specified reference uses the table object.</param>
     public DxfObjectReference(DxfObject reference, int uses)
     {
         Reference = reference;
@@ -44,7 +44,7 @@ public class DxfObjectReference
     }
 
     /// <summary>
-    /// Gets the DxfObject that references the table object.
+    /// Gets the <see cref="DxfObject"/> that references the table object.
     /// </summary>
     public DxfObject Reference { get; }
 

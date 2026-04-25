@@ -52,7 +52,7 @@ public class ApplicationRegistry :
     public static ApplicationRegistry Default => new(DefaultName);
 
     /// <summary>
-    /// Initializes a new instance of the <c>ApplicationRegistry</c> class.
+    /// Initializes a new instance of the <see cref="ApplicationRegistry"/> class.
     /// </summary>
     /// <param name="name">Application registry name.</param>
     public ApplicationRegistry(string name)
@@ -96,7 +96,7 @@ public class ApplicationRegistry :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -111,7 +111,7 @@ public class ApplicationRegistry :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -156,9 +156,9 @@ public class ApplicationRegistry :
     }
 
     /// <summary>
-    /// Creates a new ApplicationRegistry that is a copy of the current instance.
+    /// Creates a new <see cref="ApplicationRegistry"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new ApplicationRegistry that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="ApplicationRegistry"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

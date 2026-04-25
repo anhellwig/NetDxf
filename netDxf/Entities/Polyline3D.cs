@@ -41,7 +41,7 @@ public class Polyline3D :
     private PolylineSmoothType smoothType;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline3d</c> class.
+    /// Initializes a new instance of the <see cref="Polyline3D"/> class.
     /// </summary>
     public Polyline3D()
         : this(new List<Vector3>(), false)
@@ -49,7 +49,7 @@ public class Polyline3D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline3d</c> class.
+    /// Initializes a new instance of the <see cref="Polyline3D"/> class.
     /// </summary>
     /// <param name="vertexes">3d polyline <see cref="Vector3">vertex</see> list.</param>
     public Polyline3D(IEnumerable<Vector3> vertexes)
@@ -58,7 +58,7 @@ public class Polyline3D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline3d</c> class.
+    /// Initializes a new instance of the <see cref="Polyline3D"/> class.
     /// </summary>
     /// <param name="vertexes">3d polyline <see cref="Vector3">vertex</see> list.</param>
     /// <param name="isClosed">Sets if the polyline is closed, by default it will create an open polyline.</param>

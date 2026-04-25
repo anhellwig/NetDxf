@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -33,14 +33,22 @@ using netDxf.Tables;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represents a dictionary of <see cref="XData">XData</see>.
+/// Represents a dictionary of <see cref="XData"/>.
 /// </summary>
 public sealed class XDataDictionary :
     IDictionary<string, XData>
 {
+    /// <summary>
+    /// Represents the method that handles the addition of an application registry to the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the added application registry.</param>
     public delegate void AddAppRegEventHandler(XDataDictionary sender,
         ObservableCollectionEventArgs<ApplicationRegistry> e);
 
+    /// <summary>
+    /// Occurs when a new application registry is added.
+    /// </summary>
     public event AddAppRegEventHandler AddAppReg;
 
     private void OnAddAppRegEvent(ApplicationRegistry item)
@@ -49,9 +57,17 @@ public sealed class XDataDictionary :
         ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
+    /// <summary>
+    /// Represents the method that handles the removal of an application registry from the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the removed application registry.</param>
     public delegate void RemoveAppRegEventHandler(XDataDictionary sender,
         ObservableCollectionEventArgs<ApplicationRegistry> e);
 
+    /// <summary>
+    /// Occurs when an application registry is removed from the dictionary.
+    /// </summary>
     public event RemoveAppRegEventHandler RemoveAppReg;
 
     private void OnRemoveAppRegEvent(ApplicationRegistry item)
@@ -63,7 +79,7 @@ public sealed class XDataDictionary :
     private readonly Dictionary<string, XData> innerDictionary;
 
     /// <summary>
-    /// Initializes a new instance of <c>XDataDictionary</c>.
+    /// Initializes a new instance of the <see cref="XDataDictionary"/> class.
     /// </summary>
     public XDataDictionary()
     {
@@ -71,7 +87,7 @@ public sealed class XDataDictionary :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>XDataDictionary</c> and has the specified items.
+    /// Initializes a new instance of the <see cref="XDataDictionary"/> class that contains the specified items.
     /// </summary>
     /// <param name="items">The list of <see cref="XData">extended data</see> items initially stored.</param>
     public XDataDictionary(IEnumerable<XData> items)
@@ -81,7 +97,7 @@ public sealed class XDataDictionary :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>XDataDictionary</c> and has the specified initial capacity.
+    /// Initializes a new instance of the <see cref="XDataDictionary"/> class that has the specified initial capacity.
     /// </summary>
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public XDataDictionary(int capacity)
@@ -115,12 +131,12 @@ public sealed class XDataDictionary :
     }
 
     /// <summary>
-    /// Gets an ICollection containing the application registry names of the current dictionary.
+    /// Gets a collection containing the application registry names of the current dictionary.
     /// </summary>
     public ICollection<string> AppIds => innerDictionary.Keys;
 
     /// <summary>
-    /// Gets an ICollection containing the <see cref="XData">extended data</see> list of the current dictionary.
+    /// Gets a collection containing the <see cref="XData">extended data</see> list of the current dictionary.
     /// </summary>
     public ICollection<XData> Values => innerDictionary.Values;
 
@@ -135,12 +151,12 @@ public sealed class XDataDictionary :
     public bool IsReadOnly => false;
 
     /// <summary>
-    /// Adds an <see cref="XData">extended data</see> to the current dictionary.
+    /// Adds <see cref="XData">extended data</see> to the current dictionary.
     /// </summary>
     /// <param name="item">The <see cref="XData">extended data</see> to add.</param>
     /// <remarks>
     /// If the current dictionary already contains an appId equals to the extended data that is being added
-    /// the <see cref="XDataRecord">XDataRecords</see> will be added to the existing one.
+    /// the <see cref="XDataRecord"/> will be added to the existing one.
     /// </remarks>
     public void Add(XData item)
     {

@@ -38,9 +38,18 @@ using System;
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a matrix whose entries are all zero outside a band of diagonal-subdiagonal entries.
+/// The typical example is a tridiagonal matrix.
+/// </summary>
 public class BandedMatrix
 {
-    // Construction and destruction.
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BandedMatrix"/> class with the specified size and band counts.
+    /// </summary>
+    /// <param name="size">The number of rows and columns in the square matrix.</param>
+    /// <param name="numLBands">The number of lower bands stored below the diagonal.</param>
+    /// <param name="numUBands">The number of upper bands stored above the diagonal.</param>
     public BandedMatrix(int size, int numLBands, int numUBands)
     {
         Size = size;
@@ -77,15 +86,32 @@ public class BandedMatrix
         }
     }
 
-    // Member access.
+    /// <summary>
+    /// Gets the number of rows and columns in the square matrix.
+    /// </summary>
     public int Size { get; }
 
+    /// <summary>
+    /// Gets the diagonal band of the matrix.
+    /// </summary>
     public double[] DBand { get; }
 
+    /// <summary>
+    /// Gets the stored lower bands of the matrix.
+    /// </summary>
     public double[][] LBands { get; }
 
+    /// <summary>
+    /// Gets the stored upper bands of the matrix.
+    /// </summary>
     public double[][] UBands { get; }
 
+    /// <summary>
+    /// Gets or sets the matrix entry at the specified row and column.
+    /// </summary>
+    /// <param name="r">The zero-based row index.</param>
+    /// <param name="c">The zero-based column index.</param>
+    /// <returns>The matrix entry at the specified indices, or 0 for entries outside the stored band.</returns>
     public double this[int r, int c]
     {
         get
@@ -155,13 +181,19 @@ public class BandedMatrix
         }
     }
 
-    // Factor the square banded matrix A into A = L*L^T, where L is a
-    // lower-triangular matrix (L^T is an upper-triangular matrix).  This
-    // is an LU decomposition that allows for stable inversion of A to
-    // solve A*X = B.  The return value is 'true' iff the factorizing is
-    // successful (L is invertible).  If successful, A contains the
-    // Cholesky factorization: L in the lower-triangular part of A and
-    // L^T in the upper-triangular part of A.
+    /// <summary>
+    /// Factors the square banded matrix in place using a Cholesky decomposition.
+    /// </summary>
+    /// <returns><c>true</c> if the factorization succeeds; otherwise, <c>false</c>.</returns>
+    /// <remarks>
+    /// Factor the square banded matrix A into A = L*L^T, where L is a
+    /// lower-triangular matrix (L^T is an upper-triangular matrix).  This
+    /// is an LU decomposition that allows for stable inversion of A to
+    /// solve A*X = B.  The return value is 'true' iff the factorizing is
+    /// successful (L is invertible).  If successful, A contains the
+    /// Cholesky factorization: L in the lower-triangular part of A and
+    /// L^T in the upper-triangular part of A.
+    /// </remarks>
     public bool CholeskyFactor()
     {
         if (DBand.Length == 0 || LBands.Length != UBands.Length)
@@ -223,44 +255,61 @@ public class BandedMatrix
         return true;
     }
 
-    // Solve the linear system A*X = B, where A is an NxN banded matrix
-    // and B is an Nx1 vector.  The unknown X is also Nx1.  The input to
-    // this function is B.  The output X is computed and stored in B.  The
-    // return value is 'true' iff the system has a solution.  The matrix A
-    // and the vector B are both modified by this function.  If
-    // successful, A contains the Cholesky factorization: L in the
-    // lower-triangular part of A and L^T in the upper-triangular part
-    // of A.
+    /// <summary>
+    /// Solves the linear system <c>A * X = B</c> for a single right-hand-side vector.
+    /// </summary>
+    /// <param name="bVector">On input, the right-hand-side vector; on output, the solution vector.</param>
+    /// <returns><c>true</c> if the system is solved successfully; otherwise, <c>false</c>.</returns>
+    /// <remarks>
+    /// Solve the linear system A*X = B, where A is an NxN banded matrix
+    /// and B is an Nx1 vector.  The unknown X is also Nx1.  The input to
+    /// this function is B.  The output X is computed and stored in B.  The
+    /// return value is 'true' iff the system has a solution.  The matrix A
+    /// and the vector B are both modified by this function.  If successful,
+    /// A contains the Cholesky factorization: L in the lower-triangular part
+    /// of A and L^T in the upper-triangular part of A.
+    /// </remarks>
     public bool SolveSystem(ref double[] bVector)
     {
         return CholeskyFactor() && SolveLower(ref bVector) && SolveUpper(ref bVector);
     }
 
-    // Solve the linear system A*X = B, where A is an NxN banded matrix
-    // and B is an NxM matrix.  The unknown X is also NxM.  The input to
-    // this function is B.  The output X is computed and stored in B.  The
-    // return value is 'true' iff the system has a solution.  The matrix A
-    // and the vector B are both modified by this function.  If
-    // successful, A contains the Cholesky factorization: L in the
-    // lower-triangular part of A and L^T in the upper-triangular part
-    // of A.
-    //
-    // 'bMatrix' must have the storage order specified by the template
-    // parameter.
+    /// <summary>
+    /// Solves the linear system <c>A * X = B</c> for multiple right-hand-side columns.
+    /// </summary>
+    /// <param name="bMatrix">On input, the right-hand-side matrix; on output, the solution matrix.</param>
+    /// <param name="numBColumns">The number of columns stored in <paramref name="bMatrix"/>.</param>
+    /// <returns><c>true</c> if the system is solved successfully; otherwise, <c>false</c>.</returns>
+    /// <remarks>
+    /// Solve the linear system A*X = B, where A is an NxN banded matrix
+    /// and B is an NxM matrix.  The unknown X is also NxM.  The input to
+    /// this function is B.  The output X is computed and stored in B.  The
+    /// return value is 'true' iff the system has a solution.  The matrix A
+    /// and the vector B are both modified by this function.  If
+    /// successful, A contains the Cholesky factorization: L in the
+    /// lower-triangular part of A and L^T in the upper-triangular part
+    /// of A.
+    ///
+    /// <paramref name="bMatrix"/> must have the storage order specified by <see cref="GTE.UseRowMajor"/>.
+    /// </remarks>
     public bool SolveSystem(ref double[] bMatrix, int numBColumns)
     {
         return CholeskyFactor() && SolveLower(ref bMatrix, numBColumns) && SolveUpper(ref bMatrix, numBColumns);
     }
 
-    // Compute the inverse of the banded matrix.  The return value is
-    // 'true' when the matrix is invertible, in which case the 'inverse'
-    // output is valid.  The return value is 'false' when the matrix is
-    // not invertible, in which case 'inverse' is invalid and should not
-    // be used.  The input matrix 'inverse' must be the same size as
-    // 'this'.
-    //
-    // 'bMatrix' must have the storage order specified by the template
-    // parameter.
+    /// <summary>
+    /// Computes the inverse of the matrix.
+    /// </summary>
+    /// <param name="inverse">The destination array that receives the inverse matrix entries.</param>
+    /// <returns><c>true</c> if the matrix is invertible; otherwise, <c>false</c>.</returns>
+    /// <remarks>
+    /// Compute the inverse of the banded matrix.  The return value is <c>true</c> when
+    /// the matrix is invertible, in which case the <paramref name="inverse"/> output is valid.
+    /// The return value is <c>false</c> when the matrix is not invertible, in which case
+    /// <paramref name="inverse"/> is invalid and should not be used.
+    /// The input matrix <paramref name="inverse"/> must be the same size as this instance and
+    /// must have the storage order specified by <see cref="GTE.UseRowMajor"/>.
+    /// </remarks>
     public bool ComputeInverse(double[] inverse)
     {
         LexicoArray2 invA = new(Size, Size, inverse);

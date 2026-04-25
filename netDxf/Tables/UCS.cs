@@ -42,7 +42,7 @@ public class UCS :
     private Vector3 zAxis;
 
     /// <summary>
-    /// Initializes a new instance of the <c>UCS</c> class.
+    /// Initializes a new instance of the <see cref="UCS"/> class.
     /// </summary>
     /// <param name="name">User coordinate system name.</param>
     public UCS(string name)
@@ -65,7 +65,7 @@ public class UCS :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>UCS</c> class.
+    /// Initializes a new instance of the <see cref="UCS"/> class.
     /// </summary>
     /// <param name="name">User coordinate system name.</param>
     /// <param name="origin">Origin in WCS.</param>
@@ -298,7 +298,7 @@ public class UCS :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -313,7 +313,7 @@ public class UCS :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -321,10 +321,10 @@ public class UCS :
     }
 
     /// <summary>
-    /// Creates a new UCS that is a copy of the current instance.
+    /// Creates a new <see cref="UCS"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">UCS name of the copy.</param>
-    /// <returns>A new UCS that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="UCS"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         UCS copy = new(newName)
@@ -344,9 +344,9 @@ public class UCS :
     }
 
     /// <summary>
-    /// Creates a new UCS that is a copy of the current instance.
+    /// Creates a new <see cref="UCS"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new UCS that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="UCS"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

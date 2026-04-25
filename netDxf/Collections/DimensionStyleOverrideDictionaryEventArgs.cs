@@ -31,13 +31,13 @@ using netDxf.Tables;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represents the arguments thrown by the <see cref="DimensionStyleOverrideDictionary">DimensionStyleOverrideDictionary</see> events.
+/// Represents the arguments used by the <see cref="DimensionStyleOverrideDictionary"/> events.
 /// </summary>
 public class DimensionStyleOverrideDictionaryEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>DimensionStyleOverrideDictionaryEventArgs</c>.
+    /// Initializes a new instance of the <see cref="DimensionStyleOverrideDictionaryEventArgs"/> class.
     /// </summary>
     /// <param name="item">Item that is being added or removed from the dictionary.</param>
     public DimensionStyleOverrideDictionaryEventArgs(DimensionStyleOverride item)
@@ -54,6 +54,7 @@ public class DimensionStyleOverrideDictionaryEventArgs :
     /// <summary>
     /// Gets or sets if the operation must be canceled.
     /// </summary>
-    /// <remarks>This property is used by the BeforeAddItem and BeforeRemoveItem events to cancel the add or remove operations.</remarks>
+    /// <remarks>This property is used by the <see cref="DimensionStyleOverrideDictionary.BeforeAddItem"/> and
+    /// <see cref="DimensionStyleOverrideDictionary.BeforeRemoveItem"/> events to cancel the add or remove operations.</remarks>
     public bool Cancel { get; set; }
 }

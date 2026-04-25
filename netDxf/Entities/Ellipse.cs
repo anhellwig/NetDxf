@@ -195,7 +195,7 @@ public class Ellipse :
     private double endAngle;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Ellipse</c> class.
+    /// Initializes a new instance of the <see cref="Ellipse"/> class.
     /// </summary>
     public Ellipse()
         : this(Vector3.Zero, 1.0, 0.5)
@@ -203,7 +203,7 @@ public class Ellipse :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Ellipse</c> class.
+    /// Initializes a new instance of the <see cref="Ellipse"/> class.
     /// </summary>
     /// <param name="center">Ellipse <see cref="Vector2">center</see> in object coordinates.</param>
     /// <param name="majorAxis">Ellipse major axis.</param>
@@ -219,7 +219,7 @@ public class Ellipse :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Ellipse</c> class.
+    /// Initializes a new instance of the <see cref="Ellipse"/> class.
     /// </summary>
     /// <param name="center">Ellipse <see cref="Vector3">center</see> in object coordinates.</param>
     /// <param name="majorAxis">Ellipse major axis.</param>
@@ -430,10 +430,10 @@ public class Ellipse :
     }
 
     /// <summary>
-    /// Converts the ellipse in a Polyline2D.
+    /// Converts the ellipse to a <see cref="Polyline2D">Polyline2D</see>.
     /// </summary>
     /// <param name="precision">Number of vertexes generated.</param>
-    /// <returns>A new instance of <see cref="Polyline2D">Polyline2D</see> that represents the ellipse.</returns>
+    /// <returns>A new instance of <see cref="Polyline2D"/> that represents the ellipse.</returns>
     public Polyline2D ToPolyline2D(int precision)
     {
         List<Vector2> vertexes = PolygonalVertexes(precision);

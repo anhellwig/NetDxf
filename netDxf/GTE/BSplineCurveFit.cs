@@ -38,18 +38,31 @@ using System.Diagnostics;
 
 namespace netDxf.GTE;
 
-// The algorithm implemented here is based on the document
-// https://www.geometrictools.com/Documentation/BSplineCurveLeastSquaresFit.pdf
+/// <summary>
+/// Fits a B-spline curve to sample data using a least-squares approximation.
+/// </summary>
+/// <remarks>
+/// The algorithm implemented here is based on the document
+/// https://www.geometrictools.com/Documentation/BSplineCurveLeastSquaresFit.pdf
+/// </remarks>
 public class BSplineCurveFit
 {
     // Input sample information.
 
     // The fitted B-spline curve, open and with uniform knots.
-
-    // Construction.  The preconditions for calling the constructor are
-    // 1 <= degree && degree < numControls <= numSamples - degree - 1.
-    // The samples points are contiguous blocks of 'dimension' double values
-    // stored in sampleData.
+ 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BSplineCurveFit"/> class.
+    /// </summary>
+    /// <param name="sampleData">The sample points to approximate.</param>
+    /// <param name="degree">The degree of the fitted B-spline curve.</param>
+    /// <param name="numControls">The number of control points for the fitted curve.</param>
+    /// <remarks>
+    /// The preconditions for calling the constructor are
+    /// 1 &lt;= degree &amp;&amp; degree &lt; numControls &lt;= numSamples - degree - 1.
+    /// The samples points are contiguous blocks of 'dimension' double values
+    /// stored in <paramref name="sampleData"/>.
+    /// </remarks>
     public BSplineCurveFit(Vector3[] sampleData, int degree, int numControls)
     {
         NumSamples = sampleData.Length;
@@ -182,24 +195,46 @@ public class BSplineCurveFit
         //this.controlData[this.controlData.Length - 1] = this.sampleData[this.sampleData.Length - 1];
     }
 
-    // Access to input sample information.
+    /// <summary>
+    /// Gets the number of input sample points.
+    /// </summary>
     public int NumSamples { get; }
 
+    /// <summary>
+    /// Gets the input sample points.
+    /// </summary>
     public Vector3[] SampleData { get; }
 
-    // Access to output control point and curve information.
+    /// <summary>
+    /// Gets the degree of the fitted B-spline curve.
+    /// </summary>
     public int Degree { get; }
 
+    /// <summary>
+    /// Gets the number of control points in the fitted B-spline curve.
+    /// </summary>
     public int NumControls { get; }
 
+    /// <summary>
+    /// Gets the control points of the fitted B-spline curve.
+    /// </summary>
     public Vector3[] ControlData { get; }
 
+    /// <summary>
+    /// Gets the basis function associated with the fitted B-spline curve.
+    /// </summary>
     public BasisFunction BasisFunction { get; }
 
-    // Evaluation of the B-spline curve.  It is defined for 0 <= t <= 1.
-    // If a t-value is outside [0,1], an open spline clamps it to [0,1].
-    // The caller must ensure that position[] has at least 'dimension'
-    // elements.
+    /// <summary>
+    /// Evaluates the fitted B-spline curve or one of its derivatives at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The curve parameter to evaluate.</param>
+    /// <param name="order">The derivative order to evaluate.</param>
+    /// <param name="value">Receives the evaluated value.</param>
+    /// <remarks>
+    /// Evaluation of the B-spline curve.  It is defined for 0 &lt;= t &lt;= 1.
+    /// If a t-value is outside [0,1], an open spline clamps it to [0,1].
+    /// </remarks>
     public void Evaluate(double t, int order, out Vector3 value)
     {
         BasisFunction.Evaluate(t, order, out int imin, out int imax);
@@ -216,6 +251,11 @@ public class BSplineCurveFit
         }
     }
 
+    /// <summary>
+    /// Gets the fitted curve position at the specified parameter value.
+    /// </summary>
+    /// <param name="t">The curve parameter to evaluate.</param>
+    /// <returns>The curve position at <paramref name="t"/>.</returns>
     public Vector3 GetPosition(double t)
     {
         Evaluate(t, 0, out Vector3 position);

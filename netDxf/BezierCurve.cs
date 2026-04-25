@@ -32,15 +32,22 @@ using System.Linq;
 namespace netDxf;
 
 /// <summary>
-/// Represent a Bézier curve.
+/// Represents a Bézier curve.
 /// </summary>
 public abstract class BezierCurve
 {
+    /// <summary>
+    /// The control points.
+    /// </summary>
     protected readonly Vector3[] controlPoints;
+
+    /// <summary>
+    /// The curve degree.
+    /// </summary>
     protected readonly int degree;
 
     /// <summary>
-    /// Initializes a new instance of the <c>BezierCurve</c> class.
+    /// Initializes a new instance of the <see cref="BezierCurve"/> class.
     /// </summary>
     /// <param name="controlPoints">A list of control points.</param>
     /// <param name="degree">Bézier curve degree.</param>

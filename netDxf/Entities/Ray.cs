@@ -40,7 +40,7 @@ public class Ray :
     private Vector3 direction;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Ray</c> class.
+    /// Initializes a new instance of the <see cref="Ray"/> class.
     /// </summary>
     public Ray()
         : this(Vector3.Zero, Vector3.UnitX)
@@ -48,7 +48,7 @@ public class Ray :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Ray</c> class.
+    /// Initializes a new instance of the <see cref="Ray"/> class.
     /// </summary>
     /// <param name="origin">Ray <see cref="Vector2">start point.</see></param>
     /// <param name="direction">Ray <see cref="Vector2">end point.</see></param>
@@ -58,7 +58,7 @@ public class Ray :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Ray</c> class.
+    /// Initializes a new instance of the <see cref="Ray"/> class.
     /// </summary>
     /// <param name="origin">Ray start <see cref="Vector3">point.</see></param>
     /// <param name="direction">Ray end <see cref="Vector3">point.</see></param>
@@ -74,12 +74,12 @@ public class Ray :
     }
 
     /// <summary>
-    /// Gets or sets the ray <see cref="netDxf.Vector3">origin</see>.
+    /// Gets or sets the ray <see cref="Vector3">origin</see>.
     /// </summary>
     public Vector3 Origin { get; set; }
 
     /// <summary>
-    /// Gets or sets the ray <see cref="netDxf.Vector3">direction</see>.
+    /// Gets or sets the ray <see cref="Vector3">direction</see>.
     /// </summary>
     public Vector3 Direction
     {

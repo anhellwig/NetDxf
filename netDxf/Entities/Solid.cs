@@ -36,7 +36,7 @@ public class Solid :
     EntityObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>Solid</c> class.
+    /// Initializes a new instance of the <see cref="Solid"/> class.
     /// </summary>
     public Solid()
         : this(Vector2.Zero, Vector2.Zero, Vector2.Zero, Vector2.Zero)
@@ -44,7 +44,7 @@ public class Solid :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Solid</c> class.
+    /// Initializes a new instance of the <see cref="Solid"/> class.
     /// </summary>
     /// <param name="firstVertex">Solid <see cref="Vector2">first vertex</see> in OCS (object coordinate system).</param>
     /// <param name="secondVertex">Solid <see cref="Vector2">second vertex</see> in OCS (object coordinate system).</param>
@@ -58,7 +58,7 @@ public class Solid :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Solid</c> class.
+    /// Initializes a new instance of the <see cref="Solid"/> class.
     /// </summary>
     /// <param name="firstVertex">Solid <see cref="Vector2">first vertex</see> in OCS (object coordinate system).</param>
     /// <param name="secondVertex">Solid <see cref="Vector2">second vertex</see> in OCS (object coordinate system).</param>

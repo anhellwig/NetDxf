@@ -57,7 +57,7 @@ public class Layout :
     public static Layout ModelSpace => new(ModelSpaceName, Block.ModelSpace, new PlotSettings());
 
     /// <summary>
-    /// Initializes a new layout.
+    /// Initializes a new instance of the <see cref="Layout"/> class.
     /// </summary>
     /// <param name="name">Layout name.</param>
     public Layout(string name)
@@ -216,7 +216,7 @@ public class Layout :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -231,7 +231,7 @@ public class Layout :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -239,10 +239,10 @@ public class Layout :
     }
 
     /// <summary>
-    /// Creates a new Layout that is a copy of the current instance.
+    /// Creates a new <see cref="Layout"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">Layout name of the copy.</param>
-    /// <returns>A new Layout that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Layout"/> that is a copy of this instance.</returns>
     /// <remarks>
     /// The Model Layout cannot be cloned.<br />
     /// When cloning a PaperSpace layout the contents of the layout will not be cloned.
@@ -283,9 +283,9 @@ public class Layout :
     }
 
     /// <summary>
-    /// Creates a new Layout that is a copy of the current instance.
+    /// Creates a new <see cref="Layout"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Layout that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Layout"/> that is a copy of this instance.</returns>
     /// <remarks>
     /// The Model Layout cannot be cloned.<br />
     /// When cloning a PaperSpace layout the contents of the layout will not be cloned.

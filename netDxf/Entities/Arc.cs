@@ -42,7 +42,7 @@ public class Arc :
     private double endAngle;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Arc</c> class.
+    /// Initializes a new instance of the <see cref="Arc"/> class.
     /// </summary>
     public Arc()
         : this(Vector3.Zero, 1.0, 0.0, 180.0)
@@ -50,7 +50,7 @@ public class Arc :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Arc</c> class.
+    /// Initializes a new instance of the <see cref="Arc"/> class.
     /// </summary>
     /// <param name="center">Arc <see cref="Vector2">center</see> in world coordinates.</param>
     /// <param name="radius">Arc radius.</param>
@@ -62,7 +62,7 @@ public class Arc :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Arc</c> class.
+    /// Initializes a new instance of the <see cref="Arc"/> class.
     /// </summary>
     /// <param name="center">Arc <see cref="Vector3">center</see> in world coordinates.</param>
     /// <param name="radius">Arc radius.</param>
@@ -84,7 +84,7 @@ public class Arc :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Arc</c> class.
+    /// Initializes a new instance of the <see cref="Arc"/> class.
     /// </summary>
     /// <param name="startPoint">Arc start point.</param>
     /// <param name="endPoint">Arc end point.</param>
@@ -188,7 +188,7 @@ public class Arc :
     /// Converts the arc in a Polyline2D.
     /// </summary>
     /// <param name="precision">Number of divisions.</param>
-    /// <returns>A new instance of <see cref="Polyline2D">Polyline2D</see> that represents the arc.</returns>
+    /// <returns>A new instance of <see cref="Polyline2D"/> that represents the arc.</returns>
     public Polyline2D ToPolyline2D(int precision)
     {
         IEnumerable<Vector2> vertexes = PolygonalVertexes(precision);

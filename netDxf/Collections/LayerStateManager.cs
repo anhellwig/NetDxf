@@ -39,9 +39,9 @@ public class LayerStateManager :
     TableObjects<LayerState>
 {
     /// <summary>
-    /// Initializes a new instance of the <c>LayerStateManager</c> class.
+    /// Initializes a new instance of the <see cref="LayerStateManager"/> class.
     /// </summary>
-    /// <param name="owner">Layers list associated with the current <c>LayerStateManager</c>.</param>
+    /// <param name="owner">Layers list associated with the current <see cref="LayerStateManager"/>.</param>
     internal LayerStateManager(DxfDocument owner)
         : this(owner, null)
     {

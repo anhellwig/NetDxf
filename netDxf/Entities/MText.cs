@@ -92,10 +92,24 @@ namespace netDxf.Entities;
 public class MText :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle text style change notifications for an <see cref="MText"/>.
+    /// </summary>
+    /// <param name="sender">The multiline text entity whose style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void TextStyleChangedEventHandler(MText sender, TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the multiline text style changes.
+    /// </summary>
     public event TextStyleChangedEventHandler TextStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="TextStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style.</param>
+    /// <param name="newTextStyle">The new text style.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = TextStyleChanged;
@@ -117,7 +131,7 @@ public class MText :
     private TextStyle style;
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     public MText()
         : this(string.Empty, Vector3.Zero, 1.0, 0.0, TextStyle.Default)
@@ -125,7 +139,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     public MText(string text)
@@ -134,7 +148,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
     /// <param name="height">Text height.</param>
@@ -144,7 +158,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
     /// <param name="height">Text height.</param>
@@ -154,7 +168,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
     /// <param name="height">Text height.</param>
@@ -165,7 +179,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
     /// <param name="height">Text height.</param>
@@ -176,7 +190,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
     /// <param name="height">Text height.</param>
@@ -188,7 +202,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
     /// <param name="height">Text height.</param>
@@ -200,7 +214,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -211,7 +225,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -222,7 +236,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -234,7 +248,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -246,7 +260,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -259,7 +273,7 @@ public class MText :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MText</c> class.
+    /// Initializes a new instance of the <see cref="MText"/> class.
     /// </summary>
     /// <param name="text">Text string.</param>
     /// <param name="position">Text <see cref="Vector2">position</see> in world coordinates.</param>
@@ -864,9 +878,9 @@ public class MText :
     }
 
     /// <summary>
-    /// Creates a new MText that is a copy of the current instance.
+    /// Creates a new <see cref="MText"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new MText that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="MText"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         MText entity = new()

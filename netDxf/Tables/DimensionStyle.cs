@@ -39,10 +39,24 @@ namespace netDxf.Tables;
 public class DimensionStyle :
     TableObject
 {
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for a <see cref="DimensionStyle"/>.
+    /// </summary>
+    /// <param name="sender">The dimension style whose linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void LinetypeChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when a linetype used by the dimension style changes.
+    /// </summary>
     public event LinetypeChangedEventHandler LinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype.</param>
+    /// <param name="newLinetype">The new linetype.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = LinetypeChanged;
@@ -56,10 +70,24 @@ public class DimensionStyle :
         return newLinetype;
     }
 
+    /// <summary>
+    /// Represents the method that will handle text style change notifications for a <see cref="DimensionStyle"/>.
+    /// </summary>
+    /// <param name="sender">The dimension style whose text style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void TextStyleChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the text style used by the dimension style changes.
+    /// </summary>
     public event TextStyleChangedEventHandler TextStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="TextStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style.</param>
+    /// <param name="newTextStyle">The new text style.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = TextStyleChanged;
@@ -73,10 +101,24 @@ public class DimensionStyle :
         return newTextStyle;
     }
 
+    /// <summary>
+    /// Represents the method that will handle block change notifications for a <see cref="DimensionStyle"/>.
+    /// </summary>
+    /// <param name="sender">The dimension style whose block reference changed.</param>
+    /// <param name="e">The event data containing the old and new blocks.</param>
     public delegate void BlockChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<Block> e);
 
+    /// <summary>
+    /// Occurs when a block used by the dimension style changes.
+    /// </summary>
     public event BlockChangedEventHandler BlockChanged;
 
+    /// <summary>
+    /// Raises the <see cref="BlockChanged"/> event.
+    /// </summary>
+    /// <param name="oldBlock">The previous block reference.</param>
+    /// <param name="newBlock">The new block reference.</param>
+    /// <returns>The block to assign after the event has been handled.</returns>
     protected virtual Block OnBlockChangedEvent(Block oldBlock, Block newBlock)
     {
         BlockChangedEventHandler ae = BlockChanged;
@@ -184,7 +226,7 @@ public class DimensionStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>DimensionStyle</c> class.
+    /// Initializes a new instance of the <see cref="DimensionStyle"/> class.
     /// </summary>
     /// <param name="name">The dimension style name.</param>
     public DimensionStyle(string name)
@@ -1056,7 +1098,7 @@ public class DimensionStyle :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -1071,7 +1113,7 @@ public class DimensionStyle :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -1165,9 +1207,9 @@ public class DimensionStyle :
     }
 
     /// <summary>
-    /// Creates a new DimensionStyle that is a copy of the current instance.
+    /// Creates a new <see cref="DimensionStyle"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new DimensionStyle that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="DimensionStyle"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

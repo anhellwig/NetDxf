@@ -38,11 +38,25 @@ namespace netDxf.Entities;
 public class Underlay :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle underlay definition change notifications for an <see cref="Underlay"/>.
+    /// </summary>
+    /// <param name="sender">The underlay whose definition changed.</param>
+    /// <param name="e">The event data containing the old and new underlay definitions.</param>
     public delegate void UnderlayDefinitionChangedEventHandler(Underlay sender,
         TableObjectChangedEventArgs<UnderlayDefinition> e);
 
+    /// <summary>
+    /// Occurs when the underlay definition changes.
+    /// </summary>
     public event UnderlayDefinitionChangedEventHandler UnderlayDefinitionChanged;
 
+    /// <summary>
+    /// Raises the <see cref="UnderlayDefinitionChanged"/> event.
+    /// </summary>
+    /// <param name="oldUnderlayDefinition">The previous underlay definition.</param>
+    /// <param name="newUnderlayDefinition">The new underlay definition.</param>
+    /// <returns>The underlay definition to assign after the event has been handled.</returns>
     protected virtual UnderlayDefinition OnUnderlayDefinitionChangedEvent(UnderlayDefinition oldUnderlayDefinition,
         UnderlayDefinition newUnderlayDefinition)
     {
@@ -70,7 +84,7 @@ public class Underlay :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Underlay</c> class.
+    /// Initializes a new instance of the <see cref="Underlay"/> class.
     /// </summary>
     /// <param name="definition"><see cref="UnderlayDefinition">Underlay definition</see>.</param>
     public Underlay(UnderlayDefinition definition)
@@ -79,7 +93,7 @@ public class Underlay :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Underlay</c> class.
+    /// Initializes a new instance of the <see cref="Underlay"/> class.
     /// </summary>
     /// <param name="definition"><see cref="UnderlayDefinition">Underlay definition</see>.</param>
     /// <param name="position">Underlay <see cref="Vector3">position</see> in world coordinates.</param>
@@ -89,7 +103,7 @@ public class Underlay :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Underlay</c> class.
+    /// Initializes a new instance of the <see cref="Underlay"/> class.
     /// </summary>
     /// <param name="definition"><see cref="UnderlayDefinition">Underlay definition</see>.</param>
     /// <param name="position">Underlay <see cref="Vector3">position</see> in world coordinates.</param>

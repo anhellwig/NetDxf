@@ -31,13 +31,13 @@ using netDxf.Entities;
 namespace netDxf.Blocks;
 
 /// <summary>
-/// Represents the arguments thrown when an attribute definition is added ore removed from a <see cref="Block">Block</see>.
+/// Represents the arguments thrown when an attribute definition is added ore removed from a <see cref="Block"/>.
 /// </summary>
 public class BlockAttributeDefinitionChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>BlockAttributeDefinitionChangeEventArgs</c>.
+    /// Initializes a new instance of the <see cref="BlockAttributeDefinitionChangeEventArgs"/> class.
     /// </summary>
     /// <param name="item">The attribute definition that is being added or removed from the block.</param>
     public BlockAttributeDefinitionChangeEventArgs(AttributeDefinition item)

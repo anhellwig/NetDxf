@@ -88,9 +88,9 @@ public class MLineVertex
     }
 
     /// <summary>
-    /// Creates a new MLineVertex that is a copy of the current instance.
+    /// Creates a new <see cref="MLineVertex"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new MLineVertex that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="MLineVertex"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         List<double>[] copyDistances = new List<double>[Distances.Length];

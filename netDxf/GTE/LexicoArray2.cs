@@ -36,14 +36,19 @@
 
 namespace netDxf.GTE;
 
-// A template class to provide 2D array access that conforms to row-major
-// order (RowMajor = true) or column-major order (RowMajor = false).  The
-
-// The array dimensions are known only at run time.
+/// <summary>
+/// Represents a 2D array that conforms to row-major order or column-major order, whichever the user selects via the <see cref="GTE.UseRowMajor"/> property.
+/// </summary>
 public class LexicoArray2
 {
     private readonly double[] matrix;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LexicoArray2"/> class with the specified dimensions and backing storage.
+    /// </summary>
+    /// <param name="numRows">The number of rows.</param>
+    /// <param name="numCols">The number of columns.</param>
+    /// <param name="matrix">The backing array that stores the matrix elements.</param>
     public LexicoArray2(int numRows, int numCols, double[] matrix)
     {
         NumRows = numRows;
@@ -51,10 +56,22 @@ public class LexicoArray2
         this.matrix = matrix;
     }
 
+    /// <summary>
+    /// Gets the number of rows in the array.
+    /// </summary>
     public int NumRows { get; }
 
+    /// <summary>
+    /// Gets the number of columns in the array.
+    /// </summary>
     public int NumCols { get; }
 
+    /// <summary>
+    /// Gets or sets the element at the specified row and column.
+    /// </summary>
+    /// <param name="r">The zero-based row index.</param>
+    /// <param name="c">The zero-based column index.</param>
+    /// <returns>The element at the specified indices.</returns>
     public double this[int r, int c]
     {
         get => GTE.UseRowMajor ? matrix[c + NumCols * r] : matrix[r + NumRows * c];
@@ -71,6 +88,11 @@ public class LexicoArray2
         }
     }
 
+    /// <summary>
+    /// Copies the contents of the backing array to the specified destination array.
+    /// </summary>
+    /// <param name="array">The destination array.</param>
+    /// <param name="index">The zero-based index in the destination array at which copying begins.</param>
     public void CopyTo(double[] array, int index)
     {
         matrix.CopyTo(array, 0);

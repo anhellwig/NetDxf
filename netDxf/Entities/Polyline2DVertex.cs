@@ -30,7 +30,7 @@ using System;
 namespace netDxf.Entities;
 
 /// <summary>
-/// Represents a <see cref="Polyline2D">Polyline2D</see> vertex.
+/// Represents a <see cref="Polyline2D"/> vertex.
 /// </summary>
 public class Polyline2DVertex :
     ICloneable
@@ -39,7 +39,7 @@ public class Polyline2DVertex :
     private double endWidth;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2DVertex"/> class.
     /// </summary>
     public Polyline2DVertex()
         : this(Vector2.Zero)
@@ -47,7 +47,7 @@ public class Polyline2DVertex :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2DVertex"/> class.
     /// </summary>
     /// <param name="x">X coordinate.</param>
     /// <param name="y">Y coordinate.</param>
@@ -57,7 +57,7 @@ public class Polyline2DVertex :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2DVertex"/> class.
     /// </summary>
     /// <param name="x">X coordinate.</param>
     /// <param name="y">Y coordinate.</param>
@@ -68,7 +68,7 @@ public class Polyline2DVertex :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2DVertex"/> class.
     /// </summary>
     /// <param name="position">Lightweight polyline <see cref="Vector2">vertex</see> coordinates.</param>
     public Polyline2DVertex(Vector2 position)
@@ -77,7 +77,7 @@ public class Polyline2DVertex :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2DVertex</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2DVertex"/> class.
     /// </summary>
     /// <param name="position">Lightweight polyline <see cref="Vector2">vertex</see> coordinates.</param>
     /// <param name="bulge">Vertex bulge (default: 0.0).</param>
@@ -92,7 +92,7 @@ public class Polyline2DVertex :
     /// <summary>
     /// Copy constructor.
     /// </summary>
-    /// <param name="vertex">A Polyline2D vertex.</param>
+    /// <param name="vertex">A <see cref="Polyline2D"/> vertex.</param>
     public Polyline2DVertex(Polyline2DVertex vertex)
     {
         Position = vertex.Position;
@@ -161,9 +161,9 @@ public class Polyline2DVertex :
     }
 
     /// <summary>
-    /// Creates a new Polyline2DVertex that is a copy of the current instance.
+    /// Creates a new <see cref="Polyline2DVertex"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Polyline2DVertex that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Polyline2DVertex"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         return new Polyline2DVertex(this);

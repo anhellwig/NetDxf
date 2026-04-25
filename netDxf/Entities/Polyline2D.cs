@@ -44,7 +44,7 @@ public class Polyline2D :
     private PolylineSmoothType smoothType;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2D</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2D"/> class.
     /// </summary>
     public Polyline2D()
         : this(new List<Polyline2DVertex>())
@@ -52,7 +52,7 @@ public class Polyline2D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2D</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2D"/> class.
     /// </summary>
     /// <param name="vertexes">Polyline2D <see cref="Vector2">vertex</see> list in object coordinates.</param>
     public Polyline2D(IEnumerable<Vector2> vertexes)
@@ -61,7 +61,7 @@ public class Polyline2D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2D</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2D"/> class.
     /// </summary>
     /// <param name="vertexes">Polyline2D <see cref="Vector2">vertex</see> list in object coordinates.</param>
     /// <param name="isClosed">Sets if the polyline is closed, by default it will create an open polyline.</param>
@@ -86,7 +86,7 @@ public class Polyline2D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2D</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2D"/> class.
     /// </summary>
     /// <param name="vertexes">Polyline2D <see cref="Polyline2DVertex">vertex</see> list in object coordinates.</param>
     public Polyline2D(IEnumerable<Polyline2DVertex> vertexes)
@@ -95,7 +95,7 @@ public class Polyline2D :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline2D</c> class.
+    /// Initializes a new instance of the <see cref="Polyline2D"/> class.
     /// </summary>
     /// <param name="vertexes">Polyline2D <see cref="Polyline2DVertex">vertex</see> list in object coordinates.</param>
     /// <param name="isClosed">Sets if the polyline is closed (default: false).</param>

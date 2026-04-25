@@ -38,17 +38,24 @@ using System.Diagnostics;
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a Bezier curve defined by a set of control points.
+/// </summary>
 public class BezierCurve :
     ParametricCurve
 {
     private readonly Vector3[][] controls;
     private readonly double[][] choose;
 
-    // Construction and destruction.  The number of control points must be
-    // degree + 1.  This object copies the input array.  The domain is t
-    // in [0,1].  To validate construction, create an object as shown:
-    //     BezierCurve<N, Real> curve(parameters);
-    //     if (!curve) { <constructor failed, handle accordingly>; }
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BezierCurve"/> class.
+    /// </summary>
+    /// <param name="controls">The control points that define the curve.</param>
+    /// <param name="degree">The degree of the Bezier curve.</param>
+    /// <remarks>
+    /// The number of control points must be degree + 1.
+    /// This object copies the input array. The domain is t in [0,1].
+    /// </remarks>
     public BezierCurve(Vector3[] controls, int degree)
         : base(0.0, 1.0)
     {
@@ -106,20 +113,22 @@ public class BezierCurve :
         isConstructed = true;
     }
 
-    // Member access.
+    /// <summary>
+    /// Gets the degree of the Bezier curve.
+    /// </summary>
     public int Degree { get; }
 
+    /// <summary>
+    /// Gets the number of control points.
+    /// </summary>
     public int NumControls { get; }
 
+    /// <summary>
+    /// Gets the control points for the curve.
+    /// </summary>
     public Vector3[] Controls => controls[0];
 
-    // Evaluation of the curve.  The function supports derivative
-    // calculation through order 3; that is, order <= 3 is required.  If
-    // you want/ only the position, pass in order of 0.  If you want the
-    // position and first derivative, pass in order of 1, and so on.  The
-    // output array 'jet' must have enough storage to support the maximum
-    // order.  The values are ordered as: position, first derivative,
-    // second derivative, third derivative.
+    /// <inheritdoc/>
     public override void Evaluate(double t, int order, out Vector3[] jet)
     {
         const int supOrder = SUP_ORDER;
@@ -158,7 +167,14 @@ public class BezierCurve :
         }
     }
 
-    // Support for Evaluate(...).
+    /// <summary>
+    /// Computes the position or derivative value for the specified order.
+    /// </summary>
+    /// <param name="t">The curve parameter.</param>
+    /// <param name="omt">The value <c>1 - t</c>.</param>
+    /// <param name="order">The derivative order to compute.</param>
+    /// <returns>The evaluated curve quantity for the specified order.</returns>
+    /// <remarks>Support for <see cref="Evaluate"/>.</remarks>
     protected Vector3 Compute(double t, double omt, int order)
     {
         Vector3 result = omt * controls[order][0];

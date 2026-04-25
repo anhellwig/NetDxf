@@ -39,23 +39,20 @@ using System.Diagnostics;
 
 namespace netDxf.GTE;
 
-// The BSplineReduction class is an implementation of the algorithm in
-// https://www.geometrictools.com/Documentation/BSplineReduction.pdf
-// for least-squares fitting of points in the continuous sense by
-// an L2 integral norm.  The least-squares fitting implemented in the
-// file GteBSplineCurveFit.h is in the discrete sense by an L2 summation.
-// The intended use for this class is to take an open B-spline curve,
-// defined by its control points and degree, and reducing the number of
-// control points dramatically to obtain another curve that is close to
-// the original one.
-
-// The input numCtrlPoints must be 2 or larger.  The input degree must
-// satisfy the condition 1 <= degree <= inControls.size()-1.  The degree
-// of the output curve is the same as that of the input curve.  The input
-// fraction must be in [0,1].  If the fraction is 1, the output curve
-// is identical to the input curve.  If the fraction is too small to
-// produce a valid number of control points, outControls.size() is chosen
-// to be degree+1.
+/// <summary>
+/// Reduces the number of control points of an open B-spline curve using least-squares fitting.
+/// </summary>
+/// <remarks>
+/// The BSplineReduction class is an implementation of the algorithm in
+/// https://www.geometrictools.com/Documentation/BSplineReduction.pdf
+/// for least-squares fitting of points in the continuous sense by
+/// an L2 integral norm. The least-squares fitting implemented in the
+/// file BSplineCurveFit is in the discrete sense by an L2 summation.
+/// The intended use for this class is to take an open B-spline curve,
+/// defined by its control points and degree, and reducing the number of
+/// control points dramatically to obtain another curve that is close to
+/// the original one.
+/// </remarks>
 public class BSplineReduction
 {
     // Input sample information.
@@ -79,6 +76,19 @@ public class BSplineReduction
         mIndex = [0, 0];
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BSplineReduction"/> class.
+    /// </summary>
+    /// <param name="inControls">The control points of the input B-spline curve. Must have at least 2 points.</param>
+    /// <param name="degree">The degree of the input and reduced curves Mmust satisfy the condition 1 &lt;= degree &lt;= number of control points - 1.</param>
+    /// <param name="fraction">The fraction of the original control-point count to retain. Must be in [0,1].</param>
+    /// <remarks>
+    /// The degree of the output curve is the same as that of the input curve. The input
+    /// fraction must be in [0,1]. If the fraction is 1, the output curve
+    /// is identical to the input curve. If the fraction is too small to
+    /// produce a valid number of control points, outControls.size() is chosen
+    /// to be degree+1.
+    /// </remarks>
     public BSplineReduction(Vector3[] inControls, int degree, double fraction)
         : this()
     {
@@ -233,18 +243,34 @@ public class BSplineReduction
         BasisFunction = new BasisFunction(input);
     }
 
-    // Access to input sample information.
+    /// <summary>
+    /// Gets the number of input samples.
+    /// </summary>
     public int NumSamples => quantity[1];
 
+    /// <summary>
+    /// Gets the input sample data.
+    /// </summary>
     public Vector3[] SampleData { get; }
 
-    // Access to output control point and curve information.
+    /// <summary>
+    /// Gets the degree of the reduced B-spline curve.
+    /// </summary>
     public int Degree { get; }
 
+    /// <summary>
+    /// Gets the number of control points in the reduced curve.
+    /// </summary>
     public int NumControls => quantity[0];
 
+    /// <summary>
+    /// Gets the control points of the reduced B-spline curve.
+    /// </summary>
     public Vector3[] ControlData { get; }
 
+    /// <summary>
+    /// Gets the basis function associated with the reduced B-spline curve.
+    /// </summary>
     public BasisFunction BasisFunction { get; }
 
     private double MinSupport(int basis, int i)

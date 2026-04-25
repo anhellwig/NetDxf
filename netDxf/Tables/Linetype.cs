@@ -42,31 +42,69 @@ namespace netDxf.Tables;
 public class Linetype :
     TableObject
 {
+    /// <summary>
+    /// Represents the method that will handle notifications when a segment is added to a <see cref="Linetype"/>.
+    /// </summary>
+    /// <param name="sender">The linetype whose segment collection changed.</param>
+    /// <param name="e">The event data containing the added segment.</param>
     public delegate void LinetypeSegmentAddedEventHandler(Linetype sender, LinetypeSegmentChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a linetype segment is added.
+    /// </summary>
     public event LinetypeSegmentAddedEventHandler LinetypeSegmentAdded;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeSegmentAdded"/> event.
+    /// </summary>
+    /// <param name="item">The segment that was added.</param>
     protected virtual void OnLinetypeSegmentAddedEvent(LinetypeSegment item)
     {
         LinetypeSegmentAddedEventHandler ae = LinetypeSegmentAdded;
         ae?.Invoke(this, new LinetypeSegmentChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a segment is removed from a <see cref="Linetype"/>.
+    /// </summary>
+    /// <param name="sender">The linetype whose segment collection changed.</param>
+    /// <param name="e">The event data containing the removed segment.</param>
     public delegate void LinetypeSegmentRemovedEventHandler(Linetype sender, LinetypeSegmentChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a linetype segment is removed.
+    /// </summary>
     public event LinetypeSegmentRemovedEventHandler LinetypeSegmentRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeSegmentRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The segment that was removed.</param>
     protected virtual void OnLinetypeSegmentRemovedEvent(LinetypeSegment item)
     {
         LinetypeSegmentRemovedEventHandler ae = LinetypeSegmentRemoved;
         ae?.Invoke(this, new LinetypeSegmentChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle text segment style change notifications for a <see cref="Linetype"/>.
+    /// </summary>
+    /// <param name="sender">The linetype whose text segment style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void LinetypeTextSegmentStyleChangedEventHandler(Linetype sender,
         TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the style of a text segment changes.
+    /// </summary>
     public event LinetypeTextSegmentStyleChangedEventHandler LinetypeTextSegmentStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeTextSegmentStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style.</param>
+    /// <param name="newTextStyle">The new text style.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnLinetypeTextSegmentStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         LinetypeTextSegmentStyleChangedEventHandler ae = LinetypeTextSegmentStyleChanged;
@@ -80,11 +118,25 @@ public class Linetype :
         return newTextStyle;
     }
 
+    /// <summary>
+    /// Represents the method that will handle shape segment style change notifications for a <see cref="Linetype"/>.
+    /// </summary>
+    /// <param name="sender">The linetype whose shape segment style changed.</param>
+    /// <param name="e">The event data containing the old and new shape styles.</param>
     public delegate void LinetypeShapeSegmentStyleChangedEventHandler(Linetype sender,
         TableObjectChangedEventArgs<ShapeStyle> e);
 
+    /// <summary>
+    /// Occurs when the style of a shape segment changes.
+    /// </summary>
     public event LinetypeShapeSegmentStyleChangedEventHandler LinetypeShapeSegmentStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeShapeSegmentStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldShapeStyle">The previous shape style.</param>
+    /// <param name="newShapeStyle">The new shape style.</param>
+    /// <returns>The shape style to assign after the event has been handled.</returns>
     protected virtual ShapeStyle OnLinetypeShapeSegmentStyleChangedEvent(ShapeStyle oldShapeStyle,
         ShapeStyle newShapeStyle)
     {
@@ -204,7 +256,7 @@ public class Linetype :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Linetype</c> class.
+    /// Initializes a new instance of the <see cref="Linetype"/> class.
     /// </summary>
     /// <param name="name">Line type name.</param>
     public Linetype(string name)
@@ -213,7 +265,7 @@ public class Linetype :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Linetype</c> class.
+    /// Initializes a new instance of the <see cref="Linetype"/> class.
     /// </summary>
     /// <param name="name">Line type name.</param>
     /// <param name="description">Line type description.</param>
@@ -223,7 +275,7 @@ public class Linetype :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Linetype</c> class.
+    /// Initializes a new instance of the <see cref="Linetype"/> class.
     /// </summary>
     /// <param name="name">Line type name.</param>
     /// <param name="segments">List of linetype segments.</param>
@@ -233,7 +285,7 @@ public class Linetype :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Linetype</c> class.
+    /// Initializes a new instance of the <see cref="Linetype"/> class.
     /// </summary>
     /// <param name="name">Line type name.</param>
     /// <param name="segments">List of linetype segments.</param>
@@ -659,7 +711,7 @@ public class Linetype :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -674,7 +726,7 @@ public class Linetype :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -682,10 +734,10 @@ public class Linetype :
     }
 
     /// <summary>
-    /// Creates a new Linetype that is a copy of the current instance.
+    /// Creates a new <see cref="Linetype"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">Linetype name of the copy.</param>
-    /// <returns>A new Linetype that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Linetype"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         List<LinetypeSegment> items = new(Segments.Count);

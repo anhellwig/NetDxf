@@ -29,20 +29,23 @@ using System;
 
 namespace netDxf.Objects;
 
+/// <summary>
+/// Represents the event arguments for the <see cref="MLineStyle"/> element change events.
+/// </summary>
 public class MLineStyleElementChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>MLineStyleElementChangeEventArgs</c>.
+    /// Initializes a new instance of the <see cref="MLineStyleElementChangeEventArgs"/> class.
     /// </summary>
-    /// <param name="item">The item that is being added or removed from the MLineStyle elements list.</param>
+    /// <param name="item">The item that is being added or removed from the <see cref="MLineStyle"/> elements list.</param>
     public MLineStyleElementChangeEventArgs(MLineStyleElement item)
     {
         Item = item;
     }
 
     /// <summary>
-    /// Gets the item that is being added or removed from the MLineStyle elements list.
+    /// Gets the item that is being added or removed from the <see cref="MLineStyle"/> elements list.
     /// </summary>
     public MLineStyleElement Item { get; }
 }

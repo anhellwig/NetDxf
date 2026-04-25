@@ -39,18 +39,35 @@ using System.Diagnostics;
 
 namespace netDxf.GTE;
 
-// The input matrix M must be NxN.  The storage convention for element lookup
-// is determined by GTE_USE_ROW_MAJOR or GTE_USE_COL_MAJOR, whichever is
-// active.  If you want the inverse of M, pass a nonnull pointer inverseM;
-// this matrix must also be NxN and use the same storage convention as M.  If
-// you do not want the inverse of M, pass a nullptr for inverseM.  If you want
-// to solve M*X = B for X, where X and B are Nx1, pass nonnull pointers for B
-// and X.  If you want to solve M*Y = C for Y, where X and C are NxK, pass
-// nonnull pointers for C and Y and pass K to numCols.  In all cases, pass
-// N to numRows.
-
+/// <summary>
+/// Provides Gaussian elimination with full pivoting for matrix inversion, determinant computation, and linear-system solves.
+/// </summary>
 public static class GaussianElimination
 {
+    /// <summary>
+    /// Solves linear systems associated with a square matrix and optionally computes its inverse and determinant.
+    /// </summary>
+    /// <param name="numRows">The number of rows and columns in the square matrix.</param>
+    /// <param name="M">The input matrix entries.</param>
+    /// <param name="inverseM">When non-null, receives the inverse of <paramref name="M"/>.</param>
+    /// <param name="determinant">When this method returns, contains the determinant of <paramref name="M"/>.</param>
+    /// <param name="B">An optional right-hand-side vector for solving <c>M * X = B</c>.</param>
+    /// <param name="X">When <paramref name="B"/> is provided, receives the corresponding solution vector.</param>
+    /// <param name="C">An optional right-hand-side matrix for solving <c>M * Y = C</c>.</param>
+    /// <param name="numCols">The number of columns in <paramref name="C"/> and <paramref name="Y"/>.</param>
+    /// <param name="Y">When <paramref name="C"/> is provided, receives the corresponding solution matrix.</param>
+    /// <returns><c>true</c> if the matrix is nonsingular and the requested computations succeed; otherwise, <c>false</c>.</returns>
+    /// <remarks>
+    /// The input matrix <paramref name="M"/> must be NxN.
+    /// The storage convention for element lookup is determined by <see cref="GTE.UseRowMajor"/>.
+    /// If you want the inverse of M, pass a nonnull pointer inverseM;
+    /// this matrix must also be NxN and use the same storage convention as M. If
+    /// you do not want the inverse of M, pass <c>null</c> for <paramref name="inverseM"/>. If you want
+    /// to solve M*X = B for X, where <paramref name="X"/> and <paramref name="B"/> are Nx1, pass nonnull pointers for <paramref name="B"/>
+    /// and <paramref name="X"/>. If you want to solve M*Y = C for Y, where <paramref name="X"/> and <paramref name="C"/> are NxK, pass
+    /// non-null values for <paramref name="C"/> and <paramref name="Y"/> and pass K to <paramref name="numCols"/>. In all cases, pass
+    /// N to <paramref name="numRows"/>.
+    /// </remarks>
     public static bool Solve(int numRows, double[] M, double[] inverseM, out double determinant, double[] B, double[] X,
         double[] C, int numCols, double[] Y)
     {

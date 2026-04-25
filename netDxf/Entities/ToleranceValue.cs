@@ -38,7 +38,7 @@ public class ToleranceValue :
     private string tolerance;
 
     /// <summary>
-    /// Initializes a new instance of the <c>ToleranceValue</c> class.
+    /// Initializes a new instance of the <see cref="ToleranceValue"/> class.
     /// </summary>
     public ToleranceValue()
     {
@@ -48,7 +48,7 @@ public class ToleranceValue :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ToleranceValue</c> class.
+    /// Initializes a new instance of the <see cref="ToleranceValue"/> class.
     /// </summary>
     /// <param name="showDiameterSymbol">Show a diameter symbol before the tolerance value.</param>
     /// <param name="value">Tolerance value.</param>

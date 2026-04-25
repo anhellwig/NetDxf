@@ -31,11 +31,14 @@ using netDxf.Collections;
 
 namespace netDxf.Tables;
 
+/// <summary>
+/// Represents a view.
+/// </summary>
 public class View :
     TableObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>View</c> class.
+    /// Initializes a new instance of the <see cref="View"/> class.
     /// </summary>
     public View(string name)
         : this(name, true)
@@ -62,22 +65,49 @@ public class View :
         BackClippingPlane = 0.0;
     }
 
+    /// <summary>
+    /// The camera target (view center point).
+    /// </summary>
     public Vector3 Target { get; set; }
 
+    /// <summary>
+    /// The camera location.
+    /// </summary>
     public Vector3 Camera { get; set; }
 
+    /// <summary>
+    /// The view height.
+    /// </summary>
     public double Height { get; set; }
 
+    /// <summary>
+    /// The view width.
+    /// </summary>
     public double Width { get; set; }
 
+    /// <summary>
+    /// The camera rotation angle.
+    /// </summary>
     public double Rotation { get; set; }
 
+    /// <summary>
+    /// The view mode.
+    /// </summary>
     public ViewModeFlags Viewmode { get; set; }
 
+    /// <summary>
+    /// The field of view angle.
+    /// </summary>
     public double Fov { get; set; }
 
+    /// <summary>
+    /// The front clipping plane (offset from target point) .
+    /// </summary>
     public double FrontClippingPlane { get; set; }
 
+    /// <summary>
+    /// The back clipping plane (offset from target point).
+    /// </summary>
     public double BackClippingPlane { get; set; }
 
     /// <summary>
@@ -97,7 +127,7 @@ public class View :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -112,7 +142,7 @@ public class View :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -120,10 +150,10 @@ public class View :
     }
 
     /// <summary>
-    /// Creates a new View that is a copy of the current instance.
+    /// Creates a new <see cref="View"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">View name of the copy.</param>
-    /// <returns>A new View that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="View"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         View copy = new(newName)
@@ -148,9 +178,9 @@ public class View :
     }
 
     /// <summary>
-    /// Creates a new View that is a copy of the current instance.
+    /// Creates a new <see cref="View"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new View that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="View"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

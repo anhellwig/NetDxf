@@ -38,7 +38,7 @@ public class DxfVersionNotSupportedException :
     Exception
 {
     /// <summary>
-    /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
+    /// Initializes a new instance of <see cref="DxfVersionNotSupportedException"/>
     /// </summary>
     /// <param name="version">DXF file version.</param>
     public DxfVersionNotSupportedException(DxfVersion version)
@@ -47,7 +47,7 @@ public class DxfVersionNotSupportedException :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>DxfVersionNotSupportedException</c>
+    /// Initializes a new instance of <see cref="DxfVersionNotSupportedException"/>
     /// </summary>
     /// <param name="message">Exception message.</param>
     /// <param name="version">DXF file version.</param>

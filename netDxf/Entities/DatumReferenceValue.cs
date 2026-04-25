@@ -36,7 +36,7 @@ public class DatumReferenceValue :
     ICloneable
 {
     /// <summary>
-    /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
+    /// Initializes a new instance of the <see cref="DatumReferenceValue"/> class.
     /// </summary>
     public DatumReferenceValue()
     {
@@ -45,7 +45,7 @@ public class DatumReferenceValue :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>DatumReferenceValue</c> class.
+    /// Initializes a new instance of the <see cref="DatumReferenceValue"/> class.
     /// </summary>
     /// <param name="value">Datum reference value.</param>
     /// <param name="materialCondition">Datum material condition.</param>

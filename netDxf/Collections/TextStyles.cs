@@ -50,7 +50,7 @@ public sealed class TextStyles :
     /// <summary>
     /// Adds a text style to the list.
     /// </summary>
-    /// <param name="style"><see cref="TextStyle">TextStyle</see> to add to the list.</param>
+    /// <param name="style">The <see cref="TextStyle"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the text style parameter.</param>
     /// <returns>
     /// If a text style already exists with the same name as the instance that is being added the method returns the existing text style,
@@ -88,7 +88,7 @@ public sealed class TextStyles :
     /// <summary>
     /// Removes a text style.
     /// </summary>
-    /// <param name="name"><see cref="TextStyle">TextStyle</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="TextStyle"/> name to remove from the document.</param>
     /// <returns>True if the text style has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved text styles or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -99,7 +99,7 @@ public sealed class TextStyles :
     /// <summary>
     /// Removes a text style.
     /// </summary>
-    /// <param name="item"><see cref="TextStyle">TextStyle</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="TextStyle"/> to remove from the document.</param>
     /// <returns>True if the text style has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved text styles or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(TextStyle item)

@@ -31,7 +31,7 @@ using System.Threading;
 namespace netDxf;
 
 /// <summary>
-/// Represent a four component vector of double precision.
+/// Represent a four-component vector of double precision.
 /// </summary>
 public struct Vector4 :
     IEquatable<Vector4>
@@ -42,7 +42,7 @@ public struct Vector4 :
     private double w;
 
     /// <summary>
-    /// Initializes a new instance of Vector4.
+    /// Initializes a new instance of the <see cref="Vector4"/> struct.
     /// </summary>
     /// <param name="x">X component.</param>
     /// <param name="y">Y component.</param>
@@ -58,7 +58,7 @@ public struct Vector4 :
     }
 
     /// <summary>
-    /// Initializes a new instance of Vector4.
+    /// Initializes a new instance of the <see cref="Vector4"/> struct.
     /// </summary>
     /// <param name="array">Array of four elements that represents the vector.</param>
     public Vector4(double[] array)
@@ -212,7 +212,7 @@ public struct Vector4 :
     /// <summary>
     ///  Returns a value indicating if any component of the specified vector evaluates to a value that is not a number <see cref="System.Double.NaN"/>.
     /// </summary>
-    /// <param name="u">Vector4.</param>
+    /// <param name="u">The vector to check.</param>
     /// <returns>Returns true if any component of the specified vector evaluates to <see cref="System.Double.NaN"/>; otherwise, false.</returns>
     public static bool IsNaN(Vector4 u)
     {
@@ -222,7 +222,7 @@ public struct Vector4 :
     /// <summary>
     ///  Returns a value indicating if all components of the specified vector evaluates to zero.
     /// </summary>
-    /// <param name="u">Vector4.</param>
+    /// <param name="u">The vector to check.</param>
     /// <returns>Returns true if all components of the specified vector evaluates to zero; otherwise, false.</returns>
     public static bool IsZero(Vector4 u)
     {
@@ -232,8 +232,8 @@ public struct Vector4 :
     /// <summary>
     /// Obtains the dot product of two vectors.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The dot product.</returns>
     public static double DotProduct(Vector4 u, Vector4 v)
     {
@@ -243,8 +243,8 @@ public struct Vector4 :
     /// <summary>
     /// Obtains the distance between two points.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>Distance.</returns>
     public static double Distance(Vector4 u, Vector4 v)
     {
@@ -254,8 +254,8 @@ public struct Vector4 :
     /// <summary>
     /// Obtains the square distance between two points.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>Square distance.</returns>
     public static double SquareDistance(Vector4 u, Vector4 v)
     {
@@ -266,7 +266,7 @@ public struct Vector4 :
     /// <summary>
     /// Rounds the components of a vector.
     /// </summary>
-    /// <param name="u">Vector to round.</param>
+    /// <param name="u">The vector to round.</param>
     /// <param name="numDigits">Number of decimal places in the return value.</param>
     /// <returns>The rounded vector.</returns>
     public static Vector4 Round(Vector4 u, int numDigits)
@@ -278,7 +278,7 @@ public struct Vector4 :
     /// <summary>
     /// Normalizes the vector.
     /// </summary>
-    /// <param name="u">Vector to normalize</param>
+    /// <param name="u">The vector to normalize.</param>
     /// <returns>The normalized vector.</returns>
     public static Vector4 Normalize(Vector4 u)
     {
@@ -300,9 +300,9 @@ public struct Vector4 :
     /// <summary>
     /// Check if the components of two vectors are equal.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
-    /// <returns>True if the three components are equal or false in any other case.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>True if the four components are equal or false in any other case.</returns>
     public static bool operator ==(Vector4 u, Vector4 v)
     {
         return Equals(u, v);
@@ -311,9 +311,9 @@ public struct Vector4 :
     /// <summary>
     /// Check if the components of two vectors are different.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
-    /// <returns>True if the three components are different or false in any other case.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>True if the four components are different or false in any other case.</returns>
     public static bool operator !=(Vector4 u, Vector4 v)
     {
         return !Equals(u, v);
@@ -322,8 +322,8 @@ public struct Vector4 :
     /// <summary>
     /// Adds two vectors.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The addition of u plus v.</returns>
     public static Vector4 operator +(Vector4 u, Vector4 v)
     {
@@ -333,8 +333,8 @@ public struct Vector4 :
     /// <summary>
     /// Adds two vectors.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The addition of u plus v.</returns>
     public static Vector4 Add(Vector4 u, Vector4 v)
     {
@@ -344,8 +344,8 @@ public struct Vector4 :
     /// <summary>
     /// Subtracts two vectors.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The subtraction of u minus v.</returns>
     public static Vector4 operator -(Vector4 u, Vector4 v)
     {
@@ -355,8 +355,8 @@ public struct Vector4 :
     /// <summary>
     /// Subtracts two vectors.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The subtraction of u minus v.</returns>
     public static Vector4 Subtract(Vector4 u, Vector4 v)
     {
@@ -366,7 +366,7 @@ public struct Vector4 :
     /// <summary>
     /// Negates a vector.
     /// </summary>
-    /// <param name="u">Vector4.</param>
+    /// <param name="u">The vector to negate.</param>
     /// <returns>The negative vector of u.</returns>
     public static Vector4 operator -(Vector4 u)
     {
@@ -376,7 +376,7 @@ public struct Vector4 :
     /// <summary>
     /// Negates a vector.
     /// </summary>
-    /// <param name="u">Vector4.</param>
+    /// <param name="u">The vector to negate.</param>
     /// <returns>The negative vector of u.</returns>
     public static Vector4 Negate(Vector4 u)
     {
@@ -386,8 +386,8 @@ public struct Vector4 :
     /// <summary>
     /// Multiplies a vector with a scalar (same as a*u, commutative property).
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="a">Scalar.</param>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector4 operator *(Vector4 u, double a)
     {
@@ -397,8 +397,8 @@ public struct Vector4 :
     /// <summary>
     /// Multiplies a vector with a scalar (same as a*u, commutative property).
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="a">Scalar.</param>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector4 Multiply(Vector4 u, double a)
     {
@@ -408,8 +408,8 @@ public struct Vector4 :
     /// <summary>
     /// Multiplies a scalar with a vector (same as u*a, commutative property).
     /// </summary>
-    /// <param name="a">Scalar.</param>
-    /// <param name="u">Vector4.</param>
+    /// <param name="a">The scalar.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector4 operator *(double a, Vector4 u)
     {
@@ -419,8 +419,8 @@ public struct Vector4 :
     /// <summary>
     /// Multiplies a scalar with a vector (same as u*a, commutative property).
     /// </summary>
-    /// <param name="a">Scalar.</param>
-    /// <param name="u">Vector4.</param>
+    /// <param name="a">The scalar.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>The multiplication of u times a.</returns>
     public static Vector4 Multiply(double a, Vector4 u)
     {
@@ -430,8 +430,8 @@ public struct Vector4 :
     /// <summary>
     /// Multiplies two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The multiplication of u times v.</returns>
     public static Vector4 operator *(Vector4 u, Vector4 v)
     {
@@ -441,8 +441,8 @@ public struct Vector4 :
     /// <summary>
     /// Multiplies two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
     /// <returns>The multiplication of u times v.</returns>
     public static Vector4 Multiply(Vector4 u, Vector4 v)
     {
@@ -452,8 +452,8 @@ public struct Vector4 :
     /// <summary>
     /// Divides a scalar with a vector.
     /// </summary>
-    /// <param name="a">Scalar.</param>
-    /// <param name="u">Vector4.</param>
+    /// <param name="a">The scalar.</param>
+    /// <param name="u">The vector.</param>
     /// <returns>The division of u times a.</returns>
     public static Vector4 operator /(Vector4 u, double a)
     {
@@ -464,8 +464,8 @@ public struct Vector4 :
     /// <summary>
     /// Divides a vector with a scalar.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="a">Scalar.</param>
+    /// <param name="u">The vector.</param>
+    /// <param name="a">The scalar.</param>
     /// <returns>The division of u times a.</returns>
     public static Vector4 Divide(Vector4 u, double a)
     {
@@ -476,9 +476,9 @@ public struct Vector4 :
     /// <summary>
     /// Divides two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
-    /// <returns>The multiplication of u times v.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>The division of u by v component by component.</returns>
     public static Vector4 operator /(Vector4 u, Vector4 v)
     {
         return new Vector4(u.X / v.X, u.Y / v.Y, u.Z / v.Z, u.W / v.W);
@@ -487,9 +487,9 @@ public struct Vector4 :
     /// <summary>
     /// Divides two vectors component by component.
     /// </summary>
-    /// <param name="u">Vector4.</param>
-    /// <param name="v">Vector4.</param>
-    /// <returns>The multiplication of u times v.</returns>
+    /// <param name="u">The first vector.</param>
+    /// <param name="v">The second vector.</param>
+    /// <returns>The division of u by v component by component.</returns>
     public static Vector4 Divide(Vector4 u, Vector4 v)
     {
         return new Vector4(u.X / v.X, u.Y / v.Y, u.Z / v.Z, u.W / v.W);
@@ -533,7 +533,7 @@ public struct Vector4 :
     /// <summary>
     /// Returns an array that represents the vector.
     /// </summary>
-    /// <returns>Array.</returns>
+    /// <returns>An array.</returns>
     public double[] ToArray()
     {
         return [x, y, z];
@@ -542,8 +542,8 @@ public struct Vector4 :
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
     /// </summary>
-    /// <param name="a">Vector4.</param>
-    /// <param name="b">Vector4.</param>
+    /// <param name="a">The first vector.</param>
+    /// <param name="b">The second vector.</param>
     /// <returns>True if the four components are almost equal or false in any other case.</returns>
     public static bool Equals(Vector4 a, Vector4 b)
     {
@@ -553,8 +553,8 @@ public struct Vector4 :
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
     /// </summary>
-    /// <param name="a">Vector4.</param>
-    /// <param name="b">Vector4.</param>
+    /// <param name="a">The first vector.</param>
+    /// <param name="b">The second vector.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the four components are almost equal or false in any other case.</returns>
     public static bool Equals(Vector4 a, Vector4 b, double threshold)
@@ -565,7 +565,7 @@ public struct Vector4 :
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
     /// </summary>
-    /// <param name="other">Vector4.</param>
+    /// <param name="other">The vector to compare with.</param>
     /// <returns>True if the four components are almost equal or false in any other case.</returns>
     public bool Equals(Vector4 other)
     {
@@ -575,7 +575,7 @@ public struct Vector4 :
     /// <summary>
     /// Check if the components of two vectors are approximate equal.
     /// </summary>
-    /// <param name="other">Vector4.</param>
+    /// <param name="other">The vector to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the four components are almost equal or false in any other case.</returns>
     public bool Equals(Vector4 other, double threshold)
@@ -589,7 +589,7 @@ public struct Vector4 :
     /// <summary>
     /// Indicates whether this instance and a specified object are equal.
     /// </summary>
-    /// <param name="other">Another object to compare to.</param>
+    /// <param name="other">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
     public override bool Equals(object other)
     {
@@ -613,7 +613,7 @@ public struct Vector4 :
     /// <summary>
     /// Obtains a string that represents the vector.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         return string.Format("{0}{4} {1}{4} {2}{4} {3}", x, y, z, w,
@@ -623,8 +623,8 @@ public struct Vector4 :
     /// <summary>
     /// Obtains a string that represents the vector.
     /// </summary>
-    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information. </param>
-    /// <returns>A string text.</returns>
+    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information.</param>
+    /// <returns>A string representation.</returns>
     public string ToString(IFormatProvider provider)
     {
         return string.Format("{0}{4} {1}{4} {2}{4} {3}", x.ToString(provider), y.ToString(provider),

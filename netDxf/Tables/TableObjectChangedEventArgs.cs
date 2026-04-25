@@ -37,7 +37,7 @@ public class TableObjectChangedEventArgs<T> :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>TableObjectModifiedEventArgs</c>.
+    /// Initializes a new instance of the <see cref="TableObjectChangedEventArgs{T}"/> class.
     /// </summary>
     /// <param name="oldTable">The previous table object.</param>
     /// <param name="newTable">The new table object.</param>

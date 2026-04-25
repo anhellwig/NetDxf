@@ -34,7 +34,7 @@ namespace netDxf;
 /// Represents the transparency of a layer or an entity.
 /// </summary>
 /// <remarks>
-/// When the transparency of an entity is ByLayer the code 440 will not appear in the dxf,
+/// When the transparency of an entity is ByLayer, the code 440 will not appear in the dxf,
 /// but for comparison purposes the ByLayer transparency is assigned a value of -1.
 /// </remarks>
 public class Transparency :
@@ -54,7 +54,7 @@ public class Transparency :
     public static Transparency ByBlock => new() { transparency = 100 };
 
     /// <summary>
-    /// Initializes a new instance of the <c>Transparency</c> class.
+    /// Initializes a new instance of the <see cref="Transparency"/> class.
     /// </summary>
     public Transparency()
     {
@@ -62,7 +62,7 @@ public class Transparency :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Transparency</c> class.
+    /// Initializes a new instance of the <see cref="Transparency"/> class.
     /// </summary>
     /// <param name="value">Alpha value range from 0 to 90.</param>
     /// <remarks>
@@ -128,10 +128,10 @@ public class Transparency :
     }
 
     /// <summary>
-    /// Gets the <see cref="Transparency">transparency</see> object from a transparency value.
+    /// Gets a <see cref="Transparency">transparency</see> object from a transparency value.
     /// </summary>
     /// <param name="value">A transparency value.</param>
-    /// <returns>A <see cref="Transparency">transparency</see></returns>
+    /// <returns>A <see cref="Transparency">transparency</see>.</returns>
     public static Transparency FromAlphaValue(int value)
     {
         byte[] bytes = BitConverter.GetBytes(value);
@@ -139,6 +139,15 @@ public class Transparency :
         return FromCadIndex(alpha);
     }
 
+    /// <summary>
+    /// Gets a <see cref="Transparency">transparency</see> object from an alpha value.
+    /// </summary>
+    /// <param name="alpha">An alpha value.</param>
+    /// <returns>A <see cref="Transparency">transparency</see>.</returns>
+    /// <remarks>
+    /// Accepted transparency values range from 0 to 90, as well as the values -1 and 100 to represent ByLayer
+    /// and ByBlock, respectively. Other values are clamped to the range 0 to 90.
+    /// </remarks>
     public static Transparency FromCadIndex(short alpha)
     {
         if (alpha == -1)

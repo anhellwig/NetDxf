@@ -41,7 +41,7 @@ public class LayerStateProperties :
     //private string plotStyle;
 
     /// <summary>
-    /// Initializes a new instance of the <c>LayerStateProperties</c> class.
+    /// Initializes a new instance of the <see cref="LayerStateProperties"/> class.
     /// </summary>
     /// <param name="name">Name of the layer state properties.</param>
     public LayerStateProperties(string name)
@@ -61,7 +61,7 @@ public class LayerStateProperties :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LayerStateProperties</c> class.
+    /// Initializes a new instance of the <see cref="LayerStateProperties"/> class.
     /// </summary>
     /// <param name="layer">Layer from which copy the properties.</param>
     public LayerStateProperties(Layer layer)
@@ -299,6 +299,10 @@ public class LayerStateProperties :
         return true;
     }
 
+    /// <summary>
+    /// Creates a <see cref="LayerStateProperties"/> that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new <see cref="LayerStateProperties"/> is a copy of this instance.</returns>
     public object Clone()
     {
         return new LayerStateProperties(Name)

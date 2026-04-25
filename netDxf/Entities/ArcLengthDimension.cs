@@ -42,7 +42,7 @@ public class ArcLengthDimension :
     private double endAngle;
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     public ArcLengthDimension()
         : this(Vector2.Zero, 1, 0, 0, 0.1)
@@ -50,7 +50,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="arc"><see cref="Arc">Arc</see> to measure.</param>
     /// <param name="offset">Distance between the center of the measured arc and the dimension line.</param>
@@ -60,7 +60,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="arc">Angle <see cref="Arc">arc</see> to measure.</param>
     /// <param name="offset">Distance between the center of the measured arc and the dimension line.</param>
@@ -91,7 +91,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="startPoint">Arc start point, the start point bulge must be different than zero.</param>
     /// <param name="endPoint">Arc end point.</param>
@@ -102,7 +102,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="startPoint">Arc start point.</param>
     /// <param name="endPoint">Arc end point.</param>
@@ -114,7 +114,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="startPoint">Arc start point.</param>
     /// <param name="endPoint">Arc end point.</param>
@@ -139,7 +139,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="center">Center of the angle arc to measure.</param>
     /// <param name="radius">Arc radius.</param>
@@ -152,7 +152,7 @@ public class ArcLengthDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ArcLengthDimension</c> class.
+    /// Initializes a new instance of the <see cref="ArcLengthDimension"/> class.
     /// </summary>
     /// <param name="center">Center of the angle arc to measure.</param>
     /// <param name="radius">Arc radius.</param>

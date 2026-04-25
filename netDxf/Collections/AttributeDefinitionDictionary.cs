@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -38,9 +38,17 @@ namespace netDxf.Collections;
 public sealed class AttributeDefinitionDictionary :
     IDictionary<string, AttributeDefinition>
 {
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be added to the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void BeforeAddItemEventHandler(AttributeDefinitionDictionary sender,
         AttributeDefinitionDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs before an item is added, allowing handlers to inspect or cancel the operation.
+    /// </summary>
     public event BeforeAddItemEventHandler BeforeAddItem;
 
     private bool OnBeforeAddItemEvent(AttributeDefinition item)
@@ -56,9 +64,17 @@ public sealed class AttributeDefinitionDictionary :
         return false;
     }
 
+    /// <summary>
+    /// Represents the method that handles the addition of an item to the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void AddItemEventHandler(AttributeDefinitionDictionary sender,
         AttributeDefinitionDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs when a new item is added.
+    /// </summary>
     public event AddItemEventHandler AddItem;
 
     private void OnAddItemEvent(AttributeDefinition item)
@@ -67,9 +83,17 @@ public sealed class AttributeDefinitionDictionary :
         ae?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be removed from the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void BeforeRemoveItemEventHandler(AttributeDefinitionDictionary sender,
         AttributeDefinitionDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
+    /// </summary>
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
 
     private bool OnBeforeRemoveItemEvent(AttributeDefinition item)
@@ -85,9 +109,17 @@ public sealed class AttributeDefinitionDictionary :
         return false;
     }
 
+    /// <summary>
+    /// Represents the method that handles the removal of an item from the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void RemoveItemEventHandler(AttributeDefinitionDictionary sender,
         AttributeDefinitionDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs when an item is removed from the dictionary.
+    /// </summary>
     public event RemoveItemEventHandler RemoveItem;
 
     private void OnRemoveItemEvent(AttributeDefinition item)
@@ -99,7 +131,7 @@ public sealed class AttributeDefinitionDictionary :
     private readonly Dictionary<string, AttributeDefinition> innerDictionary;
 
     /// <summary>
-    /// Initializes a new instance of <c>AttributeDefinitionDictionary</c>.
+    /// Initializes a new instance of the <see cref="AttributeDefinitionDictionary"/> class.
     /// </summary>
     public AttributeDefinitionDictionary()
     {
@@ -107,7 +139,7 @@ public sealed class AttributeDefinitionDictionary :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>AttributeDefinitionDictionary</c> and has the specified initial capacity.
+    /// Initializes a new instance of the <see cref="AttributeDefinitionDictionary"/> class that has the specified initial capacity.
     /// </summary>
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public AttributeDefinitionDictionary(int capacity)

@@ -104,7 +104,7 @@ public class AciColor :
     /// This is the AutoCad default ACI color index to RGB values table.
     /// Changes in the actual view background color in AutoCad might produce changes in the RGB equivalents in some ACI color indexes,
     /// specially the darkest ones.<br />
-    /// The color at index zero is not used, represents the RGB values for abstract colors such as ByLayer or ByBlock
+    /// The color at index zero is not used, it represents the RGB values for abstract colors such as ByLayer or ByBlock.
     /// </remarks>
     public static IReadOnlyList<byte[]> IndexRgb { get; } = new List<byte[]>
     {
@@ -367,7 +367,7 @@ public class AciColor :
     };
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class with black/white color index 7.
+    /// Initializes a new instance of the <see cref="AciColor"/> class with black/white color index 7.
     /// </summary>
     public AciColor()
         : this(7)
@@ -375,22 +375,22 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class from an array of three values.
+    /// Initializes a new instance of the <see cref="AciColor"/> class from an array of three values.
     /// </summary>
     /// <param name="rgb">RGB components (input values range from 0 to 255). The array must contain three values.</param>
-    /// <remarks>By default the UseTrueColor will be set to true.</remarks>
+    /// <remarks>By default, the UseTrueColor will be set to true.</remarks>
     public AciColor(byte[] rgb)
         : this(rgb[0], rgb[1], rgb[2])
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class.
+    /// Initializes a new instance of the <see cref="AciColor"/> class.
     /// </summary>
     ///<param name="r">Red component (input values range from 0 to 255).</param>
     ///<param name="g">Green component (input values range from 0 to 255).</param>
     ///<param name="b">Blue component (input values range from 0 to 255).</param>
-    /// <remarks>By default the UseTrueColor will be set to true.</remarks>
+    /// <remarks>By default, <see cref="UseTrueColor"/> will be set to true.</remarks>
     public AciColor(byte r, byte g, byte b)
     {
         R = r;
@@ -401,22 +401,22 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class from an array of three values.
+    /// Initializes a new instance of the <see cref="AciColor"/> class from an array of three values.
     /// </summary>
     /// <param name="rgb">RGB components (input values range from 0 to 1). The array must contain three values.</param>
-    /// <remarks>By default the UseTrueColor will be set to true.</remarks>
+    /// <remarks>By default, <see cref="UseTrueColor"/> will be set to true.</remarks>
     public AciColor(double[] rgb)
         : this(rgb[0], rgb[1], rgb[2])
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class.
+    /// Initializes a new instance of the <see cref="AciColor"/> class.
     /// </summary>
     /// <param name="r">Red component (input values range from 0 to 1).</param>
     /// <param name="g">Green component (input values range from 0 to 1).</param>
     /// <param name="b">Blue component (input values range from 0 to 1).</param>
-    /// <remarks>By default the UseTrueColor will be set to true.</remarks>
+    /// <remarks>By default, <see cref="UseTrueColor"/> will be set to true.</remarks>
     public AciColor(double r, double g, double b)
     {
         if (r is < 0 or > 1)
@@ -442,21 +442,21 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class.
+    /// Initializes a new instance of the <see cref="AciColor"/> class.
     /// </summary>
     /// <param name="color">A <see cref="Color">color</see>.</param>
-    /// <remarks>By default the UseTrueColor will be set to true.</remarks>
+    /// <remarks>By default, <see cref="UseTrueColor"/> will be set to true.</remarks>
     public AciColor(Color color)
         : this(color.R, color.G, color.B)
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AciColor</c> class.
+    /// Initializes a new instance of the <see cref="AciColor"/> class.
     /// </summary>
     /// <param name="index">Color index.</param>
     /// <remarks>
-    /// By default the UseTrueColor will be set to false.<br />
+    /// By default, <see cref="UseTrueColor"/> will be set to false.<br />
     /// Accepted color index values range from 1 to 255.<br />
     /// Indexes from 1 to 255 represents a color, the index 0 and 256 are reserved for ByLayer and ByBlock colors.
     /// </remarks>
@@ -487,25 +487,25 @@ public class AciColor :
     public bool IsByBlock => index == 0;
 
     /// <summary>
-    /// Gets the red component of the AciColor.
+    /// Gets the red component of the <see cref="AciColor"/>.
     /// </summary>
     public byte R { get; private set; }
 
     /// <summary>
-    /// Gets the green component of the AciColor.
+    /// Gets the green component of the <see cref="AciColor"/>.
     /// </summary>
     public byte G { get; private set; }
 
     /// <summary>
-    /// Gets the blue component of the AciColor.
+    /// Gets the blue component of the <see cref="AciColor"/>.
     /// </summary>
     public byte B { get; private set; }
 
     /// <summary>
-    /// Get or set if the AciColor should use true color values.
+    /// Get or set if the <see cref="AciColor"/> should use true color values.
     /// </summary>
     /// <remarks>
-    /// By default, the constructors that use RGB values will set this boolean to true
+    /// By default, the constructors that use RGB values will set this to true
     /// while the constants and the constructor that use a color index will set it to false.
     /// </remarks>
     public bool UseTrueColor { get; set; }
@@ -571,22 +571,22 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Converts HSL (hue, saturation, lightness) value to an <see cref="AciColor">AciColor</see>.
+    /// Converts HSL (hue, saturation, lightness) value to an <see cref="AciColor"/>.
     /// </summary>
-    /// <param name="hsl">A Vector3 containing the hue, saturation, and lightness components.</param>
-    /// <returns>An <see cref="Color">AciColor</see> that represents the actual HSL value.</returns>
+    /// <param name="hsl">A <see cref="Vector3"/> containing the hue, saturation, and lightness components.</param>
+    /// <returns>An <see cref="AciColor"/> that represents the actual HSL value.</returns>
     public static AciColor FromHsl(Vector3 hsl)
     {
         return FromHsl(hsl.X, hsl.Y, hsl.Z);
     }
 
     /// <summary>
-    /// Converts HSL (hue, saturation, lightness) value to an <see cref="AciColor">AciColor</see>.
+    /// Converts HSL (hue, saturation, lightness) value to an <see cref="AciColor"/>.
     /// </summary>
     /// <param name="hue">Hue (input values range from 0 to 1).</param>
     /// <param name="saturation">Saturation (input values range from 0 to 1).</param>
     /// <param name="lightness">Lightness (input values range from 0 to 1).</param>
-    /// <returns>An <see cref="Color">AciColor</see> that represents the actual HSL value.</returns>
+    /// <returns>An <see cref="AciColor"/> that represents the actual HSL value.</returns>
     public static AciColor FromHsl(double hue, double saturation, double lightness)
     {
         if (hue is < 0 or > 1)
@@ -664,10 +664,10 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Converts the RGB (red, green, blue) components of an <see cref="AciColor">AciColor</see> to HSL (hue, saturation, lightness) values.
+    /// Converts the RGB (red, green, blue) components of an <see cref="AciColor"/> to HSL (hue, saturation, lightness) values.
     /// </summary>
-    /// <param name="color">A <see cref="AciColor">color</see>.</param>
-    /// <param name="hsl">A Vector3 containing the hue, saturation, and lightness components (output values range from 0 to 1).</param>
+    /// <param name="color">An <see cref="AciColor"/>.</param>
+    /// <param name="hsl">A <see cref="Vector3"/> containing the hue, saturation, and lightness components (output values range from 0 to 1).</param>
     public static void ToHsl(AciColor color, out Vector3 hsl)
     {
         ToHsl(color, out double h, out double s, out double l);
@@ -675,9 +675,9 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Converts the RGB (red, green, blue) components of an <see cref="AciColor">AciColor</see> to HSL (hue, saturation, lightness) values.
+    /// Converts the RGB (red, green, blue) components of an <see cref="AciColor"/> to HSL (hue, saturation, lightness) values.
     /// </summary>
-    /// <param name="color">A <see cref="AciColor">color</see>.</param>
+    /// <param name="color">An <see cref="AciColor"/>.</param>
     /// <param name="hue">Hue (output values range from 0 to 1).</param>
     /// <param name="saturation">Saturation (output values range from 0 to 1).</param>
     /// <param name="lightness">Lightness (output values range from 0 to 1).</param>
@@ -737,11 +737,11 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Converts the RGB (red, green, blue) components of an <see cref="AciColor">AciColor</see> to HSL (hue, saturation, lightness) values.
+    /// Converts the RGB (red, green, blue) components of an <see cref="AciColor"/> to HSL (hue, saturation, lightness) values.
     /// </summary>
-    /// <param name="color">A <see cref="AciColor">color</see>.</param>
+    /// <param name="color">An <see cref="AciColor"/>.</param>
     /// <returns>
-    /// A Vector3 where the three coordinates x, y, z represents the hue, saturation, and lightness components (output values range from 0 to 1).
+    /// A <see cref="Vector3"/> where the three coordinates x, y, z represents the hue, saturation, and lightness components (output values range from 0 to 1).
     /// </returns>
     public static Vector3 ToHsl(AciColor color)
     {
@@ -750,9 +750,9 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Converts the AciColor to a <see cref="Color">color</see>.
+    /// Converts the AciColor to a <see cref="Color"/>.
     /// </summary>
-    /// <returns>A <see cref="Color">System.Drawing.Color</see> that represents the actual AciColor.</returns>
+    /// <returns>A <see cref="Color"></see> that represents the actual AciColor.</returns>
     /// <remarks>
     /// A default color white will be used for ByLayer and ByBlock colors.
     /// </remarks>
@@ -767,9 +767,9 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Converts a <see cref="Color">color</see> to an <see cref="Color">AciColor</see>.
+    /// Converts a <see cref="Color">color</see> to an <see cref="AciColor"/>.
     /// </summary>
-    /// <param name="color">A <see cref="Color">color</see>.</param>
+    /// <param name="color">A <see cref="Color"/>.</param>
     public void FromColor(Color color)
     {
         R = color.R;
@@ -780,10 +780,10 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Gets the <see cref="AciColor">color</see> from an index.
+    /// Gets the <see cref="AciColor"/> from an index.
     /// </summary>
     /// <param name="index">A CAD indexed AciColor index.</param>
-    /// <returns>A <see cref="AciColor">color</see>.</returns>
+    /// <returns>An <see cref="AciColor"/>.</returns>
     /// <remarks>
     /// Accepted index values range from 0 to 256. An index 0 represents a ByBlock color and an index 256 is a ByLayer color;
     /// any other value will return one of the 255 indexed AciColors.
@@ -810,10 +810,10 @@ public class AciColor :
     }
 
     /// <summary>
-    /// Gets the <see cref="AciColor">color</see> from a 24-bit color value.
+    /// Gets the <see cref="AciColor"/> from a 24-bit color value.
     /// </summary>
     /// <param name="value">A 32-bit color value.</param>
-    /// <returns>A <see cref="AciColor">color</see>.</returns>
+    /// <returns>An <see cref="AciColor"/>.</returns>
     public static AciColor FromTrueColor(int value)
     {
         byte[] bytes = BitConverter.GetBytes(value);
@@ -823,7 +823,7 @@ public class AciColor :
     /// <summary>
     /// Gets the 32-bit color value from an AciColor.
     /// </summary>
-    /// <param name="color">A <see cref="AciColor">color</see>.</param>
+    /// <param name="color">An <see cref="AciColor"/>.</param>
     /// <returns>A 32-bit color value.</returns>
     public static int ToTrueColor(AciColor color)
     {

@@ -35,8 +35,8 @@ namespace netDxf;
 /// Represents the extended data information.
 /// </summary>
 /// <remarks>
-/// Do not store your own data under the ACAD application registry it is used by some entities to store special data,
-/// it might be overwritten when the file is saved. Instead, create a new application registry and store your data there.
+/// Do not store your own data under the ACAD application registry. It is used by some entities to store special data.
+/// It might be overwritten when the file is saved. Instead, create a new application registry and store your data there.
 /// </remarks>
 public class XData :
     ICloneable
@@ -60,7 +60,7 @@ public class XData :
     /// Gets or sets the list of extended data records.
     /// </summary>
     /// <remarks>
-    /// This list cannot contain a XDataRecord with a XDataCode of AppReg, this code is reserved to register the name of the application.
+    /// This list cannot contain a <see cref="XDataRecord"/> with a <see cref="XDataCode"/> of AppReg, this code is reserved to register the name of the application.
     /// Any record with this code will be omitted.
     /// </remarks>
     public List<XDataRecord> XDataRecord { get; }
@@ -75,9 +75,9 @@ public class XData :
     }
 
     /// <summary>
-    /// Creates a new XData that is a copy of the current instance.
+    /// Creates a new <see cref="XData"/> object that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new XData that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="XData"/> object that is a copy of this instance.</returns>
     public object Clone()
     {
         XData xdata = new((ApplicationRegistry)ApplicationRegistry.Clone());

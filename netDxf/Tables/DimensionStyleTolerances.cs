@@ -39,7 +39,7 @@ public class DimensionStyleTolerances :
     private short dimalttd;
 
     /// <summary>
-    /// Initializes a new instance of the <c>TolerancesFormat</c> class.
+    /// Initializes a new instance of the <see cref="DimensionStyleTolerances"/> class.
     /// </summary>
     public DimensionStyleTolerances()
     {
@@ -192,9 +192,9 @@ public class DimensionStyleTolerances :
     public bool AlternateSuppressZeroInches { get; set; }
 
     /// <summary>
-    /// Creates a new <c>DimensionStyle.TolerancesFormat</c> that is a copy of the current instance.
+    /// Creates a new <see cref="DimensionStyleTolerances"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new <c>DimensionStyle.TolerancesFormat</c> that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="DimensionStyleTolerances"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         return new DimensionStyleTolerances

@@ -39,10 +39,24 @@ public abstract class EntityObject :
     DxfObject,
     ICloneable
 {
+    /// <summary>
+    /// Represents the method that will handle layer change notifications for an <see cref="EntityObject"/>.
+    /// </summary>
+    /// <param name="sender">The entity whose layer changed.</param>
+    /// <param name="e">The event data containing the old and new layers.</param>
     public delegate void LayerChangedEventHandler(EntityObject sender, TableObjectChangedEventArgs<Layer> e);
 
+    /// <summary>
+    /// Occurs when the entity layer changes.
+    /// </summary>
     public event LayerChangedEventHandler LayerChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LayerChanged"/> event.
+    /// </summary>
+    /// <param name="oldLayer">The previous layer assigned to the entity.</param>
+    /// <param name="newLayer">The new layer assigned to the entity.</param>
+    /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = LayerChanged;
@@ -56,10 +70,24 @@ public abstract class EntityObject :
         return newLayer;
     }
 
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for an <see cref="EntityObject"/>.
+    /// </summary>
+    /// <param name="sender">The entity whose linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void LinetypeChangedEventHandler(EntityObject sender, TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when the entity linetype changes.
+    /// </summary>
     public event LinetypeChangedEventHandler LinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype assigned to the entity.</param>
+    /// <param name="newLinetype">The new linetype assigned to the entity.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = LinetypeChanged;
@@ -81,6 +109,11 @@ public abstract class EntityObject :
     private Vector3 normal;
     private readonly List<DxfObject> reactors;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="EntityObject"/> class.
+    /// </summary>
+    /// <param name="type">The entity type.</param>
+    /// <param name="dxfCode">The DXF code.</param>
     protected EntityObject(EntityType type, string dxfCode)
         : base(dxfCode)
     {

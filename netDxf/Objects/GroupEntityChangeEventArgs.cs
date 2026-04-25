@@ -30,11 +30,14 @@ using netDxf.Entities;
 
 namespace netDxf.Objects;
 
+/// <summary>
+/// Represents the arguments of the events related to the addition or removal of entities in a <see cref="Group"/>.
+/// </summary>
 public class GroupEntityChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>BlockEntityChangeEventArgs</c>.
+    /// Initializes a new instance of the <see cref="GroupEntityChangeEventArgs"/> class.
     /// </summary>
     /// <param name="item">The entity that is being added or removed from the block.</param>
     public GroupEntityChangeEventArgs(EntityObject item)

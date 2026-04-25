@@ -43,10 +43,24 @@ public class AttributeDefinition :
     DxfObject,
     ICloneable
 {
+    /// <summary>
+    /// Represents the method that will handle layer change notifications for an <see cref="AttributeDefinition"/>.
+    /// </summary>
+    /// <param name="sender">The attribute definition whose layer changed.</param>
+    /// <param name="e">The event data containing the old and new layers.</param>
     public delegate void LayerChangedEventHandler(AttributeDefinition sender, TableObjectChangedEventArgs<Layer> e);
 
+    /// <summary>
+    /// Occurs when the attribute definition layer changes.
+    /// </summary>
     public event LayerChangedEventHandler LayerChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LayerChanged"/> event.
+    /// </summary>
+    /// <param name="oldLayer">The previous layer assigned to the attribute definition.</param>
+    /// <param name="newLayer">The new layer assigned to the attribute definition.</param>
+    /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         LayerChangedEventHandler ae = LayerChanged;
@@ -60,11 +74,25 @@ public class AttributeDefinition :
         return newLayer;
     }
 
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for an <see cref="AttributeDefinition"/>.
+    /// </summary>
+    /// <param name="sender">The attribute definition whose linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void LinetypeChangedEventHandler(AttributeDefinition sender,
         TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when the attribute definition linetype changes.
+    /// </summary>
     public event LinetypeChangedEventHandler LinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype assigned to the attribute definition.</param>
+    /// <param name="newLinetype">The new linetype assigned to the attribute definition.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = LinetypeChanged;
@@ -78,11 +106,25 @@ public class AttributeDefinition :
         return newLinetype;
     }
 
+    /// <summary>
+    /// Represents the method that will handle text style change notifications for an <see cref="AttributeDefinition"/>.
+    /// </summary>
+    /// <param name="sender">The attribute definition whose text style changed.</param>
+    /// <param name="e">The event data containing the old and new text styles.</param>
     public delegate void TextStyleChangedEventHandler(AttributeDefinition sender,
         TableObjectChangedEventArgs<TextStyle> e);
 
+    /// <summary>
+    /// Occurs when the attribute definition text style changes.
+    /// </summary>
     public event TextStyleChangedEventHandler TextStyleChange;
 
+    /// <summary>
+    /// Raises the <see cref="TextStyleChange"/> event.
+    /// </summary>
+    /// <param name="oldTextStyle">The previous text style assigned to the attribute definition.</param>
+    /// <param name="newTextStyle">The new text style assigned to the attribute definition.</param>
+    /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
         TextStyleChangedEventHandler ae = TextStyleChange;
@@ -112,7 +154,7 @@ public class AttributeDefinition :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>AttributeDefinition</c> class.
+    /// Initializes a new instance of the <see cref="AttributeDefinition"/> class.
     /// </summary>
     /// <param name="tag">Attribute identifier.</param>
     public AttributeDefinition(string tag)
@@ -121,7 +163,7 @@ public class AttributeDefinition :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AttributeDefinition</c> class.
+    /// Initializes a new instance of the <see cref="AttributeDefinition"/> class.
     /// </summary>
     /// <param name="tag">Attribute identifier.</param>
     /// <param name="style">Attribute <see cref="TextStyle">text style</see>.</param>
@@ -131,7 +173,7 @@ public class AttributeDefinition :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AttributeDefinition</c> class.
+    /// Initializes a new instance of the <see cref="AttributeDefinition"/> class.
     /// </summary>
     /// <param name="tag">Attribute identifier.</param>
     /// <param name="textHeight">Height of the attribute definition text.</param>
@@ -307,7 +349,7 @@ public class AttributeDefinition :
     }
 
     /// <summary>
-    /// Gets or sets the text width, only applicable for text Alignment.Fit and Alignment.Align.
+    /// Gets or sets the text width, only applicable for text alignments <see cref="TextAlignment.Fit">fit</see> and <see cref="TextAlignment.Aligned">aligned</see>.
     /// </summary>
     /// <remarks>Valid values must be greater than zero. Default: 1.0.</remarks>
     public double Width

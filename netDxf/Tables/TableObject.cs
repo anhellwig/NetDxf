@@ -41,10 +41,23 @@ public abstract class TableObject :
     IComparable<TableObject>,
     IEquatable<TableObject>
 {
+    /// <summary>
+    /// Represents the method that will handle name change notifications for a <see cref="TableObject"/>.
+    /// </summary>
+    /// <param name="sender">The table object whose name changed.</param>
+    /// <param name="e">The event data containing the old and new names.</param>
     public delegate void NameChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<string> e);
 
+    /// <summary>
+    /// Occurs when the name of the table object changes.
+    /// </summary>
     public event NameChangedEventHandler NameChanged;
 
+    /// <summary>
+    /// Raises the <see cref="NameChanged"/> event.
+    /// </summary>
+    /// <param name="oldName">The previous name of the table object.</param>
+    /// <param name="newName">The new name of the table object.</param>
     protected virtual void OnNameChangedEvent(string oldName, string newName)
     {
         NameChangedEventHandler ae = NameChanged;
@@ -63,7 +76,7 @@ public abstract class TableObject :
     private string name;
 
     /// <summary>
-    /// Initializes a new instance of the <c>TableObject</c> class.
+    /// Initializes a new instance of the <see cref="TableObject"/> class.
     /// </summary>
     /// <param name="name">Table name. The following characters \&lt;&gt;/?":;*|,=` are not supported for table object names.</param>
     /// <param name="codeName">Table <see cref="DxfObjectCode">code name</see>.</param>
@@ -129,7 +142,7 @@ public abstract class TableObject :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="netDxf.Collections.TableObjects{T}"/> class.
     /// </remarks>
     public abstract bool HasReferences();
 
@@ -141,7 +154,7 @@ public abstract class TableObject :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="netDxf.Collections.TableObjects{T}"/> class.
     /// </remarks>
     public abstract List<DxfObjectReference> GetReferences();
 
@@ -193,8 +206,8 @@ public abstract class TableObject :
     /// <param name="other">A TableObject to compare with this TableObject.</param>
     /// <returns>
     /// An integer that indicates the relative order of the table objects being compared.
-    /// The return value has the following meanings: Value Meaning Less than zero This object is less than the other parameter.
-    /// Zero This object is equal to other. Greater than zero This object is greater than other.
+    /// The return value has the following meanings: Less than zero: This object is less than the other parameter.
+    /// Zero: This object is equal to other. Greater than zero: This object is greater than other.
     /// </returns>
     /// <remarks>If both table objects are no of the same type it will return zero. The comparison is made by their names.</remarks>
     public int CompareTo(object other)
@@ -203,13 +216,13 @@ public abstract class TableObject :
     }
 
     /// <summary>
-    /// Compares the current TableObject with another TableObject of the same type.
+    /// Compares the current <see cref="TableObject"/> with another <see cref="TableObject"/> of the same type.
     /// </summary>
-    /// <param name="other">A TableObject to compare with this TableObject.</param>
+    /// <param name="other">A <see cref="TableObject"/> to compare with this instance.</param>
     /// <returns>
     /// An integer that indicates the relative order of the table objects being compared.
-    /// The return value has the following meanings: Value Meaning Less than zero This object is less than the other parameter.
-    /// Zero This object is equal to other. Greater than zero This object is greater than other.
+    /// The return value has the following meanings: Less than zero: This object is less than the other parameter.
+    /// Zero: This object is equal to other. Greater than zero: This object is greater than other.
     /// </returns>
     /// <remarks>If both table objects are not of the same type it will return zero. The comparison is made by their names.</remarks>
     public int CompareTo(TableObject other)
@@ -294,10 +307,10 @@ public abstract class TableObject :
     //}
 
     /// <summary>
-    /// Check if two TableObject are equal.
+    /// Check if two <see cref="TableObject"/> are equal.
     /// </summary>
-    /// <param name="other">Another TableObject to compare to.</param>
-    /// <returns>True if two TableObject are equal or false in any other case.</returns>
+    /// <param name="other">Another <see cref="TableObject"/> to compare to.</param>
+    /// <returns>True if two <see cref="TableObject"/> are equal or false in any other case.</returns>
     /// <remarks>
     /// Two TableObjects are considered equals if their names are the same, regardless of their internal values.
     /// This is done this way because in a DXF two TableObjects cannot have the same name.
@@ -318,10 +331,10 @@ public abstract class TableObject :
     }
 
     /// <summary>
-    /// Check if two TableObject are equal.
+    /// Check if two <see cref="TableObject"/> are equal.
     /// </summary>
-    /// <param name="other">Another TableObject to compare to.</param>
-    /// <returns>True if two TableObject are equal or false in any other case.</returns>
+    /// <param name="other">Another <see cref="TableObject"/> to compare to.</param>
+    /// <returns>True if two <see cref="TableObject"/> are equal or false in any other case.</returns>
     /// <remarks>
     /// Two TableObjects are considered equals if their names are the same, regardless of their internal values.
     /// This is done this way because in a DXF two TableObjects cannot have the same name.
@@ -337,15 +350,15 @@ public abstract class TableObject :
     }
 
     /// <summary>
-    /// Creates a new table object that is a copy of the current instance.
+    /// Creates a new <see cref="TableObject"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">TableObject name of the copy.</param>
-    /// <returns>A new table object that is a copy of this instance.</returns>
+    /// <param name="newName"><see cref="TableObject"/> name of the copy.</param>
+    /// <returns>A new <see cref="TableObject"/> that is a copy of this instance.</returns>
     public abstract TableObject Clone(string newName);
 
     /// <summary>
-    /// Creates a new table object that is a copy of the current instance.
+    /// Creates a new <see cref="TableObject"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new table object that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="TableObject"/> that is a copy of this instance.</returns>
     public abstract object Clone();
 }

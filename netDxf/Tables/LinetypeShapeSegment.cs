@@ -35,11 +35,25 @@ namespace netDxf.Tables;
 public class LinetypeShapeSegment :
     LinetypeSegment
 {
+    /// <summary>
+    /// Represents the method that will handle shape style change notifications for a <see cref="LinetypeShapeSegment"/>.
+    /// </summary>
+    /// <param name="sender">The linetype shape segment whose style changed.</param>
+    /// <param name="e">The event data containing the old and new shape styles.</param>
     public delegate void ShapeStyleChangedEventHandler(LinetypeShapeSegment sender,
         TableObjectChangedEventArgs<ShapeStyle> e);
 
+    /// <summary>
+    /// Occurs when the shape style of the linetype segment changes.
+    /// </summary>
     public event ShapeStyleChangedEventHandler ShapeStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="ShapeStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldShapeStyle">The previous shape style.</param>
+    /// <param name="newShapeStyle">The new shape style.</param>
+    /// <returns>The shape style to assign after the event has been handled.</returns>
     protected virtual ShapeStyle OnShapeStyleChangedEvent(ShapeStyle oldShapeStyle, ShapeStyle newShapeStyle)
     {
         ShapeStyleChangedEventHandler ae = ShapeStyleChanged;
@@ -58,7 +72,7 @@ public class LinetypeShapeSegment :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeShapeSegment"/> class.
     /// </summary>
     /// <param name="name">Shape name of the linetype segment.</param>
     /// <param name="style">File where the shape of the linetype segment is defined.</param>
@@ -66,7 +80,7 @@ public class LinetypeShapeSegment :
     /// The shape must be defined in the .shx shape definitions file.<br />
     /// The DXF instead of saving the shape name, as the Shape entity or the shape linetype segments definition in a .lin file,
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
-    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
+    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the <see cref="DxfDocument"/>.<br />
     /// </remarks>
     public LinetypeShapeSegment(string name, ShapeStyle style) : this(name, style, 1.0, Vector2.Zero,
         LinetypeSegmentRotationType.Relative, 0.0, 1.0)
@@ -74,7 +88,7 @@ public class LinetypeShapeSegment :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeShapeSegment"/> class.
     /// </summary>
     /// <param name="name">Shape name of the linetype segment.</param>
     /// <param name="style">File where the shape of the linetype segment is defined.</param>
@@ -83,7 +97,7 @@ public class LinetypeShapeSegment :
     /// The shape must be defined in the .shx shape definitions file.<br />
     /// The DXF instead of saving the shape name, as the Shape entity or the shape linetype segments definition in a .lin file,
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
-    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
+    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the <see cref="DxfDocument"/>.<br />
     /// </remarks>
     public LinetypeShapeSegment(string name, ShapeStyle style, double length) : this(name, style, length, Vector2.Zero,
         LinetypeSegmentRotationType.Relative, 0.0, 1.0)
@@ -91,7 +105,7 @@ public class LinetypeShapeSegment :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeShapeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeShapeSegment"/> class.
     /// </summary>
     /// <param name="name">Shape name of the linetype segment.</param>
     /// <param name="style">File where the shape of the linetype segment is defined.</param>
@@ -104,7 +118,7 @@ public class LinetypeShapeSegment :
     /// The shape must be defined in the .shx shape definitions file.<br />
     /// The DXF instead of saving the shape name, as the Shape entity or the shape linetype segments definition in a .lin file,
     /// it stores the shape number. Therefore when saving a DXF file the shape number will be obtained reading the .shp file.<br />
-    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
+    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the <see cref="DxfDocument"/>.<br />
     /// </remarks>
     public LinetypeShapeSegment(string name, ShapeStyle style, double length, Vector2 offset,
         LinetypeSegmentRotationType rotationType, double rotation, double scale)
@@ -151,7 +165,7 @@ public class LinetypeShapeSegment :
     /// Gets the shape style.
     /// </summary>
     /// <remarks>
-    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the DxfDocument.
+    /// It is required that the equivalent .shp file to be also present in the same folder or one of the support folders defined in the <see cref="DxfDocument"/>.<br />
     /// </remarks>
     public ShapeStyle Style
     {
@@ -192,9 +206,9 @@ public class LinetypeShapeSegment :
     public double Scale { get; set; }
 
     /// <summary>
-    /// Creates a new <c>LinetypeShapeSegment</c> that is a copy of the current instance.
+    /// Creates a new <see cref="LinetypeShapeSegment"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new <c>LinetypeShapeSegment</c> that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="LinetypeShapeSegment"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return new LinetypeShapeSegment(name, (ShapeStyle)style.Clone(), Length)

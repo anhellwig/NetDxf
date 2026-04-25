@@ -34,14 +34,14 @@ public class LinetypeSimpleSegment :
     LinetypeSegment
 {
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeSimpleSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeSimpleSegment"/> class.
     /// </summary>
     public LinetypeSimpleSegment() : this(0.0)
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeSimpleSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeSimpleSegment"/> class.
     /// </summary>
     /// <param name="length">Dash or space length of the segment.</param>
     public LinetypeSimpleSegment(double length) : base(LinetypeSegmentType.Simple, length)
@@ -49,9 +49,9 @@ public class LinetypeSimpleSegment :
     }
 
     /// <summary>
-    /// Creates a new <c>LinetypeSimpleSegment</c> that is a copy of the current instance.
+    /// Creates a new <see cref="LinetypeSimpleSegment"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new <c>LinetypeSimpleSegment</c> that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="LinetypeSimpleSegment"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return new LinetypeSimpleSegment(Length);

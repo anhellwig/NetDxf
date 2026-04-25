@@ -44,7 +44,7 @@ public class MTextFormattingOptions
     private double widthFactor;
 
     /// <summary>
-    /// Initializes a new instance of the <c>MTextFormattingOptions</c> class.
+    /// Initializes a new instance of the <see cref="MTextFormattingOptions"/> class.
     /// </summary>
     public MTextFormattingOptions()
     {

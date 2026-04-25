@@ -38,10 +38,24 @@ namespace netDxf.Entities;
 public class MLine :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle multiline style change notifications for an <see cref="MLine"/>.
+    /// </summary>
+    /// <param name="sender">The multiline entity whose style changed.</param>
+    /// <param name="e">The event data containing the old and new multiline styles.</param>
     public delegate void MLineStyleChangedEventHandler(MLine sender, TableObjectChangedEventArgs<MLineStyle> e);
 
+    /// <summary>
+    /// Occurs when the multiline style changes.
+    /// </summary>
     public event MLineStyleChangedEventHandler MLineStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="MLineStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldMLineStyle">The previous multiline style.</param>
+    /// <param name="newMLineStyle">The new multiline style.</param>
+    /// <returns>The style to assign after the event has been handled.</returns>
     protected virtual MLineStyle OnMLineStyleChangedEvent(MLineStyle oldMLineStyle, MLineStyle newMLineStyle)
     {
         MLineStyleChangedEventHandler ae = MLineStyleChanged;
@@ -58,7 +72,7 @@ public class MLine :
     private MLineStyle style;
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     public MLine()
         : this(new List<Vector2>())
@@ -66,7 +80,7 @@ public class MLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     /// <param name="vertexes">Multiline <see cref="Vector2">vertex</see> location list in object coordinates.</param>
     public MLine(IEnumerable<Vector2> vertexes)
@@ -75,7 +89,7 @@ public class MLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     /// <param name="vertexes">Multiline <see cref="Vector2">vertex</see> location list in object coordinates.</param>
     /// <param name="isClosed">Sets if the multiline is closed  (default: false).</param>
@@ -85,7 +99,7 @@ public class MLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     /// <param name="vertexes">Multiline <see cref="Vector2">vertex</see> location list in object coordinates.</param>
     /// <param name="scale">Multiline scale.</param>
@@ -95,7 +109,7 @@ public class MLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     /// <param name="vertexes">Multiline <see cref="Vector2">vertex</see> location list in object coordinates.</param>
     /// <param name="scale">Multiline scale.</param>
@@ -106,7 +120,7 @@ public class MLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     /// <param name="vertexes">MLine <see cref="Vector2">vertex</see> location list in object coordinates.</param>
     /// <param name="style">MLine <see cref="MLineStyle">style.</see></param>
@@ -117,7 +131,7 @@ public class MLine :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLine</c> class.
+    /// Initializes a new instance of the <see cref="MLine"/> class.
     /// </summary>
     /// <param name="vertexes">MLine <see cref="Vector2">vertex</see> location list in object coordinates.</param>
     /// <param name="style">MLine <see cref="MLineStyle">style.</see></param>
@@ -739,9 +753,9 @@ public class MLine :
     }
 
     /// <summary>
-    /// Creates a new MLine that is a copy of the current instance.
+    /// Creates a new <see cref="MLine"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new MLine that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="MLine"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         MLine entity = new()

@@ -39,7 +39,7 @@ public class BlockRecord :
     DxfObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>BlockRecord</c> class.
+    /// Initializes a new instance of the <see cref="BlockRecord"/> class.
     /// </summary>
     /// <param name="name">Block definition name.</param>
     internal BlockRecord(string name)

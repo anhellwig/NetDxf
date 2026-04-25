@@ -41,7 +41,7 @@ public class SupportFolders :
     private readonly List<string> folders;
 
     /// <summary>
-    /// Initializes a new instance of <c>SupportFolders</c> class.
+    /// Initializes a new instance of the <see cref="SupportFolders"/> class.
     /// </summary>
     public SupportFolders()
     {
@@ -50,7 +50,7 @@ public class SupportFolders :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>SupportFolders</c> class.
+    /// Initializes a new instance of the <see cref="SupportFolders"/> class.
     /// </summary>
     /// <param name="folders">The collection whose elements should be added to the list. The items in the collection cannot be null.</param>
     public SupportFolders(IEnumerable<string> folders)
@@ -65,9 +65,9 @@ public class SupportFolders :
     }
 
     /// <summary>
-    /// Gets or sets the base folder to resolver relative paths of external references.
+    /// Gets or sets the base folder to resolve relative paths of external references.
     /// </summary>
-    /// <remarks>By default it points to the current System.Environment.CurrentDirectory when the DxfDocument was created.</remarks>
+    /// <remarks>By default it points to the current System.Environment.CurrentDirectory when the <see cref="DxfDocument"/> was created.</remarks>
     public string WorkingFolder { get; set; }
 
     /// <summary>

@@ -39,7 +39,7 @@ public class ToleranceEntry :
     ICloneable
 {
     /// <summary>
-    /// Initializes a new instance of the <c>ToleranceEntry</c> class.
+    /// Initializes a new instance of the <see cref="ToleranceEntry"/> class.
     /// </summary>
     public ToleranceEntry()
     {
@@ -82,9 +82,9 @@ public class ToleranceEntry :
     public DatumReferenceValue Datum3 { get; set; }
 
     /// <summary>
-    /// Creates a new ToleranceEntry that is a copy of the current instance.
+    /// Creates a new <see cref="ToleranceEntry"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new ToleranceEntry that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="ToleranceEntry"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         return new ToleranceEntry

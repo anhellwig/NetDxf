@@ -39,7 +39,7 @@ public class UnitStyleFormat
     private double fractionHeightScale;
 
     /// <summary>
-    /// Initializes a new instance of the <c>UnitStyleFormat</c> class.
+    /// Initializes a new instance of the <see cref="UnitStyleFormat"/> class.
     /// </summary>
     public UnitStyleFormat()
     {

@@ -62,7 +62,7 @@ public class TextStyle :
     public static TextStyle Default => new(DefaultName, DefaultFont);
 
     /// <summary>
-    /// Initializes a new instance of the <c>TextStyle</c> class.
+    /// Initializes a new instance of the <see cref="TextStyle"/> class.
     /// </summary>
     /// <param name="name">Text style name.</param>
     /// <param name="font">Text style font file name with full or relative path.</param>
@@ -72,7 +72,7 @@ public class TextStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>TextStyle</c> class.
+    /// Initializes a new instance of the <see cref="TextStyle"/> class.
     /// </summary>
     /// <param name="name">Text style name.</param>
     /// <param name="font">Text style font file name with full or relative path.</param>
@@ -110,7 +110,7 @@ public class TextStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>TextStyle</c> class exclusively to be used with true type fonts.
+    /// Initializes a new instance of the <see cref="TextStyle"/> class exclusively to be used with true type fonts.
     /// </summary>
     /// <param name="name">Text style name.</param>
     /// <param name="fontFamily">True type font family name.</param>
@@ -122,7 +122,7 @@ public class TextStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>TextStyle</c> class exclusively to be used with true type fonts.
+    /// Initializes a new instance of the <see cref="TextStyle"/> class exclusively to be used with true type fonts.
     /// </summary>
     /// <param name="name">Text style name.</param>
     /// <param name="fontFamily">True type font family name.</param>
@@ -245,7 +245,7 @@ public class TextStyle :
     /// Gets or sets the true type font style.
     /// </summary>
     /// <remarks>
-    /// The font style value is ignored and will always return FontStyle.Regular when a font file has been specified.<br />
+    /// The font style value is ignored and will always return <see cref="FontStyle.Regular"/> when a font file has been specified.<br />
     /// All styles may not be available for the current font family.
     /// </remarks>
     public FontStyle FontStyle
@@ -344,7 +344,7 @@ public class TextStyle :
 #if NETFRAMEWORK
 
     /// <summary>
-    /// Find the font family name of an specified TTF font file. Only available for Net Framework 4.5 builds.
+    /// Find the font family name of an specified TTF font file. Only available for .NET Framework builds.
     /// </summary>
     /// <param name="ttfFont">TTF font file.</param>
     /// <returns>The font family name of the specified TTF font file.</returns>
@@ -393,7 +393,7 @@ public class TextStyle :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -408,7 +408,7 @@ public class TextStyle :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -416,10 +416,10 @@ public class TextStyle :
     }
 
     /// <summary>
-    /// Creates a new TextStyle that is a copy of the current instance.
+    /// Creates a new <see cref="TextStyle"/> that is a copy of the current instance.
     /// </summary>
     /// <param name="newName">TextStyle name of the copy.</param>
-    /// <returns>A new TextStyle that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="TextStyle"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         TextStyle copy;
@@ -458,9 +458,9 @@ public class TextStyle :
     }
 
     /// <summary>
-    /// Creates a new TextStyle that is a copy of the current instance.
+    /// Creates a new <see cref="TextStyle"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new TextStyle that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="TextStyle"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

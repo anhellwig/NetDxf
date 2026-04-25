@@ -41,7 +41,7 @@ public class LinearDimension :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     public LinearDimension()
         : this(Vector2.Zero, Vector2.UnitX, 0.1, 0.0)
@@ -49,7 +49,7 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -61,7 +61,7 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -74,7 +74,7 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -87,7 +87,7 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -117,7 +117,7 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     /// <param name="firstPoint">First reference <see cref="Vector2">point</see> of the dimension.</param>
     /// <param name="secondPoint">Second reference <see cref="Vector2">point</see> of the dimension.</param>
@@ -130,7 +130,7 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LinearDimension</c> class.
+    /// Initializes a new instance of the <see cref="LinearDimension"/> class.
     /// </summary>
     /// <param name="firstPoint">First reference <see cref="Vector2">point</see> of the dimension.</param>
     /// <param name="secondPoint">Second reference <see cref="Vector2">point</see> of the dimension.</param>
@@ -370,9 +370,9 @@ public class LinearDimension :
     }
 
     /// <summary>
-    /// Creates a new LinearDimension that is a copy of the current instance.
+    /// Creates a new <see cref="LinearDimension"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new LinearDimension that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="LinearDimension"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         LinearDimension entity = new()

@@ -60,7 +60,7 @@ public sealed class VPorts :
     /// <summary>
     /// Adds a viewport to the list.
     /// </summary>
-    /// <param name="vport"><see cref="VPort">VPort</see> to add to the list.</param>
+    /// <param name="vport">The <see cref="VPort"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the viewport parameter.</param>
     /// <returns>
     /// If a viewports already exists with the same name as the instance that is being added the method returns the existing viewports,
@@ -76,7 +76,7 @@ public sealed class VPorts :
     /// <summary>
     /// Removes a viewports.
     /// </summary>
-    /// <param name="name"><see cref="VPort">VPort</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="VPort"/> name to remove from the document.</param>
     /// <returns>True if the viewports has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved viewports or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -87,7 +87,7 @@ public sealed class VPorts :
     /// <summary>
     /// Removes a viewports.
     /// </summary>
-    /// <param name="item"><see cref="VPort">VPort</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="VPort"/> to remove from the document.</param>
     /// <returns>True if the viewports has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved viewports or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(VPort item)

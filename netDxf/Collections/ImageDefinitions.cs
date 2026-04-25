@@ -51,7 +51,7 @@ public sealed class ImageDefinitions :
     /// <summary>
     /// Adds an image definition to the list.
     /// </summary>
-    /// <param name="imageDefinition"><see cref="ImageDefinition">ImageDefinition</see> to add to the list.</param>
+    /// <param name="imageDefinition">The <see cref="ImageDefinition"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the image definition parameter.</param>
     /// <returns>
     /// If an image definition already exists with the same name as the instance that is being added the method returns the existing image definition,
@@ -89,7 +89,7 @@ public sealed class ImageDefinitions :
     /// <summary>
     /// Removes an image definition.
     /// </summary>
-    /// <param name="name"><see cref="ImageDefinition">ImageDefinition</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="ImageDefinition"/> name to remove from the document.</param>
     /// <returns>True if the image definition has been successfully removed, or false otherwise.</returns>
     /// <remarks>Any image definition referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -100,7 +100,7 @@ public sealed class ImageDefinitions :
     /// <summary>
     /// Removes an image definition.
     /// </summary>
-    /// <param name="item"><see cref="ImageDefinition">ImageDefinition</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="ImageDefinition"/> to remove from the document.</param>
     /// <returns>True if the image definition has been successfully removed, or false otherwise.</returns>
     /// <remarks>Any image definition referenced by objects cannot be removed.</remarks>
     public override bool Remove(ImageDefinition item)

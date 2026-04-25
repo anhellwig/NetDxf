@@ -48,7 +48,7 @@ public class LayerState :
     private string currentLayer;
 
     /// <summary>
-    /// Initializes a new instance of the <c>LayerState</c> class.
+    /// Initializes a new instance of the <see cref="LayerState"/> class.
     /// </summary>
     /// <param name="name">Layer state name.</param>
     public LayerState(string name)
@@ -57,7 +57,7 @@ public class LayerState :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>LayerState</c> class from a specified list of layers.
+    /// Initializes a new instance of the <see cref="LayerState"/> class from a specified list of layers.
     /// </summary>
     /// <param name="name">Layer state name.</param>
     /// <param name="layers">List of layers.</param>
@@ -400,7 +400,7 @@ public class LayerState :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -415,7 +415,7 @@ public class LayerState :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -428,10 +428,10 @@ public class LayerState :
     } // TODO: Check this
 
     /// <summary>
-    /// Creates a new LayerState that is a copy of the current instance.
+    /// Creates a new <see cref="LayerState"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">LayerState name of the copy.</param>
-    /// <returns>A new LayerState that is a copy of this instance.</returns>
+    /// <param name="newName">The <see cref="LayerState"/> name of the copy.</param>
+    /// <returns>A new <see cref="LayerState"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         LayerState ls = new(newName)
@@ -450,9 +450,9 @@ public class LayerState :
     }
 
     /// <summary>
-    /// Creates a new LayerState that is a copy of the current instance.
+    /// Creates a new <see cref="LayerState"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new LayerState that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="LayerState"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

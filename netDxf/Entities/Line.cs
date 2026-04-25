@@ -36,7 +36,7 @@ public class Line :
     EntityObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>Line</c> class.
+    /// Initializes a new instance of the <see cref="Line"/> class.
     /// </summary>
     public Line()
         : this(Vector3.Zero, Vector3.Zero)
@@ -44,7 +44,7 @@ public class Line :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Line</c> class.
+    /// Initializes a new instance of the <see cref="Line"/> class.
     /// </summary>
     /// <param name="startPoint">Line <see cref="Vector2">start point.</see></param>
     /// <param name="endPoint">Line <see cref="Vector2">end point.</see></param>
@@ -54,7 +54,7 @@ public class Line :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Line</c> class.
+    /// Initializes a new instance of the <see cref="Line"/> class.
     /// </summary>
     /// <param name="startPoint">Line start <see cref="Vector3">point.</see></param>
     /// <param name="endPoint">Line end <see cref="Vector3">point.</see></param>
@@ -116,9 +116,9 @@ public class Line :
     }
 
     /// <summary>
-    /// Creates a new Line that is a copy of the current instance.
+    /// Creates a new <see cref="Line"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Line that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Line"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         Line entity = new()

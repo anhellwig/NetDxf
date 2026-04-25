@@ -51,7 +51,7 @@ public sealed class UnderlayDwfDefinitions :
     /// <summary>
     /// Adds a DWF underlay definition to the list.
     /// </summary>
-    /// <param name="underlayDwfDefinition"><see cref="UnderlayDwfDefinition">UnderlayDwfDefinition</see> to add to the list.</param>
+    /// <param name="underlayDwfDefinition">The <see cref="UnderlayDwfDefinition"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the underlay definition parameter.</param>
     /// <returns>
     /// If an underlay definition already exists with the same name as the instance that is being added the method returns the existing underlay definition,
@@ -89,7 +89,7 @@ public sealed class UnderlayDwfDefinitions :
     /// <summary>
     /// Removes a DWF underlay definition.
     /// </summary>
-    /// <param name="name"><see cref="UnderlayDwfDefinition">UnderlayDwfDefinition</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="UnderlayDwfDefinition"/> name to remove from the document.</param>
     /// <returns>True if the underlay definition has been successfully removed, or false otherwise.</returns>
     /// <remarks>Any underlay definition referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -100,7 +100,7 @@ public sealed class UnderlayDwfDefinitions :
     /// <summary>
     /// Removes a DWF underlay definition.
     /// </summary>
-    /// <param name="item"><see cref="UnderlayDwfDefinition">UnderlayDwfDefinition</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="UnderlayDwfDefinition"/> to remove from the document.</param>
     /// <returns>True if the underlay definition has been successfully removed, or false otherwise.</returns>
     /// <remarks>Any underlay definition referenced by objects cannot be removed.</remarks>
     public override bool Remove(UnderlayDwfDefinition item)

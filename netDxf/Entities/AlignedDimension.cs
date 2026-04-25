@@ -39,7 +39,7 @@ public class AlignedDimension :
     Dimension
 {
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     public AlignedDimension()
         : this(Vector2.Zero, Vector2.UnitX, 0.1)
@@ -47,7 +47,7 @@ public class AlignedDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -58,7 +58,7 @@ public class AlignedDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -70,7 +70,7 @@ public class AlignedDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -82,7 +82,7 @@ public class AlignedDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     /// <param name="referenceLine">Reference <see cref="Line">line</see> of the dimension.</param>
     /// <param name="offset">Distance between the reference line and the dimension line.</param>
@@ -112,7 +112,7 @@ public class AlignedDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     /// <param name="firstPoint">First reference <see cref="Vector2">point</see> of the dimension.</param>
     /// <param name="secondPoint">Second reference <see cref="Vector2">point</see> of the dimension.</param>
@@ -124,7 +124,7 @@ public class AlignedDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>AlignedDimension</c> class.
+    /// Initializes a new instance of the <see cref="AlignedDimension"/> class.
     /// </summary>
     /// <param name="firstPoint">First reference <see cref="Vector2">point</see> of the dimension.</param>
     /// <param name="secondPoint">Second reference <see cref="Vector2">point</see> of the dimension.</param>

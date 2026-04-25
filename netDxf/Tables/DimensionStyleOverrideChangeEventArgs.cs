@@ -29,20 +29,23 @@ using System;
 
 namespace netDxf.Tables;
 
+/// <summary>
+/// Represents the event arguments for changes in the dimension style overrides of an insert.
+/// </summary>
 public class DimensionStyleOverrideChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>DimensionStyleOverrideChangeEventArgs</c>.
+    /// Initializes a new instance of the <see cref="DimensionStyleOverrideChangeEventArgs"/> class.
     /// </summary>
-    /// <param name="item">The DimensionStyleOverride that is being added or removed from the insert.</param>
+    /// <param name="item">The <see cref="DimensionStyleOverride"/> that is being added or removed from the insert.</param>
     public DimensionStyleOverrideChangeEventArgs(DimensionStyleOverride item)
     {
         Item = item;
     }
 
     /// <summary>
-    /// Gets the DimensionStyleOverride that is being added or removed.
+    /// Gets the <see cref="DimensionStyleOverride"/> that is being added or removed.
     /// </summary>
     public DimensionStyleOverride Item { get; }
 }

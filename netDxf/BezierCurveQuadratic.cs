@@ -31,13 +31,13 @@ using System.Collections.Generic;
 namespace netDxf;
 
 /// <summary>
-/// Represent a quadratic bezier curve.
+/// Represents a quadratic Bézier curve.
 /// </summary>
 public class BezierCurveQuadratic :
     BezierCurve
 {
     /// <summary>
-    /// Initializes a new instance of the <c>BezierCurveQuadratic</c> class.
+    /// Initializes a new instance of the <see cref="BezierCurveQuadratic"/> class.
     /// </summary>
     /// <param name="controlPoints">A list of three control points.</param>
     /// <remarks>
@@ -52,7 +52,7 @@ public class BezierCurveQuadratic :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>BezierCurve</c> class.
+    /// Initializes a new instance of the <see cref="BezierCurveQuadratic"/> class.
     /// </summary>
     /// <param name="startPoint">Start anchor point.</param>
     /// <param name="controlPoint">Second control point.</param>
@@ -153,7 +153,7 @@ public class BezierCurveQuadratic :
     }
 
     /// <summary>
-    /// Converts the Bézier curve in a list of vertexes.
+    /// Converts the Bézier curve to a list of vertexes.
     /// </summary>
     /// <param name="precision">Number of vertexes generated.</param>
     /// <returns>A list vertexes that represents the Bézier curve.</returns>

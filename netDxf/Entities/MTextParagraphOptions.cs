@@ -44,7 +44,7 @@ public class MTextParagraphOptions
     private double lineSpacing;
 
     /// <summary>
-    /// Initializes a new instance of the <c>MTextParagraphOptions</c> class.
+    /// Initializes a new instance of the <see cref="MTextParagraphOptions"/> class.
     /// </summary>
     public MTextParagraphOptions()
     {

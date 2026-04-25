@@ -37,10 +37,24 @@ public class MLineStyleElement :
     IComparable<MLineStyleElement>,
     ICloneable
 {
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for an <see cref="MLineStyleElement"/>.
+    /// </summary>
+    /// <param name="sender">The multiline style element whose linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void LinetypeChangedEventHandler(MLineStyleElement sender, TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when the multiline style element linetype changes.
+    /// </summary>
     public event LinetypeChangedEventHandler LinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype assigned to the element.</param>
+    /// <param name="newLinetype">The new linetype assigned to the element.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = LinetypeChanged;
@@ -58,7 +72,7 @@ public class MLineStyleElement :
     private Linetype linetype;
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLineStyleElement</c> class.
+    /// Initializes a new instance of the <see cref="MLineStyleElement"/> class.
     /// </summary>
     /// <param name="offset">Element offset.</param>
     public MLineStyleElement(double offset)
@@ -67,7 +81,7 @@ public class MLineStyleElement :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLineStyleElement</c> class.
+    /// Initializes a new instance of the <see cref="MLineStyleElement"/> class.
     /// </summary>
     /// <param name="offset">Element offset.</param>
     /// <param name="color">Element color.</param>
@@ -88,7 +102,7 @@ public class MLineStyleElement :
     /// Gets or sets the element color.
     /// </summary>
     /// <remarks>
-    /// AutoCad2000 DXF version does not support true colors for MLineStyleElement color.
+    /// AutoCad2000 DXF version does not support true colors for <see cref="MLineStyleElement"/> color.
     /// </remarks>
     public AciColor Color
     {
@@ -134,10 +148,10 @@ public class MLineStyleElement :
     }
 
     /// <summary>
-    /// Check if two MLineStyleElement are equal.
+    /// Check if two <see cref="MLineStyleElement"/> are equal.
     /// </summary>
-    /// <param name="other">Another MLineStyleElement to compare to.</param>
-    /// <returns>True if two MLineStyleElement are equal or false in any other case.</returns>
+    /// <param name="other">Another <see cref="MLineStyleElement"/> to compare with.</param>
+    /// <returns>True if two <see cref="MLineStyleElement"/> are equal or false in any other case.</returns>
     /// <remarks>
     /// Two MLineStyleElement are considered equals if their offsets are the same.
     /// </remarks>
@@ -159,7 +173,7 @@ public class MLineStyleElement :
     /// <summary>
     /// Check if two MLineStyleElement are equal.
     /// </summary>
-    /// <param name="other">Another MLineStyleElement to compare to.</param>
+    /// <param name="other">Another <see cref="MLineStyleElement"/> to compare with.</param>
     /// <returns>True if two MLineStyleElement are equal or false in any other case.</returns>
     /// <remarks>
     /// Two MLineStyleElement are considered equals if their offsets are the same.
@@ -184,9 +198,9 @@ public class MLineStyleElement :
     }
 
     /// <summary>
-    /// Creates a MLineStyleElement that is a copy of the current instance.
+    /// Creates a <see cref="MLineStyleElement"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new MLineStyleElement is a copy of this instance.</returns>
+    /// <returns>A new <see cref="MLineStyleElement"/> is a copy of this instance.</returns>
     public object Clone()
     {
         return new MLineStyleElement(Offset)

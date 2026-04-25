@@ -37,10 +37,24 @@ namespace netDxf.Tables;
 public class Layer :
     TableObject
 {
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for a <see cref="Layer"/>.
+    /// </summary>
+    /// <param name="sender">The layer whose linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void LinetypeChangedEventHandler(TableObject sender, TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when the layer linetype changes.
+    /// </summary>
     public event LinetypeChangedEventHandler LinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="LinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype assigned to the layer.</param>
+    /// <param name="newLinetype">The new linetype assigned to the layer.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         LinetypeChangedEventHandler ae = LinetypeChanged;
@@ -71,7 +85,7 @@ public class Layer :
     public static Layer Default => new(DefaultName);
 
     /// <summary>
-    /// Initializes a new instance of the <c>Layer</c> class.
+    /// Initializes a new instance of the <see cref="Layer"/> class.
     /// </summary>
     /// <param name="name">Layer name.</param>
     public Layer(string name)
@@ -214,7 +228,7 @@ public class Layer :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -229,7 +243,7 @@ public class Layer :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -264,9 +278,9 @@ public class Layer :
     }
 
     /// <summary>
-    /// Creates a new Layer that is a copy of the current instance.
+    /// Creates a new <see cref="Layer"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new Layer that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="Layer"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

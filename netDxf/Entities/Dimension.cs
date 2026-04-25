@@ -41,11 +41,25 @@ namespace netDxf.Entities;
 public abstract class Dimension :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle dimension style change notifications for a <see cref="Dimension"/>.
+    /// </summary>
+    /// <param name="sender">The dimension whose style changed.</param>
+    /// <param name="e">The event data containing the old and new dimension styles.</param>
     public delegate void DimensionStyleChangedEventHandler(Dimension sender,
         TableObjectChangedEventArgs<DimensionStyle> e);
 
+    /// <summary>
+    /// Occurs when the dimension style changes.
+    /// </summary>
     public event DimensionStyleChangedEventHandler DimensionStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="DimensionStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldStyle">The previous dimension style.</param>
+    /// <param name="newStyle">The new dimension style.</param>
+    /// <returns>The dimension style to assign after the event has been handled.</returns>
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
         DimensionStyleChangedEventHandler ae = DimensionStyleChanged;
@@ -59,10 +73,24 @@ public abstract class Dimension :
         return newStyle;
     }
 
+    /// <summary>
+    /// Represents the method that will handle dimension block change notifications for a <see cref="Dimension"/>.
+    /// </summary>
+    /// <param name="sender">The dimension whose block changed.</param>
+    /// <param name="e">The event data containing the old and new blocks.</param>
     public delegate void DimensionBlockChangedEventHandler(Dimension sender, TableObjectChangedEventArgs<Block> e);
 
+    /// <summary>
+    /// Occurs when the dimension block changes.
+    /// </summary>
     public event DimensionBlockChangedEventHandler DimensionBlockChanged;
 
+    /// <summary>
+    /// Raises the <see cref="DimensionBlockChanged"/> event.
+    /// </summary>
+    /// <param name="oldBlock">The previous dimension block.</param>
+    /// <param name="newBlock">The new dimension block.</param>
+    /// <returns>The block to assign after the event has been handled.</returns>
     protected virtual Block OnDimensionBlockChangedEvent(Block oldBlock, Block newBlock)
     {
         DimensionBlockChangedEventHandler ae = DimensionBlockChanged;
@@ -76,30 +104,62 @@ public abstract class Dimension :
         return newBlock;
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a style override is added to a <see cref="Dimension"/>.
+    /// </summary>
+    /// <param name="sender">The dimension whose style override collection changed.</param>
+    /// <param name="e">The event data containing the added override.</param>
     public delegate void DimensionStyleOverrideAddedEventHandler(Dimension sender,
         DimensionStyleOverrideChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a dimension style override is added.
+    /// </summary>
     public event DimensionStyleOverrideAddedEventHandler DimensionStyleOverrideAdded;
 
+    /// <summary>
+    /// Raises the <see cref="DimensionStyleOverrideAdded"/> event.
+    /// </summary>
+    /// <param name="item">The override that was added.</param>
     protected virtual void OnDimensionStyleOverrideAddedEvent(DimensionStyleOverride item)
     {
         DimensionStyleOverrideAddedEventHandler ae = DimensionStyleOverrideAdded;
         ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when a style override is removed from a <see cref="Dimension"/>.
+    /// </summary>
+    /// <param name="sender">The dimension whose style override collection changed.</param>
+    /// <param name="e">The event data containing the removed override.</param>
     public delegate void DimensionStyleOverrideRemovedEventHandler(Dimension sender,
         DimensionStyleOverrideChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when a dimension style override is removed.
+    /// </summary>
     public event DimensionStyleOverrideRemovedEventHandler DimensionStyleOverrideRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="DimensionStyleOverrideRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The override that was removed.</param>
     protected virtual void OnDimensionStyleOverrideRemovedEvent(DimensionStyleOverride item)
     {
         DimensionStyleOverrideRemovedEventHandler ae = DimensionStyleOverrideRemoved;
         ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// The reference position for the dimension line.
+    /// </summary>
     protected Vector2 defPoint;
+
+    /// <summary>
+    /// The text reference position.
+    /// </summary>
     protected Vector2 textRefPoint;
+
     private DimensionStyle style;
     private Block block;
     private double textRotation;
@@ -107,7 +167,7 @@ public abstract class Dimension :
     private double lineSpacing;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Dimension</c> class.
+    /// Initializes a new instance of the <see cref="Dimension"/> class.
     /// </summary>
     protected Dimension(DimensionType type)
         : base(EntityType.Dimension, DxfObjectCode.Dimension)

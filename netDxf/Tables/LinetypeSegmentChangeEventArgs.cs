@@ -29,11 +29,14 @@ using System;
 
 namespace netDxf.Tables;
 
+/// <summary>
+/// Represents the event arguments for the linetype segment change event, which is raised when a linetype segment is added or removed from the line type segment list.
+/// </summary>
 public class LinetypeSegmentChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>LinetypeSegmentChangeEventArgs</c>.
+    /// Initializes a new instance of the <see cref="LinetypeSegmentChangeEventArgs"/> class.
     /// </summary>
     /// <param name="item">The item that is being added or removed from the line type segment list.</param>
     public LinetypeSegmentChangeEventArgs(LinetypeSegment item)

@@ -31,13 +31,13 @@ using netDxf.Entities;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represents the arguments thrown by the <c>EntityCollection</c> events.
+/// Represents the arguments used by the <see cref="EntityCollection"/> events.
 /// </summary>
 public class EntityCollectionEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>EntityCollectionEventArgs</c>.
+    /// Initializes a new instance of the <see cref="EntityCollectionEventArgs"/> class.
     /// </summary>
     /// <param name="item">Item that is being added or removed from the collection.</param>
     public EntityCollectionEventArgs(EntityObject item)
@@ -54,6 +54,7 @@ public class EntityCollectionEventArgs :
     /// <summary>
     /// Gets or sets if the operation must be canceled.
     /// </summary>
-    /// <remarks>This property is used by the OnBeforeAdd and OnBeforeRemove events to cancel the add or remove operation.</remarks>
+    /// <remarks>This property is used by the <see cref="EntityCollection.BeforeAddItem"/> and
+    /// <see cref="EntityCollection.BeforeRemoveItem"/> events to cancel the add or remove operation.</remarks>
     public bool Cancel { get; set; }
 }

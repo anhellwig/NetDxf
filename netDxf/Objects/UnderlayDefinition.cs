@@ -40,7 +40,7 @@ public abstract class UnderlayDefinition :
     private string file;
 
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayDefinition"/> class.
     /// </summary>
     /// <param name="name">Underlay name.</param>
     /// <param name="file">Underlay file name with full or relative path.</param>

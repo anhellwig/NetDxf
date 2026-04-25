@@ -44,7 +44,7 @@ public class Mesh :
     private const int MaxFaces = 16000000;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Mesh</c> class.
+    /// Initializes a new instance of the <see cref="Mesh"/> class.
     /// </summary>
     /// <param name="vertexes">Mesh vertex list.</param>
     /// <param name="faces">Mesh faces list.</param>
@@ -54,7 +54,7 @@ public class Mesh :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Mesh</c> class.
+    /// Initializes a new instance of the <see cref="Mesh"/> class.
     /// </summary>
     /// <param name="vertexes">Mesh vertex list.</param>
     /// <param name="faces">Mesh faces list.</param>

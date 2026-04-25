@@ -38,21 +38,34 @@ using System;
 
 namespace netDxf.GTE;
 
-// Compute a root of a function F(t) on an interval [t0, t1].  The caller
-// specifies the maximum number of iterations, in case you want limited
-// accuracy for the root.  However, the function is designed for native types
-// (Real = float/double).  If you specify a sufficiently large number of
-// iterations, the root finder bisects until either F(t) is identically zero
-// [a condition dependent on how you structure F(t) for evaluation] or the
-// midpoint (t0 + t1)/2 rounds numerically to tmin or tmax.  Of course, it
-// is required that t0 < t1.  The return value of Find is:
-//   0: F(t0)*F(t1) > 0, we cannot determine a root
-//   1: F(t0) = 0 or F(t1) = 0
-//   2..maxIterations:  the number of bisections plus one
-//   maxIterations+1:  the loop executed without a break (no convergence)
+/// <summary>
+/// Provides bisection-based root finding for real-valued functions on a bounded interval.
+/// </summary>
+/// <remarks>
+/// Compute a root of a function F(t) on an interval [t0, t1]. The caller
+/// specifies the maximum number of iterations, in case you want limited
+/// accuracy for the root. If you specify a sufficiently large number of
+/// iterations, the root finder bisects until either F(t) is identically zero
+/// [a condition dependent on how you structure F(t) for evaluation] or the
+/// midpoint (t0 + t1)/2 rounds numerically to tmin or tmax.  Of course, it
+/// is required that t0 &lt; t1.  The return value of Find is:
+///   0: F(t0)*F(t1) > 0, we cannot determine a root
+///   1: F(t0) = 0 or F(t1) = 0
+///   2..maxIterations:  the number of bisections plus one
+///   maxIterations+1:  the loop executed without a break (no convergence)
+/// </remarks>
 public static class RootsBisection
 {
-    // Use this function when F(t0) and F(t1) are not already known.
+    /// <summary>
+    /// Finds a root of the specified function on the interval <c>[t0, t1]</c> using bisection.
+    /// </summary>
+    /// <param name="f">The function whose root is to be found.</param>
+    /// <param name="t0">The lower endpoint of the interval.</param>
+    /// <param name="t1">The upper endpoint of the interval.</param>
+    /// <param name="maxIterations">The maximum number of bisection iterations to perform.</param>
+    /// <param name="root">When this method returns, contains the computed root candidate.</param>
+    /// <returns>The root-finding status code described in the class remarks above.</returns>
+    /// <remarks>Use this method when F(t0) and F(t1) are not already known.</remarks>
     public static int Find(Func<double, double> f, double t0, double t1, int maxIterations, out double root)
     {
         // Set 'root' initially to avoid "potentially uninitialized
@@ -118,10 +131,23 @@ public static class RootsBisection
         return 0;
     }
 
-    // If f0 = F(t0) and f1 = F(t1) are already known, pass them to the
-    // bisector.  This is useful when |f0| or |f1| is infinite, and you
-    // can pass sign(f0) or sign(f1) rather than then infinity because
-    // the bisector cares only about the signs of f.
+    /// <summary>
+    /// Finds a root of the specified function on the interval <c>[t0, t1]</c> using bisection when the endpoint values are already known.
+    /// </summary>
+    /// <param name="f">The function whose root is to be found.</param>
+    /// <param name="t0">The lower endpoint of the interval.</param>
+    /// <param name="t1">The upper endpoint of the interval.</param>
+    /// <param name="f0">The function value at <paramref name="t0"/>.</param>
+    /// <param name="f1">The function value at <paramref name="t1"/>.</param>
+    /// <param name="maxIterations">The maximum number of bisection iterations to perform.</param>
+    /// <param name="root">When this method returns, contains the computed root candidate.</param>
+    /// <returns>The root-finding status code described in the class remarks above.</returns>
+    /// <remarks>
+    /// If f0 = F(t0) and f1 = F(t1) are already known, pass them to the
+    /// bisector.  This is useful when |f0| or |f1| is infinite, and you
+    /// can pass sign(f0) or sign(f1) rather than then infinity because
+    /// the bisector cares only about the signs of f.
+    /// </remarks>
     public static int Find(Func<double, double> f, double t0, double t1, double f0, double f1, int maxIterations,
         out double root)
     {

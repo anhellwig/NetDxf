@@ -33,36 +33,74 @@ using netDxf.Tables;
 namespace netDxf.Objects;
 
 /// <summary>
-/// Represents as MLine style.
+/// Represents an <see cref="netDxf.Entities.MLine"/> style.
 /// </summary>
 public class MLineStyle :
     TableObject
 {
+    /// <summary>
+    /// Represents the method that will handle notifications when an element is added to an <see cref="MLineStyle"/>.
+    /// </summary>
+    /// <param name="sender">The multiline style whose element collection changed.</param>
+    /// <param name="e">The event data containing the added element.</param>
     public delegate void MLineStyleElementAddedEventHandler(MLineStyle sender, MLineStyleElementChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an element is added to the multiline style.
+    /// </summary>
     public event MLineStyleElementAddedEventHandler MLineStyleElementAdded;
 
+    /// <summary>
+    /// Raises the <see cref="MLineStyleElementAdded"/> event.
+    /// </summary>
+    /// <param name="item">The element that was added.</param>
     protected virtual void OnMLineStyleElementAddedEvent(MLineStyleElement item)
     {
         MLineStyleElementAddedEventHandler ae = MLineStyleElementAdded;
         ae?.Invoke(this, new MLineStyleElementChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle notifications when an element is removed from an <see cref="MLineStyle"/>.
+    /// </summary>
+    /// <param name="sender">The multiline style whose element collection changed.</param>
+    /// <param name="e">The event data containing the removed element.</param>
     public delegate void MLineStyleElementRemovedEventHandler(MLineStyle sender, MLineStyleElementChangeEventArgs e);
 
+    /// <summary>
+    /// Occurs when an element is removed from the multiline style.
+    /// </summary>
     public event MLineStyleElementRemovedEventHandler MLineStyleElementRemoved;
 
+    /// <summary>
+    /// Raises the <see cref="MLineStyleElementRemoved"/> event.
+    /// </summary>
+    /// <param name="item">The element that was removed.</param>
     protected virtual void OnMLineStyleElementRemovedEvent(MLineStyleElement item)
     {
         MLineStyleElementRemovedEventHandler ae = MLineStyleElementRemoved;
         ae?.Invoke(this, new MLineStyleElementChangeEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that will handle linetype change notifications for an <see cref="MLineStyle"/> element.
+    /// </summary>
+    /// <param name="sender">The multiline style whose element linetype changed.</param>
+    /// <param name="e">The event data containing the old and new linetypes.</param>
     public delegate void MLineStyleElementLinetypeChangedEventHandler(MLineStyle sender,
         TableObjectChangedEventArgs<Linetype> e);
 
+    /// <summary>
+    /// Occurs when the linetype of a multiline style element changes.
+    /// </summary>
     public event MLineStyleElementLinetypeChangedEventHandler MLineStyleElementLinetypeChanged;
 
+    /// <summary>
+    /// Raises the <see cref="MLineStyleElementLinetypeChanged"/> event.
+    /// </summary>
+    /// <param name="oldLinetype">The previous linetype.</param>
+    /// <param name="newLinetype">The new linetype.</param>
+    /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnMLineStyleElementLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
         MLineStyleElementLinetypeChangedEventHandler ae = MLineStyleElementLinetypeChanged;
@@ -87,14 +125,14 @@ public class MLineStyle :
     public const string DefaultName = "Standard";
 
     /// <summary>
-    /// Gets the default MLine style.
+    /// Gets the default <see cref="netDxf.Entities.MLine"/> style.
     /// </summary>
     public static MLineStyle Default => new(DefaultName);
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLineStyle</c> class.
+    /// Initializes a new instance of the <see cref="MLineStyle"/> class.
     /// </summary>
-    /// <param name="name">MLine style name.</param>
+    /// <param name="name">The <see cref="netDxf.Entities.MLine"/> style name.</param>
     /// <remarks>By default the multiline style has to elements with offsets 0.5 y -0.5.</remarks>
     public MLineStyle(string name)
         : this(name, null, string.Empty)
@@ -102,10 +140,10 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLineStyle</c> class.
+    /// Initializes a new instance of the <see cref="MLineStyle"/> class.
     /// </summary>
-    /// <param name="name">MLine style name.</param>
-    /// <param name="description">MLine style description.</param>
+    /// <param name="name">The <see cref="netDxf.Entities.MLine"/> style name.</param>
+    /// <param name="description">The <see cref="netDxf.Entities.MLine"/> style description.</param>
     /// <remarks>By default the multiline style has to elements with offsets 0.5 y -0.5.</remarks>
     public MLineStyle(string name, string description)
         : this(name, null, description)
@@ -113,9 +151,9 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLineStyle</c> class.
+    /// Initializes a new instance of the <see cref="MLineStyle"/> class.
     /// </summary>
-    /// <param name="name">MLine style name.</param>
+    /// <param name="name">The <see cref="netDxf.Entities.MLine"/> style name.</param>
     /// <param name="elements">Elements of the multiline, if null two default elements will be added.</param>
     public MLineStyle(string name, IEnumerable<MLineStyleElement> elements)
         : this(name, elements, string.Empty)
@@ -123,11 +161,11 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>MLineStyle</c> class.
+    /// Initializes a new instance of the <see cref="MLineStyle"/> class.
     /// </summary>
-    /// <param name="name">MLine style name.</param>
+    /// <param name="name">The <see cref="netDxf.Entities.MLine"/> style name.</param>
     /// <param name="elements">Elements of the multiline, if null two default elements will be added.</param>
-    /// <param name="description">MLine style description (optional).</param>
+    /// <param name="description">The <see cref="netDxf.Entities.MLine"/> style description (optional).</param>
     public MLineStyle(string name, IEnumerable<MLineStyleElement> elements, string description)
         : base(name, DxfObjectCode.MLineStyle, true)
     {
@@ -159,7 +197,7 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Gets or sets the MLine style flags.
+    /// Gets or sets the <see cref="netDxf.Entities.MLine"/> style flags.
     /// </summary>
     public MLineStyleFlags Flags { get; set; }
 
@@ -173,10 +211,10 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Gets or sets the MLine fill color.
+    /// Gets or sets the <see cref="netDxf.Entities.MLine"/> fill color.
     /// </summary>
     /// <remarks>
-    /// AutoCad2000 DXF version does not support true colors for MLineStyle fill color.
+    /// AutoCad2000 DXF version does not support true colors for <see cref="MLineStyle"/> fill color.
     /// </remarks>
     public AciColor FillColor
     {
@@ -185,7 +223,7 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Gets or sets the MLine start angle in degrees.
+    /// Gets or sets the <see cref="netDxf.Entities.MLine"/> start angle in degrees.
     /// </summary>
     /// <remarks>Valid values range from 10.0 to 170.0 degrees. Default: 90.0.</remarks>
     public double StartAngle
@@ -250,7 +288,7 @@ public class MLineStyle :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -265,7 +303,7 @@ public class MLineStyle :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -278,10 +316,10 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Creates a new MLineStyle that is a copy of the current instance.
+    /// Creates a new <see cref="MLineStyle"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">MLineStyle name of the copy.</param>
-    /// <returns>A new MLineStyle that is a copy of this instance.</returns>
+    /// <param name="newName">The <see cref="MLineStyle"/> name of the copy.</param>
+    /// <returns>A new <see cref="MLineStyle"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         List<MLineStyleElement> copyElements = [];
@@ -308,9 +346,9 @@ public class MLineStyle :
     }
 
     /// <summary>
-    /// Creates a new MLineStyle that is a copy of the current instance.
+    /// Creates a new <see cref="MLineStyle"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new MLineStyle that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="MLineStyle"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

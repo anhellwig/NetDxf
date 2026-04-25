@@ -50,7 +50,7 @@ public struct Matrix3 :
     private bool isIdentity;
 
     /// <summary>
-    /// Initializes a new instance of Matrix3.
+    /// Initializes a new instance of the <see cref="Matrix3"/> struct.
     /// </summary>
     /// <param name="m11">Element [0,0].</param>
     /// <param name="m12">Element [0,1].</param>
@@ -415,9 +415,9 @@ public struct Matrix3 :
     /// <summary>
     /// Matrix addition.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the matrix addition.</returns>
     public static Matrix3 operator +(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13,
@@ -428,9 +428,9 @@ public struct Matrix3 :
     /// <summary>
     /// Matrix addition.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the matrix addition.</returns>
     public static Matrix3 Add(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13,
@@ -441,9 +441,9 @@ public struct Matrix3 :
     /// <summary>
     /// Matrix subtraction.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the matrix subtraction.</returns>
     public static Matrix3 operator -(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13,
@@ -454,9 +454,9 @@ public struct Matrix3 :
     /// <summary>
     /// Matrix subtraction.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the matrix subtraction.</returns>
     public static Matrix3 Subtract(Matrix3 a, Matrix3 b)
     {
         return new Matrix3(a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13,
@@ -467,9 +467,9 @@ public struct Matrix3 :
     /// <summary>
     /// Product of two matrices.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the matrix multiplication.</returns>
     public static Matrix3 operator *(Matrix3 a, Matrix3 b)
     {
         if (a.IsIdentity)
@@ -493,9 +493,9 @@ public struct Matrix3 :
     /// <summary>
     /// Product of two matrices.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the matrix multiplication.</returns>
     public static Matrix3 Multiply(Matrix3 a, Matrix3 b)
     {
         if (a.IsIdentity)
@@ -519,9 +519,9 @@ public struct Matrix3 :
     /// <summary>
     /// Product of a matrix with a vector.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="u">Vector3.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="a">The matrix.</param>
+    /// <param name="u">The vector.</param>
+    /// <returns>The result of the matrix-vector multiplication.</returns>
     /// <remarks>Matrix3 adopts the convention of using column vectors.</remarks>
     public static Vector3 operator *(Matrix3 a, Vector3 u)
     {
@@ -535,10 +535,10 @@ public struct Matrix3 :
     /// <summary>
     /// Product of a matrix with a vector.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="u">Vector3.</param>
-    /// <returns>Matrix3.</returns>
-    /// <remarks>Matrix3 adopts the convention of using column vectors.</remarks>
+    /// <param name="a">The matrix.</param>
+    /// <param name="u">The vector.</param>
+    /// <returns>The result of the matrix-vector multiplication.</returns>
+    /// <remarks><see cref="Matrix3"/> adopts the convention of using column vectors.</remarks>
     public static Vector3 Multiply(Matrix3 a, Vector3 u)
     {
         return a.IsIdentity
@@ -551,9 +551,9 @@ public struct Matrix3 :
     /// <summary>
     /// Product of a matrix with a scalar.
     /// </summary>
-    /// <param name="m">Matrix3.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="m">The matrix.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The result of the matrix-scalar multiplication.</returns>
     public static Matrix3 operator *(Matrix3 m, double a)
     {
         return new Matrix3(m.M11 * a, m.M12 * a, m.M13 * a,
@@ -564,9 +564,9 @@ public struct Matrix3 :
     /// <summary>
     /// Product of a matrix with a scalar.
     /// </summary>
-    /// <param name="m">Matrix3.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>Matrix3.</returns>
+    /// <param name="m">The matrix.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The result of the matrix-scalar multiplication.</returns>
     public static Matrix3 Multiply(Matrix3 m, double a)
     {
         return new Matrix3(m.M11 * a, m.M12 * a, m.M13 * a,
@@ -577,8 +577,8 @@ public struct Matrix3 :
     /// <summary>
     /// Check if the components of two matrices are equal.
     /// </summary>
-    /// <param name="u">Matrix3.</param>
-    /// <param name="v">Matrix3.</param>
+    /// <param name="u">The first matrix.</param>
+    /// <param name="v">The second matrix.</param>
     /// <returns>True if the matrix components are equal or false in any other case.</returns>
     public static bool operator ==(Matrix3 u, Matrix3 v)
     {
@@ -588,8 +588,8 @@ public struct Matrix3 :
     /// <summary>
     /// Check if the components of two matrices are different.
     /// </summary>
-    /// <param name="u">Matrix3.</param>
-    /// <param name="v">Matrix3.</param>
+    /// <param name="u">The first matrix.</param>
+    /// <param name="v">The second matrix.</param>
     /// <returns>True if the matrix components are different or false in any other case.</returns>
     public static bool operator !=(Matrix3 u, Matrix3 v)
     {
@@ -597,9 +597,9 @@ public struct Matrix3 :
     }
 
     /// <summary>
-    /// Calculate the determinant of the actual matrix.
+    /// Calculate the determinant of the matrix.
     /// </summary>
-    /// <returns>Determinant.</returns>
+    /// <returns>The determinant of the matrix.</returns>
     public double Determinant()
     {
         if (IsIdentity)
@@ -618,7 +618,7 @@ public struct Matrix3 :
     /// <summary>
     /// Calculates the inverse matrix.
     /// </summary>
-    /// <returns>Inverse Matrix3.</returns>
+    /// <returns>The inverse of the matrix.</returns>
     public Matrix3 Inverse()
     {
         if (IsIdentity)
@@ -649,7 +649,7 @@ public struct Matrix3 :
     /// <summary>
     /// Obtains the transpose matrix.
     /// </summary>
-    /// <returns>Transpose matrix.</returns>
+    /// <returns>The transpose of the matrix.</returns>
     public Matrix3 Transpose()
     {
         return IsIdentity
@@ -663,8 +663,8 @@ public struct Matrix3 :
     /// Builds a rotation matrix for a rotation around the x-axis.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix3 instance.</returns>
-    /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting matrix.</returns>
+    /// <remarks><see cref="Matrix3"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix3 RotationX(double angle)
     {
         double cos = Math.Cos(angle);
@@ -678,8 +678,8 @@ public struct Matrix3 :
     /// Builds a rotation matrix for a rotation around the y-axis.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix3 instance.</returns>
-    /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting matrix.</returns>
+    /// <remarks><see cref="Matrix3"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix3 RotationY(double angle)
     {
         double cos = Math.Cos(angle);
@@ -693,8 +693,8 @@ public struct Matrix3 :
     /// Builds a rotation matrix for a rotation around the z-axis.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix3 instance.</returns>
-    /// <remarks>Matrix3 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting matrix.</returns>
+    /// <remarks><see cref="Matrix3"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix3 RotationZ(double angle)
     {
         double cos = Math.Cos(angle);
@@ -758,8 +758,8 @@ public struct Matrix3 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public static bool Equals(Matrix3 a, Matrix3 b)
     {
@@ -769,8 +769,8 @@ public struct Matrix3 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="a">Matrix3.</param>
-    /// <param name="b">Matrix3.</param>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public static bool Equals(Matrix3 a, Matrix3 b, double threshold)
@@ -781,7 +781,7 @@ public struct Matrix3 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="other">Matrix3.</param>
+    /// <param name="other">The other matrix to compare with.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix3 other)
     {
@@ -791,7 +791,7 @@ public struct Matrix3 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="obj">Matrix3.</param>
+    /// <param name="obj">The other matrix to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix3 obj, double threshold)
@@ -811,7 +811,7 @@ public struct Matrix3 :
     /// <summary>
     /// Indicates whether this instance and a specified object are equal.
     /// </summary>
-    /// <param name="obj">Another object to compare to.</param>
+    /// <param name="obj">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
     public override bool Equals(object obj)
     {
@@ -838,7 +838,7 @@ public struct Matrix3 :
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
@@ -852,8 +852,8 @@ public struct Matrix3 :
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
-    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information. </param>
-    /// <returns>A string text.</returns>
+    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information.</param>
+    /// <returns>A string representation.</returns>
     public string ToString(IFormatProvider provider)
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;

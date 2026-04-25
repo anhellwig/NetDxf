@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -38,9 +38,17 @@ namespace netDxf.Collections;
 public sealed class DimensionStyleOverrideDictionary :
     IDictionary<DimensionStyleOverrideType, DimensionStyleOverride>
 {
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be added to the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void BeforeAddItemEventHandler(DimensionStyleOverrideDictionary sender,
         DimensionStyleOverrideDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs before an item is added, allowing handlers to inspect or cancel the operation.
+    /// </summary>
     public event BeforeAddItemEventHandler BeforeAddItem;
 
     private bool OnBeforeAddItemEvent(DimensionStyleOverride item)
@@ -56,9 +64,17 @@ public sealed class DimensionStyleOverrideDictionary :
         return false;
     }
 
+    /// <summary>
+    /// Represents the method that handles the addition of an item to the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void AddItemEventHandler(DimensionStyleOverrideDictionary sender,
         DimensionStyleOverrideDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs when a new item is added.
+    /// </summary>
     public event AddItemEventHandler AddItem;
 
     private void OnAddItemEvent(DimensionStyleOverride item)
@@ -67,9 +83,17 @@ public sealed class DimensionStyleOverrideDictionary :
         ae?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
     }
 
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be removed from the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void BeforeRemoveItemEventHandler(DimensionStyleOverrideDictionary sender,
         DimensionStyleOverrideDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
+    /// </summary>
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
 
     private bool OnBeforeRemoveItemEvent(DimensionStyleOverride item)
@@ -85,9 +109,17 @@ public sealed class DimensionStyleOverrideDictionary :
         return false;
     }
 
+    /// <summary>
+    /// Represents the method that handles the removal of an item from the dictionary.
+    /// </summary>
+    /// <param name="sender">The dictionary raising the event.</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void RemoveItemEventHandler(DimensionStyleOverrideDictionary sender,
         DimensionStyleOverrideDictionaryEventArgs e);
 
+    /// <summary>
+    /// Occurs when an item is removed from the dictionary.
+    /// </summary>
     public event RemoveItemEventHandler RemoveItem;
 
     private void OnRemoveItemEvent(DimensionStyleOverride item)
@@ -99,7 +131,7 @@ public sealed class DimensionStyleOverrideDictionary :
     private readonly Dictionary<DimensionStyleOverrideType, DimensionStyleOverride> innerDictionary;
 
     /// <summary>
-    /// Initializes a new instance of <c>DimensionStyleOverrideDictionary</c>.
+    /// Initializes a new instance of the <see cref="DimensionStyleOverrideDictionary"/> class.
     /// </summary>
     public DimensionStyleOverrideDictionary()
     {
@@ -107,7 +139,7 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>DimensionStyleOverrideDictionary</c> and has the specified initial capacity.
+    /// Initializes a new instance of the <see cref="DimensionStyleOverrideDictionary"/> class that has the specified initial capacity.
     /// </summary>
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public DimensionStyleOverrideDictionary(int capacity)
@@ -116,10 +148,10 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> with the specified type.
+    /// Gets or sets the <see cref="DimensionStyleOverride"/> with the specified type.
     /// </summary>
-    /// <param name="type">The type of the DimensionStyleOverride to get or set.</param>
-    /// <returns>The <see cref="DimensionStyleOverride">DimensionStyleOverride</see> with the specified type.</returns>
+    /// <param name="type">The type of the <see cref="DimensionStyleOverride"/> to get or set.</param>
+    /// <returns>The <see cref="DimensionStyleOverride"/> with the specified type.</returns>
     public DimensionStyleOverride this[DimensionStyleOverrideType type]
     {
         get => innerDictionary[type];
@@ -154,12 +186,12 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Gets an ICollection containing the types of the current dictionary.
+    /// Gets a collection containing the types of the current dictionary.
     /// </summary>
     public ICollection<DimensionStyleOverrideType> Types => innerDictionary.Keys;
 
     /// <summary>
-    /// Gets an ICollection containing the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> list of the current dictionary.
+    /// Gets a collection containing the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> list of the current dictionary.
     /// </summary>
     public ICollection<DimensionStyleOverride> Values => innerDictionary.Values;
 
@@ -174,20 +206,20 @@ public sealed class DimensionStyleOverrideDictionary :
     public bool IsReadOnly => false;
 
     /// <summary>
-    /// Adds a <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to the dictionary from its type and value.
+    /// Adds a <see cref="DimensionStyleOverride"/> to the dictionary from its type and value.
     /// </summary>
     /// <param name="type">Dimension style override type.</param>
     /// <param name="value">Dimension style override value.</param>
-    /// <remarks>A new DimensionStyleOverride will be created from the specified arguments.</remarks>
+    /// <remarks>A new <see cref="DimensionStyleOverride"/> will be created from the specified arguments.</remarks>
     public void Add(DimensionStyleOverrideType type, object value)
     {
         Add(new DimensionStyleOverride(type, value));
     }
 
     /// <summary>
-    /// Adds an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to the dictionary.
+    /// Adds a <see cref="DimensionStyleOverride"/> to the dictionary.
     /// </summary>
-    /// <param name="item">The <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to add.</param>
+    /// <param name="item">The <see cref="DimensionStyleOverride"/> to add.</param>
     public void Add(DimensionStyleOverride item)
     {
         if (item == null)
@@ -206,7 +238,7 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Adds an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> list to the dictionary.
+    /// Adds a <see cref="DimensionStyleOverride"/> list to the dictionary.
     /// </summary>
     /// <param name="collection">The collection whose elements should be added.</param>
     public void AddRange(IEnumerable<DimensionStyleOverride> collection)
@@ -224,10 +256,10 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Removes an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> of the specified type from the current dictionary.
+    /// Removes a <see cref="DimensionStyleOverride"/> of the specified type from the current dictionary.
     /// </summary>
-    /// <param name="type">The type of the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to remove.</param>
-    /// <returns>True if the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> is successfully removed; otherwise, false.</returns>
+    /// <param name="type">The type of the <see cref="DimensionStyleOverride"/> to remove.</param>
+    /// <returns>True if the <see cref="DimensionStyleOverride"/> is successfully removed; otherwise, false.</returns>
     public bool Remove(DimensionStyleOverrideType type)
     {
         if (!innerDictionary.TryGetValue(type, out DimensionStyleOverride remove))
@@ -246,7 +278,7 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Removes all <see cref="DimensionStyleOverride">DimensionStyleOverride</see> from the current dictionary.
+    /// Removes all <see cref="DimensionStyleOverride"/> from the current dictionary.
     /// </summary>
     public void Clear()
     {
@@ -259,32 +291,32 @@ public sealed class DimensionStyleOverrideDictionary :
     }
 
     /// <summary>
-    /// Determines whether current dictionary contains an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> of the specified type.
+    /// Determines whether current dictionary contains an <see cref="DimensionStyleOverride"/> of the specified type.
     /// </summary>
     /// <param name="type">The type to locate in the current dictionary.</param>
-    /// <returns>True if the current dictionary contains an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> of the type; otherwise, false.</returns>
+    /// <returns>True if the current dictionary contains an <see cref="DimensionStyleOverride"/> of the type; otherwise, false.</returns>
     public bool ContainsType(DimensionStyleOverrideType type)
     {
         return innerDictionary.ContainsKey(type);
     }
 
     /// <summary>
-    /// Determines whether current dictionary contains a specified <see cref="DimensionStyleOverride">DimensionStyleOverride</see>.
+    /// Determines whether current dictionary contains a specified <see cref="DimensionStyleOverride"/>.
     /// </summary>
-    /// <param name="value">The <see cref="DimensionStyleOverride">DimensionStyleOverride</see> to locate in the current dictionary.</param>
-    /// <returns>True if the current dictionary contains the <see cref="DimensionStyleOverride">DimensionStyleOverride</see>; otherwise, false.</returns>
+    /// <param name="value">The <see cref="DimensionStyleOverride"/> to locate in the current dictionary.</param>
+    /// <returns>True if the current dictionary contains the <see cref="DimensionStyleOverride"/>; otherwise, false.</returns>
     public bool ContainsValue(DimensionStyleOverride value)
     {
         return innerDictionary.ContainsValue(value);
     }
 
     /// <summary>
-    /// Gets the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> associated of the specified type.
+    /// Gets the <see cref="DimensionStyleOverride"/> associated of the specified type.
     /// </summary>
     /// <param name="type">The type whose value to get.</param>
-    /// <param name="value">When this method returns, the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> associated of the specified type,
+    /// <param name="value">When this method returns, the <see cref="DimensionStyleOverride"/> associated of the specified type,
     /// if the tag is found; otherwise, null. This parameter is passed uninitialized.</param>
-    /// <returns>True if the current dictionary contains an <see cref="DimensionStyleOverride">DimensionStyleOverride</see> of the specified type; otherwise, false.</returns>
+    /// <returns>True if the current dictionary contains an <see cref="DimensionStyleOverride"/> of the specified type; otherwise, false.</returns>
     public bool TryGetValue(DimensionStyleOverrideType type, out DimensionStyleOverride value)
     {
         return innerDictionary.TryGetValue(type, out value);

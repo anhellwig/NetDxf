@@ -41,6 +41,9 @@ namespace netDxf.GTE;
 // The algorithm implemented here is based on the document
 // https://www.geometrictools.com/Documentation/BSplineSurfaceLeastSquaresFit.pdf
 
+/// <summary>
+/// Fits a B-spline surface to sample data using a least-squares approximation.
+/// </summary>
 public class BSplineSurfaceFit
 {
     // Input sample information.
@@ -51,11 +54,23 @@ public class BSplineSurfaceFit
     private readonly int[] numControls;
     private readonly BasisFunction[] basisFunctions;
 
-    // Construction.  The preconditions for calling the constructor are
-    //   1 <= degree0 && degree0 + 1 < numControls0 <= numSamples0
-    //   1 <= degree1 && degree1 + 1 < numControls1 <= numSamples1
-    // The sample data must be in row-major order.  The control data is
-    // also stored in row-major order.
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BSplineSurfaceFit"/> class.
+    /// </summary>
+    /// <param name="degree0">The spline degree in the first parameter direction.</param>
+    /// <param name="numControls0">The number of control points in the first parameter direction.</param>
+    /// <param name="numSamples0">The number of samples in the first parameter direction.</param>
+    /// <param name="degree1">The spline degree in the second parameter direction.</param>
+    /// <param name="numControls1">The number of control points in the second parameter direction.</param>
+    /// <param name="numSamples1">The number of samples in the second parameter direction.</param>
+    /// <param name="sampleData">The sample points to approximate, stored in row-major order.</param>
+    /// <remarks>
+    /// The preconditions for calling the constructor are
+    ///   1 &lt;= degree0 &amp;&amp; degree0 + 1 &lt; numControls0 &lt;= numSamples0
+    ///   1 &lt;= degree1 &amp;&amp; degree1 + 1 &lt; numControls1 &lt;= numSamples1
+    /// The sample data must be in row-major order. The control data is
+    /// also stored in row-major order.
+    /// </remarks>
     public BSplineSurfaceFit(int degree0, int numControls0, int numSamples0, int degree1, int numControls1,
         int numSamples1, Vector3[] sampleData)
     {
@@ -202,35 +217,67 @@ public class BSplineSurfaceFit
         }
     }
 
-    // Access to input sample information.
+    /// <summary>
+    /// Gets the number of samples in the specified parameter direction.
+    /// </summary>
+    /// <param name="dimension">The parameter direction index: 0 or 1.</param>
+    /// <returns>The number of samples for the requested direction.</returns>
     public int NumSamples(int dimension)
     {
         return numSamples[dimension];
     }
 
+    /// <summary>
+    /// Gets the input sample points stored in row-major order.
+    /// </summary>
     public Vector3[] SampleData { get; }
 
-    // Access to output control point and surface information.
+    /// <summary>
+    /// Gets the spline degree in the specified parameter direction.
+    /// </summary>
+    /// <param name="dimension">The parameter direction index: 0 or 1.</param>
+    /// <returns>The degree for the requested direction.</returns>
     public int Degree(int dimension)
     {
         return degree[dimension];
     }
 
+    /// <summary>
+    /// Gets the number of control points in the specified parameter direction.
+    /// </summary>
+    /// <param name="dimension">The parameter direction index: 0 or 1.</param>
+    /// <returns>The number of control points for the requested direction.</returns>
     public int NumControls(int dimension)
     {
         return numControls[dimension];
     }
 
+    /// <summary>
+    /// Gets the control points of the fitted B-spline surface, stored in row-major order.
+    /// </summary>
     public Vector3[] ControlData { get; }
 
+    /// <summary>
+    /// Gets the basis function associated with the specified parameter direction.
+    /// </summary>
+    /// <param name="dimension">The parameter direction index: 0 or 1.</param>
+    /// <returns>The basis function for the requested direction.</returns>
     public BasisFunction BasisFunction(int dimension)
     {
         return basisFunctions[dimension];
     }
 
-    // Evaluation of the B-spline surface.  It is defined for
-    // 0 <= u <= 1 and 0 <= v <= 1.  If a parameter value is outside
-    // [0,1], it is clamped to [0,1].
+    /// <summary>
+    /// Gets the fitted surface position at the specified parameter values.
+    /// </summary>
+    /// <param name="u">The first surface parameter.</param>
+    /// <param name="v">The second surface parameter.</param>
+    /// <returns>The surface position at <paramref name="u"/> and <paramref name="v"/>.</returns>
+    /// <remarks>
+    /// Evaluation of the B-spline surface. It is defined for
+    /// 0 &lt;= u &lt;= 1 and 0 &lt;= v &lt;= 1. If a parameter value is outside
+    /// [0,1], it is clamped to [0,1].
+    /// </remarks>
     public Vector3 GetPosition(double u, double v)
     {
         basisFunctions[0].Evaluate(u, 0, out int iumin, out int iumax);

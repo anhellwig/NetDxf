@@ -36,6 +36,9 @@
 
 namespace netDxf.GTE;
 
+/// <summary>
+/// Represents a non-uniform B-spline surface.
+/// </summary>
 public class BSplineSurface
     : ParametricSurface
 {
@@ -43,12 +46,20 @@ public class BSplineSurface
     private readonly int[] numControls;
     private readonly Vector3[] controls;
 
-    // Construction.  If the input controls is non-null, a copy is made of
-    // the controls.  To defer setting the control points, pass a null
-    // pointer and later access the control points via GetControls() or
-    // SetControl() member functions.  The input 'controls' must be stored
-    // in row-major order, control[i0 + numControls0*i1].  As a 2D array,
-    // this corresponds to control2D[i1][i0].
+    /// <summary>
+    /// Initializes a new instance of the <see cref="BSplineSurface"/> class.
+    /// </summary>
+    /// <param name="input0">The basis-function input for the u-direction.</param>
+    /// <param name="input1">The basis-function input for the v-direction.</param>
+    /// <param name="controls">The control points to copy, or <c>null</c> to defer initialization.</param>
+    /// <remarks>
+    /// If the input controls is non-null, a copy is made of the controls.
+    /// To defer setting the control points, pass <c>null</c>
+    /// and later access the control points via GetControls() or
+    /// SetControl() member functions. The input <paramref name="controls"/> must be stored
+    /// in row-major order, control[i0 + numControls0*i1]. As a 2D array,
+    /// this corresponds to control2D[i1][i0].
+    /// </remarks>
     public BSplineSurface(BasisFunctionInput input0, BasisFunctionInput input1, Vector3[] controls)
         : base(0.0, 1.0, 0.0, 1.0, true)
     {
@@ -72,22 +83,40 @@ public class BSplineSurface
         isConstructed = true;
     }
 
-    // Member access.  The index 'dim' must be in {0,1}.
+    /// <summary>
+    /// Gets the basis function for the specified parameter direction.
+    /// </summary>
+    /// <param name="dim">The parameter direction index: 0 for u, 1 for v. Must be in {0,1}.</param>
+    /// <returns>The basis function for the requested direction.</returns>
     public BasisFunction BasisFunction(int dim)
     {
         return basisFunctions[dim];
     }
 
+    /// <summary>
+    /// Gets the number of control points in the specified parameter direction.
+    /// </summary>
+    /// <param name="dim">The parameter direction index: 0 for u, 1 for v.</param>
+    /// <returns>The number of control points for the requested direction.</returns>
     public int NumControls(int dim)
     {
         return numControls[dim];
     }
 
+    /// <summary>
+    /// Gets the control points stored in row-major order.
+    /// </summary>
     public Vector3[] Controls()
     {
         return controls;
     }
 
+    /// <summary>
+    /// Sets the control point at the specified surface grid index.
+    /// </summary>
+    /// <param name="i0">The u-direction control index.</param>
+    /// <param name="i1">The v-direction control index.</param>
+    /// <param name="control">The control point value.</param>
     public void SetControl(int i0, int i1, Vector3 control)
     {
         if (0 <= i0 && i0 < NumControls(0) && 0 <= i1 && i1 < NumControls(1))
@@ -96,6 +125,12 @@ public class BSplineSurface
         }
     }
 
+    /// <summary>
+    /// Gets the control point at the specified surface grid index.
+    /// </summary>
+    /// <param name="i0">The u-direction control index.</param>
+    /// <param name="i1">The v-direction control index.</param>
+    /// <returns>The requested control point, or the first control point when the indices are invalid.</returns>
     public Vector3 GetControl(int i0, int i1)
     {
         if (0 <= i0 && i0 < NumControls(0) && 0 <= i1 && i1 < NumControls(1))
@@ -106,15 +141,22 @@ public class BSplineSurface
         return controls[0];
     }
 
-    // Evaluation of the surface. The function supports derivative
-    // calculation through order 2; that is, order <= 2 is required. If
-    // you want only the position, pass in order of 0. If you want the
-    // position and first-order derivatives, pass in order of 1, and so
-    // on. The output array 'jet' must have enough storage to support the
-    // maximum order. The values are ordered as: position X; first-order
-    // derivatives dX/du, dX/dv; second-order derivatives d2X/du2,
-    // d2X/dudv, d2X/dv2.
-    // u and v [0,1]
+    /// <summary>
+    /// Evaluates the surface and its derivatives at the specified parameter values.
+    /// </summary>
+    /// <param name="u">The u-parameter at which to evaluate the surface. Must be in [0,1].</param>
+    /// <param name="v">The v-parameter at which to evaluate the surface. Must be in [0,1].</param>
+    /// <param name="order">The highest derivative order to compute, from 0 through 2.</param>
+    /// <param name="jet">Receives the position and derivatives up to the requested order.</param>
+    /// <remarks>
+    /// Evaluation of the surface. The function supports derivative
+    /// calculation through order 2; that is, order &lt;= 2 is required. If
+    /// you want only the position, pass in order of 0. If you want the
+    /// position and first-order derivatives, pass in order of 1, and so
+    /// on. The values in <paramref name="jet"/> are ordered as: position X; first-order
+    /// derivatives dX/du, dX/dv; second-order derivatives d2X/du2,
+    /// d2X/dudv, d2X/dv2.
+    /// </remarks>
     public override void Evaluate(double u, double v, int order, out Vector3[] jet)
     {
         int supOrder = SUP_ORDER;

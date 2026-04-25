@@ -37,10 +37,24 @@ namespace netDxf.Entities;
 public class Shape :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle shape style change notifications for a <see cref="Shape"/>.
+    /// </summary>
+    /// <param name="sender">The shape whose style changed.</param>
+    /// <param name="e">The event data containing the old and new shape styles.</param>
     public delegate void StyleChangedEventHandler(Shape sender, TableObjectChangedEventArgs<ShapeStyle> e);
 
+    /// <summary>
+    /// Occurs when the shape style changes.
+    /// </summary>
     public event StyleChangedEventHandler StyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="StyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldStyle">The previous shape style.</param>
+    /// <param name="newStyle">The new shape style.</param>
+    /// <returns>The shape style to assign after the event has been handled.</returns>
     protected virtual ShapeStyle OnStyleChangedEvent(ShapeStyle oldStyle, ShapeStyle newStyle)
     {
         StyleChangedEventHandler ae = StyleChanged;
@@ -62,7 +76,7 @@ public class Shape :
     private double widthFactor;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Shape</c> class.
+    /// Initializes a new instance of the <see cref="Shape"/> class.
     /// </summary>
     /// <param name="name">Name of the shape which geometry is defined in the shape <see cref="ShapeStyle">style</see>.</param>
     /// <param name="style">Shape <see cref="ShapeStyle">style</see>.</param>
@@ -72,7 +86,7 @@ public class Shape :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Shape</c> class.
+    /// Initializes a new instance of the <see cref="Shape"/> class.
     /// </summary>
     /// <param name="name">Name of the shape which geometry is defined in the shape <see cref="ShapeStyle">style</see>.</param>
     /// <param name="style">Shape <see cref="ShapeStyle">style</see>.</param>

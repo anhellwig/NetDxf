@@ -39,11 +39,25 @@ namespace netDxf.Entities;
 public class Tolerance :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle tolerance style change notifications for a <see cref="Tolerance"/>.
+    /// </summary>
+    /// <param name="sender">The tolerance whose style changed.</param>
+    /// <param name="e">The event data containing the old and new styles.</param>
     public delegate void ToleranceStyleChangedEventHandler(Tolerance sender,
         TableObjectChangedEventArgs<DimensionStyle> e);
 
+    /// <summary>
+    /// Occurs when the tolerance style changes.
+    /// </summary>
     public event ToleranceStyleChangedEventHandler ToleranceStyleChanged;
 
+    /// <summary>
+    /// Raises the <see cref="ToleranceStyleChanged"/> event.
+    /// </summary>
+    /// <param name="oldStyle">The previous tolerance style.</param>
+    /// <param name="newStyle">The new tolerance style.</param>
+    /// <returns>The style to assign after the event has been handled.</returns>
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
         ToleranceStyleChangedEventHandler ae = ToleranceStyleChanged;
@@ -62,7 +76,7 @@ public class Tolerance :
     private double rotation;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Tolerance</c> class.
+    /// Initializes a new instance of the <see cref="Tolerance"/> class.
     /// </summary>
     public Tolerance()
         : this(null, Vector3.Zero)
@@ -70,7 +84,7 @@ public class Tolerance :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Tolerance</c> class.
+    /// Initializes a new instance of the <see cref="Tolerance"/> class.
     /// </summary>
     /// <param name="tolerance"></param>
     public Tolerance(ToleranceEntry tolerance)
@@ -79,7 +93,7 @@ public class Tolerance :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Tolerance</c> class.
+    /// Initializes a new instance of the <see cref="Tolerance"/> class.
     /// </summary>
     /// <param name="tolerance"></param>
     /// <param name="position"></param>
@@ -89,7 +103,7 @@ public class Tolerance :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Tolerance</c> class.
+    /// Initializes a new instance of the <see cref="Tolerance"/> class.
     /// </summary>
     /// <param name="tolerance"></param>
     /// <param name="position"></param>
@@ -701,6 +715,10 @@ public class Tolerance :
         Normal = newNormal;
     }
 
+    /// <summary>
+    /// Creates a new AlignedDimension that is a copy of the current instance.
+    /// </summary>
+    /// <returns>A new AlignedDimension that is a copy of this instance.</returns>
     public override object Clone()
     {
         Tolerance entity = new()

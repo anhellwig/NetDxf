@@ -30,7 +30,7 @@ using System;
 namespace netDxf.Tables;
 
 /// <summary>
-/// Standard layer flags (bit-coded values).
+/// Standard layer flags.
 /// </summary>
 [Flags]
 internal enum LayerFlags

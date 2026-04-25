@@ -38,11 +38,25 @@ namespace netDxf.Entities;
 public class PolyfaceMesh :
     EntityObject
 {
+    /// <summary>
+    /// Represents the method that will handle face layer change notifications for a <see cref="PolyfaceMesh"/>.
+    /// </summary>
+    /// <param name="sender">The polyface mesh whose face layer changed.</param>
+    /// <param name="e">The event data containing the old and new layers.</param>
     public delegate void PolyfaceMeshFaceLayerChangedEventHandler(PolyfaceMesh sender,
         TableObjectChangedEventArgs<Layer> e);
 
+    /// <summary>
+    /// Occurs when the layer of a polyface mesh face changes.
+    /// </summary>
     public event PolyfaceMeshFaceLayerChangedEventHandler PolyfaceMeshFaceLayerChanged;
 
+    /// <summary>
+    /// Raises the <see cref="PolyfaceMeshFaceLayerChanged"/> event.
+    /// </summary>
+    /// <param name="oldLayer">The previous face layer.</param>
+    /// <param name="newLayer">The new face layer.</param>
+    /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnPolyfaceMeshFaceLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
         PolyfaceMeshFaceLayerChangedEventHandler ae = PolyfaceMeshFaceLayerChanged;
@@ -59,7 +73,7 @@ public class PolyfaceMesh :
     private readonly PolyfaceMeshFace[] faces;
 
     /// <summary>
-    /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
+    /// Initializes a new instance of the <see cref="PolyfaceMesh"/> class.
     /// </summary>
     /// <param name="vertexes">Polyface mesh <see cref="Vector3">vertex</see> list.</param>
     /// <param name="faces">Polyface mesh faces list, a maximum of 4 indexes per face.</param>
@@ -104,7 +118,7 @@ public class PolyfaceMesh :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>PolyfaceMesh</c> class.
+    /// Initializes a new instance of the <see cref="PolyfaceMesh"/> class.
     /// </summary>
     /// <param name="vertexes">Polyface mesh <see cref="Vector3">vertex</see> list.</param>
     /// <param name="faces">Polyface mesh faces list, a maximum of 4 indexes per face.</param>
@@ -284,9 +298,9 @@ public class PolyfaceMesh :
     }
 
     /// <summary>
-    /// Creates a new PolyfaceMesh that is a copy of the current instance.
+    /// Creates a new <see cref="PolyfaceMesh"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new PolyfaceMesh that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="PolyfaceMesh"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         PolyfaceMesh entity = new(Vertexes, faces)

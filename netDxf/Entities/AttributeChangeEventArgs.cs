@@ -29,11 +29,14 @@ using System;
 
 namespace netDxf.Entities;
 
+/// <summary>
+/// Represents the arguments used when an attribute is added ore removed from an entity.
+/// </summary>
 public class AttributeChangeEventArgs :
     EventArgs
 {
     /// <summary>
-    /// Initializes a new instance of <c>AttributeChangeEventArgs</c>.
+    /// Initializes a new instance of the <see cref="AttributeChangeEventArgs"/> class.
     /// </summary>
     /// <param name="item">The attribute that is being added or removed from the insert.</param>
     public AttributeChangeEventArgs(Attribute item)

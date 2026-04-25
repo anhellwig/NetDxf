@@ -39,7 +39,7 @@ public class RadialDimension :
     Dimension
 {
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
     public RadialDimension()
         : this(Vector2.Zero, Vector2.UnitX, DimensionStyle.Default)
@@ -47,7 +47,7 @@ public class RadialDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
     /// <param name="arc"><see cref="Arc">Arc</see> to measure.</param>
     /// <param name="rotation">Rotation in degrees of the dimension line.</param>
@@ -58,7 +58,7 @@ public class RadialDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
     /// <param name="arc"><see cref="Arc">Arc</see> to measure.</param>
     /// <param name="rotation">Rotation in degrees of the dimension line.</param>
@@ -84,7 +84,7 @@ public class RadialDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
     /// <param name="circle"><see cref="Circle">Circle</see> to measure.</param>
     /// <param name="rotation">Rotation in degrees of the dimension line.</param>
@@ -95,9 +95,9 @@ public class RadialDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
-    /// <param name="circle"><see cref="Circle">Circle</see> to measure.</param>
+    /// <param name="circle">The <see cref="Circle"/> to measure.</param>
     /// <param name="rotation">Rotation in degrees of the dimension line.</param>
     /// <param name="style">The <see cref="DimensionStyle">style</see> to use with the dimension.</param>
     /// <remarks>The center point and the definition point define the distance to be measure.</remarks>
@@ -121,7 +121,7 @@ public class RadialDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
     /// <param name="centerPoint">Center <see cref="Vector2">point</see> of the circumference.</param>
     /// <param name="referencePoint"><see cref="Vector2">Point</see> on circle or arc.</param>
@@ -132,7 +132,7 @@ public class RadialDimension :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>RadialDimension</c> class.
+    /// Initializes a new instance of the <see cref="RadialDimension"/> class.
     /// </summary>
     /// <param name="centerPoint">Center <see cref="Vector2">point</see> of the circumference.</param>
     /// <param name="referencePoint"><see cref="Vector2">Point</see> on circle or arc.</param>

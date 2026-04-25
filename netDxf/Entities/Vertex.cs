@@ -41,7 +41,7 @@ internal class Vertex :
     DxfObject
 {
     /// <summary>
-    /// Initializes a new instance of the <c>Vertex</c> class.
+    /// Initializes a new instance of the <see cref="Vertex"/> class.
     /// </summary>
     public Vertex()
         : base(DxfObjectCode.Vertex)

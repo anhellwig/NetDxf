@@ -41,7 +41,7 @@ public class PlotSettings :
     private short shadePlotDPI;
 
     /// <summary>
-    /// Initializes a new instance of <c>PlotSettings</c>.
+    /// Initializes a new instance of the <see cref="PlotSettings"/> class.
     /// </summary>
     public PlotSettings()
     {
@@ -128,7 +128,7 @@ public class PlotSettings :
     /// Gets or sets if the plot scale will be automatically computed show the drawing fits the media.
     /// </summary>
     /// <remarks>
-    /// If <c>ScaleToFit</c> is set to false the values specified by <c>PrintScaleNumerator</c> and <c>PrintScaleDenomiator</c> will be used.
+    /// If <see cref="ScaleToFit"/> is set to false the values specified by <see cref="PrintScaleNumerator"/> and <see cref="PrintScaleDenominator"/> will be used.
     /// </remarks>
     public bool ScaleToFit { get; set; }
 
@@ -136,7 +136,7 @@ public class PlotSettings :
     /// Gets or sets the numerator of custom print scale: real world paper units.
     /// </summary>
     /// <remarks>
-    /// The paper units used are specified by the <c>PaperUnits</c> value.
+    /// The paper units used are specified by the <see cref="PaperUnits"/> value.
     /// </remarks>
     public double PrintScaleNumerator
     {
@@ -189,7 +189,7 @@ public class PlotSettings :
     /// <summary>
     /// Gets or sets the paper units.
     /// </summary>
-    /// <remarks>This value is only applicable to the scale parameter <c>PrintScaleNumerator</c>.</remarks>
+    /// <remarks>This value is only applicable to the scale parameter <see cref="PrintScaleNumerator"/>.</remarks>
     public PlotPaperUnits PaperUnits { get; set; }
 
     /// <summary>
@@ -206,7 +206,7 @@ public class PlotSettings :
     /// Gets or sets the plot resolution mode.
     /// </summary>
     /// <remarks>
-    /// if the <c>ShadePlotResolutionMode</c> is set to Custom the value specified by the <c>ShadPloDPI</c> will be used.
+    /// if the <see cref="ShadePlotResolutionMode"/> is set to Custom the value specified by the <see cref="ShadePlotDPI"/> will be used.
     /// </remarks>
     public ShadePlotResolutionMode ShadePlotResolutionMode { get; set; }
 
@@ -234,9 +234,9 @@ public class PlotSettings :
     public Vector2 PaperImageOrigin { get; set; }
 
     /// <summary>
-    /// Creates a new plot settings that is a copy of the current instance.
+    /// Creates a new <see cref="PlotSettings"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new plot settings that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="PlotSettings"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         return new PlotSettings

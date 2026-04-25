@@ -44,7 +44,7 @@ internal class Polyline :
     // polygon mesh
 
     /// <summary>
-    /// Initializes a new instance of the <c>Polyline</c> class.
+    /// Initializes a new instance of the <see cref="Polyline"/> class.
     /// </summary>
     public Polyline()
         : base(DxfObjectCode.Polyline)

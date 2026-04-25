@@ -29,6 +29,9 @@ using System;
 
 namespace netDxf.Tables;
 
+/// <summary>
+/// Specifies the mode flags for a view.
+/// </summary>
 [Flags]
 public enum ViewModeFlags
 {

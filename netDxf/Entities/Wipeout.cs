@@ -44,7 +44,7 @@ public class Wipeout :
     private ClippingBoundary clippingBoundary;
 
     /// <summary>
-    /// Initializes a new instance of the <c>Wipeout</c> class as a rectangular wipeout.
+    /// Initializes a new instance of the <see cref="Wipeout"/> class as a rectangular wipeout.
     /// </summary>
     /// <param name="x">Rectangle x-coordinate of the bottom-left corner in local coordinates.</param>
     /// <param name="y">Rectangle y-coordinate of the bottom-left corner in local coordinates.</param>
@@ -56,7 +56,7 @@ public class Wipeout :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Wipeout</c> class as a rectangular wipeout from two opposite corners.
+    /// Initializes a new instance of the <see cref="Wipeout"/> class as a rectangular wipeout from two opposite corners.
     /// </summary>
     /// <param name="firstCorner">Rectangle firstCorner in local coordinates.</param>
     /// <param name="secondCorner">Rectangle secondCorner in local coordinates.</param>
@@ -66,7 +66,7 @@ public class Wipeout :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Wipeout</c> class as a polygonal wipeout.
+    /// Initializes a new instance of the <see cref="Wipeout"/> class as a polygonal wipeout.
     /// </summary>
     /// <param name="vertexes">The list of vertexes of the wipeout.</param>
     public Wipeout(IEnumerable<Vector2> vertexes)
@@ -75,7 +75,7 @@ public class Wipeout :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>Wipeout</c> class.
+    /// Initializes a new instance of the <see cref="Wipeout"/> class.
     /// </summary>
     /// <param name="clippingBoundary">The wipeout clipping boundary.</param>
     public Wipeout(ClippingBoundary clippingBoundary)

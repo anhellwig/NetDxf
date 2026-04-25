@@ -1,3 +1,4 @@
+
 #region netDxf library licensed under the MIT License
 
 // 
@@ -51,8 +52,9 @@ public class VPort :
     public static VPort Active => new(DefaultName, false);
 
     /// <summary>
-    /// Initializes a new instance of the <c>VPort</c> class.
+    /// Initializes a new instance of the <see cref="VPort"/> class.
     /// </summary>
+    /// <param name="name">Viewport name.</param>
     public VPort(string name)
         : this(name, true)
     {
@@ -170,7 +172,7 @@ public class VPort :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -185,7 +187,7 @@ public class VPort :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -193,10 +195,10 @@ public class VPort :
     }
 
     /// <summary>
-    /// Creates a new VPort that is a copy of the current instance.
+    /// Creates a new <see cref="VPort"/> that is a copy of the current instance.
     /// </summary>
-    /// <param name="newName">VPort name of the copy.</param>
-    /// <returns>A new VPort that is a copy of this instance.</returns>
+    /// <param name="newName">The <see cref="VPort"/> name of the copy.</param>
+    /// <returns>A new <see cref="VPort"/> that is a copy of this instance.</returns>
     public override TableObject Clone(string newName)
     {
         VPort copy = new(newName)
@@ -221,9 +223,9 @@ public class VPort :
     }
 
     /// <summary>
-    /// Creates a new VPort that is a copy of the current instance.
+    /// Creates a new <see cref="VPort"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new VPort that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="VPort"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

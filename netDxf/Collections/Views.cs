@@ -50,7 +50,7 @@ public sealed class Views :
     /// <summary>
     /// Adds a view to the list.
     /// </summary>
-    /// <param name="view"><see cref="View">View</see> to add to the list.</param>
+    /// <param name="view">The <see cref="View"/> to add to the list.</param>
     /// <param name="assignHandle">Specifies if a handle needs to be generated for the view parameter.</param>
     /// <returns>
     /// If a view already exists with the same name as the instance that is being added the method returns the existing view,
@@ -88,7 +88,7 @@ public sealed class Views :
     /// <summary>
     /// Removes view.
     /// </summary>
-    /// <param name="name"><see cref="View">View</see> name to remove from the document.</param>
+    /// <param name="name">The <see cref="View"/> name to remove from the document.</param>
     /// <returns>True if the view has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved views or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(string name)
@@ -99,7 +99,7 @@ public sealed class Views :
     /// <summary>
     /// Removes a view.
     /// </summary>
-    /// <param name="item"><see cref="View">View</see> to remove from the document.</param>
+    /// <param name="item">The <see cref="View"/> to remove from the document.</param>
     /// <returns>True if the view has been successfully removed, or false otherwise.</returns>
     /// <remarks>Reserved views or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(View item)

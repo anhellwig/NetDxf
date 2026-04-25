@@ -44,7 +44,7 @@ public class HeaderVariables
     private readonly Dictionary<string, HeaderVariable> customVariables;
 
     /// <summary>
-    /// Initializes a new instance of the <c>SystemVariables</c>.
+    /// Initializes a new instance of the <see cref="HeaderVariables"/> class.
     /// </summary>
     /// <remarks>The default values are the same ones that are apply to a new AutoCad drawing.</remarks>
     public HeaderVariables()
@@ -779,7 +779,7 @@ public class HeaderVariables
     }
 
     /// <summary>
-    /// Checks if a custom <see cref="HeaderVariable">HeaderVariable</see> name exits in the list.
+    /// Checks if a custom <see cref="HeaderVariable"/> name exits in the list.
     /// </summary>
     /// <param name="name">Header variable name.</param>
     /// <returns>True if a header variable name exits in the list; otherwise, false.</returns>
@@ -799,7 +799,7 @@ public class HeaderVariables
     }
 
     /// <summary>
-    /// Removes a custom <see cref="HeaderVariable">HeaderVariable</see> from the list.
+    /// Removes a custom <see cref="HeaderVariable"/> from the list.
     /// </summary>
     /// <param name="name">Header variable to add to the list.</param>
     /// <returns>True if the element is successfully found and removed; otherwise, false.</returns>
@@ -810,7 +810,7 @@ public class HeaderVariables
     }
 
     /// <summary>
-    /// Removes all custom <see cref="HeaderVariable">HeaderVariable</see> from the list.
+    /// Removes all custom <see cref="HeaderVariable"/> from the list.
     /// </summary>
     public void ClearCustomVariables()
     {

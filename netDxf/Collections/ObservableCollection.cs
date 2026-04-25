@@ -32,32 +32,75 @@ using System.Collections.Generic;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represent a collection of items that fire events when it is modified. 
+/// Represent a collection of items that raises events before and after items are added or removed.
 /// </summary>
 /// <typeparam name="T">Type of items.</typeparam>
 public class ObservableCollection<T> :
     IList<T>
 {
+    /// <summary>
+    /// Represents the method that handles the addition of an item to the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void AddItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be added to the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being added.</param>
     public delegate void BeforeAddItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
+    /// <summary>
+    /// Represents the method that handles the removal of an item from the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being removed.</param>
     public delegate void RemoveItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
-    public delegate void BeforeRemoveItemEventHandler(ObservableCollection<T> sender,
-        ObservableCollectionEventArgs<T> e);
+    /// <summary>
+    /// Represents the method that handles the notification that an item is about to be removed from the collection.
+    /// </summary>
+    /// <param name="sender">The collection raising the event</param>
+    /// <param name="e">The event data containing the item being removed.</param>
+    public delegate void BeforeRemoveItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
+    /// <summary>
+    /// Occurs before an item is added, allowing event handlers to inspect or cancel the operation.
+    /// </summary>
     public event BeforeAddItemEventHandler BeforeAddItem;
+
+    /// <summary>
+    /// Occurs when a new item is added.
+    /// </summary>
     public event AddItemEventHandler AddItem;
+
+    /// <summary>
+    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
+    /// </summary>
     public event BeforeRemoveItemEventHandler BeforeRemoveItem;
+
+    /// <summary>
+    /// Occurs when an item is removed from the collection.
+    /// </summary>
     public event RemoveItemEventHandler RemoveItem;
 
+    /// <summary>
+    /// Raises the <see cref="AddItem"/> event to notify subscribers that an item has been added to the collection.
+    /// </summary>
+    /// <param name="item">The item that was added to the collection.</param>
     protected virtual void OnAddItemEvent(T item)
     {
         AddItemEventHandler ae = AddItem;
         ae?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
     }
 
+    /// <summary>
+    /// Raises the <see cref="BeforeAddItem"/> event and determines whether the addition of the specified item should be canceled.
+    /// </summary>
+    /// <param name="item">The item that is about to be added to the collection.</param>
+    /// <returns>true if the addition of the item is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeAddItemEvent(T item)
     {
         BeforeAddItemEventHandler ae = BeforeAddItem;
@@ -71,6 +114,11 @@ public class ObservableCollection<T> :
         return false;
     }
 
+    /// <summary>
+    /// Raises the <see cref="BeforeRemoveItem"/> event and determines whether the removal of the specified item should be canceled.
+    /// </summary>
+    /// <param name="item">The item that is about to be removed from the collection.</param>
+    /// <returns>true if the removal operation is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeRemoveItemEvent(T item)
     {
         BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
@@ -84,6 +132,10 @@ public class ObservableCollection<T> :
         return false;
     }
 
+    /// <summary>
+    /// Raises the <see cref="RemoveItem"/> event to notify subscribers that an item has been removed from the collection.
+    /// </summary>
+    /// <param name="item">The item that was removed from the collection.</param>
     protected virtual void OnRemoveItemEvent(T item)
     {
         RemoveItemEventHandler ae = RemoveItem;
@@ -93,7 +145,7 @@ public class ObservableCollection<T> :
     private readonly List<T> innerArray;
 
     /// <summary>
-    /// Initializes a new instance of <c>ObservableCollection</c>.
+    /// Initializes a new instance of the <see cref="ObservableCollection{T}"/> class.
     /// </summary>
     public ObservableCollection()
     {
@@ -101,7 +153,7 @@ public class ObservableCollection<T> :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>ObservableCollection</c> and has the specified initial capacity.
+    /// Initializes a new instance of the <see cref="ObservableCollection{T}"/> class with the specified initial capacity.
     /// </summary>
     /// <param name="capacity">The number of items the collection can initially store.</param>
     public ObservableCollection(int capacity)
@@ -162,36 +214,36 @@ public class ObservableCollection<T> :
     }
 
     /// <summary>
-    /// Sorts the elements in the entire System.Collections.Generic.List&lt;T&gt; using the specified System.Comparison&lt;T&gt;.
+    /// Sorts the elements in the entire <see cref="ObservableCollection{T}"/> using the specified <see cref="Comparison{T}"/>.
     /// </summary>
-    /// <param name="comparision">The System.Comparison&lt;T&gt; to use when comparing elements.</param>
+    /// <param name="comparision">The <see cref="Comparison{T}"/> to use when comparing elements.</param>
     public void Sort(Comparison<T> comparision)
     {
         innerArray.Sort(comparision);
     }
 
     /// <summary>
-    /// Sorts the elements in a range of elements in System.Collections.Generic.List&lt;T&gt; using the specified comparer.
+    /// Sorts the elements in a range of elements in the <see cref="ObservableCollection{T}"/> using the specified comparer.
     /// </summary>
     /// <param name="index">The zero-based starting index of the range to sort.</param>
     /// <param name="count">The length of the range to sort.</param>
-    /// <param name="comparer">The System.Collections.Generic.IComparer&lt;T&gt; implementation to use when comparing elements, or null to use the default comparer System.Collections.Generic.Comparer&lt;T&gt;.Default.</param>
+    /// <param name="comparer">The <see cref="IComparer{T}"/> implementation to use when comparing elements, or null to use the default comparer <see cref="Comparer{T}.Default"/>.</param>
     public void Sort(int index, int count, IComparer<T> comparer)
     {
         innerArray.Sort(index, count, comparer);
     }
 
     /// <summary>
-    /// Sorts the elements in a range of elements in System.Collections.Generic.List&lt;T&gt; using the specified comparer.
+    /// Sorts the elements in a range of elements in the <see cref="ObservableCollection{T}"/> using the specified comparer.
     /// </summary>
-    /// <param name="comparer">The System.Collections.Generic.IComparer&lt;T&gt; implementation to use when comparing elements, or null to use the default comparer System.Collections.Generic.Comparer&lt;T&gt;.Default.</param>
+    /// <param name="comparer">The <see cref="IComparer{T}"/> implementation to use when comparing elements, or null to use the default comparer <see cref="Comparer{T}.Default"/>.</param>
     public void Sort(IComparer<T> comparer)
     {
         innerArray.Sort(comparer);
     }
 
     /// <summary>
-    /// Sorts the elements in the entire System.Collections.Generic.List&lt;T&gt; using the default comparer.
+    /// Sorts the elements in the entire <see cref="ObservableCollection{T}"/> using the default comparer.
     /// </summary>
     public void Sort()
     {
@@ -357,7 +409,7 @@ public class ObservableCollection<T> :
     /// <summary>
     /// Copies the entire collection to a compatible one-dimensional array, starting at the specified index of the target array.
     /// </summary>
-    /// <param name="array"> The one-dimensional System.Array that is the destination of the elements copied from the collection. The System.Array must have zero-based indexing.</param>
+    /// <param name="array">The one-dimensional <see cref="System.Array"/> that is the destination of the elements copied from the collection. The array must have zero-based indexing.</param>
     /// <param name="arrayIndex">The zero-based index in array at which copying begins.</param>
     public void CopyTo(T[] array, int arrayIndex)
     {

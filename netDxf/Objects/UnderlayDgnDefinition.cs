@@ -39,7 +39,7 @@ public class UnderlayDgnDefinition :
     UnderlayDefinition
 {
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayDgnDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayDgnDefinition"/> class.
     /// </summary>
     /// <param name="file">Underlay file name with full or relative path.</param>
     /// <remarks>
@@ -51,7 +51,7 @@ public class UnderlayDgnDefinition :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>UnderlayDgnDefinition</c> class.
+    /// Initializes a new instance of the <see cref="UnderlayDgnDefinition"/> class.
     /// </summary>
     /// <param name="name">Underlay definition name.</param>
     /// <param name="file">Underlay file name with full or relative path.</param>
@@ -86,7 +86,7 @@ public class UnderlayDgnDefinition :
     /// It will always return false if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same value as the HasReferences method that can be found in the TableObjects class.
+    /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override bool HasReferences()
     {
@@ -101,7 +101,7 @@ public class UnderlayDgnDefinition :
     /// It will return null if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
-    /// This method returns the same list as the GetReferences method that can be found in the TableObjects class.
+    /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
     /// </remarks>
     public override List<DxfObjectReference> GetReferences()
     {
@@ -134,9 +134,9 @@ public class UnderlayDgnDefinition :
     }
 
     /// <summary>
-    /// Creates a new UnderlayDgnDefinition that is a copy of the current instance.
+    /// Creates a new <see cref="UnderlayDgnDefinition"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new UnderlayDgnDefinition that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="UnderlayDgnDefinition"/> that is a copy of this instance.</returns>
     public override object Clone()
     {
         return Clone(Name);

@@ -45,7 +45,7 @@ public struct Matrix2 :
     private bool isIdentity;
 
     /// <summary>
-    /// Initializes a new instance of Matrix2.
+    /// Initializes a new instance of the <see cref="Matrix2"/> struct.
     /// </summary>
     /// <param name="m11">Element [0,0].</param>
     /// <param name="m12">Element [0,1].</param>
@@ -248,9 +248,9 @@ public struct Matrix2 :
     /// <summary>
     /// Matrix addition.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the addition.</returns>
     public static Matrix2 operator +(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 + b.M11, a.M12 + b.M12,
@@ -260,9 +260,9 @@ public struct Matrix2 :
     /// <summary>
     /// Matrix addition.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the addition.</returns>
     public static Matrix2 Add(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 + b.M11, a.M12 + b.M12,
@@ -272,9 +272,9 @@ public struct Matrix2 :
     /// <summary>
     /// Matrix subtraction.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the subtraction.</returns>
     public static Matrix2 operator -(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 - b.M11, a.M12 - b.M12,
@@ -284,9 +284,9 @@ public struct Matrix2 :
     /// <summary>
     /// Matrix subtraction.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the subtraction.</returns>
     public static Matrix2 Subtract(Matrix2 a, Matrix2 b)
     {
         return new Matrix2(a.M11 - b.M11, a.M12 - b.M12,
@@ -296,9 +296,9 @@ public struct Matrix2 :
     /// <summary>
     /// Product of two matrices.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the multiplication.</returns>
     public static Matrix2 operator *(Matrix2 a, Matrix2 b)
     {
         if (a.IsIdentity)
@@ -318,9 +318,9 @@ public struct Matrix2 :
     /// <summary>
     /// Product of two matrices.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The result of the multiplication.</returns>
     public static Matrix2 Multiply(Matrix2 a, Matrix2 b)
     {
         if (a.IsIdentity)
@@ -340,10 +340,10 @@ public struct Matrix2 :
     /// <summary>
     /// Product of a matrix with a vector.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="u">Vector2.</param>
-    /// <returns>Matrix2.</returns>
-    /// <remarks>Matrix2 adopts the convention of using column vectors.</remarks>
+    /// <param name="a">The matrix.</param>
+    /// <param name="u">The vector.</param>
+    /// <returns>The result of the multiplication.</returns>
+    /// <remarks><see cref="Matrix2"/> adopts the convention of using column vectors.</remarks>
     public static Vector2 operator *(Matrix2 a, Vector2 u)
     {
         return a.IsIdentity
@@ -355,10 +355,10 @@ public struct Matrix2 :
     /// <summary>
     /// Product of a matrix with a vector.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="u">Vector2.</param>
-    /// <returns>Matrix2.</returns>
-    /// <remarks>Matrix2 adopts the convention of using column vectors.</remarks>
+    /// <param name="a">The matrix.</param>
+    /// <param name="u">The vector.</param>
+    /// <returns>The result of the multiplication.</returns>
+    /// <remarks><see cref="Matrix2"/> adopts the convention of using column vectors.</remarks>
     public static Vector2 Multiply(Matrix2 a, Vector2 u)
     {
         return a.IsIdentity
@@ -370,9 +370,9 @@ public struct Matrix2 :
     /// <summary>
     /// Product of a matrix with a scalar.
     /// </summary>
-    /// <param name="m">Matrix2.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="m">The matrix.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The result of the multiplication.</returns>
     public static Matrix2 operator *(Matrix2 m, double a)
     {
         return new Matrix2(m.M11 * a, m.M12 * a,
@@ -382,9 +382,9 @@ public struct Matrix2 :
     /// <summary>
     /// Product of a matrix with a scalar.
     /// </summary>
-    /// <param name="m">Matrix2.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>Matrix2.</returns>
+    /// <param name="m">The matrix.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The result of the multiplication.</returns>
     public static Matrix2 Multiply(Matrix2 m, double a)
     {
         return new Matrix2(m.M11 * a, m.M12 * a,
@@ -394,8 +394,8 @@ public struct Matrix2 :
     /// <summary>
     /// Check if the components of two matrices are equal.
     /// </summary>
-    /// <param name="u">Matrix2.</param>
-    /// <param name="v">Matrix2.</param>
+    /// <param name="u">The first matrix.</param>
+    /// <param name="v">The second matrix.</param>
     /// <returns>True if the matrix components are equal or false in any other case.</returns>
     public static bool operator ==(Matrix2 u, Matrix2 v)
     {
@@ -405,8 +405,8 @@ public struct Matrix2 :
     /// <summary>
     /// Check if the components of two matrices are different.
     /// </summary>
-    /// <param name="u">Matrix2.</param>
-    /// <param name="v">Matrix2.</param>
+    /// <param name="u">The first matrix.</param>
+    /// <param name="v">The second matrix.</param>
     /// <returns>True if the matrix components are different or false in any other case.</returns>
     public static bool operator !=(Matrix2 u, Matrix2 v)
     {
@@ -414,9 +414,9 @@ public struct Matrix2 :
     }
 
     /// <summary>
-    /// Calculate the determinant of the actual matrix.
+    /// Calculate the determinant of the matrix.
     /// </summary>
-    /// <returns>Determinant.</returns>
+    /// <returns>The determinant of the matrix.</returns>
     public double Determinant()
     {
         return IsIdentity ? 1.0 : m11 * m22 - m12 * m21;
@@ -425,7 +425,7 @@ public struct Matrix2 :
     /// <summary>
     /// Calculates the inverse matrix.
     /// </summary>
-    /// <returns>Inverse Matrix2.</returns>
+    /// <returns>The inverse of the matrix.</returns>
     public Matrix2 Inverse()
     {
         if (IsIdentity)
@@ -448,7 +448,7 @@ public struct Matrix2 :
     /// <summary>
     /// Obtains the transpose matrix.
     /// </summary>
-    /// <returns>Transpose matrix.</returns>
+    /// <returns>The transpose of the matrix.</returns>
     public Matrix2 Transpose()
     {
         return IsIdentity
@@ -461,8 +461,8 @@ public struct Matrix2 :
     /// Builds a rotation matrix for a rotation.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix2 instance.</returns>
-    /// <remarks>Matrix2 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting matrix.</returns>
+    /// <remarks><see cref="Matrix2"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix2 Rotation(double angle)
     {
         double cos = Math.Cos(angle);
@@ -505,8 +505,8 @@ public struct Matrix2 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public static bool Equals(Matrix2 a, Matrix2 b)
     {
@@ -516,8 +516,8 @@ public struct Matrix2 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="a">Matrix2.</param>
-    /// <param name="b">Matrix2.</param>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public static bool Equals(Matrix2 a, Matrix2 b, double threshold)
@@ -528,7 +528,7 @@ public struct Matrix2 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="other">Matrix2.</param>
+    /// <param name="other">The matrix to compare with.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix2 other)
     {
@@ -538,7 +538,7 @@ public struct Matrix2 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="obj">Matrix2.</param>
+    /// <param name="obj">The matrix to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix2 obj, double threshold)
@@ -553,7 +553,7 @@ public struct Matrix2 :
     /// <summary>
     /// Indicates whether this instance and a specified object are equal.
     /// </summary>
-    /// <param name="obj">Another object to compare to.</param>
+    /// <param name="obj">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
     public override bool Equals(object obj)
     {
@@ -577,7 +577,7 @@ public struct Matrix2 :
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
@@ -590,8 +590,8 @@ public struct Matrix2 :
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
-    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information. </param>
-    /// <returns>A string text.</returns>
+    /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information.</param>
+    /// <returns>A string representation.</returns>
     public string ToString(IFormatProvider provider)
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;

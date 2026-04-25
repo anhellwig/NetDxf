@@ -57,7 +57,7 @@ public struct Matrix4 :
     private bool isIdentity;
 
     /// <summary>
-    /// Initializes a new instance of Matrix4.
+    /// Initializes a new instance of the <see cref="Matrix4"/> struct.
     /// </summary>
     /// <param name="m11">Element [0,0].</param>
     /// <param name="m12">Element [0,1].</param>
@@ -604,9 +604,9 @@ public struct Matrix4 :
     /// <summary>
     /// Matrix addition.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 operator +(Matrix4 a, Matrix4 b)
     {
         return new Matrix4(a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13, a.m14 + b.m14,
@@ -618,9 +618,9 @@ public struct Matrix4 :
     /// <summary>
     /// Matrix addition.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 Add(Matrix4 a, Matrix4 b)
     {
         return new Matrix4(a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13, a.m14 + b.m14,
@@ -632,9 +632,9 @@ public struct Matrix4 :
     /// <summary>
     /// Matrix subtraction.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 operator -(Matrix4 a, Matrix4 b)
     {
         return new Matrix4(a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13, a.m14 - b.m14,
@@ -646,9 +646,9 @@ public struct Matrix4 :
     /// <summary>
     /// Matrix subtraction.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 Subtract(Matrix4 a, Matrix4 b)
     {
         return new Matrix4(a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13, a.m14 - b.m14,
@@ -660,9 +660,9 @@ public struct Matrix4 :
     /// <summary>
     /// Product of two matrices.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 operator *(Matrix4 a, Matrix4 b)
     {
         if (a.IsIdentity)
@@ -696,9 +696,9 @@ public struct Matrix4 :
     /// <summary>
     /// Product of two matrices.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 Multiply(Matrix4 a, Matrix4 b)
     {
         if (a.IsIdentity)
@@ -732,9 +732,9 @@ public struct Matrix4 :
     /// <summary>
     /// Product of a matrix with a vector.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="u">Vector4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The matrix.</param>
+    /// <param name="u">The vector.</param>
+    /// <returns>The resulting vector.</returns>
     /// <remarks>Matrix4 adopts the convention of using column vectors.</remarks>
     public static Vector4 operator *(Matrix4 a, Vector4 u)
     {
@@ -749,9 +749,9 @@ public struct Matrix4 :
     /// <summary>
     /// Product of a matrix with a vector.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="u">Vector4.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="a">The matrix.</param>
+    /// <param name="u">The vector.</param>
+    /// <returns>The resulting vector.</returns>
     /// <remarks>Matrix4 adopts the convention of using column vectors to represent three-dimensional points.</remarks>
     public static Vector4 Multiply(Matrix4 a, Vector4 u)
     {
@@ -766,9 +766,9 @@ public struct Matrix4 :
     /// <summary>
     /// Product of a matrix with a scalar.
     /// </summary>
-    /// <param name="m">Matrix4.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="m">The matrix.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 operator *(Matrix4 m, double a)
     {
         return new Matrix4(m.M11 * a, m.M12 * a, m.M13 * a, m.M14 * a,
@@ -780,9 +780,9 @@ public struct Matrix4 :
     /// <summary>
     /// Product of a matrix with a scalar.
     /// </summary>
-    /// <param name="m">Matrix4.</param>
-    /// <param name="a">Scalar.</param>
-    /// <returns>Matrix4.</returns>
+    /// <param name="m">The matrix.</param>
+    /// <param name="a">The scalar.</param>
+    /// <returns>The resulting matrix.</returns>
     public static Matrix4 Multiply(Matrix4 m, double a)
     {
         return new Matrix4(m.M11 * a, m.M12 * a, m.M13 * a, m.M14 * a,
@@ -794,8 +794,8 @@ public struct Matrix4 :
     /// <summary>
     /// Check if the components of two matrices are equal.
     /// </summary>
-    /// <param name="u">Matrix4.</param>
-    /// <param name="v">Matrix4.</param>
+    /// <param name="u">The first matrix.</param>
+    /// <param name="v">The second matrix.</param>
     /// <returns>True if the matrix components are equal or false in any other case.</returns>
     public static bool operator ==(Matrix4 u, Matrix4 v)
     {
@@ -805,8 +805,8 @@ public struct Matrix4 :
     /// <summary>
     /// Check if the components of two matrices are different.
     /// </summary>
-    /// <param name="u">Matrix4.</param>
-    /// <param name="v">Matrix4.</param>
+    /// <param name="u">The first matrix.</param>
+    /// <param name="v">The second matrix.</param>
     /// <returns>True if the matrix components are different or false in any other case.</returns>
     public static bool operator !=(Matrix4 u, Matrix4 v)
     {
@@ -814,9 +814,9 @@ public struct Matrix4 :
     }
 
     /// <summary>
-    /// Calculate the determinant of the actual matrix.
+    /// Calculate the determinant of the matrix.
     /// </summary>
-    /// <returns>Determinant.</returns>
+    /// <returns>The determinant of the matrix.</returns>
     public double Determinant()
     {
         return IsIdentity
@@ -830,7 +830,7 @@ public struct Matrix4 :
     /// <summary>
     /// Calculates the inverse matrix.
     /// </summary>
-    /// <returns>Inverse Matrix4.</returns>
+    /// <returns>The inverse matrix.</returns>
     public Matrix4 Inverse()
     {
         if (IsIdentity)
@@ -868,7 +868,7 @@ public struct Matrix4 :
     /// <summary>
     /// Obtains the transpose matrix.
     /// </summary>
-    /// <returns>Transpose matrix.</returns>
+    /// <returns>The transpose matrix.</returns>
     public Matrix4 Transpose()
     {
         return IsIdentity
@@ -883,8 +883,8 @@ public struct Matrix4 :
     /// Builds a rotation matrix for a rotation around the x-axis.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix4 instance.</returns>
-    /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting rotation matrix.</returns>
+    /// <remarks><see cref="Matrix4"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix4 RotationX(double angle)
     {
         double cos = Math.Cos(angle);
@@ -899,8 +899,8 @@ public struct Matrix4 :
     /// Builds a rotation matrix for a rotation around the y-axis.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix4 instance.</returns>
-    /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting rotation matrix.</returns>
+    /// <remarks><see cref="Matrix4"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix4 RotationY(double angle)
     {
         double cos = Math.Cos(angle);
@@ -915,8 +915,8 @@ public struct Matrix4 :
     /// Builds a rotation matrix for a rotation around the z-axis.
     /// </summary>
     /// <param name="angle">The counter-clockwise angle in radians.</param>
-    /// <returns>The resulting Matrix4 instance.</returns>
-    /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <returns>The resulting rotation matrix.</returns>
+    /// <remarks><see cref="Matrix4"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix4 RotationZ(double angle)
     {
         double cos = Math.Cos(angle);
@@ -967,7 +967,7 @@ public struct Matrix4 :
     /// </summary>
     /// <param name="vector">Translation vector along the X, Y, and Z axis.</param>
     /// <returns>A translation matrix.</returns>
-    /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <remarks><see cref="Matrix4"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix4 Translation(Vector3 vector)
     {
         return new Matrix4(1.0, 0.0, 0.0, vector.X,
@@ -983,7 +983,7 @@ public struct Matrix4 :
     /// <param name="y">Translation along the Y axis.</param>
     /// <param name="z">Translation along the Z axis.</param>
     /// <returns>A translation matrix.</returns>
-    /// <remarks>Matrix4 adopts the convention of using column vectors to represent a transformation matrix.</remarks>
+    /// <remarks><see cref="Matrix4"/> adopts the convention of using column vectors to represent a transformation matrix.</remarks>
     public static Matrix4 Translation(double x, double y, double z)
     {
         return new Matrix4(1.0, 0.0, 0.0, x,
@@ -1015,8 +1015,8 @@ public struct Matrix4 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public static bool Equals(Matrix4 a, Matrix4 b)
     {
@@ -1026,8 +1026,8 @@ public struct Matrix4 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="a">Matrix4.</param>
-    /// <param name="b">Matrix4.</param>
+    /// <param name="a">The first matrix.</param>
+    /// <param name="b">The second matrix.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public static bool Equals(Matrix4 a, Matrix4 b, double threshold)
@@ -1038,7 +1038,7 @@ public struct Matrix4 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="other">Matrix4.</param>
+    /// <param name="other">The other matrix to compare with.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix4 other)
     {
@@ -1048,7 +1048,7 @@ public struct Matrix4 :
     /// <summary>
     /// Check if the components of two matrices are approximate equal.
     /// </summary>
-    /// <param name="obj">Matrix4.</param>
+    /// <param name="obj">The other matrix to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
     public bool Equals(Matrix4 obj, double threshold)
@@ -1075,7 +1075,7 @@ public struct Matrix4 :
     /// <summary>
     /// Indicates whether this instance and a specified object are equal.
     /// </summary>
-    /// <param name="obj">Another object to compare to.</param>
+    /// <param name="obj">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
     public override bool Equals(object obj)
     {
@@ -1103,7 +1103,7 @@ public struct Matrix4 :
     /// <summary>
     /// Obtains a string that represents the matrix.
     /// </summary>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public override string ToString()
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
@@ -1119,7 +1119,7 @@ public struct Matrix4 :
     /// Obtains a string that represents the matrix.
     /// </summary>
     /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information.</param>
-    /// <returns>A string text.</returns>
+    /// <returns>A string representation.</returns>
     public string ToString(IFormatProvider provider)
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;

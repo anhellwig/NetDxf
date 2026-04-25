@@ -50,7 +50,7 @@ public enum XDataCode
     ControlString = 1002,
 
     /// <summary>
-    /// Name of the layer associated with the extended data
+    /// Name of the layer associated with the extended data.
     /// </summary>
     LayerName = 1003,
 

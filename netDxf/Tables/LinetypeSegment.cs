@@ -36,7 +36,7 @@ public abstract class LinetypeSegment :
     ICloneable
 {
     /// <summary>
-    /// Initializes a new instance of the <c>LinetypeSegment</c> class.
+    /// Initializes a new instance of the <see cref="LinetypeSegment"/> class.
     /// </summary>
     /// <param name="type">Type of the linetype segment.</param>
     /// <param name="length">Dash or space length of the segment.</param>
@@ -62,8 +62,8 @@ public abstract class LinetypeSegment :
     public double Length { get; set; }
 
     /// <summary>
-    /// Creates a new <c>LinetypeSegment</c> that is a copy of the current instance.
+    /// Creates a new <see cref="LinetypeSegment"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new <c>LinetypeSegment</c> that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="LinetypeSegment"/> that is a copy of this instance.</returns>
     public abstract object Clone();
 }

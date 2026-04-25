@@ -33,7 +33,7 @@ namespace netDxf.Entities;
 public enum MTextLineSpacingStyle
 {
     /// <summary>
-    /// Default (only applicable in MTextParagraphOptions).
+    /// Default (only applicable in <see cref="MTextParagraphOptions"/>).
     /// </summary>
     /// <remarks>
     /// The default value defined by the MText property will be applied.
@@ -57,7 +57,7 @@ public enum MTextLineSpacingStyle
     Exact = 2,
 
     /// <summary>
-    /// Multiple (only applicable in MTextParagraphOptions).
+    /// Multiple (only applicable in <see cref="MTextParagraphOptions"/>).
     /// </summary>
     /// <remarks>
     /// Instead of assigning a value to line spacing, you specify spacing according to text height.

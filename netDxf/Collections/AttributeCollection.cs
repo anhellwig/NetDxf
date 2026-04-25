@@ -41,7 +41,7 @@ public sealed class AttributeCollection :
     private readonly List<Attribute> innerArray;
 
     /// <summary>
-    /// Initializes a new instance of <c>AttributeCollection</c> with the specified collection of attributes.
+    /// Initializes a new instance of the <see cref="AttributeCollection"/> class with the specified collection of attributes.
     /// </summary>
     public AttributeCollection()
     {
@@ -49,7 +49,7 @@ public sealed class AttributeCollection :
     }
 
     /// <summary>
-    /// Initializes a new instance of <c>AttributeCollection</c> with the specified collection of attributes.
+    /// Initializes a new instance of the <see cref="AttributeCollection"/> class with the specified collection of attributes.
     /// </summary>
     /// <param name="attributes">The collection of attributes from which build the dictionary.</param>
     public AttributeCollection(IEnumerable<Attribute> attributes)

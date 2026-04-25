@@ -32,7 +32,7 @@ using netDxf.Entities;
 namespace netDxf;
 
 /// <summary>
-/// Represent a clipping boundary to display specific portions of
+/// Represents a clipping boundary to display specific portions of
 /// an <see cref="Image">Image</see>,
 /// an <see cref="Underlay">Underlay</see>,
 /// or a <see cref="Wipeout">Wipeout</see>.
@@ -41,7 +41,7 @@ public class ClippingBoundary :
     ICloneable
 {
     /// <summary>
-    /// Initializes a new instance of the <c>ClippingBoundary</c> class as a rectangular clipping boundary.
+    /// Initializes a new instance of the <see cref="ClippingBoundary"/> class as a rectangular clipping boundary.
     /// </summary>
     /// <param name="x">Rectangle x-coordinate of the first corner.</param>
     /// <param name="y">Rectangle y-coordinate of the first corner.</param>
@@ -54,7 +54,7 @@ public class ClippingBoundary :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ClippingBoundary</c> class as a rectangular clipping boundary from two opposite corners.
+    /// Initializes a new instance of the <see cref="ClippingBoundary"/> class as a rectangular clipping boundary from two opposite corners.
     /// </summary>
     /// <param name="firstCorner">Rectangle first corner.</param>
     /// <param name="secondCorner">Rectangle second corner.</param>
@@ -65,7 +65,7 @@ public class ClippingBoundary :
     }
 
     /// <summary>
-    /// Initializes a new instance of the <c>ClippingBoundary</c> class as a polygonal clipping boundary.
+    /// Initializes a new instance of the <see cref="ClippingBoundary"/> class as a polygonal clipping boundary.
     /// </summary>
     /// <param name="vertexes">The list of vertexes of the polygonal boundary.</param>
     public ClippingBoundary(IEnumerable<Vector2> vertexes)
@@ -90,9 +90,9 @@ public class ClippingBoundary :
     public IReadOnlyList<Vector2> Vertexes { get; }
 
     /// <summary>
-    /// Creates a new ClippingBoundary that is a copy of the current instance.
+    /// Creates a new <see cref="ClippingBoundary"/> that is a copy of the current instance.
     /// </summary>
-    /// <returns>A new ClippingBoundary that is a copy of this instance.</returns>
+    /// <returns>A new <see cref="ClippingBoundary"/> that is a copy of this instance.</returns>
     public object Clone()
     {
         return Type == ClippingBoundaryType.Rectangular
