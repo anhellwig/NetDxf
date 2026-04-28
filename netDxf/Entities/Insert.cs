@@ -40,20 +40,6 @@ namespace netDxf.Entities;
 public class Insert :
     EntityObject
 {
-    //public delegate void BlockChangedEventHandler(Insert sender, TableObjectChangedEventArgs<Block> e);
-    //public event BlockChangedEventHandler BlockChanged;
-    //protected virtual Block OnBlockChangedEvent(Block oldBlock, Block newBlock)
-    //{
-    //    BlockChangedEventHandler ae = this.BlockChanged;
-    //    if (ae != null)
-    //    {
-    //        TableObjectChangedEventArgs<Block> eventArgs = new TableObjectChangedEventArgs<Block>(oldBlock, newBlock);
-    //        ae(this, eventArgs);
-    //        return eventArgs.NewValue;
-    //    }
-    //    return newBlock;
-    //}
-
     /// <summary>
     /// Represents the method that will handle notifications when an attribute is added to an <see cref="Insert"/>.
     /// </summary>

@@ -213,7 +213,6 @@ public class LayerState :
             chunk.Write(62, lp.Color.Index);
             chunk.Write(370, (short)lp.Lineweight);
             chunk.Write(6, lp.LinetypeName);
-            //chunk.Write(2, properties.PlotStyleName);
             chunk.Write(440, lp.Transparency.Value == 0 ? 0 : Transparency.ToAlphaValue(lp.Transparency));
             if (lp.Color.UseTrueColor)
             {
@@ -327,7 +326,6 @@ public class LayerState :
     {
         LayerPropertiesFlags flags = LayerPropertiesFlags.Plot;
         string lineType = Linetype.DefaultName;
-        //string plotStyle = string.Empty;
         AciColor color = AciColor.Default;
         Lineweight lineweight = Lineweight.Default;
         Transparency transparency = new(0);
@@ -356,7 +354,6 @@ public class LayerState :
                     chunk.Next();
                     break;
                 case 2:
-                    //plotStyle = chunk.ReadString();
                     chunk.Next();
                     break;
                 case 440:
@@ -385,7 +382,6 @@ public class LayerState :
             Color = color,
             Lineweight = lineweight,
             LinetypeName = lineType,
-            //PlotStyleName = plotStyle,
             Transparency = transparency
         };
 

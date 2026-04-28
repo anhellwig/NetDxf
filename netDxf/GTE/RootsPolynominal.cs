@@ -38,15 +38,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-//// FOR INTERNAL USE ONLY (unit testing).  Do not define the symbol
-//// GTE_ROOTS_LOW_DEGREE_UNIT_TEST in your own code.
-//#if defined(GTE_ROOTS_LOW_DEGREE_UNIT_TEST)
-//extern void RootsLowDegreeBlock(int32_t);
-//#define GTE_ROOTS_LOW_DEGREE_BLOCK(block) RootsLowDegreeBlock(block)
-//#else
-//#define GTE_ROOTS_LOW_DEGREE_BLOCK(block)
-//#endif
-
 namespace netDxf.GTE;
 
 /// <summary>

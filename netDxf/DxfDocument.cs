@@ -685,7 +685,6 @@ public sealed class DxfDocument :
                         dim.Block.SetName("*D" + ++DimensionBlocksIndex, false);
                     }
 
-                    //dim.Block.SetName("*D" + ++this.DimensionBlocksIndex, false);
                     dim.Block = Blocks.Add(dim.Block);
                     Blocks.References[dim.Block.Name].Add(dim);
                 }
@@ -725,16 +724,8 @@ public sealed class DxfDocument :
                 Insert insert = (Insert)entity;
                 insert.Block = Blocks.Add(insert.Block, assignHandle);
                 Blocks.References[insert.Block.Name].Add(insert);
-                //DrawingUnits insUnits = this.DrawingVariables.InsUnits;
-                //double docScale = UnitHelper.ConversionFactor(insert.Block.Record.Units, insUnits);
                 foreach (Attribute attribute in insert.Attributes)
                 {
-                    //if (assignHandle && attribute.Definition != null)
-                    //{
-                    //    attribute.Height = docScale * attribute.Definition.Height;
-                    //    attribute.Position = docScale * attribute.Definition.Position + insert.Position - insert.Block.Origin;
-                    //}
-
                     attribute.Layer = Layers.Add(attribute.Layer, assignHandle);
                     Layers.References[attribute.Layer.Name].Add(attribute);
                     attribute.LayerChanged += Entity_LayerChanged;
@@ -750,7 +741,6 @@ public sealed class DxfDocument :
 
                 insert.AttributeAdded += Insert_AttributeAdded;
                 insert.AttributeRemoved += Insert_AttributeRemoved;
-                //insert.BlockChanged += this.Insert_BlockChanged;
                 break;
             case EntityType.Line:
                 break;
@@ -1559,14 +1549,6 @@ public sealed class DxfDocument :
         TextStyles.References[e.Item.Style.Name].Remove(e.Item);
         e.Item.TextStyleChanged -= Entity_TextStyleChanged;
     }
-
-    //private void Insert_BlockChanged(Insert sender, TableObjectChangedEventArgs<Block> e)
-    //{
-    //    this.blocks.References[e.OldValue.Name].Remove(sender);
-
-    //    e.NewValue = this.blocks.Add(e.NewValue);
-    //    this.blocks.References[e.NewValue.Name].Add(sender);
-    //}
 
     private void Hatch_BoundaryPathAdded(Hatch sender, ObservableCollectionEventArgs<HatchBoundaryPath> e)
     {

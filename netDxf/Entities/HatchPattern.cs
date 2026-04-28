@@ -99,14 +99,6 @@ public class HatchPattern :
         get
         {
             HatchPattern pattern = new("SOLID", "Solid fill") { Type = HatchType.Predefined };
-            // this is the pattern line definition for solid fills as defined in the acad.pat, but it is not needed
-            //HatchPatternLineDefinition lineDefinition = new HatchPatternLineDefinition
-            //                                                {
-            //                                                    Angle = 45,
-            //                                                    Origin = Vector2.Zero,
-            //                                                    Delta = new Vector2(0.0, 0.125)
-            //                                                };
-            //pattern.LineDefinitions.Add(lineDefinition);
             return pattern;
         }
     }

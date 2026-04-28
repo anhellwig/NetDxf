@@ -339,18 +339,6 @@ internal class TextCodeValueReader :
         throw new Exception($"Code \"{code}\" not valid at line {CurrentPosition}");
     }
 
-    //private byte ReadByte(string valueString)
-    //{
-    //    if (byte.TryParse(valueString, NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out byte result))
-    //    {
-    //        return result;
-    //    }
-
-    //    Debug.Assert(false, string.Format("Value \"{0}\" not valid at line {1}", valueString, this.currentPosition));
-
-    //    return 0;
-    //}
-
     private byte[] ReadBytes(string valueString)
     {
         List<byte> bytes = [];

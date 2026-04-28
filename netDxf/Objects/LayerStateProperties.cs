@@ -120,15 +120,6 @@ public class LayerStateProperties :
     /// </summary>
     public Transparency Transparency { get; set; }
 
-    ///// <summary>
-    ///// Layer properties plot style name.
-    ///// </summary>
-    //public string PlotStyleName
-    //{
-    //    get { return this.plotStyle; }
-    //    set { this.plotStyle = value; }
-    //}
-
     /// <summary>
     /// Copy the layer to the current layer state properties.
     /// </summary>
@@ -311,8 +302,7 @@ public class LayerStateProperties :
             LinetypeName = linetype,
             Color = (AciColor)Color.Clone(),
             Lineweight = Lineweight,
-            Transparency = (Transparency)Transparency.Clone(),
-            //PlotStyleName = this.plotStyle
+            Transparency = (Transparency)Transparency.Clone()
         };
     }
 }

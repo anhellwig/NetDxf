@@ -45,12 +45,6 @@ namespace netDxf.GTE;
 public class GVector :
     IEquatable<GVector>
 {
-    //// The tuple is length zero (uninitialized).
-    //public GVector()
-    //{
-    //    this.vector = new double[0];
-    //}
-
     /// <summary>
     /// Initializes a new instance of the <see cref="GVector"/> class with the specified size.
     /// </summary>
@@ -84,18 +78,6 @@ public class GVector :
         Vector = new double[elements.Length];
         elements.CopyTo(Vector, 0);
     }
-
-
-
-    // SetSize(int) does not initialize the tuple.  The
-    // first operator[] returns a const reference rather than a double
-    // value.  This supports writing via standard file operations that
-    // require a const pointer to data.
-    //public void SetSize(int size)
-    //{
-    //    Debug.Assert(size >= 0, "Invalid size.");
-    //    this.vector = new double[size];
-    //}
 
     /// <summary>
     /// Gets the number of elements in the vector.

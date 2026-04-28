@@ -244,68 +244,6 @@ public abstract class TableObject :
         return Name.GetHashCode();
     }
 
-    ///// <summary>
-    ///// Check if the tables are equal.
-    ///// </summary>
-    ///// <param name="u">TableObject.</param>
-    ///// <param name="v">TableObject.</param>
-    ///// <returns>True if the two table names are equal, false in any other case.</returns>
-    //public static bool operator ==(TableObject u, TableObject v)
-    //{
-    //    if (ReferenceEquals(u, null) && ReferenceEquals(v, null))
-    //        return true;
-
-    //    if (ReferenceEquals(u, null) || ReferenceEquals(v, null))
-    //        return false;
-
-    //    return string.Equals(u.Name, v.Name, StringComparison.OrdinalIgnoreCase);
-    //}
-
-    ///// <summary>
-    ///// Check if the tables are different.
-    ///// </summary>
-    ///// <param name="u">TableObject.</param>
-    ///// <param name="v">TableObject.</param>
-    ///// <returns>True if the two table names are different, false in any other case.</returns>
-    //public static bool operator !=(TableObject u, TableObject v)
-    //{
-    //    if (ReferenceEquals(u, null) && ReferenceEquals(v, null))
-    //        return false;
-
-    //    if (ReferenceEquals(u, null) || ReferenceEquals(v, null))
-    //        return true;
-
-    //    return !string.Equals(u.Name, v.Name, StringComparison.OrdinalIgnoreCase);
-    //}
-
-    ///// <summary>
-    ///// Check if the first table is lesser than the second.
-    ///// </summary>
-    ///// <param name="u">TableObject.</param>
-    ///// <param name="v">TableObject.</param>
-    ///// <returns>True if the first table name is lesser than the second, false in any other case.</returns>
-    //public static bool operator <(TableObject u, TableObject v)
-    //{
-    //    if (ReferenceEquals(u, null) || ReferenceEquals(v, null))
-    //        return false;
-
-    //    return string.Compare(u.Name, v.Name, StringComparison.OrdinalIgnoreCase) < 0;
-    //}
-
-    ///// <summary>
-    ///// Check if first table is greater than the second.
-    ///// </summary>
-    ///// <param name="u">TableObject.</param>
-    ///// <param name="v">TableObject.</param>
-    ///// <returns>True if the first table name is greater than the second, false in any other case.</returns>
-    //public static bool operator >(TableObject u, TableObject v)
-    //{
-    //    if (ReferenceEquals(u, null) || ReferenceEquals(v, null))
-    //        return false;
-
-    //    return string.Compare(u.Name, v.Name, StringComparison.OrdinalIgnoreCase) > 0;
-    //}
-
     /// <summary>
     /// Check if two <see cref="TableObject"/> are equal.
     /// </summary>

@@ -48,39 +48,3 @@ dxf.Entities.Add(mline);
 
 dxf.DrawingVariables.AcadVer = DxfVersion.AutoCad2004;
 dxf.Save("MLine.dxf");
-
-//dxf = DxfDocument.Load("Drawing1.dxf");
-//dxf.Save("Drawing1 copy.dxf");
-
-//dxf = DxfDocument.Load("Drawing3.dxf");
-//dxf.Save("Drawing3 copy.dxf");
-
-//dxf = DxfDocument.Load("Drawing2.dxf");
-//dxf.Save("Drawing2 copy.dxf");
-
-// empty mline
-//List<Vector2> vertexes2 = new List<Vector2>
-//                             {
-//                                 new Vector2(0, 0),
-//                                 new Vector2(100, 100),
-//                                 new Vector2(100, 100),
-//                                 new Vector2(200, 0)
-//                             };
-
-//MLine mline2 = new MLine(vertexes2){Scale = 20};
-//mline2.CalculateVertexesInfo();
-
-//DxfDocument dxf2 = new DxfDocument();
-//dxf2.Entities.Add(mline2);
-////dxf2.Save("void mline.dxf");
-
-//MLine mline3 = new MLine();
-//dxf2.Entities.Add(mline3);
-////dxf2.Save("void mline.dxf");
-
-//Polyline3D pol = new Polyline3D();
-//Polyline2D lwPol = new Polyline2D();
-//dxf2.Entities.Add(pol);
-//dxf2.Entities.Add(lwPol);
-//dxf2.Save("void mline.dxf");
-//dxf2 = DxfDocument.Load("void mline.dxf");

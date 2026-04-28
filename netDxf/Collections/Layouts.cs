@@ -59,45 +59,6 @@ public sealed class Layouts :
     {
     }
 
-    ///// <summary>
-    ///// Gets the <see cref="DxfObject">dxf objects</see> referenced by a T.
-    ///// </summary>
-    ///// <param name="name">Table object name.</param>
-    ///// <returns>The list of DxfObjects that reference the specified table object.</returns>
-    //public new List<DxfObjectReference> GetReferences(string name)
-    //{
-    //    if (!this.Contains(name))
-    //    {
-    //        return new List<DxfObjectReference>();
-    //    }
-    //    return this.GetReferences(this[name]);
-    //}
-
-    ///// <summary>
-    ///// Gets the <see cref="DxfObject">dxf objects</see> referenced by a T.
-    ///// </summary>
-    ///// <param name="item">Table object.</param>
-    ///// <returns>The list of DxfObjects that reference the specified table object.</returns>
-    //public new List<DxfObjectReference> GetReferences(Layout item)
-    //{
-    //    if (item == null)
-    //    {
-    //        throw new ArgumentNullException(nameof(item));
-    //    }
-
-    //    List<DxfObjectReference> refs = new List<DxfObjectReference>();
-    //    foreach (EntityObject entity in item.AssociatedBlock.Entities)
-    //    {
-    //        refs.Add(new DxfObjectReference(entity, 1));
-    //    }
-
-    //    foreach (AttributeDefinition attDef in item.AssociatedBlock.AttributeDefinitions.Values)
-    //    {
-    //        refs.Add(new DxfObjectReference(attDef, 1));
-    //    }
-    //    return refs;
-    //}
-
     /// <summary>
     /// Adds a layout to the list.
     /// </summary>
@@ -223,17 +184,6 @@ public sealed class Layouts :
         {
             item.AssociatedBlock.AttributeDefinitions.Remove(attDef.Tag);
         }
-
-        //List<DxfObject> refObjects = this.GetReferences(item.Name);
-        //if (refObjects.Count != 0)
-        //{
-        //    DxfObject[] entities = new DxfObject[refObjects.Count];
-        //    refObjects.CopyTo(entities);
-        //    foreach (DxfObject e in entities)
-        //    {
-        //        this.Owner.Entities.Remove(e as EntityObject);
-        //    }
-        //}
 
         // remove the associated block of the Layout that is being removed
         Owner.Blocks.References[item.AssociatedBlock.Name].Remove(item);

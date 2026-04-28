@@ -45,11 +45,6 @@ namespace netDxf.GTE;
 public class GMatrix :
     IEquatable<GMatrix>
 {
-    //// The table is length zero and mNumRows and mNumCols are set to zero.
-    //public GMatrix()
-    //{
-    //}
-
     /// <summary>
     /// Initializes a new instance of the <see cref="GMatrix"/> class with the specified number of rows and columns. The elements are initialized to zero.
     /// </summary>
@@ -95,27 +90,6 @@ public class GMatrix :
         NumCols = numCols;
         Elements = new GVector(elements);
     }
-
-    // Member access for which the storage representation is transparent.
-    // The matrix entry in row r and column c is A(r,c).  The first
-    // operator() returns a const reference rather than a double value.
-    // This supports writing via standard file operations that require a
-    // const pointer to data.
-    //void SetSize(int numRows, int numCols)
-    //{
-    //    if (numRows > 0 && numCols > 0)
-    //    {
-    //        mNumRows = numRows;
-    //        mNumCols = numCols;
-    //        mElements.resize(static_cast<size_t>(mNumRows) * static_cast<size_t>(mNumCols));
-    //    }
-    //    else
-    //    {
-    //        mNumRows = 0;
-    //        mNumCols = 0;
-    //        mElements.clear();
-    //    }
-    //}
 
     /// <summary>
     /// Gets the matrix dimensions.
