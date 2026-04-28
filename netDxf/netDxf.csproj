@@ -3,8 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
     <Version>3.0.1</Version>
-    <Authors>Daniel Carvajal</Authors>
-    <Copyright>Daniel Carvajal © 2023</Copyright>
+    <Authors>Ansgar Hellwig, Daniel Carvajal</Authors>
+    <Copyright>Ansgar Hellwig, Daniel Carvajal © 2026</Copyright>
     <Description>.NET DXF File Reader and Writer</Description>
     <SignAssembly>true</SignAssembly>
     <DelaySign>false</DelaySign>
