@@ -2,40 +2,22 @@
 
   <PropertyGroup>
     <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
+    <AssemblyName>AHe.NetDxf</AssemblyName>
+    <Title>AHe.NetDxf</Title>
     <Version>3.0.1</Version>
     <Authors>Ansgar Hellwig, Daniel Carvajal</Authors>
     <Copyright>Ansgar Hellwig, Daniel Carvajal © 2026</Copyright>
     <Description>.NET DXF File Reader and Writer</Description>
     <SignAssembly>true</SignAssembly>
-    <DelaySign>false</DelaySign>
     <AssemblyOriginatorKeyFile>netDxf.snk</AssemblyOriginatorKeyFile>
     <PackageProjectUrl>https://github.com/anhellwig/NetDxf</PackageProjectUrl>
     <RepositoryUrl>https://github.com/anhellwig/NetDxf.git</RepositoryUrl>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-    <PackageLicenseFile></PackageLicenseFile>
     <PackageReleaseNotes>NetDxf is a .net library programmed in C# to read and write AutoCAD DXF files. It supports AutoCad2000, AutoCad2004, AutoCad2007, AutoCad2010, AutoCad2013, and AutoCad2018 DXF database versions, in both text and binary format.</PackageReleaseNotes>
     <PackageTags>NetDxf, DXF, DXF reader, DXF writer, AutoCad</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <Title>AHe.NetDxf</Title>
-    <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
-    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
-    <AssemblyName>AHe.NetDxf</AssemblyName>
     <LangVersion>14.0</LangVersion>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <NoWarn>1701;1702</NoWarn>
-    <OutputPath></OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DebugType>none</DebugType>
-    <DebugSymbols>false</DebugSymbols>
-    <NoWarn>1701;1702</NoWarn>
-    <OutputPath></OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
   </PropertyGroup>
 
 </Project>
