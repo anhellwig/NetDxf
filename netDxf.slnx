@@ -1,4 +1,223 @@
 <Solution>
+  <Folder Name="/library/">
+    <Project Path="netDxf/netDxf.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/TestDxfDocument/TestDxfDocument.csproj" Id="2e1f8f0c-3ba6-473d-b7a0-3245e7d5f26b" />
+  </Folder>
+  <Folder Name="/Samples/Features/" />
+  <Folder Name="/Samples/Features/GTE/">
+    <File Path="samples/features/GTE/README.md" />
+    <Project Path="samples/features/GTE/LengthOfASpline/LengthOfASpline.csproj" />
+    <Project Path="samples/features/GTE/NURBSCurve/NURBSCurve.csproj" />
+    <Project Path="samples/features/GTE/NURBSSurface/NURBSSurface.csproj" />
+    <Project Path="samples/features/GTE/SplineControlsReduction/SplineControlsReduction.csproj" />
+    <Project Path="samples/features/GTE/SplineCurveFitSampleData/SplineCurveFitSampleData.csproj" />
+    <Project Path="samples/features/GTE/SplineSurfaceFitSampleData/SplineSurfaceFitSampleData.csproj" />
+    <Project Path="samples/features/GTE/SplineToPolylineWithGTE/SplineToPolyline.csproj" />
+    <Project Path="samples/features/GTE/TextAlongAPath/TextAlongAPath.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/misc/">
+    <Project Path="samples/features/misc/AddAndRemove/AddAndRemove.csproj" />
+    <Project Path="samples/features/misc/AlignedDimensionDrawing/AlignedDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/Angular2LineDimensionDrawing/Angular2LineDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/Angular3PointDimensionDrawing/Angular3PointDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/ApplicationRegistries/ApplicationRegistries.csproj" />
+    <Project Path="samples/features/misc/AppRegUsesAndRemove/AppRegUsesAndRemove.csproj" />
+    <Project Path="samples/features/misc/CheckReferences/CheckReferences.csproj" />
+    <Project Path="samples/features/misc/CleanDrawing/CleanDrawing.csproj" />
+    <Project Path="samples/features/misc/ComplexHatch/ComplexHatch.csproj" />
+    <Project Path="samples/features/misc/CustomHatchPattern/CustomHatchPattern.csproj" />
+    <Project Path="samples/features/misc/DiametricDimensionDrawing/DiametricDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/DimensionNestedBlock/DimensionNestedBlock.csproj" />
+    <Project Path="samples/features/misc/Dxf2000/Dxf2000.csproj" />
+    <Project Path="samples/features/misc/Ellipse/Ellipse.csproj" />
+    <Project Path="samples/features/misc/EncodingTest/EncodingTest.csproj" />
+    <Project Path="samples/features/misc/EntityLineWeight/EntityLineWeight.csproj" />
+    <Project Path="samples/features/misc/EntityTrueColor/EntityTrueColor.csproj" />
+    <Project Path="samples/features/misc/ExplodePolyfaceMesh/ExplodePolyfaceMesh.csproj" Id="a705c0c6-7081-408a-84d8-cdce3ecb5bbc" />
+    <Project Path="samples/features/misc/ExplodeTest/ExplodeTest.csproj" />
+    <Project Path="samples/features/misc/Face3d/Face3d.csproj" />
+    <Project Path="samples/features/misc/FilesTest/FilesTest.csproj" />
+    <Project Path="samples/features/misc/HatchCircleBoundary/HatchCircleBoundary.csproj" />
+    <Project Path="samples/features/misc/HatchTest1/HatchTest1.csproj" />
+    <Project Path="samples/features/misc/HatchTest2/HatchTest2.csproj" />
+    <Project Path="samples/features/misc/HatchTest3/HatchTest3.csproj" />
+    <Project Path="samples/features/misc/HatchTest4/HatchTest4.csproj" />
+    <Project Path="samples/features/misc/HatchTestLinesBoundary/HatchTestLinesBoundary.csproj" />
+    <Project Path="samples/features/misc/ImageAndClipBoundary/ImageAndClipBoundary.csproj" Id="57bc54cb-a1cf-46b4-b7f5-0555557c8bd4" />
+    <Project Path="samples/features/misc/ImageUsesAndRemove/ImageUsesAndRemove.csproj" />
+    <Project Path="samples/features/misc/LayerAndLinetypesUsesAndRemove/LayerAndLinetypesUsesAndRemove.csproj" />
+    <Project Path="samples/features/misc/LinearDimensionDrawing/LinearDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/LineWidth/LineWidth.csproj" />
+    <Project Path="samples/features/misc/LoadAndSave/LoadAndSave.csproj" />
+    <Project Path="samples/features/misc/LoadSaveHatchTest/LoadSaveHatchTest.csproj" />
+    <Project Path="samples/features/misc/MLineStyleUsesAndRemove/MLineStyleUsesAndRemove.csproj" />
+    <Project Path="samples/features/misc/NestedBlock/NestedBlock.csproj" />
+    <Project Path="samples/features/misc/ObjectVisibility/ObjectVisibility.csproj" />
+    <Project Path="samples/features/misc/OrdinateDimensionDrawing/OrdinateDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/Polyline2D/Polyline2D.csproj" />
+    <Project Path="samples/features/misc/Polyline3D/Polyline3D.csproj" />
+    <Project Path="samples/features/misc/RadialDimensionDrawing/RadialDimensionDrawing.csproj" />
+    <Project Path="samples/features/misc/RayAndXLine/RayAndXLine.csproj" />
+    <Project Path="samples/features/misc/Solid/Solid.csproj" />
+    <Project Path="samples/features/misc/SpeedTest/SpeedTest.csproj" />
+    <Project Path="samples/features/misc/TestOCStoWCS/TestOCStoWCS.csproj" />
+    <Project Path="samples/features/misc/Text/Text.csproj" />
+    <Project Path="samples/features/misc/TextAndDimensionStyleUsesAndRemove/TextAndDimensionStyleUsesAndRemove.csproj" />
+    <Project Path="samples/features/misc/ToPolyline/ToPolyline2D.csproj" />
+    <Project Path="samples/features/misc/UserCoordinateSystems/UserCoordinateSystems.csproj" />
+    <Project Path="samples/features/misc/WriteDxfFile/WriteDxfFile.csproj" />
+    <Project Path="samples/features/misc/WriteGradientPattern/WriteGradientPattern.csproj" />
+    <Project Path="samples/features/misc/WriteGroup/WriteGroup.csproj" />
+    <Project Path="samples/features/misc/WriteImage/WriteImage.csproj" />
+    <Project Path="samples/features/misc/WriteInsert/WriteInsert.csproj" />
+    <Project Path="samples/features/misc/WriteMLine/WriteMLine.csproj" />
+    <Project Path="samples/features/misc/WriteMText/WriteMText.csproj" />
+    <Project Path="samples/features/misc/WriteNestedInsert/WriteNestedInsert.csproj" />
+    <Project Path="samples/features/misc/WriteNoAsciiText/WriteNoAsciiText.csproj" />
+    <Project Path="samples/features/misc/WriteNoInsertBlock/WriteNoInsertBlock.csproj" />
+    <Project Path="samples/features/misc/WritePolyline3d/WritePolyline3d.csproj" />
+    <Project Path="samples/features/misc/WriteSplineBoundaryHatch/WriteSplineBoundaryHatch.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v0.8.0/">
+    <File Path="samples/features/v0.8.0/README.md" />
+    <Project Path="samples/features/v0.8.0/BlockWithAttributes/BlockWithAttributes.csproj" />
+    <Project Path="samples/features/v0.8.0/DocumentUnits/DocumentUnits.csproj" />
+    <Project Path="samples/features/v0.8.0/MTextEntity/MTextEntity.csproj" />
+    <Project Path="samples/features/v0.8.0/PaperSpace/PaperSpace.csproj" />
+    <Project Path="samples/features/v0.8.0/TransparencySample/TransparencySample.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v0.9.0/">
+    <File Path="samples/features/v0.9.0/README.md" />
+    <Project Path="samples/features/v0.9.0/BinaryChunkXData/BinaryChunkXData.csproj" />
+    <Project Path="samples/features/v0.9.0/BinaryDxfFiles/BinaryDxfFiles.csproj" />
+    <Project Path="samples/features/v0.9.0/CombiningTwoDrawings/CombiningTwoDrawings.csproj" />
+    <Project Path="samples/features/v0.9.0/MakingGroups/MakingGroups.csproj" />
+    <Project Path="samples/features/v0.9.0/MeshEntity/MeshEntity.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v0.9.1/">
+    <File Path="samples/features/v0.9.1/README.md" />
+    <Project Path="samples/features/v0.9.1/LoadAndSaveBlocks/LoadAndSaveBlocks.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v0.9.2/">
+    <File Path="samples/features/v0.9.2/README.md" />
+    <Project Path="samples/features/v0.9.2/DynamicBlocks/DynamicBlocks.csproj" />
+    <Project Path="samples/features/v0.9.2/NurbsEvaluator/NurbsEvaluator.csproj" />
+    <Project Path="samples/features/v0.9.2/XDataInformation/XDataInformation.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v0.9.3/">
+    <File Path="samples/features/v0.9.3/README.md" />
+    <Project Path="samples/features/v0.9.3/AlignedDimension/AlignedDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/Angular2LineDimension/Angular2LineDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/Angular3PointDimension/Angular3PointDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/DiametricDimension/DiametricDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/LinearDimension/LinearDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/OrdinateDimension/OrdinateDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/RadialDimension/RadialDimension.csproj" />
+    <Project Path="samples/features/v0.9.3/RemoveBlock/RemoveBlock.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v1.0.0/">
+    <File Path="samples/features/v1.0.0/README.md" />
+    <Project Path="samples/features/v1.0.0/DimensionsLinearAndAngularUnits/DimensionsLinearAndAngularUnits.csproj" />
+    <Project Path="samples/features/v1.0.0/DimensionUserText/DimensionUserText.csproj" />
+    <Project Path="samples/features/v1.0.0/ModifyingBlockProperties/ModifyingBlockProperties.csproj" />
+    <Project Path="samples/features/v1.0.0/ModifyingDimensionGeometryAndStyle/ModifyingDimensionGeometryAndStyle.csproj" />
+    <Project Path="samples/features/v1.0.0/ModifyingDocumentEntities/ModifyingDocumentEntities.csproj" />
+    <Project Path="samples/features/v1.0.0/ModifyingGroups/ModifyingGroups.csproj" />
+    <Project Path="samples/features/v1.0.0/ModifyingMLineStyles/ModifyingMLineStyles.csproj" />
+    <Project Path="samples/features/v1.0.0/ModifyingXData/ModifyingXData.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v1.0.2/">
+    <File Path="samples/features/v1.0.2/README.md" />
+    <Project Path="samples/features/v1.0.2/AssociativeHatches/AssociativeHatches.csproj" />
+    <Project Path="samples/features/v1.0.2/SolidEntity/SolidEntity.csproj" />
+    <Project Path="samples/features/v1.0.2/TraceEntity/TraceEntity.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v1.1.0/">
+    <File Path="samples/features/v1.1.0/README.md" />
+    <Project Path="samples/features/v1.1.0/ImageClippingBoundary/ImageClippingBoundary.csproj" />
+    <Project Path="samples/features/v1.1.0/LeaderEntity/LeaderEntity.csproj" />
+    <Project Path="samples/features/v1.1.0/SplineFitPoints/SplineFitPoints.csproj" />
+    <Project Path="samples/features/v1.1.0/ToleranceEntity/ToleranceEntity.csproj" />
+    <Project Path="samples/features/v1.1.0/UnderlayEntity/UnderlayEntity.csproj" />
+    <Project Path="samples/features/v1.1.0/WipeoutEntity/WipeoutEntity.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v1.1.2/">
+    <File Path="samples/features/v1.1.2/README.md" />
+    <Project Path="samples/features/v1.1.2/AlignedDimensionTest/AlignedDimensionTest.csproj" />
+    <Project Path="samples/features/v1.1.2/Angular2LineDimensionTest/Angular2LineDimensionTest.csproj" />
+    <Project Path="samples/features/v1.1.2/Angular3PointDimensionTest/Angular3PointDimensionTest.csproj" />
+    <Project Path="samples/features/v1.1.2/DiametricDimensionTest/DiametricDimensionTest.csproj" />
+    <Project Path="samples/features/v1.1.2/LinearDimensionTest/LinearDimensionTest.csproj" />
+    <Project Path="samples/features/v1.1.2/OrdinateDimensionTest/OrdinateDimensionTest.csproj" />
+    <Project Path="samples/features/v1.1.2/RadialDimensionTest/RadialDimensionTest.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.0.1/">
+    <File Path="samples/features/v2.0.1/README.md" />
+    <Project Path="samples/features/v2.0.1/DimensionUserTextWithTwoLines/DimensionUserTextWithTwoLines.csproj" Id="1a64a736-6a2e-4e79-ab82-5156cb666804" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.0/">
+    <File Path="samples/features/v2.0/README.md" />
+    <Project Path="samples/features/v2.0/AcadTable/AcadTable.csproj" />
+    <Project Path="samples/features/v2.0/DimensionStyleOverrides/DimensionStyleOverrides.csproj" />
+    <Project Path="samples/features/v2.0/Polyline3dAddVertex/Polyline3dAddVertex.csproj" />
+    <Project Path="samples/features/v2.0/ResetLeaderAnnotationPosition/ResetLeaderAnnotationPosition.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.1.0/">
+    <File Path="samples/features/v2.1.0/README.md" />
+    <Project Path="samples/features/v2.1.0/ComplexLineType/ComplexLineType.csproj" />
+    <Project Path="samples/features/v2.1.0/ReadWriteFromStream/ReadWriteFromStream.csproj" />
+    <Project Path="samples/features/v2.1.0/ReadWriteFromStream2/ReadWriteFromStream2.csproj" />
+    <Project Path="samples/features/v2.1.0/Shape/Shape.csproj" />
+    <Project Path="samples/features/v2.1.0/TextStyle/TextStyle.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.2.0/">
+    <File Path="samples/features/v2.2.0/README.md" />
+    <Project Path="samples/features/v2.2.0/AccessModelBlock/AccessModelBlock.csproj" Id="d4a73ef4-dc41-4a37-b89d-db823698d338" />
+    <Project Path="samples/features/v2.2.0/DimensionBlockGeneration/DimensionBlockGeneration.csproj" />
+    <Project Path="samples/features/v2.2.0/TestModelSpaceBlock/TestModelSpaceBlock.csproj" Id="aede1a21-6b83-4f41-91f6-4e253a0e5854" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.2.1/">
+    <File Path="samples/features/v2.2.1/README.md" />
+    <Project Path="samples/features/v2.2.1/MTextCharacterFormatting/MTextCharacterFormatting.csproj" />
+    <Project Path="samples/features/v2.2.1/MTextParagraphFormatting/MTextParagraphFormatting.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.3.0/">
+    <File Path="samples/features/v2.3.0/README.md" />
+    <Project Path="samples/features/v2.3.0/AddHeaderVariable/AddHeaderVariable.csproj" />
+    <Project Path="samples/features/v2.3.0/ExplodeInsert/ExplodeInsert.csproj" />
+    <Project Path="samples/features/v2.3.0/InsertMirror/InsertMirror.csproj" />
+    <Project Path="samples/features/v2.3.0/LeaderMirror/LeaderMirror.csproj" />
+    <Project Path="samples/features/v2.3.0/MLineMirrorAndExplode/MLineMirrorAndExplode.csproj" />
+    <Project Path="samples/features/v2.3.0/MTextMirror/MTextMirror.csproj" />
+    <Project Path="samples/features/v2.3.0/ShapeMirror/ShapeMirror.csproj" />
+    <Project Path="samples/features/v2.3.0/TextMirror/TextMirror.csproj" />
+    <Project Path="samples/features/v2.3.0/TransformArc/TransformArc.csproj" />
+    <Project Path="samples/features/v2.3.0/TransformCircle/TransformCircle.csproj" />
+    <Project Path="samples/features/v2.3.0/TransformEllipse/TransformEllipse.csproj" />
+    <Project Path="samples/features/v2.3.0/TransformLwPolyline/TransformLwPolyline.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Features/v2.4.1/">
+    <File Path="samples/features/v2.4.1/README.md" />
+    <Project Path="samples/features/v2.4.1/LayerStateManager/LayerStateManager.csproj" Id="b8b92e05-054c-4227-80f3-c0e69a103f15" />
+  </Folder>
+  <Folder Name="/Samples/Features/v3.0.0/">
+    <File Path="samples/features/v3.0.0/README.md" />
+    <Project Path="samples/features/v3.0.0/ArcLengthDimension/ArcLengthDimension.csproj" />
+    <Project Path="samples/features/v3.0.0/AssignAnnotationToLeader/AssignAnnotationToLeader.csproj" />
+    <Project Path="samples/features/v3.0.0/BezierCurve/BezierCurve.csproj" />
+    <Project Path="samples/features/v3.0.0/CreateImageDefinition/CreateImageDefinition.csproj" />
+    <Project Path="samples/features/v3.0.0/FitBezierCurve/FitBezierCurve.csproj" />
+    <Project Path="samples/features/v3.0.0/PolyfaceMesh/PolyfaceMesh.csproj" />
+    <Project Path="samples/features/v3.0.0/PolygonMesh/PolygonMesh.csproj" />
+    <Project Path="samples/features/v3.0.0/ReflectionMatrix/ReflectionMatrix.csproj" />
+    <Project Path="samples/features/v3.0.0/SmoothPolyline2D/SmoothPolyline2D.csproj" />
+    <Project Path="samples/features/v3.0.0/SmoothPolyline3D/SmoothPolyline3D.csproj" />
+    <Project Path="samples/features/v3.0.0/SplitBezierCurve/SplitBezierCurve.csproj" />
+    <Project Path="samples/features/v3.0.0/TableObjectReferences/TableObjectReferences.csproj" Id="542c9ef5-cace-4036-af0a-ae49f45cf6c3" />
+    <Project Path="samples/features/v3.0.0/UcsTransform/UcsTransform.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
     <File Path="README.md" />
@@ -7,6 +226,4 @@
     <File Path="doc/Changelog.txt" />
     <File Path="LICENSE" />
   </Folder>
-  <Project Path="netDxf/netDxf.csproj" />
-  <Project Path="TestDxfDocument/TestDxfDocument.csproj" />
 </Solution>
