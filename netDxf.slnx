@@ -223,7 +223,7 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/Solution Items/docs/">
-    <File Path="doc/Changelog.txt" />
+    <File Path="doc/Changelog.md" />
     <File Path="LICENSE" />
   </Folder>
 </Solution>
