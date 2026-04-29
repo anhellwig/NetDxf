@@ -38,11 +38,6 @@ using System;
 
 namespace netDxf.GTE;
 
-
-
-// The query tests overlap, whether a single point or an entire 
-// interval.
-
 /// <summary>
 /// Tests intervals for static overlap or dynamic contact over time.
 /// </summary>
@@ -53,6 +48,9 @@ namespace netDxf.GTE;
 /// </remarks>
 public class TIQueryIntervals
 {
+    // The query tests overlap, whether a single point or an entire 
+    // interval.
+
     /// <summary>
     /// Gets a value indicating whether the intervals intersect or will intersect within the queried time range.
     /// </summary>
@@ -119,7 +117,7 @@ public class TIQueryIntervals
     /// </summary>
     /// <param name="finite">The finite interval.</param>
     /// <param name="a">The finite endpoint of the semi-infinite interval.</param>
-    /// <param name="isPositiveInfinite"><c>true</c> for <c>[a,+infinity)</c>; <c>false</c> for <c>(-infinity,a]</c>.</param>
+    /// <param name="isPositiveInfinite"><c>true</c> for [a,+infinity); <c>false</c> for (-infinity,a].</param>
     /// <remarks>
     /// Static queries where at least one interval is semiinfinite. The
     /// two types of semiinfinite intervals are [a,+infinity), which I call
@@ -145,9 +143,9 @@ public class TIQueryIntervals
     /// Initializes a new instance of the <see cref="TIQueryIntervals"/> class for a static query between two semi-infinite intervals.
     /// </summary>
     /// <param name="a0">The finite endpoint of the first semi-infinite interval.</param>
-    /// <param name="isPositiveInfinite0"><c>true</c> for <c>[a0,+infinity)</c>; <c>false</c> for <c>(-infinity,a0]</c>.</param>
+    /// <param name="isPositiveInfinite0"><c>true</c> for [a0,+infinity); <c>false</c> for (-infinity,a0].</param>
     /// <param name="a1">The finite endpoint of the second semi-infinite interval.</param>
-    /// <param name="isPositiveInfinite1"><c>true</c> for <c>[a1,+infinity)</c>; <c>false</c> for <c>(-infinity,a1]</c>.</param>
+    /// <param name="isPositiveInfinite1"><c>true</c> for [a1,+infinity); <c>false</c> for (-infinity,a1].</param>
     public TIQueryIntervals(double a0, bool isPositiveInfinite0, double a1, bool isPositiveInfinite1)
         : this()
     {
@@ -295,8 +293,8 @@ public enum FIQueryIntervalsType
 /// Static queries (no motion of intervals over time). The number
 /// of number of intersections is 0 (no overlap), 1 (intervals are
 /// just touching), or 2 (intervals overlap in an interval). If
-/// <see cref="Intersect"/> is false, numIntersections is 0 and <see cref="Overlap"/> is
-/// set to [0,0]. If <see cref="Intersect"/> is true, numIntersections is
+/// <see cref="Intersect"/> is <c>false</c>, numIntersections is 0 and <see cref="Overlap"/> is
+/// set to [0,0]. If <see cref="Intersect"/> is <c>true</c>, numIntersections is
 /// 1 or 2. When 1, <see cref="Overlap"/> is set to [x,x], which is degenerate
 /// and represents the single intersection point x. When 2,
 /// <see cref="Overlap"/> is the interval of intersection.
@@ -313,7 +311,7 @@ public enum FIQueryIntervalsType
 /// times are reported just as when <see cref="Intersect"/> is true. However,
 /// if the intervals will not intersect, then <see cref="FirstTime"/> and
 /// <see cref="LastTime"/> are both set to zero (invalid because <see cref="Intersect"/> is
-/// false).
+/// <c>false</c>).
 /// </remarks>
 public class FIQueryIntervals
 {
@@ -413,7 +411,7 @@ public class FIQueryIntervals
     /// </summary>
     /// <param name="finite">The finite interval.</param>
     /// <param name="a">The finite endpoint of the semi-infinite interval.</param>
-    /// <param name="isPositiveInfinite"><c>true</c> for <c>[a,+infinity)</c>; <c>false</c> for <c>(-infinity,a]</c>.</param>
+    /// <param name="isPositiveInfinite"><c>true</c> for [a,+infinity); <c>false</c> for (-infinity,a].</param>
     /// <remarks>
     /// Static queries where at least one interval is semiinfinite. The
     /// two types of semiinfinite intervals are [a,+infinity), which I call
@@ -495,9 +493,9 @@ public class FIQueryIntervals
     /// Initializes a new instance of the <see cref="FIQueryIntervals"/> class for a static query between two semi-infinite intervals.
     /// </summary>
     /// <param name="a0">The finite endpoint of the first semi-infinite interval.</param>
-    /// <param name="isPositiveInfinite0"><c>true</c> for <c>[a0,+infinity)</c>; <c>false</c> for <c>(-infinity,a0]</c>.</param>
+    /// <param name="isPositiveInfinite0"><c>true</c> for [a0,+infinity); <c>false</c> for (-infinity,a0].</param>
     /// <param name="a1">The finite endpoint of the second semi-infinite interval.</param>
-    /// <param name="isPositiveInfinite1"><c>true</c> for <c>[a1,+infinity)</c>; <c>false</c> for <c>(-infinity,a1]</c>.</param>
+    /// <param name="isPositiveInfinite1"><c>true</c> for [a1,+infinity); <c>false</c> for (-infinity,a1].</param>
     public FIQueryIntervals(double a0, bool isPositiveInfinite0, double a1, bool isPositiveInfinite1)
         : this()
     {

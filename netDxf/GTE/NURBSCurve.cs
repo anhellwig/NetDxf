@@ -52,8 +52,8 @@ public class NURBSCurve :
     /// If the input controls is non-null, a copy is made of
     /// the controls. To defer setting the control points or weights, pass
     /// <c>null</c> and later access the control points or weights via
-    /// GetControls(), GetWeights(), SetControl(), or SetWeight() member
-    /// functions. The domain is t in [t[d],t[n]], where t[d] and t[n] are
+    /// <see cref="Controls"/> or <see cref="Weights"/>.
+    /// The domain is t in [t[d],t[n]], where t[d] and t[n] are
     /// knots with d the degree and n the number of control points.
     /// </remarks>
     public NURBSCurve(BasisFunctionInput input, Vector3[] controls, double[] weights)

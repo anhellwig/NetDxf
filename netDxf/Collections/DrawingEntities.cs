@@ -38,7 +38,7 @@ namespace netDxf.Collections;
 /// <summary>
 /// Gives direct access to operations related with the entities in a drawing.
 /// These are no more than shortcuts to the real place where the entities are stored in a document (drawing.Layouts[layoutName].AssociatedBlock.Entities).
-/// The layout where the operations are performed is defined by the ActiveLayout property, by default the active layout is the Model.
+/// The layout where the operations are performed is defined by the <see cref="ActiveLayout"/> property. By default, the active layout is the Model.
 /// </summary>
 public sealed class DrawingEntities
 {
@@ -99,7 +99,7 @@ public sealed class DrawingEntities
     public IEnumerable<Solid> Solids => document.Layouts[activeLayout].AssociatedBlock.Entities.OfType<Solid>();
 
     /// <summary>
-    /// Gets the list of <see cref="Entities.Trace">traces</see> in the active layout.
+    /// Gets the list of <see cref="Trace">traces</see> in the active layout.
     /// </summary>
     public IEnumerable<Trace> Traces => document.Layouts[activeLayout].AssociatedBlock.Entities.OfType<Trace>();
 
@@ -168,12 +168,12 @@ public sealed class DrawingEntities
     public IEnumerable<Image> Images => document.Layouts[activeLayout].AssociatedBlock.Entities.OfType<Image>();
 
     /// <summary>
-    /// Gets the list of <see cref="Mesh">mesh</see> in the active layout.
+    /// Gets the list of <see cref="Mesh">meshes</see> in the active layout.
     /// </summary>
     public IEnumerable<Mesh> Meshes => document.Layouts[activeLayout].AssociatedBlock.Entities.OfType<Mesh>();
 
     /// <summary>
-    /// Gets the list of <see cref="Leader">leader</see> in the active layout.
+    /// Gets the list of <see cref="Leader">leaders</see> in the active layout.
     /// </summary>
     public IEnumerable<Leader> Leaders => document.Layouts[activeLayout].AssociatedBlock.Entities.OfType<Leader>();
 

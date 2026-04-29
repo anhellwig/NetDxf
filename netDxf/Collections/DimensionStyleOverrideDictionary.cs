@@ -191,12 +191,12 @@ public sealed class DimensionStyleOverrideDictionary :
     public ICollection<DimensionStyleOverrideType> Types => innerDictionary.Keys;
 
     /// <summary>
-    /// Gets a collection containing the <see cref="DimensionStyleOverride">DimensionStyleOverride</see> list of the current dictionary.
+    /// Gets a collection containing the <see cref="DimensionStyleOverride"/> list of the current dictionary.
     /// </summary>
     public ICollection<DimensionStyleOverride> Values => innerDictionary.Values;
 
     /// <summary>
-    /// Gets the number of <see cref="DimensionStyleOverride">DimensionStyleOverride</see> contained in the current dictionary.
+    /// Gets the number of <see cref="DimensionStyleOverride"/> contained in the current dictionary.
     /// </summary>
     public int Count => innerDictionary.Count;
 

@@ -191,7 +191,7 @@ public class Layout :
     /// Gets the viewport associated with this layout. This is the viewport with Id 1 that represents the paper space itself,
     /// it has no graphical representation, and does not show the model.
     /// </summary>
-    /// <remarks>The ModelSpace layout does not require a viewport and it will always return null.</remarks>
+    /// <remarks>The ModelSpace layout does not require a viewport and it will always return <c>null</c>.</remarks>
     public Viewport Viewport { get; internal set; }
 
     /// <summary>

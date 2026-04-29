@@ -395,14 +395,6 @@ public class GVector :
     /// <param name="v0">The first vector.</param>
     /// <param name="v1">The second vector.</param>
     /// <returns>The dot product of the vectors.</returns>
-    /// <remarks>
-    /// Geometric operations.  The functions with 'robust' set to 'false' use
-    /// the standard algorithm for normalizing a vector by computing the length
-    /// as a square root of the squared length and dividing by it.  The results
-    /// can be infinite (or NaN) if the length is zero.  When 'robust' is set
-    /// to 'true', the algorithm is designed to avoid floating-point overflow
-    /// and sets the normalized vector to zero when the length is zero.
-    /// </remarks>
     public static double Dot(GVector v0, GVector v1)
     {
         if (v0 == null || v1 == null)
@@ -431,6 +423,14 @@ public class GVector :
     /// <param name="v">The vector whose length is computed.</param>
     /// <param name="robust">If set to <c>true</c>, uses a scaling strategy to reduce overflow risk.</param>
     /// <returns>The vector length.</returns>
+    /// <remarks>
+    /// When <paramref name="robust"/> is set to <c>false</c> use
+    /// the standard algorithm for normalizing a vector by computing the length
+    /// as a square root of the squared length and dividing by it.  The results
+    /// can be infinite (or NaN) if the length is zero.  When <paramref name="robust"/>
+    /// is set to <c>true</c>, the algorithm is designed to avoid floating-point overflow
+    /// and sets the normalized vector to zero when the length is zero.
+    /// </remarks>
     public static double Length(GVector v, bool robust = false)
     {
         if (v == null)
@@ -473,6 +473,14 @@ public class GVector :
     /// <param name="v">The vector to normalize.</param>
     /// <param name="robust">If set to <c>true</c>, uses a scaling strategy to reduce overflow risk.</param>
     /// <returns>The length of the vector before normalization.</returns>
+    /// <remarks>
+    /// When <paramref name="robust"/> is set to <c>false</c> use
+    /// the standard algorithm for normalizing a vector by computing the length
+    /// as a square root of the squared length and dividing by it.  The results
+    /// can be infinite (or NaN) if the length is zero.  When <paramref name="robust"/>
+    /// is set to <c>true</c>, the algorithm is designed to avoid floating-point overflow
+    /// and sets the normalized vector to zero when the length is zero.
+    /// </remarks>
     public static double Normalize(ref GVector v, bool robust = false)
     {
         if (v == null)
@@ -546,6 +554,13 @@ public class GVector :
     /// 1 &lt;= numElements &lt;= N and v[0] through v[numElements-1] must be
     /// initialized.  On output, the vectors v[0] through v[numElements-1]
     /// form an orthonormal set.
+    /// 
+    /// When <paramref name="robust"/> is set to <c>false</c> use
+    /// the standard algorithm for normalizing a vector by computing the length
+    /// as a square root of the squared length and dividing by it.  The results
+    /// can be infinite (or NaN) if the length is zero.  When <paramref name="robust"/>
+    /// is set to <c>true</c>, the algorithm is designed to avoid floating-point overflow
+    /// and sets the normalized vector to zero when the length is zero.
     /// </remarks>
     public static double Orthonormalize(int numInputs, ref GVector[] v, bool robust = false)
     {
@@ -589,8 +604,8 @@ public class GVector :
     /// <param name="v">The input vectors.</param>
     /// <param name="vmin">When this method returns successfully, contains the component-wise minimum.</param>
     /// <param name="vmax">When this method returns successfully, contains the component-wise maximum.</param>
-    /// <returns><c>true</c> iff the input is valid, in which case vmin and vmax have valid
-    /// values; otherwise, <c>false</c>.</returns>
+    /// <returns><c>true</c> iff the input is valid, in which case <paramref name="vmin"/> and <paramref name="vmax"/>
+    /// have valid values; otherwise, <c>false</c>.</returns>
     public static bool ComputeExtremes(int numVectors, GVector[] v, out GVector vmin, out GVector vmax)
     {
         if (v != null && numVectors > 0)

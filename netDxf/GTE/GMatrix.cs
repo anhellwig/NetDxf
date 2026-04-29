@@ -57,11 +57,6 @@ public class GMatrix :
         Elements = new GVector(numRows * numCols);
     }
 
-    // For 0 <= r < numRows and 0 <= c < numCols, element (r,c) is 1 and
-    // all others are 0.  If either of r or c is invalid, the zero matrix
-    // is created.  This is a convenience for creating the standard
-    // Euclidean basis matrices; see also MakeUnit(int,int) and
-    // Unit(int,int).
     /// <summary>
     /// Initializes a new instance of the <see cref="GMatrix"/> class as a unit basis matrix candidate.
     /// </summary>
@@ -69,6 +64,13 @@ public class GMatrix :
     /// <param name="numCols">The number of columns.</param>
     /// <param name="r">The row index of the unit entry.</param>
     /// <param name="c">The column index of the unit entry.</param>
+    /// <remarks>
+    /// For 0 &lt;= r &lt; numRows and 0 &lt;= c &lt; numCols, element (r,c) is 1 and
+    /// all others are 0. If either of r or c is invalid, the zero matrix
+    /// is created. This is a convenience for creating the standard
+    /// Euclidean basis matrices; see also <see cref="MakeUnit"/> and
+    /// <see cref="Unit"/>.
+    /// </remarks>
     public GMatrix(int numRows, int numCols, int r, int c)
     {
         NumRows = numRows;
@@ -160,7 +162,6 @@ public class GMatrix :
         }
     }
 
-    // Member access by rows or by columns.  
     /// <summary>
     /// Sets the specified row from a vector.
     /// </summary>

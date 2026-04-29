@@ -39,7 +39,7 @@ using System.Diagnostics;
 namespace netDxf.GTE;
 
 /// <summary>
-/// Represents a Bezier curve defined by a set of control points.
+/// Represents a Bézier curve defined by a set of control points.
 /// </summary>
 public class BezierCurve :
     ParametricCurve
@@ -51,7 +51,7 @@ public class BezierCurve :
     /// Initializes a new instance of the <see cref="BezierCurve"/> class.
     /// </summary>
     /// <param name="controls">The control points that define the curve.</param>
-    /// <param name="degree">The degree of the Bezier curve.</param>
+    /// <param name="degree">The degree of the Bézier curve.</param>
     /// <remarks>
     /// The number of control points must be degree + 1.
     /// This object copies the input array. The domain is t in [0,1].

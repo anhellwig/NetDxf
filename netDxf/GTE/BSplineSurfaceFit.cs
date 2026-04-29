@@ -38,12 +38,13 @@ using System.Diagnostics;
 
 namespace netDxf.GTE;
 
-// The algorithm implemented here is based on the document
-// https://www.geometrictools.com/Documentation/BSplineSurfaceLeastSquaresFit.pdf
-
 /// <summary>
 /// Fits a B-spline surface to sample data using a least-squares approximation.
 /// </summary>
+/// <remarks>
+/// The algorithm implemented here is based on the document
+/// https://www.geometrictools.com/Documentation/BSplineSurfaceLeastSquaresFit.pdf
+/// </remarks>
 public class BSplineSurfaceFit
 {
     // Input sample information.

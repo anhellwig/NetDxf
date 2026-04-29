@@ -176,9 +176,9 @@ public sealed class DxfDocument :
     /// </remarks>
     public SupportFolders SupportFolders { get; }
 
-    //// <summary>
-    //// Gets or sets if the blocks that represents dimension entities will be created when added to the document.
-    //// </summary>
+    /// <summary>
+    /// Gets or sets if the blocks that represents dimension entities will be created when added to the document.
+    /// </summary>
     /// <remarks>
     /// By default, this value is set to false, no dimension blocks will be generated when adding dimension entities to the document.
     /// It will be the responsibility of the program importing the DXF to generate the drawing that represent the dimensions.<br />

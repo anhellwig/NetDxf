@@ -54,7 +54,7 @@ public class StringEnum<T> where T : Enum
     /// <summary>
     /// Gets the string values associated with the enum.
     /// </summary>
-    /// <returns>String value array</returns>
+    /// <returns>A string value array.</returns>
     public List<string> GetStringValues()
     {
         List<string> values = [];
@@ -109,7 +109,7 @@ public class StringEnum<T> where T : Enum
     /// <summary>
     /// Return the existence of the given string value within the enum.
     /// </summary>
-    /// <param name="value">String value.</param>
+    /// <param name="value">The string value.</param>
     /// <returns>Existence of the string value</returns>
     public static bool IsStringDefined(string value)
     {
@@ -119,7 +119,7 @@ public class StringEnum<T> where T : Enum
     /// <summary>
     /// Return the existence of the given string value within the enum.
     /// </summary>
-    /// <param name="value">String value.</param>
+    /// <param name="value">The string value.</param>
     /// <param name="comparisonType">Specifies how to conduct a case-insensitive match on the supplied string value</param>
     /// <returns>Existence of the string value</returns>
     public static bool IsStringDefined(string value, StringComparison comparisonType)
@@ -136,7 +136,7 @@ public class StringEnum<T> where T : Enum
     /// <summary>
     /// Gets a string value for a particular enum value.
     /// </summary>
-    /// <param name="value">Value.</param>
+    /// <param name="value">The value.</param>
     /// <returns>String Value associated via a <see cref="StringValueAttribute"/> attribute, or null if not found.</returns>
     public static string GetStringValue(T value)
     {
@@ -171,7 +171,7 @@ public class StringEnum<T> where T : Enum
     /// <summary>
     /// Parses the supplied enum and string value to find an associated enum value.
     /// </summary>
-    /// <param name="value">String value.</param>
+    /// <param name="value">The string value.</param>
     /// <returns>Enum value associated with the string value, if not found the default enum will be returned.</returns>
     public static T Parse(string value)
     {
@@ -181,7 +181,7 @@ public class StringEnum<T> where T : Enum
     /// <summary>
     /// Parses the supplied enum and string value to find an associated enum value.
     /// </summary>
-    /// <param name="value">String value.</param>
+    /// <param name="value">The string value.</param>
     /// <param name="comparisonType">Specifies how to conduct a case-insensitive match on the supplied string value.</param>
     /// <returns>Enum value associated with the string value, if not found the default enum will be returned.</returns>
     public static T Parse(string value, StringComparison comparisonType)

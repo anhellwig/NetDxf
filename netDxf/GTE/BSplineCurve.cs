@@ -50,10 +50,9 @@ public class BSplineCurve :
     /// <remarks>
     /// If the input controls is non-null, a copy is made of
     /// the controls. To defer setting the control points, pass <c>null</c>
-    /// and later access the control points via GetControls() or
-    /// SetControl() member functions. The domain is t in [t[d],t[n]],
-    /// where t[d] and t[n] are knots with d the degree and n the number of
-    /// control points.
+    /// and later access the control points via <see cref="Controls"/>.
+    /// The domain is t in [t[d],t[n]], where t[d] and t[n] are knots with
+    /// d the degree and n the number of control points.
     /// </remarks>
     public BSplineCurve(BasisFunctionInput input, Vector3[] controls)
         : base(0.0, 1.0)

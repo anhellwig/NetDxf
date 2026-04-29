@@ -96,11 +96,11 @@ public class PolygonMesh :
     public Vector3[] Vertexes { get; }
 
     /// <summary>
-    /// Set a PolygonMesh vertex by its indexes.
+    /// Set a <see cref="PolygonMesh"/> vertex by its indexes.
     /// </summary>
     /// <param name="i0">Index of the vertex in the U direction.</param>
     /// <param name="i1">Index of the vertex in the V direction.</param>
-    /// <param name="vertex">A Vector3.</param>
+    /// <param name="vertex">The vertex.</param>
     public void SetVertex(int i0, int i1, Vector3 vertex)
     {
         if (0 <= i0 && i0 < u && 0 <= i1 && i1 < v)
@@ -238,7 +238,8 @@ public class PolygonMesh :
     /// Gets or sets if the default SurfU value.
     /// </summary>
     /// <remarks>
-    /// This value is used by smoothed polygon meshes when they not belong to a DXF document and the density values are left at the default 0.<br/>
+    /// This value is used by smoothed polygon meshes when they not belong to a DXF document
+    /// and the density values are left at the default 0.<br/>
     /// The minimum vertexes generated for smoothed polygon meshes is 3.
     /// </remarks>
     public static short DefaultSurfU
@@ -259,7 +260,8 @@ public class PolygonMesh :
     /// Gets or sets if the default SurfV value.
     /// </summary>
     /// <remarks>
-    /// This value is used by smoothed polygon meshes when they not belong to a DXF document and the density values are left at the default 0.<br/>
+    /// This value is used by smoothed polygon meshes when they not belong to a DXF document
+    /// and the density values are left at the default 0.<br/>
     /// The minimum vertexes generated for smoothed polygon meshes is 3.
     /// </remarks>
     public static short DefaultSurfV
@@ -534,9 +536,9 @@ public class PolygonMesh :
     }
 
     /// <summary>
-    /// Decompose the actual polygon mesh into <see cref="Face3D">faces 3D</see>.
+    /// Decompose the actual polygon mesh into <see cref="Face3D">3D faces</see>.
     /// </summary>
-    /// <returns>A list of <see cref="Face3D">faces 3D</see> that made up the polygon mesh.</returns>
+    /// <returns>A list of <see cref="Face3D">3D faces</see> that made up the polygon mesh.</returns>
     public List<Face3D> Explode()
     {
         List<Vector3> meshVertexes = MeshVertexes();

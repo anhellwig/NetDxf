@@ -364,7 +364,7 @@ public class DimensionStyle :
     /// </summary>
     /// <remarks>
     /// Default: false<br />
-    /// To completely suppress the dimension line set both <c>DimLine1Off</c> and <c>DimLine2Off</c> to false.
+    /// To completely suppress the dimension line set both <see cref="DimLine1Off"/> and <see cref="DimLine2Off"/> to false.
     /// </remarks>
     public bool DimLine1Off { get; set; }
 
@@ -373,7 +373,7 @@ public class DimensionStyle :
     /// </summary>
     /// <remarks>
     /// Default: false<br />
-    /// To completely suppress the dimension line set both <c>DimLine1Off</c> and <c>DimLine2Off</c> to false.
+    /// To completely suppress the dimension line set both <see cref="DimLine1Off"/> and <see cref="DimLine2Off"/> to false.
     /// </remarks>
     public bool DimLine2Off { get; set; }
 
