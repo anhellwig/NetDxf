@@ -44,7 +44,7 @@ public class Polyline3D :
     /// Initializes a new instance of the <see cref="Polyline3D"/> class.
     /// </summary>
     public Polyline3D()
-        : this(new List<Vector3>(), false)
+        : this([], false)
     {
     }
 
@@ -70,7 +70,7 @@ public class Polyline3D :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = new List<Vector3>(vertexes);
+        Vertexes = [.. vertexes];
         Flags = isClosed
             ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM | PolylineTypeFlags.Polyline3D
             : PolylineTypeFlags.Polyline3D;
@@ -234,7 +234,7 @@ public class Polyline3D :
         int splineSegs = Owner == null ? DefaultSplineSegs : Owner.Record.Owner.Owner.DrawingVariables.SplineSegs;
         int precision = IsClosed ? splineSegs * Vertexes.Count : splineSegs * (Vertexes.Count - 1);
         List<Vector3> splinePoints =
-            Spline.NurbsEvaluator(Vertexes.ToArray(), null, null, degree, false, IsClosed, precision);
+            Spline.NurbsEvaluator([.. Vertexes], null, null, degree, false, IsClosed, precision);
 
         for (int i = 1; i < splinePoints.Count; i++)
         {
@@ -297,7 +297,7 @@ public class Polyline3D :
         }
         else
         {
-            List<Vector3> points = new(Vertexes);
+            List<Vector3> points = [.. Vertexes];
             return points;
         }
 
@@ -308,7 +308,7 @@ public class Polyline3D :
         }
 
         // closed polylines will be considered as closed and periodic
-        return Spline.NurbsEvaluator(Vertexes.ToArray(), null, null, degree, false, IsClosed, precision);
+        return Spline.NurbsEvaluator([.. Vertexes], null, null, degree, false, IsClosed, precision);
     }
 
     /// <summary>

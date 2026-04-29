@@ -85,7 +85,7 @@ public struct Matrix2 :
     /// </summary>
     public double M11
     {
-        get => m11;
+        readonly get => m11;
         set
         {
             m11 = value;
@@ -98,7 +98,7 @@ public struct Matrix2 :
     /// </summary>
     public double M12
     {
-        get => m12;
+        readonly get => m12;
         set
         {
             m12 = value;
@@ -111,7 +111,7 @@ public struct Matrix2 :
     /// </summary>
     public double M21
     {
-        get => m21;
+        readonly get => m21;
         set
         {
             m21 = value;
@@ -124,7 +124,7 @@ public struct Matrix2 :
     /// </summary>
     public double M22
     {
-        get => m22;
+        readonly get => m22;
         set
         {
             m22 = value;
@@ -138,7 +138,7 @@ public struct Matrix2 :
     /// <returns>The component at the given row and column index in the matrix.</returns>
     public double this[int row, int column]
     {
-        get
+        readonly get
         {
             return row switch
             {
@@ -530,7 +530,7 @@ public struct Matrix2 :
     /// </summary>
     /// <param name="other">The matrix to compare with.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
-    public bool Equals(Matrix2 other)
+    public readonly bool Equals(Matrix2 other)
     {
         return Equals(other, MathHelper.Epsilon);
     }
@@ -541,7 +541,7 @@ public struct Matrix2 :
     /// <param name="obj">The matrix to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the matrix components are almost equal or false in any other case.</returns>
-    public bool Equals(Matrix2 obj, double threshold)
+    public readonly bool Equals(Matrix2 obj, double threshold)
     {
         return
             MathHelper.IsEqual(obj.M11, M11, threshold) &&
@@ -555,7 +555,7 @@ public struct Matrix2 :
     /// </summary>
     /// <param name="obj">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
-    public override bool Equals(object obj)
+    public override readonly bool Equals(object obj)
     {
         if (obj is Matrix2 matrix)
         {
@@ -569,7 +569,7 @@ public struct Matrix2 :
     /// Returns the hash code for this instance.
     /// </summary>
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
-    public override int GetHashCode()
+    public override readonly int GetHashCode()
     {
         return M11.GetHashCode() ^ M12.GetHashCode() ^ M21.GetHashCode() ^ M22.GetHashCode();
     }
@@ -578,7 +578,7 @@ public struct Matrix2 :
     /// Obtains a string that represents the matrix.
     /// </summary>
     /// <returns>A string representation.</returns>
-    public override string ToString()
+    public override readonly string ToString()
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
         StringBuilder s = new();
@@ -592,7 +592,7 @@ public struct Matrix2 :
     /// </summary>
     /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information.</param>
     /// <returns>A string representation.</returns>
-    public string ToString(IFormatProvider provider)
+    public readonly string ToString(IFormatProvider provider)
     {
         string separator = Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator;
         StringBuilder s = new();

@@ -50,7 +50,7 @@ public class ClippingBoundary :
     public ClippingBoundary(double x, double y, double width, double height)
     {
         Type = ClippingBoundaryType.Rectangular;
-        Vertexes = new List<Vector2> { new(x, y), new(x + width, y + height) };
+        Vertexes = [new(x, y), new(x + width, y + height)];
     }
 
     /// <summary>
@@ -61,7 +61,7 @@ public class ClippingBoundary :
     public ClippingBoundary(Vector2 firstCorner, Vector2 secondCorner)
     {
         Type = ClippingBoundaryType.Rectangular;
-        Vertexes = new List<Vector2> { firstCorner, secondCorner };
+        Vertexes = [firstCorner, secondCorner];
     }
 
     /// <summary>
@@ -71,7 +71,7 @@ public class ClippingBoundary :
     public ClippingBoundary(IEnumerable<Vector2> vertexes)
     {
         Type = ClippingBoundaryType.Polygonal;
-        Vertexes = new List<Vector2>(vertexes);
+        Vertexes = [.. vertexes];
         if (Vertexes.Count < 3)
         {
             throw new ArgumentOutOfRangeException(nameof(vertexes), Vertexes.Count,

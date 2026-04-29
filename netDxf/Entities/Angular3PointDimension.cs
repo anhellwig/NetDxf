@@ -197,9 +197,8 @@ public class Angular3PointDimension :
 
         if (!TextPositionManuallySet)
         {
-            DimensionStyleOverride styleOverride;
             double textGap = Style.TextOffset;
-            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out DimensionStyleOverride styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }

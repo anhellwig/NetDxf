@@ -206,39 +206,39 @@ internal sealed class DxfReader
         doc = new DxfDocument(new HeaderVariables(), false, supportFolders);
         shapeStyleCounter = 0;
 
-        entityList = new Dictionary<DxfObject, string>();
-        viewports = new Dictionary<Viewport, string>();
-        hatchToPaths = new Dictionary<Hatch, List<HatchBoundaryPath>>();
-        hatchContours = new Dictionary<HatchBoundaryPath, List<string>>();
-        decodedStrings = new Dictionary<string, string>();
-        leaderAnnotation = new Dictionary<Leader, string>();
-        viewportFrozenLayers = new Dictionary<Viewport, List<Layer>>();
+        entityList = [];
+        viewports = [];
+        hatchToPaths = [];
+        hatchContours = [];
+        decodedStrings = [];
+        leaderAnnotation = [];
+        viewportFrozenLayers = [];
 
         //tables
-        tableXData = new Dictionary<DxfObject, List<XData>>();
-        tableEntryXData = new Dictionary<DxfObject, List<XData>>();
-        dimStyleToHandles = new Dictionary<DimensionStyle, string[]>();
+        tableXData = [];
+        tableEntryXData = [];
+        dimStyleToHandles = [];
         layers = [];
         complexLinetypes = [];
-        linetypeSegmentStyleHandles = new Dictionary<LinetypeSegment, string>();
-        linetypeShapeSegmentToNumber = new Dictionary<LinetypeShapeSegment, short>();
+        linetypeSegmentStyleHandles = [];
+        linetypeShapeSegmentToNumber = [];
 
         // blocks
-        nestedInserts = new Dictionary<Insert, string>();
-        nestedDimensions = new Dictionary<Dimension, string>();
+        nestedInserts = [];
+        nestedDimensions = [];
         blockRecords = new Dictionary<string, BlockRecord>(StringComparer.OrdinalIgnoreCase);
-        blockEntities = new Dictionary<Block, List<EntityObject>>();
+        blockEntities = [];
 
         // objects
         dictionaries = new Dictionary<string, DictionaryObject>(StringComparer.OrdinalIgnoreCase);
-        groupEntities = new Dictionary<Group, List<string>>();
+        groupEntities = [];
         imgDefHandles = new Dictionary<string, ImageDefinition>(StringComparer.OrdinalIgnoreCase);
-        imgToImgDefHandles = new Dictionary<Image, string>();
-        mLineToStyleNames = new Dictionary<MLine, string>();
-        underlayToDefinitionHandles = new Dictionary<Underlay, string>();
-        underlayDefHandles = new Dictionary<string, UnderlayDefinition>();
+        imgToImgDefHandles = [];
+        mLineToStyleNames = [];
+        underlayToDefinitionHandles = [];
+        underlayDefHandles = [];
         layerStateManagerDictionaryHandle = string.Empty;
-        xRecords = new Dictionary<string, XRecord>();
+        xRecords = [];
 
         // for layouts errors workarounds
         blockRecordPointerToLayout = new Dictionary<string, BlockRecord>(StringComparer.OrdinalIgnoreCase);
@@ -807,55 +807,16 @@ internal sealed class DxfReader
         }
 
         // check if all table collections has been created
-        if (doc.ApplicationRegistries == null)
-        {
-            doc.ApplicationRegistries = new ApplicationRegistries(doc);
-        }
-
-        if (doc.Blocks == null)
-        {
-            doc.Blocks = new BlockRecords(doc);
-        }
-
-        if (doc.DimensionStyles == null)
-        {
-            doc.DimensionStyles = new DimensionStyles(doc);
-        }
-
-        if (doc.Layers == null)
-        {
-            doc.Layers = new Layers(doc);
-        }
-
-        if (doc.Linetypes == null)
-        {
-            doc.Linetypes = new Linetypes(doc);
-        }
-
-        if (doc.TextStyles == null)
-        {
-            doc.TextStyles = new TextStyles(doc);
-        }
-
-        if (doc.ShapeStyles == null)
-        {
-            doc.ShapeStyles = new ShapeStyles(doc);
-        }
-
-        if (doc.UCSs == null)
-        {
-            doc.UCSs = new UCSs(doc);
-        }
-
-        if (doc.Views == null)
-        {
-            doc.Views = new Views(doc);
-        }
-
-        if (doc.VPorts == null)
-        {
-            doc.VPorts = new VPorts(doc);
-        }
+        doc.ApplicationRegistries ??= new ApplicationRegistries(doc);
+        doc.Blocks ??= new BlockRecords(doc);
+        doc.DimensionStyles ??= new DimensionStyles(doc);
+        doc.Layers ??= new Layers(doc);
+        doc.Linetypes ??= new Linetypes(doc);
+        doc.TextStyles ??= new TextStyles(doc);
+        doc.ShapeStyles ??= new ShapeStyles(doc);
+        doc.UCSs ??= new UCSs(doc);
+        doc.Views ??= new Views(doc);
+        doc.VPorts ??= new VPorts(doc);
 
         // post process complex linetypes
         foreach (KeyValuePair<LinetypeSegment, string> pair in linetypeSegmentStyleHandles)
@@ -1175,10 +1136,7 @@ internal sealed class DxfReader
         RelinkOrphanLayouts();
 
         // raster variables
-        if (doc.RasterVariables == null)
-        {
-            doc.RasterVariables = new RasterVariables(doc);
-        }
+        doc.RasterVariables ??= new RasterVariables(doc);
 
         // assign XData to collections
         foreach (KeyValuePair<string, DictionaryObject> dictionary in dictionaries)
@@ -2876,19 +2834,19 @@ internal sealed class DxfReader
             Debug.Assert(!string.IsNullOrEmpty(file), "File path is null or empty.");
             if (string.IsNullOrEmpty(file))
             {
-                file = FileNotValid + ".SHX";
+                file = $"{FileNotValid}.SHX";
             }
 
             // basic check if file is a file path
             Debug.Assert(file.IndexOfAny(Path.GetInvalidPathChars()) == -1,
-                "File path contains invalid characters: " + file);
+                $"File path contains invalid characters: {file}");
             if (file.IndexOfAny(Path.GetInvalidPathChars()) != -1)
             {
-                file = FileNotValid + ".SHX";
+                file = $"{FileNotValid}.SHX";
             }
 
             //ShapeStyle shapeStyle = new ShapeStyle(Path.GetFileNameWithoutExtension(file), file, height, widthFactor, obliqueAngle);
-            ShapeStyle shapeStyle = new("ShapeStyle - " + ++shapeStyleCounter, file, height, widthFactor, obliqueAngle);
+            ShapeStyle shapeStyle = new($"ShapeStyle - {++shapeStyleCounter}", file, height, widthFactor, obliqueAngle);
             if (xData.Count > 0)
             {
                 tableEntryXData.Add(shapeStyle, xData);
@@ -2929,7 +2887,7 @@ internal sealed class DxfReader
         Debug.Assert(file.IndexOfAny(Path.GetInvalidPathChars()) == -1, "File path contains invalid characters.");
         if (file.IndexOfAny(Path.GetInvalidPathChars()) != -1)
         {
-            file = FileNotValid + ".SHX";
+            file = $"{FileNotValid}.SHX";
         }
 
         // the information stored in the extended data takes precedence before the font file (this is only applicable for true type fonts)
@@ -3389,7 +3347,7 @@ internal sealed class DxfReader
             }
 
             Debug.Assert(xrefFile.IndexOfAny(Path.GetInvalidPathChars()) == -1,
-                "File path contains invalid characters: " + xrefFile);
+                $"File path contains invalid characters: {xrefFile}");
             if (xrefFile.IndexOfAny(Path.GetInvalidPathChars()) != -1)
             {
                 xrefFile = FileNotValid;
@@ -4391,7 +4349,7 @@ internal sealed class DxfReader
 
         Vector3 normal = Vector3.Normalize(Vector3.CrossProduct(u, v));
         List<Vector2> ocsPoints =
-            MathHelper.Transform(new List<Vector3> { position, u, v }, normal, out double elevation);
+            MathHelper.Transform([position, u, v], normal, out double elevation);
         double bx = ocsPoints[0].X;
         double by = ocsPoints[0].Y;
         double max = ocsPoints[1].X;
@@ -4506,8 +4464,10 @@ internal sealed class DxfReader
                     chunk.Next();
                     break;
                 case 11:
-                    clippingVertex = new Vector2();
-                    clippingVertex.X = chunk.ReadDouble();
+                    clippingVertex = new Vector2
+                    {
+                        X = chunk.ReadDouble()
+                    };
                     chunk.Next();
                     break;
                 case 21:
@@ -4674,7 +4634,7 @@ internal sealed class DxfReader
         return entity;
     }
 
-    private double ReadToleranceTextHeightXData(XData xData)
+    private static double ReadToleranceTextHeightXData(XData xData)
     {
         double textHeight = -1;
         using IEnumerator<XDataRecord> records = xData.XDataRecord.GetEnumerator();
@@ -6456,9 +6416,8 @@ internal sealed class DxfReader
                                     return overrides; // premature end
                                 }
 
-                                TextStyle dimtxtsty = doc.GetObjectByHandle((string)data.Value) as TextStyle;
                                 overrides.Add(new DimensionStyleOverride(DimensionStyleOverrideType.TextStyle,
-                                    dimtxtsty == null ? doc.TextStyles[TextStyle.DefaultName] : dimtxtsty));
+                                    doc.GetObjectByHandle((string)data.Value) is TextStyle dimtxtsty ? dimtxtsty : doc.TextStyles[TextStyle.DefaultName]));
                                 break;
                             case 341: // DIMLDRBLK
                                 if (data.Code != XDataCode.DatabaseHandle)
@@ -6466,9 +6425,8 @@ internal sealed class DxfReader
                                     return overrides; // premature end
                                 }
 
-                                BlockRecord dimldrblk = doc.GetObjectByHandle((string)data.Value) as BlockRecord;
                                 overrides.Add(new DimensionStyleOverride(DimensionStyleOverrideType.LeaderArrow,
-                                    dimldrblk == null ? null : doc.Blocks[dimldrblk.Name]));
+                                    doc.GetObjectByHandle((string)data.Value) is BlockRecord dimldrblk ? doc.Blocks[dimldrblk.Name] : null));
                                 break;
                             case 342: // DIMBLK used if DIMSAH is false
                                 if (data.Code != XDataCode.DatabaseHandle)
@@ -6797,10 +6755,9 @@ internal sealed class DxfReader
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3>
-            {
+            [
                 firstRef, secondRef, defPoint
-            },
+            ],
             normal, CoordinateSystem.World, CoordinateSystem.Object);
 
         AlignedDimension entity = new()
@@ -6875,10 +6832,9 @@ internal sealed class DxfReader
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3>
-            {
+            [
                 firstRef, secondRef, defPoint
-            },
+            ],
             normal, CoordinateSystem.World, CoordinateSystem.Object);
 
         LinearDimension entity = new()
@@ -6935,10 +6891,9 @@ internal sealed class DxfReader
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3>
-            {
+            [
                 circunferenceRef, defPoint
-            },
+            ],
             normal, CoordinateSystem.World, CoordinateSystem.Object);
 
         RadialDimension entity = new()
@@ -6993,10 +6948,9 @@ internal sealed class DxfReader
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3>
-            {
+            [
                 circunferenceRef, defPoint
-            },
+            ],
             normal, CoordinateSystem.World, CoordinateSystem.Object);
 
         Vector3 center = Vector3.MidPoint(ocsPoints[0], ocsPoints[1]);
@@ -8664,24 +8618,30 @@ internal sealed class DxfReader
         List<MLineVertex> segments = [];
         for (int i = 0; i < numVertexes; i++)
         {
-            Vector3 vertex = new();
-            vertex.X = chunk.ReadDouble(); // code 11
+            Vector3 vertex = new()
+            {
+                X = chunk.ReadDouble() // code 11
+            };
             chunk.Next();
             vertex.Y = chunk.ReadDouble(); // code 21
             chunk.Next();
             vertex.Z = chunk.ReadDouble(); // code 31
             chunk.Next();
 
-            Vector3 dir = new();
-            dir.X = chunk.ReadDouble(); // code 12
+            Vector3 dir = new()
+            {
+                X = chunk.ReadDouble() // code 12
+            };
             chunk.Next();
             dir.Y = chunk.ReadDouble(); // code 22
             chunk.Next();
             dir.Z = chunk.ReadDouble(); // code 32
             chunk.Next();
 
-            Vector3 miter = new();
-            miter.X = chunk.ReadDouble(); // code 13
+            Vector3 miter = new()
+            {
+                X = chunk.ReadDouble() // code 13
+            };
             chunk.Next();
             miter.Y = chunk.ReadDouble(); // code 23
             chunk.Next();
@@ -8843,7 +8803,7 @@ internal sealed class DxfReader
         return entity;
     }
 
-    private Polyline2D ReadPolyline2D(Polyline polyline)
+    private static Polyline2D ReadPolyline2D(Polyline polyline)
     {
         // Polyline2D, the vertexes are expressed in local coordinates
         List<Polyline2DVertex> polylineVertexes = [];
@@ -8896,7 +8856,7 @@ internal sealed class DxfReader
         return polyline2D;
     }
 
-    private Polyline3D ReadPolyline3D(Polyline polyline)
+    private static Polyline3D ReadPolyline3D(Polyline polyline)
     {
         // Polyline3D, the vertexes are expressed in world coordinates
         List<Vector3> polyline3dVertexes = [];
@@ -8937,7 +8897,7 @@ internal sealed class DxfReader
         return polyline3D;
     }
 
-    private PolyfaceMesh ReadPolyfaceMesh(Polyline polyline)
+    private static PolyfaceMesh ReadPolyfaceMesh(Polyline polyline)
     {
         // PolyfaceMesh, the vertexes are expressed in world coordinates
         //the vertex list created contains vertex and face information
@@ -8982,7 +8942,7 @@ internal sealed class DxfReader
         return pMesh;
     }
 
-    private PolygonMesh ReadPolygonMesh(Polyline polyline)
+    private static PolygonMesh ReadPolygonMesh(Polyline polyline)
     {
         // the number of vertexes along the M direction must be between 2 and 256
         if (polyline.M is < 2 or > 256)
@@ -9336,7 +9296,7 @@ internal sealed class DxfReader
             EndWidth = endWidth,
             Layer = layer,
             Linetype = linetype,
-            VertexIndexes = vertexIndexes.ToArray(),
+            VertexIndexes = [.. vertexIndexes],
             Handle = handle
         };
     }
@@ -9791,7 +9751,7 @@ internal sealed class DxfReader
         if (paths.Count == 0)
             return null;
 
-        Hatch entity = new(pattern, new List<HatchBoundaryPath>(), associative)
+        Hatch entity = new(pattern, [], associative)
         {
             Elevation = elevation,
             Normal = normal
@@ -9902,7 +9862,7 @@ internal sealed class DxfReader
             poly.Vertexes[i] = new Vector3(x, y, bulge);
         }
 
-        HatchBoundaryPath path = new(new List<HatchBoundaryPath.Edge> { poly });
+        HatchBoundaryPath path = new([poly]);
 
         // read all referenced entities
         Debug.Assert(chunk.Code == 97, "The reference count code 97 was expected.");
@@ -10577,14 +10537,14 @@ internal sealed class DxfReader
         Debug.Assert(!string.IsNullOrEmpty(file), "File path is null or empty.");
         if (string.IsNullOrEmpty(file))
         {
-            file = FileNotValid + ".JPG";
+            file = $"{FileNotValid}.JPG";
         }
 
         Debug.Assert(file.IndexOfAny(Path.GetInvalidPathChars()) == -1,
-            "File path contains invalid characters: " + file);
+            $"File path contains invalid characters: {file}");
         if (file.IndexOfAny(Path.GetInvalidPathChars()) != -1)
         {
-            file = FileNotValid + ".JPG";
+            file = $"{FileNotValid}.JPG";
         }
 
         if (ownerHandle != null)
@@ -11360,7 +11320,7 @@ internal sealed class DxfReader
         }
 
         Debug.Assert(file.IndexOfAny(Path.GetInvalidPathChars()) == -1,
-            "File path contains invalid characters: " + file);
+            $"File path contains invalid characters: {file}");
         if (file.IndexOfAny(Path.GetInvalidPathChars()) != -1)
         {
             file = FileNotValid;

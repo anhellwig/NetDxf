@@ -55,7 +55,7 @@ public class Block :
     public event LayerChangedEventHandler LayerChanged;
 
     /// <summary>
-    /// Raises the <see cref="LayerChanged"/> event and returns the resulting <see cref="Layer"/> value.    
+    /// Raises the <see cref="LayerChanged"/> event and returns the resulting <see cref="Layer"/> value.
     /// </summary>
     /// <param name="oldLayer">The previous Layer instance before the change. Can be null if no prior layer exists.</param>
     /// <param name="newLayer">The new Layer instance after the change. Cannot be null.</param>
@@ -63,11 +63,10 @@ public class Block :
     /// handlers.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        LayerChangedEventHandler ae = LayerChanged;
-        if (ae != null)
+        if (LayerChanged is {} handler)
         {
             TableObjectChangedEventArgs<Layer> eventArgs = new(oldLayer, newLayer);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -92,8 +91,7 @@ public class Block :
     /// <param name="item">The entity object that was added and is associated with the event.</param>
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
-        EntityAddedEventHandler ae = EntityAdded;
-        ae?.Invoke(this, new BlockEntityChangeEventArgs(item));
+        EntityAdded?.Invoke(this, new BlockEntityChangeEventArgs(item));
     }
 
     /// <summary>
@@ -114,10 +112,9 @@ public class Block :
     /// <param name="item">The entity object that was removed and is associated with the event.</param>
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
-        EntityRemovedEventHandler ae = EntityRemoved;
-        ae?.Invoke(this, new BlockEntityChangeEventArgs(item));
+        EntityRemoved?.Invoke(this, new BlockEntityChangeEventArgs(item));
     }
-    
+
     /// <summary>
     /// Represents the method that handles the event when an attribute definition is added to a block.
     /// </summary>
@@ -136,8 +133,7 @@ public class Block :
     /// <param name="item">The attribute definition that was added and is associated with the event.</param>
     protected virtual void OnAttributeDefinitionAddedEvent(AttributeDefinition item)
     {
-        AttributeDefinitionAddedEventHandler ae = AttributeDefinitionAdded;
-        ae?.Invoke(this, new BlockAttributeDefinitionChangeEventArgs(item));
+        AttributeDefinitionAdded?.Invoke(this, new BlockAttributeDefinitionChangeEventArgs(item));
     }
 
     /// <summary>
@@ -158,8 +154,7 @@ public class Block :
     /// <param name="item">The attribute definition that was removed. Cannot be null.</param>
     protected virtual void OnAttributeDefinitionRemovedEvent(AttributeDefinition item)
     {
-        AttributeDefinitionRemovedEventHandler ae = AttributeDefinitionRemoved;
-        ae?.Invoke(this, new BlockAttributeDefinitionChangeEventArgs(item));
+        AttributeDefinitionRemoved?.Invoke(this, new BlockAttributeDefinitionChangeEventArgs(item));
     }
 
     private string description;
@@ -283,7 +278,7 @@ public class Block :
             Entities.AddRange(entities);
         }
 
-        AttributeDefinitions = new AttributeDefinitionDictionary();
+        AttributeDefinitions = [];
         AttributeDefinitions.BeforeAddItem += AttributeDefinitions_BeforeAddItem;
         AttributeDefinitions.AddItem += AttributeDefinitions_ItemAdd;
         AttributeDefinitions.BeforeRemoveItem += AttributeDefinitions_BeforeRemoveItem;
@@ -484,7 +479,7 @@ public class Block :
     /// </remarks>
     public static Block Load(string file)
     {
-        return Load(file, string.Empty, new List<string>());
+        return Load(file, string.Empty, []);
     }
 
     /// <summary>
@@ -511,7 +506,7 @@ public class Block :
     /// <remarks>Only the entities contained in ModelSpace will make part of the block.</remarks>
     public static Block Load(string file, string name)
     {
-        return Load(file, name, new List<string>());
+        return Load(file, name, []);
     }
 
     /// <summary>
@@ -547,7 +542,7 @@ public class Block :
     /// </summary>
     /// <param name="file">DXF file name.</param>
     /// <param name="version">Version of the DXF database version.</param>
-    /// <returns>Return true if the file has been successfully save, false otherwise.</returns>
+    /// <returns>Returns <c>true</c> if the file has been successfully saved; otherwise, <c>false</c>.</returns>
     public bool Save(string file, DxfVersion version)
     {
         return Save(file, version, false);
@@ -559,7 +554,7 @@ public class Block :
     /// <param name="file">DXF file name.</param>
     /// <param name="version">Version of the DXF database version.</param>
     /// <param name="isBinary">Defines if the file will be saved as binary.</param>
-    /// <returns>Return true if the file has been successfully saved, false otherwise.</returns>
+    /// <returns>Returns <c>true</c> if the file has been successfully saved; otherwise, <c>false</c>.</returns>
     public bool Save(string file, DxfVersion version, bool isBinary)
     {
         DxfDocument dwg = new(version);
@@ -597,7 +592,7 @@ public class Block :
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.
-    /// It will always return false if this instance does not belong to a document.
+    /// It will always return <c>false</c> if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
     /// This method returns the same value as the HasReferences method that can be found in the <see cref="TableObjects{T}"/> class.
@@ -612,7 +607,7 @@ public class Block :
     /// </summary>
     /// <returns>
     /// A list of DxfObjectReference that contains the DxfObject referenced by this instance and the number of times it does.
-    /// It will return null if this instance does not belong to a document.
+    /// It will return <c>null</c> if this instance does not belong to a document.
     /// </returns>
     /// <remarks>
     /// This method returns the same list as the GetReferences method that can be found in the <see cref="TableObjects{T}"/> class.
@@ -698,7 +693,7 @@ public class Block :
     /// <returns>Next available entity number.</returns>
     /// <remarks>
     /// Some objects might consume more than one, is, for example, the case of polylines that will assign
-    /// automatically a handle to its vertexes. The entity number will be converted to an hexadecimal number.
+    /// automatically a handle to its vertexes. The entity number will be converted to a hexadecimal number.
     /// </remarks>
     internal override long AssignHandle(long entityNumber)
     {

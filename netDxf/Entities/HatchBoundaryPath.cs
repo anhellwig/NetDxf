@@ -330,8 +330,7 @@ public class HatchBoundaryPath :
             if (entity == null)
                 throw new ArgumentNullException(nameof(entity));
 
-            Entities.Line line = entity as Entities.Line;
-            if (line == null)
+            if (entity is not Entities.Line line)
                 throw new ArgumentException("The entity is not a Line", nameof(entity));
 
             Vector3 point;
@@ -554,8 +553,7 @@ public class HatchBoundaryPath :
             if (entity == null)
                 throw new ArgumentNullException(nameof(entity));
 
-            Entities.Ellipse ellipse = entity as Entities.Ellipse;
-            if (ellipse == null)
+            if (entity is not Entities.Ellipse ellipse)
                 throw new ArgumentException("The entity is not an Ellipse", nameof(entity));
 
             Matrix3 trans = MathHelper.ArbitraryAxis(entity.Normal).Transpose();
@@ -686,8 +684,7 @@ public class HatchBoundaryPath :
                 throw new ArgumentNullException(nameof(entity));
             }
 
-            Entities.Spline spline = entity as Entities.Spline;
-            if (spline == null)
+            if (entity is not Entities.Spline spline)
             {
                 throw new ArgumentException("The entity is not an Spline", nameof(entity));
             }
@@ -734,7 +731,7 @@ public class HatchBoundaryPath :
         {
             List<Vector3> ctrl = [];
             List<double> weights = [];
-            List<double> knots = new(Knots);
+            List<double> knots = [.. Knots];
 
             foreach (Vector3 point in ControlPoints)
             {
@@ -789,7 +786,7 @@ public class HatchBoundaryPath :
 
         this.edges = [];
         PathType = HatchBoundaryPathTypeFlags.Derived | HatchBoundaryPathTypeFlags.External;
-        entities = new List<EntityObject>(edges);
+        entities = [.. edges];
         Update();
     }
 

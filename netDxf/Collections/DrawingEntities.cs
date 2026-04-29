@@ -292,26 +292,10 @@ public sealed class DrawingEntities
     /// </remarks>
     public bool Remove(EntityObject entity)
     {
-        if (entity == null)
+        if (entity == null || entity.Owner == null || entity.Owner.Record.Layout == null)
         {
             return false;
         }
-
-        if (entity.Owner == null)
-        {
-            return false;
-        }
-
-        if (entity.Owner.Record.Layout == null)
-        {
-            return false;
-        }
-
-        // this check is done when the entity is removed from the block
-        //if (entity.Reactors.Count > 0)
-        //{
-        //    return false;
-        //}
 
         if (!ReferenceEquals(document, entity.Owner.Owner.Owner.Owner))
         {

@@ -59,7 +59,7 @@ public sealed class AttributeCollection :
             throw new ArgumentNullException(nameof(attributes));
         }
 
-        innerArray = new List<Attribute>(attributes);
+        innerArray = [.. attributes];
     }
 
     /// <summary>

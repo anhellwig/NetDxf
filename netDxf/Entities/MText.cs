@@ -112,11 +112,10 @@ public class MText :
     /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        TextStyleChangedEventHandler ae = TextStyleChanged;
-        if (ae != null)
+        if (TextStyleChanged is {} handler)
         {
             TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -466,9 +465,9 @@ public class MText :
     {
         string txt = fractionType switch
         {
-            FractionFormatType.Diagonal => "\\S" + numerator + "#" + denominator + ";",
-            FractionFormatType.Horizontal => "\\S" + numerator + "/" + denominator + ";",
-            FractionFormatType.NotStacked => numerator + "/" + denominator,
+            FractionFormatType.Diagonal => $"\\S{numerator}#{denominator};",
+            FractionFormatType.Horizontal => $"\\S{numerator}/{denominator};",
+            FractionFormatType.NotStacked => $"{numerator}/{denominator}",
             _ => string.Empty
         };
 
@@ -584,7 +583,7 @@ public class MText :
             formattedText = FormattableString.Invariant($"\\W{options.WidthFactor};{formattedText}");
         }
 
-        Value += "{" + formattedText + "}";
+        Value += $"{{{formattedText}}}";
     }
 
     /// <summary>
@@ -732,7 +731,7 @@ public class MText :
                                     return rawText.ToString(); // premature end of text
 
                                 // discard the code "^ " that defines super and subscript texts
-                                if (token != ' ') data.Append("^" + token);
+                                if (token != ' ') data.Append($"^{token}");
                             }
                             else
                             {

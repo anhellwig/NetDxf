@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -56,8 +56,7 @@ public class Group :
     /// <param name="item">The entity that was added.</param>
     protected virtual void OnEntityAddedEvent(EntityObject item)
     {
-        EntityAddedEventHandler ae = EntityAdded;
-        ae?.Invoke(this, new GroupEntityChangeEventArgs(item));
+        EntityAdded?.Invoke(this, new GroupEntityChangeEventArgs(item));
     }
 
     /// <summary>
@@ -78,8 +77,7 @@ public class Group :
     /// <param name="item">The entity that was removed.</param>
     protected virtual void OnEntityRemovedEvent(EntityObject item)
     {
-        EntityRemovedEventHandler ae = EntityRemoved;
-        ae?.Invoke(this, new GroupEntityChangeEventArgs(item));
+        EntityRemoved?.Invoke(this, new GroupEntityChangeEventArgs(item));
     }
 
     /// <summary>
@@ -203,7 +201,7 @@ public class Group :
     }
 
     /// <summary>
-    /// Checks if this instance has been referenced by other DxfObjects. 
+    /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.

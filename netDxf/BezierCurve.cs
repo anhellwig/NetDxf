@@ -27,7 +27,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace netDxf;
 
@@ -67,7 +66,7 @@ public abstract class BezierCurve
                 "The bezier curve degree must be at least one.");
         }
 
-        this.controlPoints = controlPoints.ToArray();
+        this.controlPoints = [.. controlPoints];
         this.degree = degree;
 
         if (this.degree != this.controlPoints.Length - 1)

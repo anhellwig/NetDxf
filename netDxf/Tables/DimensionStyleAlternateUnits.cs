@@ -206,7 +206,7 @@ public class DimensionStyleAlternateUnits :
     /// <returns>A new <see cref="DimensionStyleAlternateUnits"/> that is a copy of this instance.</returns>
     public object Clone()
     {
-        DimensionStyleAlternateUnits copy = new()
+        return new DimensionStyleAlternateUnits()
         {
             Enabled = Enabled,
             LengthUnits = LengthUnits,
@@ -221,7 +221,5 @@ public class DimensionStyleAlternateUnits :
             SuppressZeroFeet = SuppressZeroFeet,
             SuppressZeroInches = SuppressZeroInches
         };
-
-        return copy;
     }
 }

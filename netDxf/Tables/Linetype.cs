@@ -60,8 +60,7 @@ public class Linetype :
     /// <param name="item">The segment that was added.</param>
     protected virtual void OnLinetypeSegmentAddedEvent(LinetypeSegment item)
     {
-        LinetypeSegmentAddedEventHandler ae = LinetypeSegmentAdded;
-        ae?.Invoke(this, new LinetypeSegmentChangeEventArgs(item));
+        LinetypeSegmentAdded?.Invoke(this, new LinetypeSegmentChangeEventArgs(item));
     }
 
     /// <summary>
@@ -82,8 +81,7 @@ public class Linetype :
     /// <param name="item">The segment that was removed.</param>
     protected virtual void OnLinetypeSegmentRemovedEvent(LinetypeSegment item)
     {
-        LinetypeSegmentRemovedEventHandler ae = LinetypeSegmentRemoved;
-        ae?.Invoke(this, new LinetypeSegmentChangeEventArgs(item));
+        LinetypeSegmentRemoved?.Invoke(this, new LinetypeSegmentChangeEventArgs(item));
     }
 
     /// <summary>
@@ -91,8 +89,7 @@ public class Linetype :
     /// </summary>
     /// <param name="sender">The linetype whose text segment style changed.</param>
     /// <param name="e">The event data containing the old and new text styles.</param>
-    public delegate void LinetypeTextSegmentStyleChangedEventHandler(Linetype sender,
-        TableObjectChangedEventArgs<TextStyle> e);
+    public delegate void LinetypeTextSegmentStyleChangedEventHandler(Linetype sender, TableObjectChangedEventArgs<TextStyle> e);
 
     /// <summary>
     /// Occurs when the style of a text segment changes.
@@ -107,11 +104,10 @@ public class Linetype :
     /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnLinetypeTextSegmentStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        LinetypeTextSegmentStyleChangedEventHandler ae = LinetypeTextSegmentStyleChanged;
-        if (ae != null)
+        if (LinetypeTextSegmentStyleChanged is {} handler)
         {
             TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -123,8 +119,7 @@ public class Linetype :
     /// </summary>
     /// <param name="sender">The linetype whose shape segment style changed.</param>
     /// <param name="e">The event data containing the old and new shape styles.</param>
-    public delegate void LinetypeShapeSegmentStyleChangedEventHandler(Linetype sender,
-        TableObjectChangedEventArgs<ShapeStyle> e);
+    public delegate void LinetypeShapeSegmentStyleChangedEventHandler(Linetype sender, TableObjectChangedEventArgs<ShapeStyle> e);
 
     /// <summary>
     /// Occurs when the style of a shape segment changes.
@@ -137,14 +132,12 @@ public class Linetype :
     /// <param name="oldShapeStyle">The previous shape style.</param>
     /// <param name="newShapeStyle">The new shape style.</param>
     /// <returns>The shape style to assign after the event has been handled.</returns>
-    protected virtual ShapeStyle OnLinetypeShapeSegmentStyleChangedEvent(ShapeStyle oldShapeStyle,
-        ShapeStyle newShapeStyle)
+    protected virtual ShapeStyle OnLinetypeShapeSegmentStyleChangedEvent(ShapeStyle oldShapeStyle, ShapeStyle newShapeStyle)
     {
-        LinetypeShapeSegmentStyleChangedEventHandler ae = LinetypeShapeSegmentStyleChanged;
-        if (ae != null)
+        if (LinetypeShapeSegmentStyleChanged is {} handler)
         {
             TableObjectChangedEventArgs<ShapeStyle> eventArgs = new(oldShapeStyle, newShapeStyle);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -499,7 +492,7 @@ public class Linetype :
                                     }
                                 }
 
-                                LinetypeSegment segment = ReadLineTypeComplexSegment(data.ToArray(), length);
+                                LinetypeSegment segment = ReadLineTypeComplexSegment([.. data], length);
                                 if (segment != null)
                                 {
                                     segments.Add(segment);
@@ -538,7 +531,7 @@ public class Linetype :
         StringBuilder sb = new();
 
         sb.AppendLine($"*{Name},{description}");
-        sb.Append("A"); // A (alignment field)
+        sb.Append('A'); // A (alignment field)
         foreach (LinetypeSegment s in Segments)
         {
             switch (s.Type)

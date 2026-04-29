@@ -53,11 +53,10 @@ public sealed class AttributeDefinitionDictionary :
 
     private bool OnBeforeAddItemEvent(AttributeDefinition item)
     {
-        BeforeAddItemEventHandler ae = BeforeAddItem;
-        if (ae != null)
+        if (BeforeAddItem is {} handlerl)
         {
             AttributeDefinitionDictionaryEventArgs e = new(item);
-            ae(this, e);
+            handlerl(this, e);
             return e.Cancel;
         }
 
@@ -79,8 +78,7 @@ public sealed class AttributeDefinitionDictionary :
 
     private void OnAddItemEvent(AttributeDefinition item)
     {
-        AddItemEventHandler ae = AddItem;
-        ae?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
+        AddItem?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
     }
 
     /// <summary>
@@ -98,11 +96,10 @@ public sealed class AttributeDefinitionDictionary :
 
     private bool OnBeforeRemoveItemEvent(AttributeDefinition item)
     {
-        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
-        if (ae != null)
+        if (BeforeRemoveItem is {} handler)
         {
             AttributeDefinitionDictionaryEventArgs e = new(item);
-            ae(this, e);
+            handler(this, e);
             return e.Cancel;
         }
 
@@ -124,8 +121,7 @@ public sealed class AttributeDefinitionDictionary :
 
     private void OnRemoveItemEvent(AttributeDefinition item)
     {
-        RemoveItemEventHandler ae = RemoveItem;
-        ae?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
+        RemoveItem?.Invoke(this, new AttributeDefinitionDictionaryEventArgs(item));
     }
 
     private readonly Dictionary<string, AttributeDefinition> innerDictionary;

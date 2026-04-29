@@ -188,7 +188,7 @@ public class BezierCurve :
             tpow *= t;
         }
 
-        result = result + tpow * controls[order][isup];
+        result += tpow * controls[order][isup];
 
         int multiplier = 1;
         for (int i = 0; i < order; i++)

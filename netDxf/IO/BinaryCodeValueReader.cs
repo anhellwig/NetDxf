@@ -311,7 +311,7 @@ internal class BinaryCodeValueReader :
             c = reader.ReadByte();
         }
 
-        return encoding.GetString(bytes.ToArray(), 0, bytes.Count);
+        return encoding.GetString([.. bytes], 0, bytes.Count);
     }
 
     private string ReadHex(string hex)

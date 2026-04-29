@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -59,11 +59,10 @@ public class PolyfaceMesh :
     /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnPolyfaceMeshFaceLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        PolyfaceMeshFaceLayerChangedEventHandler ae = PolyfaceMeshFaceLayerChanged;
-        if (ae != null)
+        if (PolyfaceMeshFaceLayerChanged is {} handler)
         {
             TableObjectChangedEventArgs<Layer> eventArgs = new(oldLayer, newLayer);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -86,7 +85,7 @@ public class PolyfaceMesh :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = vertexes.ToArray();
+        Vertexes = [.. vertexes];
         if (Vertexes.Length < 3)
         {
             throw new ArgumentOutOfRangeException(nameof(vertexes), Vertexes.Length,
@@ -131,7 +130,7 @@ public class PolyfaceMesh :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = vertexes.ToArray();
+        Vertexes = [.. vertexes];
         if (Vertexes.Length < 3)
         {
             throw new ArgumentOutOfRangeException(nameof(vertexes), Vertexes.Length,
@@ -143,7 +142,7 @@ public class PolyfaceMesh :
             throw new ArgumentNullException(nameof(faces));
         }
 
-        this.faces = faces.ToArray();
+        this.faces = [.. faces];
         if (this.faces.Length < 1)
         {
             throw new ArgumentOutOfRangeException(nameof(vertexes), this.faces.Length,
@@ -182,8 +181,8 @@ public class PolyfaceMesh :
 
         foreach (PolyfaceMeshFace face in faces)
         {
-            AciColor faceColor = face.Color == null ? Color : face.Color;
-            Layer faceLayer = face.Layer == null ? Layer : face.Layer;
+            AciColor faceColor = face.Color ?? Color;
+            Layer faceLayer = face.Layer ?? Layer;
 
             if (face.VertexIndexes.Length == 1)
             {

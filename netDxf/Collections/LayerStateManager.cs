@@ -143,7 +143,7 @@ public class LayerStateManager :
         LayerState ls = LayerState.Load(file);
         if (ls == null)
         {
-            throw new Exception("Unknown error when loading the LAS file: " + file);
+            throw new Exception($"Unknown error when loading the LAS file: {file}");
         }
 
         if (List.ContainsKey(ls.Name))
@@ -263,22 +263,7 @@ public class LayerStateManager :
     /// <remarks>Reserved LayerState or any other referenced by objects cannot be removed.</remarks>
     public override bool Remove(LayerState item)
     {
-        if (item == null)
-        {
-            return false;
-        }
-
-        if (!Contains(item))
-        {
-            return false;
-        }
-
-        if (item.IsReserved)
-        {
-            return false;
-        }
-
-        if (HasReferences(item))
+        if (item == null || !Contains(item) || item.IsReserved || HasReferences(item))
         {
             return false;
         }

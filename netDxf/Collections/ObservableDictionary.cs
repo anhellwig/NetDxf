@@ -40,6 +40,16 @@ public sealed class ObservableDictionary<TKey, TValue> :
     IDictionary<TKey, TValue>
 {
     /// <summary>
+    /// Occurs when a new item is added.
+    /// </summary>
+    public event AddItemEventHandler AddItem;
+
+    private void AddItemEvent(KeyValuePair<TKey, TValue> item)
+    {
+        AddItem?.Invoke(this, new ObservableDictionaryEventArgs<TKey, TValue>(item));
+    }
+
+    /// <summary>
     /// Represents the method that handles the addition of an item to the dictionary.
     /// </summary>
     /// <param name="sender">The dictionary raising the event.</param>
@@ -48,12 +58,34 @@ public sealed class ObservableDictionary<TKey, TValue> :
         ObservableDictionaryEventArgs<TKey, TValue> e);
 
     /// <summary>
+    /// Occurs before an item is added, allowing handlers to inspect or cancel the operation.
+    /// </summary>
+    public event BeforeAddItemEventHandler BeforeAddItem;
+
+    /// <summary>
     /// Represents the method that handles the notification that an item is about to be added to the dictionary.
     /// </summary>
     /// <param name="sender">The dictionary raising the event.</param>
     /// <param name="e">The event data containing the item being added.</param>
     public delegate void BeforeAddItemEventHandler(ObservableDictionary<TKey, TValue> sender,
         ObservableDictionaryEventArgs<TKey, TValue> e);
+
+    private bool BeforeAddItemEvent(KeyValuePair<TKey, TValue> item)
+    {
+        if (BeforeAddItem is {} handler)
+        {
+            ObservableDictionaryEventArgs<TKey, TValue> e = new(item);
+            handler(this, e);
+            return e.Cancel;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Occurs when an item is removed from the dictionary.
+    /// </summary>
+    public event RemoveItemEventHandler RemoveItem;
 
     /// <summary>
     /// Represents the method that handles the removal of an item from the dictionary.
@@ -64,6 +96,23 @@ public sealed class ObservableDictionary<TKey, TValue> :
         ObservableDictionaryEventArgs<TKey, TValue> e);
 
     /// <summary>
+    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
+    /// </summary>
+    public event BeforeRemoveItemEventHandler BeforeRemoveItem;
+
+    private bool BeforeRemoveItemEvent(KeyValuePair<TKey, TValue> item)
+    {
+        if (BeforeRemoveItem is {} handler)
+        {
+            ObservableDictionaryEventArgs<TKey, TValue> e = new(item);
+            handler(this, e);
+            return e.Cancel;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// Represents the method that handles the notification that an item is about to be removed from the dictionary.
     /// </summary>
     /// <param name="sender">The dictionary raising the event.</param>
@@ -71,62 +120,9 @@ public sealed class ObservableDictionary<TKey, TValue> :
     public delegate void BeforeRemoveItemEventHandler(ObservableDictionary<TKey, TValue> sender,
         ObservableDictionaryEventArgs<TKey, TValue> e);
 
-    /// <summary>
-    /// Occurs before an item is added, allowing handlers to inspect or cancel the operation.
-    /// </summary>
-    public event BeforeAddItemEventHandler BeforeAddItem;
-
-    /// <summary>
-    /// Occurs when a new item is added.
-    /// </summary>
-    public event AddItemEventHandler AddItem;
-
-    /// <summary>
-    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
-    /// </summary>
-    public event BeforeRemoveItemEventHandler BeforeRemoveItem;
-
-    /// <summary>
-    /// Occurs when an item is removed from the dictionary.
-    /// </summary>
-    public event RemoveItemEventHandler RemoveItem;
-
-    private bool BeforeAddItemEvent(KeyValuePair<TKey, TValue> item)
-    {
-        BeforeAddItemEventHandler ae = BeforeAddItem;
-        if (ae != null)
-        {
-            ObservableDictionaryEventArgs<TKey, TValue> e = new(item);
-            ae(this, e);
-            return e.Cancel;
-        }
-
-        return false;
-    }
-
-    private void AddItemEvent(KeyValuePair<TKey, TValue> item)
-    {
-        AddItemEventHandler ae = AddItem;
-        ae?.Invoke(this, new ObservableDictionaryEventArgs<TKey, TValue>(item));
-    }
-
-    private bool BeforeRemoveItemEvent(KeyValuePair<TKey, TValue> item)
-    {
-        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
-        if (ae != null)
-        {
-            ObservableDictionaryEventArgs<TKey, TValue> e = new(item);
-            ae(this, e);
-            return e.Cancel;
-        }
-
-        return false;
-    }
-
     private void RemoveItemEvent(KeyValuePair<TKey, TValue> item)
     {
-        RemoveItemEventHandler ae = RemoveItem;
-        ae?.Invoke(this, new ObservableDictionaryEventArgs<TKey, TValue>(item));
+        RemoveItem?.Invoke(this, new ObservableDictionaryEventArgs<TKey, TValue>(item));
     }
 
     private readonly Dictionary<TKey, TValue> innerDictionary;
@@ -136,7 +132,7 @@ public sealed class ObservableDictionary<TKey, TValue> :
     /// </summary>
     public ObservableDictionary()
     {
-        innerDictionary = new Dictionary<TKey, TValue>();
+        innerDictionary = [];
     }
 
     /// <summary>

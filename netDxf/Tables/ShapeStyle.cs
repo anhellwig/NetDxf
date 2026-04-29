@@ -408,7 +408,7 @@ public class ShapeStyle :
             c = reader.ReadByte();
         }
 
-        return encoding.GetString(bytes.ToArray(), 0, bytes.Count);
+        return encoding.GetString([.. bytes], 0, bytes.Count);
     }
 
     /// <summary>

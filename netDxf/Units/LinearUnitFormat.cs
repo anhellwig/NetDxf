@@ -53,7 +53,7 @@ public static class LinearUnitFormat
             NumberDecimalSeparator = format.DecimalSeparator
         };
 
-        return length.ToString(DecimalNumberFormat(format) + "E+00", numberFormat);
+        return length.ToString($"{DecimalNumberFormat(format)}E+00", numberFormat);
     }
 
     /// <summary>
@@ -268,11 +268,9 @@ public static class LinearUnitFormat
 
         string text = format.FractionType switch
         {
-            FractionFormatType.Diagonal => "\\A1;" + num + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator +
-                                           "#" + denominator + ";}",
-            FractionFormatType.Horizontal => "\\A1;" + num + "{\\H" + format.FractionHeightScale + "x;\\S" + numerator +
-                                             "/" + denominator + ";}",
-            FractionFormatType.NotStacked => num + " " + numerator + "/" + denominator,
+            FractionFormatType.Diagonal => $"\\A1;{num}{{\\H{format.FractionHeightScale}x;\\S{numerator}#{denominator};}}",
+            FractionFormatType.Horizontal => $"\\A1;{num}{{\\H{format.FractionHeightScale}x;\\S{numerator}/{denominator};}}",
+            FractionFormatType.NotStacked => $"{num} {numerator}/{denominator}",
             _ => string.Empty
         };
         return text;
@@ -316,7 +314,7 @@ public static class LinearUnitFormat
             commonFactor = 1;
         }
 
-        numerator = numerator / commonFactor;
+        numerator /= commonFactor;
         denominator = precision / commonFactor;
     }
 

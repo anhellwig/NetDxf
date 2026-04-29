@@ -359,7 +359,7 @@ internal class TextCodeValueReader :
             }
         }
 
-        return bytes.ToArray();
+        return [.. bytes];
     }
 
     private short ReadShort(string valueString)

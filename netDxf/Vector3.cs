@@ -119,7 +119,7 @@ public struct Vector3 :
     /// </summary>
     public double X
     {
-        get => x;
+        readonly get => x;
         set
         {
             x = value;
@@ -132,7 +132,7 @@ public struct Vector3 :
     /// </summary>
     public double Y
     {
-        get => y;
+        readonly get => y;
         set
         {
             y = value;
@@ -145,7 +145,7 @@ public struct Vector3 :
     /// </summary>
     public double Z
     {
-        get => z;
+        readonly get => z;
         set
         {
             z = value;
@@ -159,7 +159,7 @@ public struct Vector3 :
     /// <param name="index">Index of the element.</param>
     public double this[int index]
     {
-        get
+        readonly get
         {
             return index switch
             {
@@ -648,7 +648,7 @@ public struct Vector3 :
     /// Obtains the modulus of the vector.
     /// </summary>
     /// <returns>Vector modulus.</returns>
-    public double Modulus()
+    public readonly double Modulus()
     {
         return IsNormalized ? 1.0 : Math.Sqrt(DotProduct(this, this));
     }
@@ -657,7 +657,7 @@ public struct Vector3 :
     /// Returns an array that represents the vector.
     /// </summary>
     /// <returns>An array.</returns>
-    public double[] ToArray()
+    public readonly double[] ToArray()
     {
         return [x, y, z];
     }
@@ -690,7 +690,7 @@ public struct Vector3 :
     /// </summary>
     /// <param name="other">The vector to compare with.</param>
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
-    public bool Equals(Vector3 other)
+    public readonly bool Equals(Vector3 other)
     {
         return Equals(other, MathHelper.Epsilon);
     }
@@ -701,7 +701,7 @@ public struct Vector3 :
     /// <param name="other">The vector to compare with.</param>
     /// <param name="threshold">Maximum tolerance.</param>
     /// <returns>True if the three components are almost equal or false in any other case.</returns>
-    public bool Equals(Vector3 other, double threshold)
+    public readonly bool Equals(Vector3 other, double threshold)
     {
         return MathHelper.IsEqual(other.X, x, threshold) && MathHelper.IsEqual(other.Y, y, threshold) &&
                MathHelper.IsEqual(other.Z, z, threshold);
@@ -712,7 +712,7 @@ public struct Vector3 :
     /// </summary>
     /// <param name="other">Another object to compare with.</param>
     /// <returns>True if obj and this instance are the same type and represent the same value; otherwise, false.</returns>
-    public override bool Equals(object other)
+    public override readonly bool Equals(object other)
     {
         if (other is Vector3 vector)
         {
@@ -726,7 +726,7 @@ public struct Vector3 :
     /// Returns the hash code for this instance.
     /// </summary>
     /// <returns>A 32-bit signed integer that is the hash code for this instance.</returns>
-    public override int GetHashCode()
+    public override readonly int GetHashCode()
     {
         return X.GetHashCode() ^ Y.GetHashCode() ^ Z.GetHashCode();
     }
@@ -735,7 +735,7 @@ public struct Vector3 :
     /// Obtains a string that represents the vector.
     /// </summary>
     /// <returns>A string representation.</returns>
-    public override string ToString()
+    public override readonly string ToString()
     {
         return string.Format("{0}{3} {1}{3} {2}", x, y, z, Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);
     }
@@ -745,7 +745,7 @@ public struct Vector3 :
     /// </summary>
     /// <param name="provider">An IFormatProvider interface implementation that supplies culture-specific formatting information. </param>
     /// <returns>A string representation.</returns>
-    public string ToString(IFormatProvider provider)
+    public readonly string ToString(IFormatProvider provider)
     {
         return string.Format("{0}{3} {1}{3} {2}", x.ToString(provider), y.ToString(provider), z.ToString(provider),
             Thread.CurrentThread.CurrentCulture.TextInfo.ListSeparator);

@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,13 +21,12 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using netDxf.Tables;
 
 namespace netDxf.Entities;
@@ -61,7 +60,7 @@ public class Spline :
         : this(BezierCurveCubic.CreateFromFitPoints(fitPoints))
     {
         CreationMethod = SplineCreationMethod.FitPoints;
-        this.fitPoints = fitPoints.ToArray();
+        this.fitPoints = [.. fitPoints];
     }
 
     /// <summary>
@@ -98,8 +97,8 @@ public class Spline :
             }
         }
 
-        ControlPoints = ctrList.ToArray();
-        Weights = wList.ToArray();
+        ControlPoints = [.. ctrList];
+        Weights = [.. wList];
         Degree = degree;
         isClosedPeriodic = false;
         fitPoints = [];
@@ -167,7 +166,7 @@ public class Spline :
         }
 
         // create control points
-        ControlPoints = controlPoints.ToArray();
+        ControlPoints = [.. controlPoints];
         if (ControlPoints.Length < 2)
         {
             throw new ArgumentException("The number of control points must be equal or greater than 2.");
@@ -190,7 +189,7 @@ public class Spline :
         }
         else
         {
-            Weights = weights.ToArray();
+            Weights = [.. weights];
             if (Weights.Length != ControlPoints.Length)
             {
                 throw new ArgumentException("The number of control points must be the same as the number of weights.",
@@ -254,7 +253,7 @@ public class Spline :
         }
         else
         {
-            ControlPoints = controlPoints.ToArray();
+            ControlPoints = [.. controlPoints];
             int numControlPoints = ControlPoints.Length;
             if (numControlPoints < 2)
             {
@@ -279,7 +278,7 @@ public class Spline :
             }
             else
             {
-                Weights = weights.ToArray();
+                Weights = [.. weights];
                 int numWeights = Weights.Length;
                 if (numWeights != numControlPoints)
                 {
@@ -294,7 +293,7 @@ public class Spline :
                 throw new ArgumentNullException(nameof(knots));
             }
 
-            Knots = knots.ToArray();
+            Knots = [.. knots];
             int numKnots;
             if (closedPeriodic)
             {
@@ -324,7 +323,7 @@ public class Spline :
         }
         else
         {
-            this.fitPoints = fitPoints.ToArray();
+            this.fitPoints = [.. fitPoints];
         }
 
         CreationMethod = method;
@@ -497,7 +496,7 @@ public class Spline :
     /// <returns>A list vertexes that represents the spline.</returns>
     public List<Vector3> PolygonalVertexes(int precision)
     {
-        return NurbsEvaluator(ControlPoints.ToArray(), Weights.ToArray(), Knots, Degree, IsClosed, isClosedPeriodic,
+        return NurbsEvaluator([.. ControlPoints], [.. Weights], Knots, Degree, IsClosed, isClosedPeriodic,
             precision);
     }
 
@@ -854,7 +853,7 @@ public class Spline :
         Spline entity;
         if (CreationMethod == SplineCreationMethod.FitPoints)
         {
-            entity = new Spline(new List<Vector3>(fitPoints))
+            entity = new Spline([.. fitPoints])
             {
                 //EntityObject properties
                 Layer = (Layer)Layer.Clone(),

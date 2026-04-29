@@ -65,10 +65,7 @@ public class BSplineCurve :
         // The replication of control points for periodic splines is
         // avoided by wrapping the i-loop index in Evaluate.
         Controls = new Vector3[input.NumControls];
-        if (controls != null)
-        {
-            controls.CopyTo(Controls, 0);
-        }
+        controls?.CopyTo(Controls, 0);
 
         isConstructed = true;
     }

@@ -105,22 +105,7 @@ public sealed class UnderlayPdfDefinitions :
     /// <remarks>Any underlay definition referenced by objects cannot be removed.</remarks>
     public override bool Remove(UnderlayPdfDefinition item)
     {
-        if (item == null)
-        {
-            return false;
-        }
-
-        if (!Contains(item))
-        {
-            return false;
-        }
-
-        if (item.IsReserved)
-        {
-            return false;
-        }
-
-        if (HasReferences(item))
+        if (item == null || !Contains(item) || item.IsReserved || HasReferences(item))
         {
             return false;
         }

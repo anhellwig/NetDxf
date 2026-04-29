@@ -105,7 +105,7 @@ public sealed class DxfDocument :
     /// </summary>
     /// <param name="drawingVariables"><see cref="HeaderVariables">Drawing variables</see> of the document.</param>
     public DxfDocument(HeaderVariables drawingVariables)
-        : this(drawingVariables, new List<string>())
+        : this(drawingVariables, [])
     {
     }
 
@@ -115,7 +115,7 @@ public sealed class DxfDocument :
     /// <param name="drawingVariables"><see cref="HeaderVariables">Drawing variables</see> of the document.</param>
     /// <param name="supportFolders">List of the document support folders.</param>
     public DxfDocument(HeaderVariables drawingVariables, IEnumerable<string> supportFolders)
-        : this(drawingVariables, true, new SupportFolders(supportFolders))
+        : this(drawingVariables, true, [.. supportFolders])
     {
     }
 
@@ -347,7 +347,7 @@ public sealed class DxfDocument :
     /// </remarks>
     public static DxfDocument Load(string file)
     {
-        return Load(file, new List<string>());
+        return Load(file, []);
     }
 
     /// <summary>
@@ -364,7 +364,7 @@ public sealed class DxfDocument :
     /// </remarks>
     public static DxfDocument Load(string file, IEnumerable<string> supportFolders)
     {
-        Stream stream = File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        FileStream stream = File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
 
         FileInfo fileInfo = new(file);
         SupportFolders folders = new(supportFolders) { WorkingFolder = fileInfo.DirectoryName };
@@ -411,7 +411,7 @@ public sealed class DxfDocument :
     /// </remarks>
     public static DxfDocument Load(Stream stream)
     {
-        return Load(stream, new List<string>());
+        return Load(stream, []);
     }
 
     /// <summary>
@@ -431,7 +431,7 @@ public sealed class DxfDocument :
         DxfReader dxfReader = new();
 
 #if DEBUG
-        DxfDocument document = dxfReader.Read(stream, new SupportFolders(supportFolders));
+        DxfDocument document = dxfReader.Read(stream, [.. supportFolders]);
 #else
         DxfDocument document;
         try
@@ -485,7 +485,7 @@ public sealed class DxfDocument :
         Name = Path.GetFileNameWithoutExtension(fileInfo.FullName);
         DxfWriter dxfWriter = new();
 
-        Stream stream = File.Create(file);
+        FileStream stream = File.Create(file);
 
         string workingFolder = fileInfo.DirectoryName;
         if (!string.IsNullOrEmpty(workingFolder))
@@ -586,7 +586,7 @@ public sealed class DxfDocument :
     /// <returns>A value that represents the DXF file version.</returns>
     public static DxfVersion CheckDxfFileVersion(string file, out bool isBinary)
     {
-        Stream stream = File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        FileStream stream = File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         DxfVersion version = CheckDxfFileVersion(stream, out isBinary);
         stream.Close();
         return version;
@@ -672,7 +672,7 @@ public sealed class DxfDocument :
                 if (BuildDimensionBlocks)
                 {
                     Block dimBlock = DimensionBlock.Build(dim, "DimBlock");
-                    dimBlock.SetName("*D" + ++DimensionBlocksIndex, false);
+                    dimBlock.SetName($"*D{++DimensionBlocksIndex}", false);
                     dim.Block = Blocks.Add(dimBlock);
                     Blocks.References[dimBlock.Name].Add(dim);
                 }
@@ -682,7 +682,7 @@ public sealed class DxfDocument :
                         !dim.Block.Name.StartsWith("*D", StringComparison.InvariantCultureIgnoreCase))
                     {
                         // if a block is not present or have a wrong name give it a proper name
-                        dim.Block.SetName("*D" + ++DimensionBlocksIndex, false);
+                        dim.Block.SetName($"*D{++DimensionBlocksIndex}", false);
                     }
 
                     dim.Block = Blocks.Add(dim.Block);
@@ -751,7 +751,7 @@ public sealed class DxfDocument :
                 //TODO: shape names and indexes, require check to external SHX file
                 //if (!shape.Style.ContainsShapeName(shape.Name))
                 //{
-                //    throw new ArgumentException("The shape name " + shape.Name + " is not defined in the associated shape style " + shape.Style.Name + ".");
+                //    throw new ArgumentException($"The shape name {shape.Name} is not defined in the associated shape style {shape.Style.Name}.");
                 //}
                 shape.StyleChanged += Shape_StyleChanged;
                 break;
@@ -848,7 +848,7 @@ public sealed class DxfDocument :
                 viewport.ClippingBoundaryRemoved += Viewport_ClippingBoundaryRemoved;
                 break;
             default:
-                throw new ArgumentException("The entity " + entity.Type + " is not implemented or unknown.");
+                throw new ArgumentException($"The entity {entity.Type} is not implemented or unknown.");
         }
 
         entity.Layer = Layers.Add(entity.Layer, assignHandle);
@@ -1056,7 +1056,7 @@ public sealed class DxfDocument :
 
                 break;
             default:
-                throw new ArgumentException("The entity " + entity.Type + " is not implemented or unknown");
+                throw new ArgumentException($"The entity {entity.Type} is not implemented or unknown");
         }
 
         Layers.References[entity.Layer.Name].Remove(entity);
@@ -1168,10 +1168,9 @@ public sealed class DxfDocument :
         DimensionStyleOverrideDictionary overrides)
     {
         // remove the style override referenced DxfObjects
-        DimensionStyleOverride styleOverride;
 
         // remove referenced text style
-        overrides.TryGetValue(DimensionStyleOverrideType.TextStyle, out styleOverride);
+        overrides.TryGetValue(DimensionStyleOverrideType.TextStyle, out DimensionStyleOverride styleOverride);
         if (styleOverride != null)
         {
             TextStyle txtStyle = (TextStyle)styleOverride.Value;
@@ -1309,7 +1308,7 @@ public sealed class DxfDocument :
 
         if (e.NewValue != null)
         {
-            if (!e.NewValue.Name.StartsWith("*D")) e.NewValue.SetName("*D" + ++DimensionBlocksIndex, false);
+            if (!e.NewValue.Name.StartsWith("*D")) e.NewValue.SetName($"*D{++DimensionBlocksIndex}", false);
             e.NewValue = Blocks.Add(e.NewValue);
             Blocks.References[e.NewValue.Name].Add(sender);
         }

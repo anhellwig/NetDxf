@@ -165,25 +165,19 @@ public static class GaussianElimination
                 odd = !odd;
                 for (int i = 0; i < numRows; i++)
                 {
-                    double tmp = matInvM[row, i];
-                    matInvM[row, i] = matInvM[col, i];
-                    matInvM[col, i] = tmp;
+                    (matInvM[col, i], matInvM[row, i]) = (matInvM[row, i], matInvM[col, i]);
                 }
 
                 if (B != null)
                 {
-                    double tmp = X[row];
-                    X[row] = X[col];
-                    X[col] = tmp;
+                    (X[row], X[col]) = (X[col], X[row]);
                 }
 
                 if (C != null)
                 {
                     for (int i = 0; i < numCols; i++)
                     {
-                        double tmp = matY[row, i];
-                        matY[row, i] = matY[col, i];
-                        matY[col, i] = tmp;
+                        (matY[col, i], matY[row, i]) = (matY[row, i], matY[col, i]);
                     }
                 }
             }
@@ -252,9 +246,7 @@ public static class GaussianElimination
                 {
                     for (i2 = 0; i2 < numRows; i2++)
                     {
-                        double tmp = matInvM[i2, rowIndex[i1]];
-                        matInvM[i2, rowIndex[i1]] = matInvM[i2, colIndex[i1]];
-                        matInvM[i2, colIndex[i1]] = tmp;
+                        (matInvM[i2, colIndex[i1]], matInvM[i2, rowIndex[i1]]) = (matInvM[i2, rowIndex[i1]], matInvM[i2, colIndex[i1]]);
                     }
                 }
             }
@@ -276,9 +268,6 @@ public static class GaussianElimination
     private static void Set(int numElements, double[] source, out double[] target)
     {
         target = new double[numElements];
-        if (source != null)
-        {
-            source.CopyTo(target, 0);
-        }
+        source?.CopyTo(target, 0);
     }
 }

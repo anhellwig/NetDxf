@@ -69,7 +69,7 @@ public sealed class Groups :
         // if no name has been given to the group a generic name will be created
         if (group.IsUnnamed && string.IsNullOrEmpty(group.Name))
         {
-            group.SetName("*A" + Owner.GroupNamesIndex++, false);
+            group.SetName($"*A{Owner.GroupNamesIndex++}", false);
         }
 
         if (List.TryGetValue(group.Name, out Group add))
@@ -134,17 +134,7 @@ public sealed class Groups :
     /// <remarks>Removing a group only deletes it from the collection, the entities that once belonged to the group are not deleted.</remarks>
     public override bool Remove(Group item)
     {
-        if (item == null)
-        {
-            return false;
-        }
-
-        if (!Contains(item))
-        {
-            return false;
-        }
-
-        if (item.IsReserved)
+        if (item == null || !Contains(item) || item.IsReserved)
         {
             return false;
         }

@@ -52,7 +52,7 @@ public class LayerState :
     /// </summary>
     /// <param name="name">Layer state name.</param>
     public LayerState(string name)
-        : this(name, new List<Layer>())
+        : this(name, [])
     {
     }
 
@@ -68,7 +68,7 @@ public class LayerState :
         currentLayer = Layer.DefaultName;
         PaperSpace = false;
 
-        Properties = new ObservableDictionary<string, LayerStateProperties>();
+        Properties = [];
         Properties.BeforeAddItem += Properties_BeforeAddItem;
 
         if (layers == null)

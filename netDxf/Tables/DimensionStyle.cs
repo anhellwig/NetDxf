@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -59,11 +59,10 @@ public class DimensionStyle :
     /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
-        LinetypeChangedEventHandler ae = LinetypeChanged;
-        if (ae != null)
+        if (LinetypeChanged is {} handler)
         {
             TableObjectChangedEventArgs<Linetype> eventArgs = new(oldLinetype, newLinetype);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -90,11 +89,10 @@ public class DimensionStyle :
     /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        TextStyleChangedEventHandler ae = TextStyleChanged;
-        if (ae != null)
+        if (TextStyleChanged is {} handler)
         {
             TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -121,11 +119,10 @@ public class DimensionStyle :
     /// <returns>The block to assign after the event has been handled.</returns>
     protected virtual Block OnBlockChangedEvent(Block oldBlock, Block newBlock)
     {
-        BlockChangedEventHandler ae = BlockChanged;
-        if (ae != null)
+        if (BlockChanged is {} handler)
         {
             TableObjectChangedEventArgs<Block> eventArgs = new(oldBlock, newBlock);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -188,42 +185,35 @@ public class DimensionStyle :
     /// <summary>
     /// Gets the ISO-25 dimension style as defined in AutoCad.
     /// </summary>
-    public static DimensionStyle Iso25
+    public static DimensionStyle Iso25 => new("ISO-25")
     {
-        get
+        DimBaselineSpacing = 3.75,
+        ExtLineExtend = 1.25,
+        ExtLineOffset = 0.625,
+        ArrowSize = 2.5,
+        CenterMarkSize = 2.5,
+        TextHeight = 2.5,
+        TextOffset = 0.625,
+        TextOutsideAlign = true,
+        TextInsideAlign = true,
+        TextVerticalPlacement = DimensionStyleTextVerticalPlacement.Above,
+        FitDimLineForce = true,
+        DecimalSeparator = ',',
+        LengthPrecision = 2,
+        SuppressLinearTrailingZeros = true,
+        AlternateUnits =
         {
-            DimensionStyle style = new("ISO-25")
-            {
-                DimBaselineSpacing = 3.75,
-                ExtLineExtend = 1.25,
-                ExtLineOffset = 0.625,
-                ArrowSize = 2.5,
-                CenterMarkSize = 2.5,
-                TextHeight = 2.5,
-                TextOffset = 0.625,
-                TextOutsideAlign = true,
-                TextInsideAlign = true,
-                TextVerticalPlacement = DimensionStyleTextVerticalPlacement.Above,
-                FitDimLineForce = true,
-                DecimalSeparator = ',',
-                LengthPrecision = 2,
-                SuppressLinearTrailingZeros = true,
-                AlternateUnits =
-                {
-                    LengthPrecision = 3,
-                    Multiplier = 0.0394
-                },
-                Tolerances =
-                {
-                    VerticalPlacement = DimensionStyleTolerancesVerticalPlacement.Bottom,
-                    Precision = 2,
-                    SuppressLinearTrailingZeros = true,
-                    AlternatePrecision = 3
-                }
-            };
-            return style;
+            LengthPrecision = 3,
+            Multiplier = 0.0394
+        },
+        Tolerances =
+        {
+            VerticalPlacement = DimensionStyleTolerancesVerticalPlacement.Bottom,
+            Precision = 2,
+            SuppressLinearTrailingZeros = true,
+            AlternatePrecision = 3
         }
-    }
+    };
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DimensionStyle"/> class.
@@ -635,9 +625,9 @@ public class DimensionStyle :
     /// 0 - No center marks or lines are drawn.<br />
     /// greater than 0 - Center marks are drawn.<br />
     /// lower than 0 - Center marks and centerlines are drawn.<br />
-    /// The absolute value specifies the size of the center mark or center line. 
+    /// The absolute value specifies the size of the center mark or center line.
     /// The size of the center line is the length of the center line segment that extends outside the circle or arc.
-    /// It is also the size of the gap between the center mark and the start of the center line. 
+    /// It is also the size of the gap between the center mark and the start of the center line.
     /// The size of the center mark is the distance from the center of the circle or arc to the end of the center mark.
     /// </remarks>
     public double CenterMarkSize { get; set; }
@@ -1091,7 +1081,7 @@ public class DimensionStyle :
     }
 
     /// <summary>
-    /// Checks if this instance has been referenced by other DxfObjects. 
+    /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.

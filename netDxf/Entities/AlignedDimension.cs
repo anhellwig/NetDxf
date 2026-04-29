@@ -98,7 +98,7 @@ public class AlignedDimension :
         }
 
         List<Vector3> ocsPoints = MathHelper.Transform(
-            new List<Vector3> { referenceLine.StartPoint, referenceLine.EndPoint },
+            [referenceLine.StartPoint, referenceLine.EndPoint],
             normal,
             CoordinateSystem.World,
             CoordinateSystem.Object);
@@ -188,9 +188,8 @@ public class AlignedDimension :
 
         if (!TextPositionManuallySet)
         {
-            DimensionStyleOverride styleOverride;
             double textGap = Style.TextOffset;
-            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out styleOverride))
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextOffset, out DimensionStyleOverride styleOverride))
             {
                 textGap = (double)styleOverride.Value;
             }

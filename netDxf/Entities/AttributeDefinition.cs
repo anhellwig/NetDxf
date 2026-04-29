@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -63,11 +63,10 @@ public class AttributeDefinition :
     /// <returns>The layer to assign after the event has been handled.</returns>
     protected virtual Layer OnLayerChangedEvent(Layer oldLayer, Layer newLayer)
     {
-        LayerChangedEventHandler ae = LayerChanged;
-        if (ae != null)
+        if (LayerChanged is {} handler)
         {
             TableObjectChangedEventArgs<Layer> eventArgs = new(oldLayer, newLayer);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -95,11 +94,10 @@ public class AttributeDefinition :
     /// <returns>The linetype to assign after the event has been handled.</returns>
     protected virtual Linetype OnLinetypeChangedEvent(Linetype oldLinetype, Linetype newLinetype)
     {
-        LinetypeChangedEventHandler ae = LinetypeChanged;
-        if (ae != null)
+        if (LinetypeChanged is {} handler)
         {
             TableObjectChangedEventArgs<Linetype> eventArgs = new(oldLinetype, newLinetype);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -127,11 +125,10 @@ public class AttributeDefinition :
     /// <returns>The text style to assign after the event has been handled.</returns>
     protected virtual TextStyle OnTextStyleChangedEvent(TextStyle oldTextStyle, TextStyle newTextStyle)
     {
-        TextStyleChangedEventHandler ae = TextStyleChange;
-        if (ae != null)
+        if (TextStyleChange is {} handler)
         {
             TableObjectChangedEventArgs<TextStyle> eventArgs = new(oldTextStyle, newTextStyle);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 

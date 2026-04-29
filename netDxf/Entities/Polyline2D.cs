@@ -107,7 +107,7 @@ public class Polyline2D :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = new List<Polyline2DVertex>(vertexes);
+        Vertexes = [.. vertexes];
         Elevation = 0.0;
         Thickness = 0.0;
         Flags = isClosed ? PolylineTypeFlags.ClosedPolylineOrClosedPolygonMeshInM : PolylineTypeFlags.OpenPolyline;

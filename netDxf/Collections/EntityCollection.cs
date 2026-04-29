@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -33,7 +33,7 @@ using netDxf.Entities;
 namespace netDxf.Collections;
 
 /// <summary>
-/// Represent a collection of <see cref="EntityObject">entities</see> that fire events when it is modified. 
+/// Represent a collection of <see cref="EntityObject">entities</see> that fire events when it is modified.
 /// </summary>
 public class EntityCollection :
     IList<EntityObject>
@@ -57,11 +57,10 @@ public class EntityCollection :
     /// <returns>true if the addition of the item is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeAddItemEvent(EntityObject item)
     {
-        BeforeAddItemEventHandler ae = BeforeAddItem;
-        if (ae != null)
+        if (BeforeAddItem is {} handler)
         {
             EntityCollectionEventArgs e = new(item);
-            ae(this, e);
+            handler(this, e);
             return e.Cancel;
         }
 
@@ -86,8 +85,7 @@ public class EntityCollection :
     /// <param name="item">The entity object that was added to the collection. Cannot be null.</param>
     protected virtual void OnAddItemEvent(EntityObject item)
     {
-        AddItemEventHandler ae = AddItem;
-        ae?.Invoke(this, new EntityCollectionEventArgs(item));
+        AddItem?.Invoke(this, new EntityCollectionEventArgs(item));
     }
 
     /// <summary>
@@ -109,11 +107,10 @@ public class EntityCollection :
     /// <returns>true if the removal operation is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeRemoveItemEvent(EntityObject item)
     {
-        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
-        if (ae != null)
+        if (BeforeRemoveItem is {} handler)
         {
             EntityCollectionEventArgs e = new(item);
-            ae(this, e);
+            handler(this, e);
             return e.Cancel;
         }
 
@@ -138,8 +135,7 @@ public class EntityCollection :
     /// <param name="item">The entity object that was removed from the collection. Cannot be null.</param>
     protected virtual void OnRemoveItemEvent(EntityObject item)
     {
-        RemoveItemEventHandler ae = RemoveItem;
-        ae?.Invoke(this, new EntityCollectionEventArgs(item));
+        RemoveItem?.Invoke(this, new EntityCollectionEventArgs(item));
     }
 
     private readonly List<EntityObject> innerArray;

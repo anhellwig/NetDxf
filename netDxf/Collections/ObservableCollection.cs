@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -39,11 +39,30 @@ public class ObservableCollection<T> :
     IList<T>
 {
     /// <summary>
+    /// Occurs when a new item is added.
+    /// </summary>
+    public event AddItemEventHandler AddItem;
+
+    /// <summary>
     /// Represents the method that handles the addition of an item to the collection.
     /// </summary>
     /// <param name="sender">The collection raising the event</param>
     /// <param name="e">The event data containing the item being added.</param>
     public delegate void AddItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
+
+    /// <summary>
+    /// Raises the <see cref="AddItem"/> event to notify subscribers that an item has been added to the collection.
+    /// </summary>
+    /// <param name="item">The item that was added to the collection.</param>
+    protected virtual void OnAddItemEvent(T item)
+    {
+        AddItem?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
+    }
+
+    /// <summary>
+    /// Occurs before an item is added, allowing event handlers to inspect or cancel the operation.
+    /// </summary>
+    public event BeforeAddItemEventHandler BeforeAddItem;
 
     /// <summary>
     /// Represents the method that handles the notification that an item is about to be added to the collection.
@@ -53,11 +72,47 @@ public class ObservableCollection<T> :
     public delegate void BeforeAddItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
     /// <summary>
+    /// Raises the <see cref="BeforeAddItem"/> event and determines whether the addition of the specified item should be canceled.
+    /// </summary>
+    /// <param name="item">The item that is about to be added to the collection.</param>
+    /// <returns>true if the addition of the item is canceled by an event handler; otherwise, false.</returns>
+    protected virtual bool OnBeforeAddItemEvent(T item)
+    {
+        if (BeforeAddItem is {} handler)
+        {
+            ObservableCollectionEventArgs<T> e = new(item);
+            handler(this, e);
+            return e.Cancel;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Occurs when an item is removed from the collection.
+    /// </summary>
+    public event RemoveItemEventHandler RemoveItem;
+
+    /// <summary>
     /// Represents the method that handles the removal of an item from the collection.
     /// </summary>
     /// <param name="sender">The collection raising the event</param>
     /// <param name="e">The event data containing the item being removed.</param>
     public delegate void RemoveItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
+
+    /// <summary>
+    /// Raises the <see cref="RemoveItem"/> event to notify subscribers that an item has been removed from the collection.
+    /// </summary>
+    /// <param name="item">The item that was removed from the collection.</param>
+    protected virtual void OnRemoveItemEvent(T item)
+    {
+        RemoveItem?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
+    }
+
+    /// <summary>
+    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
+    /// </summary>
+    public event BeforeRemoveItemEventHandler BeforeRemoveItem;
 
     /// <summary>
     /// Represents the method that handles the notification that an item is about to be removed from the collection.
@@ -67,79 +122,20 @@ public class ObservableCollection<T> :
     public delegate void BeforeRemoveItemEventHandler(ObservableCollection<T> sender, ObservableCollectionEventArgs<T> e);
 
     /// <summary>
-    /// Occurs before an item is added, allowing event handlers to inspect or cancel the operation.
-    /// </summary>
-    public event BeforeAddItemEventHandler BeforeAddItem;
-
-    /// <summary>
-    /// Occurs when a new item is added.
-    /// </summary>
-    public event AddItemEventHandler AddItem;
-
-    /// <summary>
-    /// Occurs before an item is removed, allowing handlers to inspect or cancel the removal operation.
-    /// </summary>
-    public event BeforeRemoveItemEventHandler BeforeRemoveItem;
-
-    /// <summary>
-    /// Occurs when an item is removed from the collection.
-    /// </summary>
-    public event RemoveItemEventHandler RemoveItem;
-
-    /// <summary>
-    /// Raises the <see cref="AddItem"/> event to notify subscribers that an item has been added to the collection.
-    /// </summary>
-    /// <param name="item">The item that was added to the collection.</param>
-    protected virtual void OnAddItemEvent(T item)
-    {
-        AddItemEventHandler ae = AddItem;
-        ae?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
-    }
-
-    /// <summary>
-    /// Raises the <see cref="BeforeAddItem"/> event and determines whether the addition of the specified item should be canceled.
-    /// </summary>
-    /// <param name="item">The item that is about to be added to the collection.</param>
-    /// <returns>true if the addition of the item is canceled by an event handler; otherwise, false.</returns>
-    protected virtual bool OnBeforeAddItemEvent(T item)
-    {
-        BeforeAddItemEventHandler ae = BeforeAddItem;
-        if (ae != null)
-        {
-            ObservableCollectionEventArgs<T> e = new(item);
-            ae(this, e);
-            return e.Cancel;
-        }
-
-        return false;
-    }
-
-    /// <summary>
     /// Raises the <see cref="BeforeRemoveItem"/> event and determines whether the removal of the specified item should be canceled.
     /// </summary>
     /// <param name="item">The item that is about to be removed from the collection.</param>
     /// <returns>true if the removal operation is canceled by an event handler; otherwise, false.</returns>
     protected virtual bool OnBeforeRemoveItemEvent(T item)
     {
-        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
-        if (ae != null)
+        if (BeforeRemoveItem is {} handler)
         {
             ObservableCollectionEventArgs<T> e = new(item);
-            ae(this, e);
+            handler(this, e);
             return e.Cancel;
         }
 
         return false;
-    }
-
-    /// <summary>
-    /// Raises the <see cref="RemoveItem"/> event to notify subscribers that an item has been removed from the collection.
-    /// </summary>
-    /// <param name="item">The item that was removed from the collection.</param>
-    protected virtual void OnRemoveItemEvent(T item)
-    {
-        RemoveItemEventHandler ae = RemoveItem;
-        ae?.Invoke(this, new ObservableCollectionEventArgs<T>(item));
     }
 
     private readonly List<T> innerArray;

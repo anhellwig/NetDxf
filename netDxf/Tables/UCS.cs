@@ -154,9 +154,11 @@ public class UCS :
     public static UCS FromXAxisAndPointOnXYplane(string name, Vector3 origin, Vector3 xDirection,
         Vector3 pointOnPlaneXY)
     {
-        UCS ucs = new(name);
-        ucs.Origin = origin;
-        ucs.xAxis = xDirection;
+        UCS ucs = new(name)
+        {
+            Origin = origin,
+            xAxis = xDirection
+        };
         ucs.xAxis.Normalize();
         ucs.zAxis = Vector3.CrossProduct(xDirection, pointOnPlaneXY);
         ucs.zAxis.Normalize();
@@ -175,12 +177,13 @@ public class UCS :
     public static UCS FromNormal(string name, Vector3 origin, Vector3 normal)
     {
         Matrix3 mat = MathHelper.ArbitraryAxis(normal);
-        UCS ucs = new(name);
-        ucs.Origin = origin;
-        ucs.xAxis = new Vector3(mat.M11, mat.M21, mat.M31);
-        ucs.yAxis = new Vector3(mat.M12, mat.M22, mat.M32);
-        ucs.zAxis = new Vector3(mat.M13, mat.M23, mat.M33);
-        return ucs;
+        return new UCS(name)
+        {
+            Origin = origin,
+            xAxis = new Vector3(mat.M11, mat.M21, mat.M31),
+            yAxis = new Vector3(mat.M12, mat.M22, mat.M32),
+            zAxis = new Vector3(mat.M13, mat.M23, mat.M33)
+        };
     }
 
     /// <summary>
@@ -197,12 +200,13 @@ public class UCS :
         Matrix3 mat = MathHelper.ArbitraryAxis(normal);
         Matrix3 rot = Matrix3.RotationZ(rotation);
         mat *= rot;
-        UCS ucs = new(name);
-        ucs.Origin = origin;
-        ucs.xAxis = new Vector3(mat.M11, mat.M21, mat.M31);
-        ucs.yAxis = new Vector3(mat.M12, mat.M22, mat.M32);
-        ucs.zAxis = new Vector3(mat.M13, mat.M23, mat.M33);
-        return ucs;
+        return new UCS(name)
+        {
+            Origin = origin,
+            xAxis = new Vector3(mat.M11, mat.M21, mat.M31),
+            yAxis = new Vector3(mat.M12, mat.M22, mat.M32),
+            zAxis = new Vector3(mat.M13, mat.M23, mat.M33)
+        };
     }
 
     /// <summary>

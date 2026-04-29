@@ -60,7 +60,7 @@ public class SupportFolders :
             throw new ArgumentNullException(nameof(folders));
         }
 
-        this.folders = new List<string>(folders);
+        this.folders = [.. folders];
         WorkingFolder = Environment.CurrentDirectory;
     }
 

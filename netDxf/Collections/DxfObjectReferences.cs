@@ -35,7 +35,7 @@ internal class DxfObjectReferences
 
     public DxfObjectReferences()
     {
-        references = new Dictionary<DxfObject, int>();
+        references = [];
     }
 
     public bool IsEmpty()

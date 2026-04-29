@@ -248,11 +248,15 @@ public class HatchPattern :
         {
             string line = reader.ReadLine();
             if (line == null)
+            {
                 throw new FileLoadException("Unknown error reading PAT file.", file);
+            }
 
             // every line type definition starts with '*'
             if (!line.StartsWith("*"))
+            {
                 continue;
+            }
 
             // reading line type name and description
             int endName = line.IndexOf(',');

@@ -67,13 +67,13 @@ public class Mesh :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = new List<Vector3>(vertexes);
+        Vertexes = [.. vertexes];
         if (faces == null)
         {
             throw new ArgumentNullException(nameof(faces));
         }
 
-        Faces = new List<int[]>(faces);
+        Faces = [.. faces];
         if (Faces.Count > MaxFaces)
         {
             throw new ArgumentOutOfRangeException(nameof(faces), Faces.Count,

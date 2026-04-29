@@ -91,9 +91,7 @@ public class Line :
     /// </summary>
     public void Reverse()
     {
-        Vector3 tmp = StartPoint;
-        StartPoint = EndPoint;
-        EndPoint = tmp;
+        (EndPoint, StartPoint) = (StartPoint, EndPoint);
     }
 
     /// <summary>

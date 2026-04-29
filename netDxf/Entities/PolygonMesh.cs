@@ -77,7 +77,7 @@ public class PolygonMesh :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = vertexes.ToArray();
+        Vertexes = [.. vertexes];
 
         if (Vertexes.Length != u * v)
         {
@@ -405,7 +405,7 @@ public class PolygonMesh :
         GTE.BasisFunctionInput bfU = new(numU, degree);
         GTE.BasisFunctionInput bfV = new(numV, degree);
 
-        GTE.BSplineSurface surface = new(bfU, bfV, controlsUV.ToArray());
+        GTE.BSplineSurface surface = new(bfU, bfV, [.. controlsUV]);
 
         //change the knot vector to handle periodic BSplines
         if (IsClosedInU)

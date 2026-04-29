@@ -37,7 +37,7 @@ internal class DictionaryObject :
     {
         IsHardOwner = true;
         Cloning = DictionaryCloningFlags.KeepExisting;
-        Entries = new Dictionary<string, string>();
+        Entries = [];
         Owner = owner;
     }
 

@@ -79,10 +79,10 @@ internal sealed class DxfWriter
             throw new DxfVersionNotSupportedException($"DXF file version not supported : {version}.", version);
         }
 
-        encodedStrings = new Dictionary<string, string>();
-        polylines = new Dictionary<string, Polyline>();
-        imageDefReactors = new Dictionary<string, Dictionary<string, ImageDefinitionReactor>>();
-        insertEndSequences = new Dictionary<string, EndSequence>();
+        encodedStrings = [];
+        polylines = [];
+        imageDefReactors = [];
+        insertEndSequences = [];
 
         // create the default PaperSpace layout in case it does not exist. The ModelSpace layout always exists
         if (doc.Layouts.Count == 1)
@@ -139,7 +139,9 @@ internal sealed class DxfWriter
 
         // create the UnderlayDgnDefinition dictionary
         DictionaryObject dgnDefinitionDictionary = new(namedObjectDictionary)
-            { Handle = doc.UnderlayDgnDefinitions.Handle };
+        {
+            Handle = doc.UnderlayDgnDefinitions.Handle
+        };
         dgnDefinitionDictionary.XData.AddRange(doc.UnderlayDgnDefinitions.XData.Values);
         foreach (UnderlayDgnDefinition underlayDef in doc.UnderlayDgnDefinitions.Items)
         {
@@ -152,7 +154,9 @@ internal sealed class DxfWriter
 
         // create the UnderlayDwfDefinition dictionary
         DictionaryObject dwfDefinitionDictionary = new(namedObjectDictionary)
-            { Handle = doc.UnderlayDwfDefinitions.Handle };
+        {
+            Handle = doc.UnderlayDwfDefinitions.Handle
+        };
         dwfDefinitionDictionary.XData.AddRange(doc.UnderlayDwfDefinitions.XData.Values);
         foreach (UnderlayDwfDefinition underlayDef in doc.UnderlayDwfDefinitions.Items)
         {
@@ -165,7 +169,9 @@ internal sealed class DxfWriter
 
         // create the UnderlayPdfDefinition dictionary
         DictionaryObject pdfDefinitionDictionary = new(namedObjectDictionary)
-            { Handle = doc.UnderlayPdfDefinitions.Handle };
+        {
+            Handle = doc.UnderlayPdfDefinitions.Handle
+        };
         pdfDefinitionDictionary.XData.AddRange(doc.UnderlayPdfDefinitions.XData.Values);
         foreach (UnderlayPdfDefinition underlayDef in doc.UnderlayPdfDefinitions.Items)
         {
@@ -354,7 +360,7 @@ internal sealed class DxfWriter
 
         //style tables text and shapes
         //the TextStyles and ShapeStyles extended data information will be combined into the DXF STYLES table
-        XDataDictionary xdata = new();
+        XDataDictionary xdata = [];
         xdata.AddRange(doc.TextStyles.XData.Values);
         xdata.AddRange(doc.ShapeStyles.XData.Values);
         BeginTable(doc.TextStyles.CodeName, doc.TextStyles.Handle, (short)doc.TextStyles.Count, xdata);
@@ -1644,12 +1650,12 @@ internal sealed class DxfWriter
         LayerFlags flags = LayerFlags.None;
         if (layer.IsFrozen)
         {
-            flags = flags | LayerFlags.Frozen;
+            flags |= LayerFlags.Frozen;
         }
 
         if (layer.IsLocked)
         {
-            flags = flags | LayerFlags.Locked;
+            flags |= LayerFlags.Locked;
         }
 
         chunk.Write(70, (short)flags);
@@ -1954,25 +1960,25 @@ internal sealed class DxfWriter
 
         if (entity.Type == EntityType.Hatch && ((Hatch)entity).BoundaryPaths.Count == 0)
         {
-            Debug.Assert(false, "Hatches with zero boundaries are not allowed." + "Entity handle: " + entity.Handle);
+            Debug.Assert(false, $"Hatches with zero boundaries are not allowed. Entity handle: {entity.Handle}");
             return;
         }
 
         if (entity.Type == EntityType.Leader && ((Leader)entity).Vertexes.Count < 2)
         {
-            Debug.Assert(false, "Leader entities with less than two vertexes are not allowed." + "Entity handle: " + entity.Handle);
+            Debug.Assert(false, $"Leader entities with less than two vertexes are not allowed. Entity handle: {entity.Handle}");
             return;
         }
 
         if (entity.Type == EntityType.Polyline3D && ((Polyline3D)entity).Vertexes.Count < 2)
         {
-            Debug.Assert(false, "Polyline3D entities with less than two vertexes are not allowed." + "Entity handle: " + entity.Handle);
+            Debug.Assert(false, $"Polyline3D entities with less than two vertexes are not allowed. Entity handle: {entity.Handle}");
             return;
         }
 
         if (entity.Type == EntityType.Polyline2D && ((Polyline2D)entity).Vertexes.Count < 2)
         {
-            Debug.Assert(false, "Polyline2D entities with less than two vertexes are not allowed." + "Entity handle: " + entity.Handle);
+            Debug.Assert(false, $"Polyline2D entities with less than two vertexes are not allowed. Entity handle: {entity.Handle}");
             return;
         }
 
@@ -2141,7 +2147,7 @@ internal sealed class DxfWriter
         Vector3 ocsUx = new(max, 0.0, 0.0);
         Vector3 ocsUy = new(0.0, max, 0.0);
 
-        List<Vector3> wcsPoints = MathHelper.Transform(new List<Vector3> { ocsInsPoint, ocsUx, ocsUy }, wipeout.Normal,
+        List<Vector3> wcsPoints = MathHelper.Transform([ocsInsPoint, ocsUx, ocsUy], wipeout.Normal,
             CoordinateSystem.Object, CoordinateSystem.World);
 
         // Insertion point in WCS
@@ -2269,7 +2275,7 @@ internal sealed class DxfWriter
         WriteXData(tolerance.XData);
     }
 
-    private void AddToleranceTextHeightXData(XDataDictionary xdata, double textHeight)
+    private static void AddToleranceTextHeightXData(XDataDictionary xdata, double textHeight)
     {
         XData xdataEntry;
         if (xdata.ContainsAppId(ApplicationRegistry.DefaultName))
@@ -3221,9 +3227,8 @@ internal sealed class DxfWriter
         xdataEntry.XDataRecord.Add(new XDataRecord(XDataCode.RealY, hatch.Pattern.Origin.Y));
         xdataEntry.XDataRecord.Add(new XDataRecord(XDataCode.RealZ, 0.0));
 
-        HatchGradientPattern grad = hatch.Pattern as HatchGradientPattern;
 
-        if (grad == null) return;
+        if (hatch.Pattern is not HatchGradientPattern grad) return;
 
         if (hatch.XData.ContainsAppId("GradientColor1ACI"))
         {
@@ -5482,7 +5487,7 @@ internal sealed class DxfWriter
         {
             if (!imageDefReactors.ContainsKey(imageDef.Handle))
             {
-                imageDefReactors.Add(imageDef.Handle, new Dictionary<string, ImageDefinitionReactor>());
+                imageDefReactors.Add(imageDef.Handle, []);
             }
 
             List<DxfObjectReference> images = doc.ImageDefinitions.GetReferences(imageDef);
@@ -5585,7 +5590,7 @@ internal sealed class DxfWriter
         //return Regex.Replace(
         //    text,
         //    @"(?<char>[^\u0000-\u00ff]{1})",
-        //    m => "\\U+" + string.Format("{0:X4}", Convert.ToInt32(m.Groups["char"].Value[0])));
+        //    m => $"\\U+{Convert.ToInt32(m.Groups["char"].Value[0]):X4}");
     }
 
     private void WriteXData(XDataDictionary xData)

@@ -75,12 +75,14 @@ public class BSplineCurveFit
         Debug.Assert(sampleData != null, "Invalid sample data.");
         Debug.Assert(numControls <= NumSamples - degree - 1, "Invalid number of controls.");
 
-        BasisFunctionInput input = new();
-        input.NumControls = numControls;
-        input.Degree = degree;
-        input.Uniform = true;
-        input.Periodic = false;
-        input.NumUniqueKnots = numControls - degree + 1;
+        BasisFunctionInput input = new()
+        {
+            NumControls = numControls,
+            Degree = degree,
+            Uniform = true,
+            Periodic = false,
+            NumUniqueKnots = numControls - degree + 1
+        };
         input.UniqueKnots = new UniqueKnot[input.NumUniqueKnots];
         input.UniqueKnots[0].T = 0.0;
         input.UniqueKnots[0].Multiplicity = degree + 1;

@@ -127,7 +127,7 @@ public class ApplicationRegistry :
     {
         // container to temporary store application registries that has already been cloned,
         // this will handle possible circular references inside de extended data structure
-        Dictionary<string, ApplicationRegistry> cloned = new();
+        Dictionary<string, ApplicationRegistry> cloned = [];
         return CloneApplicationRegistry(this, ref cloned);
     }
 

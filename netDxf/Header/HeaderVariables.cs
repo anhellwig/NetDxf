@@ -54,7 +54,7 @@ public class HeaderVariables
             { HeaderVariableCode.AcadVer, new HeaderVariable(HeaderVariableCode.AcadVer, 1, DxfVersion.AutoCad2000) },
             {
                 HeaderVariableCode.DwgCodePage,
-                new HeaderVariable(HeaderVariableCode.DwgCodePage, 3, "ANSI_" + Encoding.ASCII.WindowsCodePage)
+                new HeaderVariable(HeaderVariableCode.DwgCodePage, 3, $"ANSI_{Encoding.ASCII.WindowsCodePage}")
             },
             {
                 HeaderVariableCode.LastSavedBy,

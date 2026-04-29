@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,13 +21,12 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace netDxf.Tables;
 
@@ -60,11 +59,10 @@ public abstract class TableObject :
     /// <param name="newName">The new name of the table object.</param>
     protected virtual void OnNameChangedEvent(string oldName, string newName)
     {
-        NameChangedEventHandler ae = NameChanged;
-        if (ae != null)
+        if (NameChanged is {} handler)
         {
             TableObjectChangedEventArgs<string> eventArgs = new(oldName, newName);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
         }
     }
 
@@ -117,7 +115,7 @@ public abstract class TableObject :
     /// <summary>
     /// Gets the array of characters not supported as table object names.
     /// </summary>
-    public static char[] InvalidCharacters => invalidCharacters.ToArray();
+    public static char[] InvalidCharacters => [.. invalidCharacters];
 
     /// <summary>
     /// Checks if a string is valid as a table object name.
@@ -135,7 +133,7 @@ public abstract class TableObject :
     }
 
     /// <summary>
-    /// Checks if this instance has been referenced by other DxfObjects. 
+    /// Checks if this instance has been referenced by other DxfObjects.
     /// </summary>
     /// <returns>
     /// Returns true if this instance has been referenced by other DxfObjects, false otherwise.

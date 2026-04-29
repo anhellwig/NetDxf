@@ -967,7 +967,7 @@ public static class DimensionBlock
         if (texts.Count > 1)
         {
             position = midDim;
-            dimText = texts[0] + "\\P" + texts[1];
+            dimText = $"{texts[0]}\\P{texts[1]}";
             attachmentPoint = MTextAttachmentPoint.MiddleCenter;
         }
         else
@@ -1085,7 +1085,7 @@ public static class DimensionBlock
         if (texts.Count > 1)
         {
             position = midDim;
-            dimText = texts[0] + "\\P" + texts[1];
+            dimText = $"{texts[0]}\\P{texts[1]}";
             attachmentPoint = MTextAttachmentPoint.MiddleCenter;
         }
         else
@@ -1198,7 +1198,7 @@ public static class DimensionBlock
         string dimText;
         if (texts.Count > 1)
         {
-            dimText = texts[0] + "\\P" + texts[1];
+            dimText = $"{texts[0]}\\P{texts[1]}";
         }
         else
         {
@@ -1310,7 +1310,7 @@ public static class DimensionBlock
         string dimText;
         if (texts.Count > 1)
         {
-            dimText = texts[0] + "\\P" + texts[1];
+            dimText = $"{texts[0]}\\P{texts[1]}";
         }
         else
         {
@@ -1422,7 +1422,7 @@ public static class DimensionBlock
         string dimText;
         if (texts.Count > 1)
         {
-            dimText = texts[0] + "\\P" + texts[1];
+            dimText = $"{texts[0]}\\P{texts[1]}";
         }
         else
         {
@@ -1540,7 +1540,7 @@ public static class DimensionBlock
         if (texts.Count > 1)
         {
             position = midDim;
-            dimText = texts[0] + "\\P" + texts[1];
+            dimText = $"{texts[0]}\\P{texts[1]}";
             attachmentPoint = MTextAttachmentPoint.MiddleCenter;
         }
         else

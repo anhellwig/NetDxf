@@ -103,10 +103,10 @@ public static class RootsPolynomial
         double q1half = q1 / rat2;
         double c0 = q0 - q1half * q1half;
 
-        SortedDictionary<double, int> rmLocalMap = new();
+        SortedDictionary<double, int> rmLocalMap = [];
         SolveDepressedQuadratic(c0, ref rmLocalMap);
 
-        rmMap = new SortedDictionary<double, int>();
+        rmMap = [];
         foreach (KeyValuePair<double, int> rm in rmLocalMap)
         {
             double root = rm.Key - q1half;
@@ -144,10 +144,10 @@ public static class RootsPolynomial
         double c0 = q0 - q2third * (q1 - rat2 * q2third * q2third);
         double c1 = q1 - q2 * q2third;
 
-        SortedDictionary<double, int> rmLocalMap = new();
+        SortedDictionary<double, int> rmLocalMap = [];
         SolveDepressedCubic(c0, c1, ref rmLocalMap);
 
-        rmMap = new SortedDictionary<double, int>();
+        rmMap = [];
         foreach (KeyValuePair<double, int> rm in rmLocalMap)
         {
             double root = rm.Key - q2third;
@@ -190,10 +190,10 @@ public static class RootsPolynomial
         double c1 = q1 - rat2 * q3fourth * (q2 - rat4 * q3fourthSqr);
         double c2 = q2 - rat6 * q3fourthSqr;
 
-        SortedDictionary<double, int> rmLocalMap = new();
+        SortedDictionary<double, int> rmLocalMap = [];
         SolveDepressedQuartic(c0, c1, c2, ref rmLocalMap);
 
-        rmMap = new SortedDictionary<double, int>();
+        rmMap = [];
         foreach (KeyValuePair<double, int> rm in rmLocalMap)
         {
             double root = rm.Key - q3fourth;

@@ -53,8 +53,7 @@ public sealed class XDataDictionary :
 
     private void OnAddAppRegEvent(ApplicationRegistry item)
     {
-        AddAppRegEventHandler ae = AddAppReg;
-        ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
+        AddAppReg?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
     /// <summary>
@@ -72,8 +71,7 @@ public sealed class XDataDictionary :
 
     private void OnRemoveAppRegEvent(ApplicationRegistry item)
     {
-        RemoveAppRegEventHandler ae = RemoveAppReg;
-        ae?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
+        RemoveAppReg?.Invoke(this, new ObservableCollectionEventArgs<ApplicationRegistry>(item));
     }
 
     private readonly Dictionary<string, XData> innerDictionary;

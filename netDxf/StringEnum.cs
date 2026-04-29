@@ -62,9 +62,7 @@ public class StringEnum<T> where T : Enum
         foreach (FieldInfo fi in EnumType.GetFields())
         {
             //Check for our custom attribute
-            StringValueAttribute[] attrs =
-                fi.GetCustomAttributes(typeof(StringValueAttribute), false) as StringValueAttribute[];
-            if (attrs == null)
+            if (fi.GetCustomAttributes(typeof(StringValueAttribute), false) is not StringValueAttribute[] attrs)
             {
                 continue;
             }
@@ -84,14 +82,12 @@ public class StringEnum<T> where T : Enum
     /// <returns>A dictionary containing each enum entry with its corresponding string value.</returns>
     public Dictionary<T, string> GetValues()
     {
-        Dictionary<T, string> values = new();
+        Dictionary<T, string> values = [];
         //Look for our string value associated with fields in this enum
         foreach (FieldInfo fi in EnumType.GetFields())
         {
             //Check for our custom attribute
-            StringValueAttribute[] attrs =
-                fi.GetCustomAttributes(typeof(StringValueAttribute), false) as StringValueAttribute[];
-            if (attrs == null)
+            if (fi.GetCustomAttributes(typeof(StringValueAttribute), false) is not StringValueAttribute[] attrs)
             {
                 continue;
             }
@@ -142,7 +138,7 @@ public class StringEnum<T> where T : Enum
     {
         string output = null;
         Type type = value.GetType();
-        Hashtable stringValues = new();
+        Hashtable stringValues = [];
 
         if (stringValues.ContainsKey(value))
         {

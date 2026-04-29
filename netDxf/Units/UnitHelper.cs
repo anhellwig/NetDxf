@@ -117,7 +117,7 @@ public static class UnitHelper
     private static DrawingUnits ImageToDrawingUnits(ImageUnits units)
     {
         // more on the DXF format none sense, they don't even use the same integers for the drawing and the image units
-        DrawingUnits rasterUnits = units switch
+        return units switch
         {
             ImageUnits.Unitless => DrawingUnits.Unitless,
             ImageUnits.Millimeters => DrawingUnits.Millimeters,
@@ -130,7 +130,5 @@ public static class UnitHelper
             ImageUnits.Miles => DrawingUnits.Miles,
             _ => DrawingUnits.Unitless
         };
-
-        return rasterUnits;
     }
 }

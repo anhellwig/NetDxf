@@ -43,23 +43,27 @@ public class Ellipse :
         private static double[] CoefficientsLine(Vector2 p1, Vector2 p2)
         {
             // line: A*x + B*y + C = 0
-            double[] coefficients = new double[3];
-            coefficients[0] = p1.Y - p2.Y; //A
-            coefficients[1] = p2.X - p1.X; //B
-            coefficients[2] = p1.X * p2.Y - p2.X * p1.Y; //C
+            double[] coefficients =
+            [
+                p1.Y - p2.Y, //A
+                p2.X - p1.X, //B
+                p1.X * p2.Y - p2.X * p1.Y //C
+            ];
             return coefficients;
         }
 
         private static double[] CoefficientsProductLines(double[] l1, double[] l2)
         {
             // lines product: A*x2 + B*xy + C*y2 + D*x + E*y + F = 0
-            double[] coefficients = new double[6];
-            coefficients[0] = l1[0] * l2[0]; //A
-            coefficients[1] = l1[0] * l2[1] + l1[1] * l2[0]; //B
-            coefficients[2] = l1[1] * l2[1]; //C
-            coefficients[3] = l1[0] * l2[2] + l1[2] * l2[0]; //D
-            coefficients[4] = l1[1] * l2[2] + l1[2] * l2[1]; //E
-            coefficients[5] = l1[2] * l2[2]; //F
+            double[] coefficients =
+            [
+                l1[0] * l2[0], //A
+                l1[0] * l2[1] + l1[1] * l2[0], //B
+                l1[1] * l2[1], //C
+                l1[0] * l2[2] + l1[2] * l2[0], //D
+                l1[1] * l2[2] + l1[2] * l2[1], //E
+                l1[2] * l2[2] //F
+            ];
             return coefficients;
         }
 
@@ -109,14 +113,15 @@ public class Ellipse :
                 return null;
             }
 
-            double[] coefficients = new double[6];
-            coefficients[0] = alphaBeta[0] + lambda * gammaDelta[0];
-            coefficients[1] = alphaBeta[1] + lambda * gammaDelta[1];
-            coefficients[2] = alphaBeta[2] + lambda * gammaDelta[2];
-            coefficients[3] = alphaBeta[3] + lambda * gammaDelta[3];
-            coefficients[4] = alphaBeta[4] + lambda * gammaDelta[4];
-            coefficients[5] = alphaBeta[5] + lambda * gammaDelta[5];
-
+            double[] coefficients =
+            [
+                alphaBeta[0] + lambda * gammaDelta[0],
+                alphaBeta[1] + lambda * gammaDelta[1],
+                alphaBeta[2] + lambda * gammaDelta[2],
+                alphaBeta[3] + lambda * gammaDelta[3],
+                alphaBeta[4] + lambda * gammaDelta[4],
+                alphaBeta[5] + lambda * gammaDelta[5],
+            ];
             return coefficients;
         }
 

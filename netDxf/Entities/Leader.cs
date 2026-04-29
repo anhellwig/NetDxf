@@ -59,11 +59,10 @@ public class Leader :
     /// <returns>The style to assign after the event has been handled.</returns>
     protected virtual DimensionStyle OnDimensionStyleChangedEvent(DimensionStyle oldStyle, DimensionStyle newStyle)
     {
-        LeaderStyleChangedEventHandler ae = LeaderStyleChanged;
-        if (ae != null)
+        if (LeaderStyleChanged is {} handler)
         {
             TableObjectChangedEventArgs<DimensionStyle> eventArgs = new(oldStyle, newStyle);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -88,8 +87,7 @@ public class Leader :
     /// <param name="item">The annotation that was added.</param>
     protected virtual void OnAnnotationAddedEvent(EntityObject item)
     {
-        AnnotationAddedEventHandler ae = AnnotationAdded;
-        ae?.Invoke(this, new EntityChangeEventArgs(item));
+        AnnotationAdded?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
     /// <summary>
@@ -110,8 +108,7 @@ public class Leader :
     /// <param name="item">The annotation that was removed.</param>
     protected virtual void OnAnnotationRemovedEvent(EntityObject item)
     {
-        AnnotationRemovedEventHandler ae = AnnotationRemoved;
-        ae?.Invoke(this, new EntityChangeEventArgs(item));
+        AnnotationRemoved?.Invoke(this, new EntityChangeEventArgs(item));
     }
 
     /// <summary>
@@ -119,8 +116,7 @@ public class Leader :
     /// </summary>
     /// <param name="sender">The leader whose style override collection changed.</param>
     /// <param name="e">The event data containing the added override.</param>
-    public delegate void
-        DimensionStyleOverrideAddedEventHandler(Leader sender, DimensionStyleOverrideChangeEventArgs e);
+    public delegate void DimensionStyleOverrideAddedEventHandler(Leader sender, DimensionStyleOverrideChangeEventArgs e);
 
     /// <summary>
     /// Occurs when a leader style override is added.
@@ -133,8 +129,7 @@ public class Leader :
     /// <param name="item">The override that was added.</param>
     protected virtual void OnDimensionStyleOverrideAddedEvent(DimensionStyleOverride item)
     {
-        DimensionStyleOverrideAddedEventHandler ae = DimensionStyleOverrideAdded;
-        ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
+        DimensionStyleOverrideAdded?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
     /// <summary>
@@ -142,8 +137,7 @@ public class Leader :
     /// </summary>
     /// <param name="sender">The leader whose style override collection changed.</param>
     /// <param name="e">The event data containing the removed override.</param>
-    public delegate void DimensionStyleOverrideRemovedEventHandler(Leader sender,
-        DimensionStyleOverrideChangeEventArgs e);
+    public delegate void DimensionStyleOverrideRemovedEventHandler(Leader sender, DimensionStyleOverrideChangeEventArgs e);
 
     /// <summary>
     /// Occurs when a leader style override is removed.
@@ -156,8 +150,7 @@ public class Leader :
     /// <param name="item">The override that was removed.</param>
     protected virtual void OnDimensionStyleOverrideRemovedEvent(DimensionStyleOverride item)
     {
-        DimensionStyleOverrideRemovedEventHandler ae = DimensionStyleOverrideRemoved;
-        ae?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
+        DimensionStyleOverrideRemoved?.Invoke(this, new DimensionStyleOverrideChangeEventArgs(item));
     }
 
     private DimensionStyle style;
@@ -193,7 +186,7 @@ public class Leader :
             throw new ArgumentNullException(nameof(vertexes));
         }
 
-        Vertexes = new List<Vector2>(vertexes);
+        Vertexes = [.. vertexes];
         if (Vertexes.Count < 2)
         {
             throw new ArgumentOutOfRangeException(nameof(vertexes), Vertexes.Count,
@@ -209,7 +202,7 @@ public class Leader :
         Elevation = 0.0;
         Offset = Vector2.Zero;
         direction = Vector2.UnitX;
-        StyleOverrides = new DimensionStyleOverrideDictionary();
+        StyleOverrides = [];
         StyleOverrides.BeforeAddItem += StyleOverrides_BeforeAddItem;
         StyleOverrides.AddItem += StyleOverrides_AddItem;
         StyleOverrides.BeforeRemoveItem += StyleOverrides_BeforeRemoveItem;
@@ -551,10 +544,8 @@ public class Leader :
 
     private Vector2 CalculateHookLine()
     {
-        DimensionStyleOverride styleOverride;
-
         double dimScale = Style.DimScaleOverall;
-        if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out styleOverride))
+        if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.DimScaleOverall, out DimensionStyleOverride styleOverride))
         {
             dimScale = (double)styleOverride.Value;
         }
@@ -573,10 +564,9 @@ public class Leader :
     /// </summary>
     private void ResetHookPosition()
     {
-        DimensionStyleOverride styleOverride;
 
         DimensionStyleTextVerticalPlacement textVerticalPlacement = Style.TextVerticalPlacement;
-        if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextVerticalPlacement, out styleOverride))
+        if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextVerticalPlacement, out DimensionStyleOverride styleOverride))
         {
             textVerticalPlacement = (DimensionStyleTextVerticalPlacement)styleOverride.Value;
         }
@@ -715,10 +705,9 @@ public class Leader :
     /// </summary>
     private void ResetAnnotationPosition()
     {
-        DimensionStyleOverride styleOverride;
 
         DimensionStyleTextVerticalPlacement textVerticalPlacement = Style.TextVerticalPlacement;
-        if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextVerticalPlacement, out styleOverride))
+        if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.TextVerticalPlacement, out DimensionStyleOverride styleOverride))
         {
             textVerticalPlacement = (DimensionStyleTextVerticalPlacement)styleOverride.Value;
         }

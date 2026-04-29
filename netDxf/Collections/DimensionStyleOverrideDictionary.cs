@@ -53,11 +53,10 @@ public sealed class DimensionStyleOverrideDictionary :
 
     private bool OnBeforeAddItemEvent(DimensionStyleOverride item)
     {
-        BeforeAddItemEventHandler ae = BeforeAddItem;
-        if (ae != null)
+        if (BeforeAddItem is {} handler)
         {
             DimensionStyleOverrideDictionaryEventArgs e = new(item);
-            ae(this, e);
+            handler(this, e);
             return e.Cancel;
         }
 
@@ -79,8 +78,7 @@ public sealed class DimensionStyleOverrideDictionary :
 
     private void OnAddItemEvent(DimensionStyleOverride item)
     {
-        AddItemEventHandler ae = AddItem;
-        ae?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
+        AddItem?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
     }
 
     /// <summary>
@@ -98,11 +96,10 @@ public sealed class DimensionStyleOverrideDictionary :
 
     private bool OnBeforeRemoveItemEvent(DimensionStyleOverride item)
     {
-        BeforeRemoveItemEventHandler ae = BeforeRemoveItem;
-        if (ae != null)
+        if (BeforeRemoveItem is {} handler)
         {
             DimensionStyleOverrideDictionaryEventArgs e = new(item);
-            ae(this, e);
+            handler(this, e);
             return e.Cancel;
         }
 
@@ -124,8 +121,7 @@ public sealed class DimensionStyleOverrideDictionary :
 
     private void OnRemoveItemEvent(DimensionStyleOverride item)
     {
-        RemoveItemEventHandler ae = RemoveItem;
-        ae?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
+        RemoveItem?.Invoke(this, new DimensionStyleOverrideDictionaryEventArgs(item));
     }
 
     private readonly Dictionary<DimensionStyleOverrideType, DimensionStyleOverride> innerDictionary;
@@ -135,7 +131,7 @@ public sealed class DimensionStyleOverrideDictionary :
     /// </summary>
     public DimensionStyleOverrideDictionary()
     {
-        innerDictionary = new Dictionary<DimensionStyleOverrideType, DimensionStyleOverride>();
+        innerDictionary = [];
     }
 
     /// <summary>

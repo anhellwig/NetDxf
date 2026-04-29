@@ -285,8 +285,7 @@ public class OrdinateDimension :
         if (TextPositionManuallySet)
         {
             DimensionStyleFitTextMove moveText = Style.FitTextMove;
-            DimensionStyleOverride styleOverride;
-            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out styleOverride))
+            if (StyleOverrides.TryGetValue(DimensionStyleOverrideType.FitTextMove, out DimensionStyleOverride styleOverride))
             {
                 moveText = (DimensionStyleFitTextMove)styleOverride.Value;
             }

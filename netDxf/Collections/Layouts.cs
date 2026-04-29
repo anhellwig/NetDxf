@@ -110,10 +110,7 @@ public sealed class Layouts :
         associatedBlock.Record.Layout = layout;
         Owner.Blocks.References[associatedBlock.Name].Add(layout);
 
-        if (layout.Viewport != null)
-        {
-            layout.Viewport.Owner = associatedBlock;
-        }
+        layout.Viewport?.Owner = associatedBlock;
 
         if (assignHandle || string.IsNullOrEmpty(layout.Handle))
         {
@@ -157,29 +154,19 @@ public sealed class Layouts :
     /// </remarks>
     public override bool Remove(Layout item)
     {
-        if (item == null)
-        {
-            return false;
-        }
-
-        if (!Contains(item))
-        {
-            return false;
-        }
-
-        if (item.IsReserved)
+        if (item == null || !Contains(item) || item.IsReserved)
         {
             return false;
         }
 
         // remove the entities and attribute definitions from the layout
-        List<EntityObject> entities = new(item.AssociatedBlock.Entities);
+        List<EntityObject> entities = [.. item.AssociatedBlock.Entities];
         foreach (EntityObject e in entities)
         {
             item.AssociatedBlock.Entities.Remove(e);
         }
 
-        List<AttributeDefinition> attDefs = new(item.AssociatedBlock.AttributeDefinitions.Values);
+        List<AttributeDefinition> attDefs = [.. item.AssociatedBlock.AttributeDefinitions.Values];
         foreach (AttributeDefinition attDef in attDefs)
         {
             item.AssociatedBlock.AttributeDefinitions.Remove(attDef.Tag);

@@ -1,19 +1,19 @@
 #region netDxf library licensed under the MIT License
 
-// 
+//
 //                       netDxf library
 // Copyright (c) Daniel Carvajal (haplokuon@gmail.com)
-// 
+//
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
 // in the Software without restriction, including without limitation the rights
 // to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 // copies of the Software, and to permit persons to whom the Software is
 // furnished to do so, subject to the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be included in all
 // copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 // IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 // FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -21,7 +21,7 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-// 
+//
 
 #endregion
 
@@ -60,11 +60,10 @@ public class Image :
     protected virtual ImageDefinition OnImageDefinitionChangedEvent(ImageDefinition oldImageDefinition,
         ImageDefinition newImageDefinition)
     {
-        ImageDefinitionChangedEventHandler ae = ImageDefinitionChanged;
-        if (ae != null)
+        if (ImageDefinitionChanged is {} handler)
         {
             TableObjectChangedEventArgs<ImageDefinition> eventArgs = new(oldImageDefinition, newImageDefinition);
-            ae(this, eventArgs);
+            handler(this, eventArgs);
             return eventArgs.NewValue;
         }
 
@@ -240,7 +239,7 @@ public class Image :
         get => Vector2.Angle(uvector) * MathHelper.RadToDeg;
         set
         {
-            List<Vector2> uv = MathHelper.Transform(new List<Vector2> { uvector, vvector },
+            List<Vector2> uv = MathHelper.Transform([uvector, vvector],
                 MathHelper.NormalizeAngle(value) * MathHelper.DegToRad,
                 CoordinateSystem.Object, CoordinateSystem.World);
             uvector = uv[0];

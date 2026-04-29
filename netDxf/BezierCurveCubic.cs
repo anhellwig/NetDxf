@@ -27,7 +27,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace netDxf;
 
@@ -215,7 +214,7 @@ public class BezierCurveCubic :
             throw new ArgumentNullException(nameof(fitPoints));
         }
 
-        Vector3[] points = fitPoints.ToArray();
+        Vector3[] points = [.. fitPoints];
         int numFitPoints = points.Length;
         if (numFitPoints < 2)
         {

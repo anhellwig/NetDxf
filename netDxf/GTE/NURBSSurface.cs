@@ -76,16 +76,10 @@ public class NURBSSurface :
         // The replication of control points for periodic splines is
         // avoided by wrapping the i-loop index in Evaluate.
         Controls = new Vector3[numControls[0] * numControls[1]];
-        if (controls != null)
-        {
-            controls.CopyTo(Controls, 0);
-        }
+        controls?.CopyTo(Controls, 0);
 
         Weights = new double[numControls[0] * numControls[1]];
-        if (weights != null)
-        {
-            weights.CopyTo(Weights, 0);
-        }
+        weights?.CopyTo(Weights, 0);
 
         isConstructed = true;
     }
