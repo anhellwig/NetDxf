@@ -1,8 +1,9 @@
 ## Change history
 
-### Work in progress (2026/04/28)
+### 4.0.0 (2026/04/30)
 
 * Support .NET 8 and .NET 10.
+* Update code to use more recent C# language features.
 * Reorganize samples.
 
 ### 3.0.1 (2023/10/11)
