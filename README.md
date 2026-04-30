@@ -3,37 +3,42 @@
 ## Description
 
 NetDxf is a .NET library programmed in C# to read and write AutoCAD DXF files. It supports AutoCad2000, AutoCad2004, AutoCad2007, AutoCad2010,  AutoCad2013, and AutoCad2018 DXF database versions, in both text and binary format.
-The library is easy to use and I tried to keep the procedures as straightforward as possible, for example you will not need to fill up the table section with layers, styles or line type definitions. The DxfDocument will take care of that every time a new item is added.
+The library is easy to use and the procedures should be straightforward, for example you will not need to fill up the table section with layers, styles or line type definitions. The DxfDocument will take care of that every time a new item is added.
+
+This project is a fork of the [original netDxf library by Daniel Carvajal](https://github.com/haplokuon/netDxf), which is archived since 2023.
 
 If you need more information, you can find the official DXF documentation [here](https://help.autodesk.com/view/OARX/2021/ENU/?guid=GUID-235B22E0-A567-4CF6-92D3-38A2306D73F3).
 
-Code example:
+## Getting started
+
+Add the [AHe.NetDxf](https://www.nuget.org/packages/AHe.NetDxf/) package to your application.
 
 ```csharp
-public static void Main()
-{
-	// your DXF file name
-	string file = "sample.dxf";
+using netDxf;
+using netDxf.Entities;
+using netDxf.Header;
 
-	// create a new document, by default it will create an AutoCad2000 DXF version
-	DxfDocument doc = new DxfDocument();
-	// an entity
-	Line entity = new Line(new Vector2(5, 5), new Vector2(10, 5));
-	// add your entities here
-	doc.Entities.Add(entity);
-	// save to file
-	doc.Save(file);
+// your DXF file name
+string file = "sample.dxf";
 
-	// this check is optional but recommended before loading a DXF file
-	DxfVersion dxfVersion = DxfDocument.CheckDxfFileVersion(file);
-	// netDxf is only compatible with AutoCad2000 and higher DXF versions
-	if (dxfVersion < DxfVersion.AutoCad2000) return;
-	// load file
-	DxfDocument loaded = DxfDocument.Load(file);
-}
+// create a new document, by default it will create an AutoCad2000 DXF version
+DxfDocument doc = new DxfDocument();
+// an entity
+Line entity = new Line(new Vector2(5, 5), new Vector2(10, 5));
+// add your entities here
+doc.Entities.Add(entity);
+// save to file
+doc.Save(file);
+
+// this check is optional but recommended before loading a DXF file
+DxfVersion dxfVersion = DxfDocument.CheckDxfFileVersion(file);
+// netDxf is only compatible with AutoCad2000 and higher DXF versions
+if (dxfVersion < DxfVersion.AutoCad2000) return;
+// load file
+DxfDocument loaded = DxfDocument.Load(file);
 ```
 
-## Samples and Demos 
+## Samples and demos 
 
 See the [samples](https://github.com/anhellwig/NetDxf/tree/main/samples) folder for usage examples.
 
@@ -87,4 +92,8 @@ The library will never be able to read some entities like REGIONs, SURFACEs, and
 
 ## Copyright
 
-netDxf Copyright(C) 2009-2023 Daniel Carvajal, 2026 Ansgar Hellwig, licensed under MIT License
+NetDxf Copyright 2009-2023 Daniel Carvajal, 2026 Ansgar Hellwig, licensed under MIT License
+
+## Disclaimer
+
+AUTOCAD is a registered trademark of Autodesk, Inc. in the United States and other countries. This software is not affiliated with Autodesk, Inc. in any way.
