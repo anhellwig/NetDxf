@@ -4,7 +4,7 @@
     <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
     <AssemblyName>AHe.NetDxf</AssemblyName>
     <Title>AHe.NetDxf</Title>
-    <Version>3.0.1</Version>
+    <Version>4.0.0</Version>
     <Authors>Ansgar Hellwig, Daniel Carvajal</Authors>
     <Copyright>Ansgar Hellwig, Daniel Carvajal © 2026</Copyright>
     <Description>.NET DXF File Reader and Writer</Description>
